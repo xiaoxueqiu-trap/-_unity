@@ -1,0 +1,280 @@
+{
+"skeleton": {
+	"hash": "Cnfh4PJW79U",
+	"spine": "4.2.43",
+	"x": -36.6,
+	"y": -19.1,
+	"width": 80,
+	"height": 32.7,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -36, "y": 55 },
+	{ "name": "Caltrop_body", "parent": "root", "x": -0.6, "y": -44.5, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Caltrop_horn1", "parent": "root", "x": 8.1, "y": -45.5, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Caltrop_horn2", "parent": "root", "x": 24, "y": -41.4, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Caltrop_horn3", "parent": "root", "x": 45.4, "y": -43, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Caltrop_horn4", "parent": "root", "x": 56.5, "y": -49.8, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "Caltrop_body", "bone": "Caltrop_body", "attachment": "Caltrop_body" },
+	{ "name": "Caltrop_horn1", "bone": "Caltrop_horn1", "attachment": "Caltrop_horn1" },
+	{ "name": "Caltrop_horn2", "bone": "Caltrop_horn2", "attachment": "Caltrop_horn2" },
+	{ "name": "Caltrop_horn3", "bone": "Caltrop_horn3", "attachment": "Caltrop_horn3" },
+	{ "name": "Caltrop_horn4", "bone": "Caltrop_horn4", "attachment": "Caltrop_horn4" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Caltrop_body": {
+				"Caltrop_body": { "x": 50, "y": -18.5, "width": 100, "height": 37 }
+			},
+			"Caltrop_horn1": {
+				"Caltrop_horn1": { "x": 8, "y": -13, "width": 16, "height": 26 }
+			},
+			"Caltrop_horn2": {
+				"Caltrop_horn2": { "x": 9, "y": -12, "width": 18, "height": 24 }
+			},
+			"Caltrop_horn3": {
+				"Caltrop_horn3": { "x": 8, "y": -11, "width": 16, "height": 22 }
+			},
+			"Caltrop_horn4": {
+				"Caltrop_horn4": { "x": 9, "y": -12, "width": 18, "height": 24 }
+			}
+		}
+	}
+],
+"events": {
+	"fight": {}
+},
+"animations": {
+	"anim_attack": {
+		"bones": {
+			"Caltrop_horn4": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -3.6, "y": 6.4 },
+					{ "time": 0.1667, "x": -3.8, "y": 8 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.887, "y": 1.388 },
+					{ "time": 0.1667, "x": 0.887, "y": 1.488 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 12.4, "y": 10.1, "curve": "stepped" },
+					{ "time": 0.1667, "x": 12.4, "y": 10.1 },
+					{ "time": 0.3 }
+				]
+			},
+			"Caltrop_horn3": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.2, "y": 8.6 },
+					{ "time": 0.1667, "x": 0.2, "y": 9.8 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.887, "y": 1.388 },
+					{ "time": 0.1667, "x": 0.887, "y": 1.45 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"Caltrop_horn2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 1.3, "y": 8.9 },
+					{ "time": 0.1667, "x": 1.3, "y": 10.1 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.875, "y": 1.363 },
+					{ "time": 0.1667, "x": 0.875, "y": 1.438 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"Caltrop_horn1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 5, "y": 8.4 },
+					{ "time": 0.1667, "x": 5, "y": 9.8 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.875, "y": 1.3 },
+					{ "time": 0.1667, "x": 0.875, "y": 1.375 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -6.8, "y": -5.5, "curve": "stepped" },
+					{ "time": 0.1667, "x": -6.8, "y": -5.5 },
+					{ "time": 0.3 }
+				]
+			},
+			"Caltrop_body": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 2.7, "y": 5.4, "curve": "stepped" },
+					{ "time": 0.1667, "x": 2.7, "y": 5.4 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.938, "y": 1.188, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.938, "y": 1.188 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.1, "name": "fight" }
+		]
+	},
+	"anim_idle": {
+		"bones": {
+			"Caltrop_horn4": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 1.5, "y": -0.1 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": -1.4, "y": 1.8 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": 1.075 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -5.3, "y": -5.3 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 4.2, "y": 4.2 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Caltrop_horn3": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 2, "y": -0.5 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": -1.4, "y": 2 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": 1.075 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -7.5, "y": -7.5 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 4.9, "y": 4.9 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Caltrop_horn2": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -2.6, "y": -3 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 1.1, "y": 3 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "y": 0.975 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": 1.075 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": 9.6, "y": 9.6 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": -3.8, "y": -3.8 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Caltrop_horn1": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -3.7, "y": -3.7 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 1.9, "y": 2.9 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "y": 0.925 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": 1.075 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": 10.3, "y": 10.3 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": -4, "y": -4 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Caltrop_body": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -1.7, "y": -2.5 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 1.2, "y": 2 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.037, "y": 0.913 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 0.975, "y": 1.075 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667 }
+				]
+			}
+		}
+	}
+}
+}

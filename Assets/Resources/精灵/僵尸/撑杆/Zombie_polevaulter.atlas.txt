@@ -1,0 +1,141 @@
+Zombie_polevaulter.png
+	size: 839, 142
+	filter: Linear, Linear
+	pma: true
+GatlingPea_barrel
+	bounds: 340, 29, 43, 27
+GatlingPea_blink1
+	bounds: 488, 15, 28, 23
+GatlingPea_blink2
+	bounds: 277, 3, 28, 23
+GatlingPea_head
+	bounds: 533, 75, 70, 65
+GatlingPea_helmet
+	bounds: 356, 58, 82, 87
+	rotate: 90
+GatlingPea_mouth
+	bounds: 586, 21, 52, 60
+	rotate: 90
+GatlingPea_mouth_overlay
+	bounds: 703, 13, 38, 60
+Jalapeno_body
+	bounds: 445, 83, 57, 86
+	rotate: 90
+Jalapeno_cheek
+	bounds: 402, 4, 13, 12
+Jalapeno_eye1
+	bounds: 768, 30, 23, 23
+Jalapeno_eye2
+	bounds: 340, 64, 10, 11
+Jalapeno_eyebrow1
+	bounds: 743, 2, 19, 11
+Jalapeno_eyebrow2
+	bounds: 417, 5, 11, 10
+	rotate: 90
+Jalapeno_mouth
+	bounds: 768, 8, 25, 20
+Jalapeno_stem
+	bounds: 631, 4, 27, 15
+PeaShooter_Head
+	bounds: 605, 75, 70, 65
+PeaShooter_blink1
+	bounds: 307, 3, 28, 23
+PeaShooter_blink2
+	bounds: 743, 45, 28, 23
+	rotate: 90
+PeaShooter_eyebrow
+	bounds: 488, 2, 22, 11
+PeaShooter_mouth
+	bounds: 2, 4, 35, 49
+	rotate: 90
+PeaShooter_sprout
+	bounds: 340, 104, 18, 14
+	rotate: 90
+SnowPea_blink1
+	bounds: 743, 15, 28, 23
+	rotate: 90
+SnowPea_blink2
+	bounds: 768, 55, 28, 23
+SnowPea_crystals1
+	bounds: 518, 33, 40, 66
+	rotate: 90
+SnowPea_crystals2
+	bounds: 115, 4, 35, 33
+	rotate: 90
+SnowPea_crystals3
+	bounds: 385, 18, 38, 41
+	rotate: 90
+SnowPea_head
+	bounds: 677, 75, 70, 65
+SnowPea_mouth
+	bounds: 804, 91, 33, 49
+Squash_body
+	bounds: 252, 28, 86, 94
+Squash_eyebrows
+	bounds: 95, 2, 37, 18
+	rotate: 90
+Squash_eyes
+	bounds: 798, 57, 21, 3
+	rotate: 90
+Squash_stem
+	bounds: 584, 2, 30, 17
+Tallnut_body
+	bounds: 2, 41, 99, 146
+	rotate: 90
+Wallnut_body
+	bounds: 150, 22, 100, 100
+Zombie_head
+	bounds: 648, 25, 53, 48
+Zombie_innerarm_hand
+	bounds: 674, 3, 20, 23
+	rotate: 90
+Zombie_jaw
+	bounds: 428, 24, 32, 15
+	rotate: 90
+Zombie_outerarm_hand
+	bounds: 340, 2, 25, 27
+	rotate: 90
+Zombie_polevaulter_body1
+	bounds: 749, 80, 53, 60
+Zombie_polevaulter_body2
+	bounds: 445, 5, 41, 33
+Zombie_polevaulter_hair
+	bounds: 445, 40, 71, 41
+Zombie_polevaulter_innerarm_lower
+	bounds: 53, 2, 19, 37
+Zombie_polevaulter_innerarm_upper
+	bounds: 660, 2, 21, 12
+	rotate: 90
+Zombie_polevaulter_innerhand
+	bounds: 252, 2, 23, 24
+Zombie_polevaulter_innerleg_foot
+	bounds: 217, 2, 30, 18
+Zombie_polevaulter_innerleg_lower
+	bounds: 518, 5, 26, 31
+	rotate: 90
+Zombie_polevaulter_innerleg_toe
+	bounds: 184, 2, 31, 18
+Zombie_polevaulter_innerleg_upper
+	bounds: 381, 5, 11, 19
+	rotate: 90
+Zombie_polevaulter_outerarm_lower
+	bounds: 551, 5, 26, 31
+	rotate: 90
+Zombie_polevaulter_outerarm_upper
+	bounds: 369, 2, 10, 25
+Zombie_polevaulter_outerarm_upper2
+	bounds: 340, 77, 10, 25
+Zombie_polevaulter_outerleg_foot
+	bounds: 74, 2, 37, 19
+	rotate: 90
+Zombie_polevaulter_outerleg_lower
+	bounds: 804, 63, 26, 30
+	rotate: 90
+Zombie_polevaulter_outerleg_toe
+	bounds: 150, 2, 32, 18
+Zombie_polevaulter_outerleg_upper
+	bounds: 616, 2, 13, 17
+Zombie_polevaulter_pole
+	bounds: 150, 133, 204, 7
+Zombie_polevaulter_pole2
+	bounds: 150, 124, 204, 7

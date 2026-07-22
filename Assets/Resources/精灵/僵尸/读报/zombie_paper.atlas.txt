@@ -1,0 +1,74 @@
+zombie_paper.png
+	size: 510, 142
+	filter: Linear, Linear
+	pma: true
+Zombie_hair
+	bounds: 461, 76, 64, 31
+	rotate: 90
+Zombie_head
+	bounds: 39, 4, 53, 48
+Zombie_head_grossout
+	bounds: 338, 64, 53, 76
+Zombie_jaw
+	bounds: 491, 7, 32, 15
+	rotate: 90
+Zombie_paper_body
+	bounds: 393, 67, 66, 73
+Zombie_paper_glasses
+	bounds: 2, 2, 50, 19
+	rotate: 90
+Zombie_paper_hairpiece
+	bounds: 401, 13, 52, 23
+	rotate: 90
+Zombie_paper_hands
+	bounds: 2, 54, 86, 82
+	rotate: 90
+Zombie_paper_hands2
+	bounds: 86, 54, 86, 82
+	rotate: 90
+Zombie_paper_hands3
+	bounds: 170, 54, 86, 82
+	rotate: 90
+Zombie_paper_head_look
+	bounds: 94, 4, 53, 48
+Zombie_paper_leftarm_lower
+	bounds: 204, 5, 47, 35
+	rotate: 90
+Zombie_paper_leftarm_upper
+	bounds: 327, 16, 36, 36
+Zombie_paper_leftarm_upper2
+	bounds: 426, 29, 36, 36
+Zombie_paper_leftfoot
+	bounds: 241, 7, 45, 25
+	rotate: 90
+Zombie_paper_leftleg_lower
+	bounds: 454, 4, 23, 35
+	rotate: 90
+Zombie_paper_leftleg_upper
+	bounds: 302, 2, 8, 11
+Zombie_paper_lowerbody1
+	bounds: 365, 3, 59, 34
+	rotate: 90
+Zombie_paper_lowerbody2
+	bounds: 23, 3, 49, 14
+	rotate: 90
+Zombie_paper_madhead
+	bounds: 149, 4, 53, 48
+Zombie_paper_paper1
+	bounds: 254, 54, 86, 82
+	rotate: 90
+Zombie_paper_rightarm_lower
+	bounds: 268, 10, 42, 32
+	rotate: 90
+Zombie_paper_rightarm_upper
+	bounds: 464, 41, 33, 30
+	rotate: 90
+Zombie_paper_rightfoot
+	bounds: 302, 15, 37, 23
+	rotate: 90
+Zombie_paper_rightleg_lower
+	bounds: 426, 3, 26, 24
+Zombie_paper_rightleg_upper
+	bounds: 494, 124, 14, 16
+Zombie_pupils
+	bounds: 268, 4, 31, 4

@@ -1,0 +1,4907 @@
+{
+"skeleton": {
+	"hash": "eNue/G/VGsc",
+	"spine": "4.2.43",
+	"x": -77.81,
+	"y": -23.21,
+	"width": 181.9,
+	"height": 144.9,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -68.51, "y": 119.89 },
+	{ "name": "Zombie_catapult_basket", "parent": "root", "x": 72.5, "y": -77.8, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_basketball", "parent": "root", "x": 76.2, "y": -76.5, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_catapult_basket_overlay", "parent": "root", "x": 72.5, "y": -79.6, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_body", "parent": "root", "x": -2.5, "y": -58.4, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_body_overlay1", "parent": "root", "x": 80.9, "y": -105.4, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_crank", "parent": "root", "x": 16, "y": -52.8, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_crankarm", "parent": "root", "x": 15.9, "y": -52.8, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_driver_body", "parent": "root", "x": 50.4, "y": -15.2, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_hankie", "parent": "root", "x": 114.6, "y": -61.5, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_head", "parent": "root", "x": 33.8, "y": 1.8, "scaleX": 0.74, "scaleY": 0.74 },
+	{
+		"name": "Zombie_catapult_driver_innerarm_hand",
+		"parent": "root",
+		"x": 16.4,
+		"y": -47,
+		"scaleX": 0.74,
+		"scaleY": 0.74,
+		"shearX": -13.9,
+		"shearY": -13.9
+	},
+	{
+		"name": "Zombie_catapult_driver_innerarm_lower",
+		"parent": "root",
+		"x": 50.1,
+		"y": -41.6,
+		"scaleX": 0.74,
+		"scaleY": 0.75,
+		"shearX": -63,
+		"shearY": -73.9
+	},
+	{
+		"name": "Zombie_catapult_driver_innerarm_upper",
+		"parent": "root",
+		"x": 64.1,
+		"y": -29.1,
+		"scaleX": 0.8,
+		"scaleY": 0.71,
+		"shearX": -65.9,
+		"shearY": -49.6
+	},
+	{ "name": "Zombie_catapult_driver_innerleg_foot", "parent": "root", "x": 63, "y": -98.5, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_innerleg_lower", "parent": "root", "x": 61.5, "y": -93.1, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_innerleg_upper", "parent": "root", "x": 63.5, "y": -75.7, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_mouth", "parent": "root", "x": 40.8, "y": -27.8, "scaleX": 0.74, "scaleY": 0.74 },
+	{
+		"name": "Zombie_catapult_driver_outerarm_hand",
+		"parent": "root",
+		"x": 59.2,
+		"y": -62,
+		"scaleX": 0.74,
+		"scaleY": 0.74,
+		"shearX": -39,
+		"shearY": -40.7
+	},
+	{
+		"name": "Zombie_catapult_driver_outerarm_lower",
+		"parent": "root",
+		"x": 68.8,
+		"y": -51,
+		"scaleX": 0.74,
+		"scaleY": 0.74,
+		"shearX": -18.6,
+		"shearY": -20.4
+	},
+	{
+		"name": "Zombie_catapult_driver_outerarm_upper",
+		"parent": "root",
+		"x": 71.5,
+		"y": -28.7,
+		"scaleX": 0.74,
+		"scaleY": 0.74,
+		"shearX": -6.5,
+		"shearY": -6.5
+	},
+	{ "name": "Zombie_catapult_driver_outerleg_foot", "parent": "root", "x": 76.7, "y": -105, "scaleX": 0.78, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_outerleg_lower", "parent": "root", "x": 88.3, "y": -87.9, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_driver_outerleg_upper", "parent": "root", "x": 88, "y": -64.2, "scaleX": 0.74, "scaleY": 0.74 },
+	{ "name": "Zombie_catapult_engine", "parent": "root", "x": 44, "y": -76.3, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_manhole", "parent": "root", "x": 92.8, "y": -96.3, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_manhole_overlay", "parent": "root", "x": 118.35, "y": -120.15, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_pole", "parent": "root", "x": 2.5, "y": -29, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_siding", "parent": "root", "x": -9.3, "y": -84.3, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_spring", "parent": "root", "x": 10.4, "y": -87.2, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_tape", "parent": "root", "x": 79.5, "y": -115.1, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_body_overlay2", "parent": "root", "x": 27.1, "y": -69.3, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_catapult_outerwheel_front1", "parent": "root", "x": 37.86, "y": -126.66 },
+	{ "name": "LawnMower_wheelpiece", "parent": "root", "x": 49, "y": -110.2, "shearX": 180 },
+	{ "name": "Zombie_catapult_basketball2", "parent": "root", "x": 93.6, "y": -72.7, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_catapult_basketball3", "parent": "root", "x": 97.8, "y": -81, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_catapult_basketball4", "parent": "root", "x": 82, "y": -85, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_catapult_innerwheel_rear2", "parent": "root", "x": 97.4, "y": -102.2 },
+	{ "name": "Zombie_catapult_innerwheel_rear1", "parent": "root", "x": 22.6, "y": -102 },
+	{ "name": "Zombie_catapult_pole2", "parent": "root", "x": 2.5, "y": -29, "scaleX": 0.9, "scaleY": 0.9 }
+],
+"slots": [
+	{ "name": "Zombie_catapult_crank", "bone": "Zombie_catapult_crank", "attachment": "Zombie_catapult_crank" },
+	{ "name": "Zombie_catapult_driver_innerarm_hand", "bone": "Zombie_catapult_driver_innerarm_hand", "attachment": "Zombie_catapult_driver_innerarm_hand" },
+	{ "name": "Zombie_catapult_driver_innerarm_lower", "bone": "Zombie_catapult_driver_innerarm_lower", "attachment": "Zombie_catapult_driver_innerarm_lower" },
+	{ "name": "Zombie_catapult_driver_innerarm_upper", "bone": "Zombie_catapult_driver_innerarm_upper", "attachment": "Zombie_catapult_driver_innerarm_upper" },
+	{ "name": "Zombie_catapult_crankarm", "bone": "Zombie_catapult_crankarm", "attachment": "Zombie_catapult_crankarm" },
+	{ "name": "Zombie_catapult_driver_innerleg_foot", "bone": "Zombie_catapult_driver_innerleg_foot", "attachment": "Zombie_catapult_driver_innerleg_foot" },
+	{ "name": "Zombie_catapult_driver_innerleg_lower", "bone": "Zombie_catapult_driver_innerleg_lower", "attachment": "Zombie_catapult_driver_innerleg_lower" },
+	{ "name": "Zombie_catapult_driver_innerleg_upper", "bone": "Zombie_catapult_driver_innerleg_upper", "attachment": "Zombie_catapult_driver_innerleg_upper" },
+	{ "name": "Zombie_catapult_driver_body", "bone": "Zombie_catapult_driver_body", "attachment": "Zombie_catapult_driver_body" },
+	{ "name": "Zombie_catapult_driver_mouth", "bone": "Zombie_catapult_driver_mouth", "attachment": "Zombie_catapult_driver_mouth" },
+	{ "name": "Zombie_catapult_driver_head", "bone": "Zombie_catapult_driver_head", "attachment": "Zombie_catapult_driver_head" },
+	{ "name": "Zombie_catapult_driver_outerleg_foot", "bone": "Zombie_catapult_driver_outerleg_foot", "attachment": "Zombie_catapult_driver_outerleg_foot" },
+	{ "name": "Zombie_catapult_driver_outerleg_lower", "bone": "Zombie_catapult_driver_outerleg_lower", "attachment": "Zombie_catapult_driver_outerleg_lower" },
+	{ "name": "Zombie_catapult_driver_outerleg_upper", "bone": "Zombie_catapult_driver_outerleg_upper", "attachment": "Zombie_catapult_driver_outerleg_upper" },
+	{ "name": "Zombie_catapult_driver_hankie", "bone": "Zombie_catapult_driver_hankie", "attachment": "Zombie_catapult_driver_hankie" },
+	{ "name": "Zombie_catapult_driver_outerarm_hand", "bone": "Zombie_catapult_driver_outerarm_hand", "attachment": "Zombie_catapult_driver_outerarm_hand" },
+	{ "name": "Zombie_catapult_driver_outerarm_upper", "bone": "Zombie_catapult_driver_outerarm_upper", "attachment": "Zombie_catapult_driver_outerarm_upper" },
+	{ "name": "Zombie_catapult_driver_outerarm_lower", "bone": "Zombie_catapult_driver_outerarm_lower", "attachment": "Zombie_catapult_driver_outerarm_lower" },
+	{ "name": "Zombie_catapult_innerwheel_rear1", "bone": "Zombie_catapult_innerwheel_rear1", "attachment": "LawnMower_wheel2" },
+	{ "name": "Zombie_catapult_innerwheel_rear2", "bone": "Zombie_catapult_innerwheel_rear2", "attachment": "LawnMower_wheel2" },
+	{ "name": "Zombie_catapult_body", "bone": "Zombie_catapult_body", "attachment": "Zombie_catapult_body" },
+	{ "name": "Zombie_catapult_spring", "bone": "Zombie_catapult_spring", "attachment": "Zombie_catapult_spring" },
+	{ "name": "Zombie_catapult_pole2", "bone": "Zombie_catapult_pole2", "attachment": "Zombie_catapult_pole" },
+	{ "name": "Zombie_catapult_basket", "bone": "Zombie_catapult_basket", "attachment": "Zombie_catapult_basket" },
+	{ "name": "Zombie_catapult_pole", "bone": "Zombie_catapult_pole", "attachment": "Zombie_catapult_pole_withball" },
+	{ "name": "Zombie_catapult_basketball", "bone": "Zombie_catapult_basketball", "attachment": "Zombie_catapult_basketball" },
+	{ "name": "Zombie_catapult_basketball2", "bone": "Zombie_catapult_basketball2", "attachment": "Zombie_catapult_basketball" },
+	{ "name": "Zombie_catapult_basketball3", "bone": "Zombie_catapult_basketball3", "attachment": "Zombie_catapult_basketball" },
+	{ "name": "Zombie_catapult_basketball4", "bone": "Zombie_catapult_basketball4", "attachment": "Zombie_catapult_basketball" },
+	{ "name": "Zombie_catapult_basket_overlay", "bone": "Zombie_catapult_basket_overlay", "attachment": "Zombie_catapult_basket_overlay" },
+	{ "name": "LawnMower_wheelpiece", "bone": "LawnMower_wheelpiece", "attachment": "LawnMower_wheelpiece" },
+	{ "name": "Zombie_catapult_outerwheel_front1", "bone": "Zombie_catapult_outerwheel_front1", "attachment": "LawnMower_wheel2" },
+	{ "name": "Zombie_catapult_siding", "bone": "Zombie_catapult_siding", "attachment": "Zombie_catapult_siding" },
+	{ "name": "Zombie_catapult_body_overlay1", "bone": "Zombie_catapult_body_overlay1", "attachment": "Zombie_catapult_body_overlay1" },
+	{ "name": "Zombie_catapult_body_overlay2", "bone": "Zombie_catapult_body_overlay2", "attachment": "Zombie_catapult_body_overlay2" },
+	{ "name": "Zombie_catapult_engine", "bone": "Zombie_catapult_engine", "attachment": "Zombie_catapult_engine" },
+	{ "name": "Zombie_catapult_manhole", "bone": "Zombie_catapult_manhole", "attachment": "Zombie_catapult_manhole" },
+	{ "name": "Zombie_catapult_manhole_overlay", "bone": "Zombie_catapult_manhole_overlay", "attachment": "Zombie_catapult_manhole_overlay" },
+	{ "name": "Zombie_catapult_tape", "bone": "Zombie_catapult_tape", "attachment": "Zombie_catapult_tape" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"LawnMower_wheelpiece": {
+				"LawnMower_wheelpiece": { "x": 13.5, "y": -14, "width": 27, "height": 26 }
+			},
+			"Zombie_catapult_basket": {
+				"Zombie_catapult_basket": { "x": 31, "y": -18.5, "width": 62, "height": 37 }
+			},
+			"Zombie_catapult_basketball": {
+				"Zombie_catapult_basketball": { "x": 15.5, "y": -15.5, "width": 31, "height": 31 }
+			},
+			"Zombie_catapult_basketball2": {
+				"Zombie_catapult_basketball": { "x": 15.5, "y": -15.5, "width": 31, "height": 31 }
+			},
+			"Zombie_catapult_basketball3": {
+				"Zombie_catapult_basketball": { "x": 15.5, "y": -15.5, "width": 31, "height": 31 }
+			},
+			"Zombie_catapult_basketball4": {
+				"Zombie_catapult_basketball": { "x": 15.5, "y": -15.5, "width": 31, "height": 31 }
+			},
+			"Zombie_catapult_basket_overlay": {
+				"Zombie_catapult_basket_overlay": { "x": 31, "y": -17.5, "width": 62, "height": 35 }
+			},
+			"Zombie_catapult_body": {
+				"Zombie_catapult_body": { "x": 80.5, "y": -45.5, "width": 161, "height": 91 }
+			},
+			"Zombie_catapult_body_overlay1": {
+				"Zombie_catapult_body_overlay1": { "x": 34, "y": -16.5, "width": 68, "height": 33 }
+			},
+			"Zombie_catapult_body_overlay2": {
+				"Zombie_catapult_body_overlay2": { "x": 24.5, "y": -14, "width": 49, "height": 28 }
+			},
+			"Zombie_catapult_crank": {
+				"Zombie_catapult_crank": { "x": 12.5, "y": -10, "width": 25, "height": 20 }
+			},
+			"Zombie_catapult_crankarm": {
+				"Zombie_catapult_crankarm": { "x": 12.5, "y": -10, "width": 25, "height": 20 }
+			},
+			"Zombie_catapult_driver_body": {
+				"Zombie_catapult_driver_body": { "x": 47, "y": -52, "width": 94, "height": 104 }
+			},
+			"Zombie_catapult_driver_hankie": {
+				"Zombie_catapult_driver_hankie": { "x": 6.5, "y": -15.5, "width": 13, "height": 31 }
+			},
+			"Zombie_catapult_driver_head": {
+				"Zombie_catapult_driver_head": { "x": 30.5, "y": -30.5, "width": 61, "height": 61 }
+			},
+			"Zombie_catapult_driver_innerarm_hand": {
+				"Zombie_catapult_driver_innerarm_hand": { "x": 13, "y": -13.5, "width": 26, "height": 27 }
+			},
+			"Zombie_catapult_driver_innerarm_lower": {
+				"Zombie_catapult_driver_innerarm_lower": { "x": 15, "y": -21, "width": 30, "height": 42 }
+			},
+			"Zombie_catapult_driver_innerarm_upper": {
+				"Zombie_catapult_driver_innerarm_upper": { "x": 12.5, "y": -18, "width": 25, "height": 36 }
+			},
+			"Zombie_catapult_driver_innerleg_foot": {
+				"Zombie_catapult_driver_innerleg_foot": { "x": 21, "y": -14, "width": 42, "height": 28 }
+			},
+			"Zombie_catapult_driver_innerleg_lower": {
+				"Zombie_catapult_driver_innerleg_lower": { "x": 19.5, "y": -13.5, "width": 39, "height": 27 }
+			},
+			"Zombie_catapult_driver_innerleg_upper": {
+				"Zombie_catapult_driver_innerleg_upper": { "x": 19, "y": -15.5, "width": 38, "height": 31 }
+			},
+			"Zombie_catapult_driver_mouth": {
+				"Zombie_catapult_driver_mouth": { "x": 11, "y": -10.5, "width": 22, "height": 21 }
+			},
+			"Zombie_catapult_driver_outerarm_hand": {
+				"Zombie_catapult_driver_outerarm_hand": { "x": 15.5, "y": -12, "width": 31, "height": 24 }
+			},
+			"Zombie_catapult_driver_outerarm_lower": {
+				"Zombie_catapult_driver_outerarm_lower": { "x": 20.5, "y": -19, "width": 41, "height": 38 }
+			},
+			"Zombie_catapult_driver_outerarm_upper": {
+				"Zombie_catapult_driver_outerarm_upper": { "x": 25.5, "y": -26, "width": 51, "height": 52 }
+			},
+			"Zombie_catapult_driver_outerleg_foot": {
+				"Zombie_catapult_driver_outerleg_foot": { "x": 26, "y": -14, "width": 53, "height": 28 }
+			},
+			"Zombie_catapult_driver_outerleg_lower": {
+				"Zombie_catapult_driver_outerleg_lower": { "x": 21, "y": -19, "width": 42, "height": 38 }
+			},
+			"Zombie_catapult_driver_outerleg_upper": {
+				"Zombie_catapult_driver_outerleg_upper": { "x": 23, "y": -24, "width": 46, "height": 48 }
+			},
+			"Zombie_catapult_engine": {
+				"Zombie_catapult_engine": { "x": 19.5, "y": -23.5, "width": 39, "height": 47 }
+			},
+			"Zombie_catapult_innerwheel_rear1": {
+				"LawnMower_wheel2": { "width": 26, "height": 26 }
+			},
+			"Zombie_catapult_innerwheel_rear2": {
+				"LawnMower_wheel2": { "width": 26, "height": 26 }
+			},
+			"Zombie_catapult_manhole": {
+				"Zombie_catapult_manhole": { "x": 26.5, "y": -26, "width": 53, "height": 52 }
+			},
+			"Zombie_catapult_manhole_overlay": {
+				"Zombie_catapult_manhole_overlay": { "width": 49, "height": 49 }
+			},
+			"Zombie_catapult_outerwheel_front1": {
+				"LawnMower_wheel2": { "width": 26, "height": 26 }
+			},
+			"Zombie_catapult_pole": {
+				"Zombie_catapult_pole_damage_withball": { "x": 94.5, "y": -42.5, "width": 189, "height": 83 },
+				"Zombie_catapult_pole_withball": { "x": 94.5, "y": -42.5, "width": 189, "height": 83 }
+			},
+			"Zombie_catapult_pole2": {
+				"Zombie_catapult_pole": { "x": 94.5, "y": -42.5, "width": 189, "height": 83 },
+				"Zombie_catapult_pole_damage": { "x": 94.5, "y": -42.5, "width": 189, "height": 83 }
+			},
+			"Zombie_catapult_siding": {
+				"Zombie_catapult_siding": { "x": 14.5, "y": -28.5, "width": 29, "height": 57 },
+				"Zombie_catapult_siding_damage": { "x": 14.5, "y": -28.5, "width": 29, "height": 57 }
+			},
+			"Zombie_catapult_spring": {
+				"Zombie_catapult_spring": { "x": 7.5, "y": -11.5, "width": 15, "height": 23 }
+			},
+			"Zombie_catapult_tape": {
+				"Zombie_catapult_tape": { "x": 8, "y": -10.5, "width": 16, "height": 21 }
+			}
+		}
+	}
+],
+"events": {
+	"fight": {}
+},
+"animations": {
+	"anim_bounce": {
+		"bones": {
+			"root": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 5.73, "y": 13.95 },
+					{ "time": 0.2, "x": -0.52, "y": 15.48 },
+					{ "time": 0.2667, "x": -1.65, "y": 2.7 },
+					{ "time": 0.3333, "x": 0.8, "y": 0.12 },
+					{ "time": 0.4, "x": -0.15, "y": 3.36 },
+					{ "time": 0.4667, "x": 0.02, "y": -0.48 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.02, "y": 0.98 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_basketball4": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 9.7, "y": 17.5 },
+					{ "time": 0.2, "x": -2.1, "y": 15.2 },
+					{ "time": 0.2667, "x": -1.8, "y": 3.4 },
+					{ "time": 0.3333, "x": -0.2, "y": -2.6 },
+					{ "time": 0.4, "x": -0.2, "y": 4.5 },
+					{ "time": 0.4667, "x": -0.2, "y": 1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.913 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.1, "y": 2.7 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_basketball3": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 10.1, "y": 14 },
+					{ "time": 0.2, "x": -2.5, "y": 16.2 },
+					{ "time": 0.2667, "x": -2.3, "y": 4.5 },
+					{ "time": 0.3333, "x": -0.2, "y": -2.3 },
+					{ "time": 0.4, "x": -0.5, "y": 5.2 },
+					{ "time": 0.4667, "x": -0.5, "y": 1.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.913 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.1, "y": 2.7 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_basketball2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 12, "y": 14.7 },
+					{ "time": 0.2, "x": -3, "y": 15.9 },
+					{ "time": 0.2667, "x": -2.8, "y": 4.2 },
+					{ "time": 0.3333, "x": -0.6, "y": -3.1 },
+					{ "time": 0.4, "x": -0.8, "y": 5 },
+					{ "time": 0.4667, "x": -0.8, "y": 1.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.913 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.1, "y": 2.7 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"LawnMower_wheelpiece": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 5.1, "y": 25.7 },
+					{ "time": 0.2, "x": -0.3, "y": 13.4 },
+					{ "time": 0.2667, "y": 1.7 },
+					{ "time": 0.3333, "x": 1.5, "y": -1.5 },
+					{ "time": 0.4, "x": 0.9, "y": 3.6 },
+					{ "time": 0.4667, "x": 0.9, "y": 0.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.11, "y": 0.94 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "x": -359.81 },
+					{ "time": 0.0667, "x": -372.44, "y": -12.4 },
+					{ "time": 0.2, "x": -356, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": -356, "y": 3.9 },
+					{ "time": 0.3333, "x": -357.6, "y": 2.5 },
+					{ "time": 0.4, "x": -357.5, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": -357.5, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_outerwheel_front1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 1.68, "y": 27.6 },
+					{ "time": 0.2, "x": 1.12, "y": 11.64 },
+					{ "time": 0.2667, "x": 0.89, "y": -0.14 },
+					{ "time": 0.3333, "x": -0.16, "y": -1.42 },
+					{ "time": 0.4, "x": 1.69, "y": 2.02 },
+					{ "time": 0.4667, "x": 1.86, "y": -1.82 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.5, "y": -12.5 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9 },
+					{ "time": 0.2667, "x": -0.4, "y": -0.4 },
+					{ "time": 0.3333, "x": -1.7, "y": -2 },
+					{ "time": 0.4, "x": -1.9, "y": -1.9, "curve": "stepped" },
+					{ "time": 0.4667, "x": -1.9, "y": -1.9 }
+				]
+			},
+			"Zombie_catapult_body_overlay2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 14.4, "y": 29 },
+					{ "time": 0.2, "x": -2.9, "y": 11.4 },
+					{ "time": 0.2667, "x": -2.7, "y": -0.4 },
+					{ "time": 0.3333, "x": -1.8, "y": -2.8 },
+					{ "time": 0.4, "x": -0.8, "y": 2.2 },
+					{ "time": 0.4667, "x": -0.8, "y": -1.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_tape": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 3.5, "y": 18.6 },
+					{ "time": 0.2, "x": 2.33, "y": 12.4 },
+					{ "time": 0.2667, "x": 0.5, "y": 3.3 },
+					{ "time": 0.3333, "x": 1.17, "y": -0.5 },
+					{ "time": 0.4, "x": 1.3, "y": 4.4 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 1.078 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": -8.27, "y": -8.27 },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.3 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_spring": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 12.7, "y": 39.1 },
+					{ "time": 0.2, "x": -1.2, "y": 10.1 },
+					{ "time": 0.2667, "x": -0.9, "y": -1.6 },
+					{ "time": 0.3333, "x": -0.9, "y": -0.9 },
+					{ "time": 0.4, "x": 0.5, "y": 1.4 },
+					{ "time": 0.4667, "x": 0.5, "y": -2.1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.311 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 1.078 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_siding": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 11.6, "y": 36.8 },
+					{ "time": 0.2, "x": -1.9, "y": 8.5 },
+					{ "time": 0.2667, "x": -1.7, "y": -3.3 },
+					{ "time": 0.3333, "x": -1.9, "y": -6 },
+					{ "time": 0.4, "x": -0.2, "y": 0.2 },
+					{ "time": 0.4667, "x": -0.2, "y": -3.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_pole": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 39.8, "y": 40 },
+					{ "time": 0.2, "x": -5.2, "y": 9.4 },
+					{ "time": 0.2667, "x": -4.9, "y": -2.4 },
+					{ "time": 0.3333, "x": -1.5, "y": -2.3 },
+					{ "time": 0.4, "x": -2, "y": 0.8 },
+					{ "time": 0.4667, "x": -2, "y": -2.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -24.2, "y": -24.2 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": -0.9, "y": -0.7 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_manhole_overlay": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 1.78, "y": 10.58 },
+					{ "time": 0.2, "x": -1.2, "y": 16.2 },
+					{ "time": 0.2667, "x": -1.32, "y": 4.72 },
+					{ "time": 0.3333, "x": 0.38, "y": 0.92 },
+					{ "time": 0.4, "x": 0.08, "y": 5.32 },
+					{ "time": 0.4667, "x": 0.08, "y": 1.82 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.5, "y": -12.5 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_manhole": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 7, "y": 15.4 },
+					{ "time": 0.2, "x": -1.4, "y": 16 },
+					{ "time": 0.2667, "x": -1.1, "y": 4.2 },
+					{ "time": 0.3333, "x": 0.4, "y": 0.5 },
+					{ "time": 0.4, "x": 0.2, "y": 4.9 },
+					{ "time": 0.4667, "x": 0.2, "y": 1.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_engine": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 12.3, "y": 24.8 },
+					{ "time": 0.2, "x": -2.5, "y": 11.9 },
+					{ "time": 0.2667, "x": -2.2, "y": 0.1 },
+					{ "time": 0.3333, "x": -1.2, "y": -2.7 },
+					{ "time": 0.4, "x": -0.5, "y": 2.2 },
+					{ "time": 0.4667, "x": -0.5, "y": -1.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 7.5, "y": 4 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -0.9, "y": 0.3 },
+					{ "time": 0.3333, "x": -2.5, "y": 0.3 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3333, "x": 4.7, "y": 4.7 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 21.6, "y": 7 },
+					{ "time": 0.2, "x": 3.8, "y": 0.6 },
+					{ "time": 0.2667, "x": -2.3, "y": -0.3 },
+					{ "time": 0.3333, "x": -5.5, "y": -2.2 },
+					{ "time": 0.4, "x": 0.9, "y": 0.2 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -20.4, "y": -20.4 },
+					{ "time": 0.2, "x": -6.3, "y": -6.3 },
+					{ "time": 0.2667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3333, "x": 4.8, "y": 4.8 },
+					{ "time": 0.4, "x": -1.6, "y": -1.6 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 19.5, "y": 9.8 },
+					{ "time": 0.2, "x": 3.8, "y": 2.5 },
+					{ "time": 0.2667, "x": -1.3, "y": -0.4 },
+					{ "time": 0.3333, "x": -4.7, "y": -6 },
+					{ "time": 0.4, "x": 1.2, "y": 1.7 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 0.986 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -47.9, "y": -47.7 },
+					{ "time": 0.2, "x": -20.1, "y": -20.1 },
+					{ "time": 0.2667, "x": 2.3, "y": 2.3 },
+					{ "time": 0.3333, "x": 13.6, "y": 13.6 },
+					{ "time": 0.4, "x": -6.4, "y": -6.3 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 14.6, "y": 20.6 },
+					{ "time": 0.2, "x": 0.6, "y": 6.6 },
+					{ "time": 0.2667, "x": -1, "y": -0.8 },
+					{ "time": 0.3333, "x": -1.9, "y": -7.8 },
+					{ "time": 0.4, "y": 3 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 0.986 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -47.7, "y": -47.8 },
+					{ "time": 0.2, "x": -20.1, "y": -20.1 },
+					{ "time": 0.2667, "x": 2.3, "y": 2.3 },
+					{ "time": 0.3333, "x": 13.7, "y": 13.6 },
+					{ "time": 0.4, "x": -6.3, "y": -6.4 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 19, "y": 16 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -1.3, "y": -0.5 },
+					{ "time": 0.3333, "x": -5.4, "y": -3.8 },
+					{ "time": 0.4, "y": 0.5 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.095 },
+					{ "time": 0.2, "y": 1.063 },
+					{ "time": 0.2667, "y": 1.047 },
+					{ "time": 0.3333, "y": 1.032 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 4.7, "y": 4.7 },
+					{ "time": 0.4, "x": -1.5, "y": -1.5 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 19.6, "y": 8.7 },
+					{ "time": 0.1333, "x": 9.7, "y": 6.5 },
+					{ "time": 0.2, "x": 4.1, "y": -0.9 },
+					{ "time": 0.2667, "x": -2.3, "y": -0.6 },
+					{ "time": 0.3333, "x": -12.7, "y": -0.7 },
+					{ "time": 0.4, "x": -1, "y": 0.8 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.075 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.1333, "x": -7.8, "y": -7.6 },
+					{ "time": 0.2, "x": -13.8, "y": -13.8 },
+					{ "time": 0.2667, "x": 2.3, "y": 2.3 },
+					{ "time": 0.3333, "x": 15.9, "y": 27.2 },
+					{ "time": 0.4, "x": 4.6, "y": 4.6 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 23.2, "y": 8.3 },
+					{ "time": 0.1333, "x": 11.7, "y": 7.6 },
+					{ "time": 0.2, "x": -0.1, "y": 3.7 },
+					{ "time": 0.2667, "x": -3.2 },
+					{ "time": 0.3333, "x": -1.8, "y": -5.9 },
+					{ "time": 0.4, "x": 1.6, "y": -0.7 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -43.9, "y": -43.9 },
+					{ "time": 0.1333, "x": -26.3, "y": -26.2 },
+					{ "time": 0.2, "x": -15.8, "y": -15.8 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": -4.7, "y": -4.8 },
+					{ "time": 0.4, "x": -6.3, "y": -6.3 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 26.6, "y": 32.7 },
+					{ "time": 0.1333, "x": 10.9, "y": 21.7 },
+					{ "time": 0.2, "x": 1.4, "y": 13.2 },
+					{ "time": 0.2667, "x": -2.7, "y": 0.7 },
+					{ "time": 0.3333, "x": 1.4, "y": -1.8 },
+					{ "time": 0.4, "x": 2.5, "y": 4.4 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -34.9, "y": -34.9 },
+					{ "time": 0.1333, "x": -17.4, "y": -17.4 },
+					{ "time": 0.2, "x": -16, "y": -16 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": -12.8, "y": -12.8 },
+					{ "time": 0.4, "x": -13.3, "y": -13.3 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_head": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 32.1, "y": 18.7 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -3.5, "y": -1.8 },
+					{ "time": 0.3333, "x": -8.3, "y": -6.3 },
+					{ "time": 0.4, "x": 3.2, "y": 2.8 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -22.4, "y": -22.4 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3333, "x": 4.7, "y": 4.7 },
+					{ "time": 0.4, "x": -4.8, "y": -4.8 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_hankie": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 7.2, "y": -3.1 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -1, "y": 1.5 },
+					{ "time": 0.3333, "x": -3.3, "y": 1.7 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3333, "x": 13, "y": 13 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_driver_body": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 21.8, "y": 12.2 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -2.9, "y": -1.2 },
+					{ "time": 0.3333, "x": -6.5, "y": -3.1 },
+					{ "time": 0.4, "x": 1.4, "y": 0.7 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3333, "x": 4.7, "y": 4.7 },
+					{ "time": 0.4, "x": -1.5, "y": -1.5 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Zombie_catapult_crankarm": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 18.1, "y": 30.8 },
+					{ "time": 0.2, "x": -4, "y": 10.4 },
+					{ "time": 0.2667, "x": -3.8, "y": -1.3 },
+					{ "time": 0.3333, "x": -2.7, "y": -3.7 },
+					{ "time": 0.4, "x": -1.4, "y": 1.5 },
+					{ "time": 0.4667, "x": -1.4, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.5, "y": -12.5 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_crank": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 18.1, "y": 30.8 },
+					{ "time": 0.2, "x": -4, "y": 10.4 },
+					{ "time": 0.2667, "x": -3.8, "y": -1.3 },
+					{ "time": 0.3333, "x": -2.7, "y": -3.7 },
+					{ "time": 0.4, "x": -1.4, "y": 1.5 },
+					{ "time": 0.4667, "x": -1.4, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4 },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_body_overlay1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 5.4, "y": 18.3 },
+					{ "time": 0.2, "x": -0.6, "y": 15.3 },
+					{ "time": 0.2667, "x": -0.4, "y": 3.6 },
+					{ "time": 0.3333, "x": 0.7, "y": 0.3 },
+					{ "time": 0.4, "x": 0.7, "y": 4.6 },
+					{ "time": 0.4667, "x": 0.7, "y": 1.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_body": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 17.3, "y": 34.9 },
+					{ "time": 0.2, "x": -3.6, "y": 9.1 },
+					{ "time": 0.2667, "x": -3.3, "y": -2.6 },
+					{ "time": 0.3333, "x": -2.7, "y": -4.4 },
+					{ "time": 0.4, "x": -1.1, "y": 0.8 },
+					{ "time": 0.4667, "x": -1.1, "y": -2.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_basket_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 10.2, "y": 19.6 },
+					{ "time": 0.2, "x": -3.3, "y": 13.4 },
+					{ "time": 0.2667, "x": -3.1, "y": 2.6 },
+					{ "time": 0.3333, "x": -1.6, "y": -2.5 },
+					{ "time": 0.4, "x": -1.4, "y": 4 },
+					{ "time": 0.4667, "x": -1.4, "y": 0.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.933 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.2, "y": 2.6 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_basketball": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 11.6, "y": 18.5 },
+					{ "time": 0.2, "x": -2.7, "y": 14.7 },
+					{ "time": 0.2667, "x": -2.5, "y": 2.9 },
+					{ "time": 0.3333, "x": -0.8, "y": -3.6 },
+					{ "time": 0.4, "x": -0.7, "y": 4.2 },
+					{ "time": 0.4667, "x": -0.7, "y": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.913 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.1, "y": 2.7 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_basket": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 10.7, "y": 19.6 },
+					{ "time": 0.2, "x": -3.3, "y": 14.4 },
+					{ "time": 0.2667, "x": -3.1, "y": 2.7 },
+					{ "time": 0.3333, "x": -1.5, "y": -2.5 },
+					{ "time": 0.4, "x": -1.3, "y": 4 },
+					{ "time": 0.4667, "x": -1.3, "y": 0.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.933 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.2, "y": 2.6 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 7.63, "y": 29.95 },
+					{ "time": 0.2, "x": -0.12, "y": 10.28 },
+					{ "time": 0.2667, "x": -1.25, "y": -2.5 },
+					{ "time": 0.3333, "x": -0.3, "y": -3.08 },
+					{ "time": 0.4, "x": 0.15, "y": 0.16 },
+					{ "time": 0.4667, "x": 0.32, "y": -3.68 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.02, "y": 0.98 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": 2.3, "y": 2.5 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			},
+			"Zombie_catapult_pole2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 39.8, "y": 40 },
+					{ "time": 0.2, "x": -5.2, "y": 9.4 },
+					{ "time": 0.2667, "x": -4.9, "y": -2.4 },
+					{ "time": 0.3333, "x": -1.5, "y": -2.3 },
+					{ "time": 0.4, "x": -2, "y": 0.8 },
+					{ "time": 0.4667, "x": -2, "y": -2.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.022, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -24.2, "y": -24.2 },
+					{ "time": 0.2, "x": 3.9, "y": 3.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": 3.9, "y": 3.9 },
+					{ "time": 0.3333, "x": -0.9, "y": -0.7 },
+					{ "time": 0.4, "x": 2.4, "y": 2.4, "curve": "stepped" },
+					{ "time": 0.4667, "x": 2.4, "y": 2.4 }
+				]
+			}
+		}
+	},
+	"anim_idle": {
+		"bones": {
+			"root": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_basketball4": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.9 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "y": 0.7 },
+					{ "time": 0.2, "y": -0.8 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "y": 0.7 },
+					{ "time": 0.3333, "y": -0.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_basketball3": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.8 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "y": 0.4 },
+					{ "time": 0.2, "y": -0.8 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "y": 0.4 },
+					{ "time": 0.3333, "y": -0.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_basketball2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.8 },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": -0.8 },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.3333, "y": -1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"LawnMower_wheelpiece": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_outerwheel_front1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_body_overlay2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.1, "y": -0.7 },
+					{ "time": 0.1333, "x": 0.1, "y": 0.1 },
+					{ "time": 0.2, "x": 0.1, "y": -0.7 },
+					{ "time": 0.2667, "x": 0.1, "y": 0.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.1, "y": 0.1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_tape": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "y": -1 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "y": 0.2 },
+					{ "time": 0.2, "y": -0.8 },
+					{ "time": 0.2333, "y": -1 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "y": 0.2 },
+					{ "time": 0.3333, "y": -0.8 },
+					{ "time": 0.3667, "y": -1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_spring": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": -0.8 },
+					{ "time": 0.1, "x": 0.5, "y": 0.9 },
+					{ "time": 0.1333, "x": 0.2 },
+					{ "time": 0.1667, "x": 0.2, "y": -1.1 },
+					{ "time": 0.2, "x": 0.2, "y": -0.8 },
+					{ "time": 0.2333, "x": 0.2, "y": 0.9 },
+					{ "time": 0.2667, "x": 0.5, "y": 0.9 },
+					{ "time": 0.3, "x": 0.5, "y": -0.8 },
+					{ "time": 0.3333, "x": 0.5, "y": -0.5 },
+					{ "time": 0.3667, "x": 0.7, "y": 0.9 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "y": 1.067 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "x": 1.078, "y": 0.967 },
+					{ "time": 0.2 },
+					{ "time": 0.2333, "y": 1.067 },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": 1.067 },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_siding": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.2, "y": -1 },
+					{ "time": 0.1333, "x": 0.1, "y": -0.3 },
+					{ "time": 0.2, "x": -0.2, "y": -1 },
+					{ "time": 0.2667, "x": -0.2, "y": -0.3 },
+					{ "time": 0.3333, "x": -0.2, "y": -1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_pole": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.5, "y": -0.8 },
+					{ "time": 0.1, "x": 1.3 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "x": -0.9, "y": -1.1 },
+					{ "time": 0.2, "x": 0.5, "y": -0.8 },
+					{ "time": 0.2333, "x": 1.3 },
+					{ "time": 0.2667, "x": 0.2 },
+					{ "time": 0.3, "x": -0.9, "y": -1.1 },
+					{ "time": 0.3333, "x": 0.5, "y": -0.8 },
+					{ "time": 0.3667, "x": 1.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "x": -1, "y": -1 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "x": 1.2, "y": 1.2 },
+					{ "time": 0.2 },
+					{ "time": 0.2333, "x": -1, "y": -1 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "x": 1.2, "y": 1.2 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "x": -1, "y": -1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_manhole_overlay": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_manhole": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_engine": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.5 },
+					{ "time": 0.1333, "y": -0.4 },
+					{ "time": 0.2, "y": -0.5 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": -0.5, "curve": "stepped" },
+					{ "time": 0.4, "y": -0.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -0.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 2.7, "y": 2.7 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -3.2, "y": -2.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": 4.8, "y": 4.8 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -0.1, "y": -0.5 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -1.5, "y": -1.5 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_hand": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.6, "y": 1.4 },
+					{ "time": 0.2, "x": -2.7, "y": -2.6 },
+					{ "time": 0.2667, "x": -1.8, "y": -4 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -1.3, "y": -1.3 },
+					{ "time": 0.2, "x": 2.7, "y": 2.7 },
+					{ "time": 0.2667, "x": 4.7, "y": 1.4 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -5.5, "y": -1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": 11.8, "y": 11.8 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": 2.1, "y": -3.9 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -9.6, "y": -9.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_hand": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_head": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.5, "y": 0.5 },
+					{ "time": 0.2, "x": -4, "y": -3 },
+					{ "time": 0.2667, "x": -4.6, "y": -3.7 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -1.3, "y": -1.3 },
+					{ "time": 0.2, "x": 2.7, "y": 2.7 },
+					{ "time": 0.2667, "x": 3.9, "y": 4.4 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_body": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -3.2, "y": -2.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": 2.7, "y": 2.7 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_crankarm": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": -0.1, "y": -0.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_crank": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_body_overlay1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.1, "y": -0.7 },
+					{ "time": 0.1333, "x": 0.1, "y": 0.1 },
+					{ "time": 0.2, "x": 0.1, "y": -0.7 },
+					{ "time": 0.2667, "x": 0.1, "y": 0.1 },
+					{ "time": 0.3333, "x": 0.1, "y": -0.7 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_body": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.8 },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "y": -0.8 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": -0.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_basket_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.8, "y": -0.7 },
+					{ "time": 0.1333, "x": -0.8 },
+					{ "time": 0.2, "x": -1, "y": -0.7 },
+					{ "time": 0.2667, "x": -1 },
+					{ "time": 0.3333, "x": -1, "y": -0.7 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_basketball": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.8 },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": -0.8 },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.3333, "y": -0.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_basket": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.7, "y": -0.8 },
+					{ "time": 0.1333, "x": -0.7 },
+					{ "time": 0.2, "x": -1, "y": -0.8 },
+					{ "time": 0.2667, "x": -1 },
+					{ "time": 0.3333, "x": -1, "y": -0.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_driver_hankie": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.3, "y": 0.5 },
+					{ "time": 0.2, "x": -1, "y": 1 },
+					{ "time": 0.2667, "x": -0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 0.9, "y": 6.2 },
+					{ "time": 0.2, "x": 2.7, "y": 2.7 },
+					{ "time": 0.2667, "x": 1.4, "y": -2 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_catapult_pole2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.5, "y": -0.8 },
+					{ "time": 0.1, "x": 1.3 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "x": -0.9, "y": -1.1 },
+					{ "time": 0.2, "x": 0.5, "y": -0.8 },
+					{ "time": 0.2333, "x": 1.3 },
+					{ "time": 0.2667, "x": 0.2 },
+					{ "time": 0.3, "x": -0.9, "y": -1.1 },
+					{ "time": 0.3333, "x": 0.5, "y": -0.8 },
+					{ "time": 0.3667, "x": 1.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "x": -1, "y": -1 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "x": 1.2, "y": 1.2 },
+					{ "time": 0.2 },
+					{ "time": 0.2333, "x": -1, "y": -1 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "x": 1.2, "y": 1.2 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "x": -1, "y": -1 },
+					{ "time": 0.4 }
+				]
+			}
+		}
+	},
+	"anim_shoot": {
+		"slots": {
+			"Zombie_catapult_pole": {
+				"rgba": [
+					{ "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.5667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.0333, "color": "ffffffff" }
+				]
+			},
+			"Zombie_catapult_pole2": {
+				"rgba": [
+					{ "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.0333, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -0.38, "y": 1.13 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -1.13, "y": 1.88 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_basketball4": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.3, "y": 2.8 },
+					{ "time": 0.7333, "x": -1.5, "y": 4.5 },
+					{ "time": 0.9, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.9, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.7333, "x": 1.7, "y": 1.7 },
+					{ "time": 0.9, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_basketball3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.6, "y": 4.4 },
+					{ "time": 0.7667, "x": -1.8, "y": 5 },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.7667, "x": 1.7, "y": 1.7 },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_basketball2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -3.3, "y": 4.4 },
+					{ "time": 0.7333, "x": -3, "y": 6 },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.7333, "x": 1.7, "y": 1.7 },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"LawnMower_wheelpiece": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "y": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "y": 0.5 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_outerwheel_front1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -0.86 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_body_overlay2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -3.2 },
+					{ "time": 0.8, "x": 0.1, "y": 0.1, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.1, "y": 0.1 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_spring": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": 0.6, "y": 6.4 },
+					{ "time": 0.5667, "x": 3.6, "y": -1.1 },
+					{ "time": 0.7, "x": 0.8, "y": -3.1 },
+					{ "time": 0.7333, "x": 0.8, "y": -4.4 },
+					{ "time": 0.8, "x": 3.2, "y": -1.5 },
+					{ "time": 0.9667, "x": 0.3, "y": 1.6 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.5333, "x": 0.867, "y": 1.322 },
+					{ "time": 0.5667, "x": 1.089, "y": 0.978 },
+					{ "time": 0.7, "x": 1.089, "y": 0.911 },
+					{ "time": 0.7333, "x": 1.211, "y": 0.789 },
+					{ "time": 0.8, "x": 1.067, "y": 0.911 },
+					{ "time": 0.9667, "y": 1.089 },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333 },
+					{ "time": 0.5667, "x": -3.7, "y": -15.2 },
+					{ "time": 0.7, "x": 7.2, "y": -4.2 },
+					{ "time": 0.7333, "x": 2.7, "y": -6.3 },
+					{ "time": 0.8, "x": -6, "y": -8.7 },
+					{ "time": 0.9667, "y": -0.6 },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_siding": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": -0.4, "y": -0.3, "curve": "stepped" },
+					{ "time": 0.5667, "x": -0.4, "y": -0.3 },
+					{ "time": 0.7, "x": -0.4, "y": -3 },
+					{ "time": 0.7333, "x": -0.7, "y": -2.8 },
+					{ "time": 0.8, "x": 0.1, "y": -0.3 },
+					{ "time": 0.8667, "x": 0.3, "y": 0.5 },
+					{ "time": 0.9667, "x": -0.2, "y": -0.3 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.7333, "x": 1.7, "y": 1.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_pole": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": 13.6, "y": 8.2 },
+					{ "time": 0.5667, "x": -16, "y": -15.1 },
+					{ "time": 0.7, "x": -21.9, "y": -18.1 },
+					{ "time": 0.7333, "x": -21.2, "y": -20 },
+					{ "time": 0.8, "x": -18.1, "y": -16.2 },
+					{ "time": 0.9667, "x": 1.8, "y": 1.5 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.5333, "x": -13.8, "y": -13.8 },
+					{ "time": 0.5667, "x": 29.7, "y": 29.7 },
+					{ "time": 0.7, "x": 32.5, "y": 32.5 },
+					{ "time": 0.7333, "x": 33.6, "y": 33.6 },
+					{ "time": 0.8, "x": 29.7, "y": 29.7 },
+					{ "time": 0.9667, "x": -1.8, "y": -1.5 },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_manhole_overlay": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333 },
+					{ "time": 0.7, "value": 5.52 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333 },
+					{ "time": 0.7, "x": -1.7, "y": 2.8 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_manhole": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -1.8, "y": 2.6 },
+					{ "time": 0.8, "x": 0.1 },
+					{ "time": 0.9667, "x": 0.03 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_engine": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.5 },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "y": -0.5 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": -0.5 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "y": -0.5 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.8, "y": 0.6 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "y": -0.5 },
+					{ "time": 0.9333 },
+					{ "time": 1, "y": -0.5 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 3.2, "y": 3.2 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.2, "y": -1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 6, "y": 6 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -2.3, "y": -1.1 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -3.2, "y": 1.6 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 4.5, "y": 4.5 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -0.2, "y": -0.2 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": 0.3, "y": -1.6 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.8 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 1.014 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 2.3, "y": -0.9 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 3.6, "y": -6.2 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_hand": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.6, "y": -0.1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 0.986 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 0.986 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 0.1, "y": 0.1 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 0.1, "y": 0.1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -2.4, "y": -3.5 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -4.2, "y": 7.4 },
+					{ "time": 0.8, "x": -3.8, "y": 6.3 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7 },
+					{ "time": 0.8, "x": 1.068 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 2.4, "y": 2.4 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -10.8, "y": -10.8 },
+					{ "time": 0.8, "x": -14.7, "y": -8.1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": -1.6, "y": 0.5 },
+					{ "time": 0.1333, "x": -10.7, "y": -5.8 },
+					{ "time": 0.2, "x": -9.1, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.2667, "x": -9.1, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.3333, "x": -9.1, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.4, "x": -9.1, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.4667, "x": -9.1, "y": -5.8 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1333, "x": 0.962, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.962, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.962, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.962, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.962, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.962 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 7.2, "y": 7.2 },
+					{ "time": 0.1333, "x": 62.1, "y": 47, "curve": "stepped" },
+					{ "time": 0.2, "x": 62.1, "y": 47, "curve": "stepped" },
+					{ "time": 0.2667, "x": 62.1, "y": 47, "curve": "stepped" },
+					{ "time": 0.3333, "x": 62.1, "y": 47, "curve": "stepped" },
+					{ "time": 0.4, "x": 62.1, "y": 47, "curve": "stepped" },
+					{ "time": 0.4667, "x": 62.1, "y": 47 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": -1.2, "y": -1 },
+					{ "time": 0.1333, "x": 10.1, "y": -5.9 },
+					{ "time": 0.2, "x": 18.5, "y": -5.9 },
+					{ "time": 0.2667, "x": 21, "y": 1.6 },
+					{ "time": 0.3333, "x": 19.8, "y": -2.7 },
+					{ "time": 0.4, "x": 16.7, "y": -2.5 },
+					{ "time": 0.4667, "x": 7.8, "y": -2.9 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.1333, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.2, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.2667, "y": 0.987 },
+					{ "time": 0.3333, "x": 1.014, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.4, "x": 1.014, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.4667, "x": 1.014, "y": 0.987 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 11.6, "y": 17.5 },
+					{ "time": 0.1333, "x": 6.4, "y": 12.2, "curve": "stepped" },
+					{ "time": 0.2, "x": 6.4, "y": 12.2 },
+					{ "time": 0.2667, "x": -1.9, "y": 3.9 },
+					{ "time": 0.3333, "x": -14.9, "y": -16.4 },
+					{ "time": 0.4, "x": -19.7, "y": -21.2 },
+					{ "time": 0.4667, "x": -18.8, "y": -20.2 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_hand": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 4.2, "y": -6.6 },
+					{ "time": 0.1333, "x": 14.7, "y": -8.8 },
+					{ "time": 0.2, "x": 25, "y": -8 },
+					{ "time": 0.2667, "x": 27.1, "y": 3.6 },
+					{ "time": 0.3333, "x": 24.9, "y": 7.3 },
+					{ "time": 0.4, "x": 19.2, "y": 8.5 },
+					{ "time": 0.4667, "x": 9, "y": 7.2 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333 },
+					{ "time": 0.4, "x": 1.041, "y": 1.068 },
+					{ "time": 0.4667, "y": 1.014 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 0.1, "y": 0.1 },
+					{ "time": 0.1333, "x": -6, "y": -6 },
+					{ "time": 0.2, "x": -16.5, "y": -16.5 },
+					{ "time": 0.2667, "x": -22.3, "y": -22.3 },
+					{ "time": 0.3333, "x": -23.8, "y": -31.1 },
+					{ "time": 0.4, "x": -14.6, "y": -31.1 },
+					{ "time": 0.4667, "x": -14, "y": -21.3 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_head": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -3.6, "y": -3.8 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 1.7, "y": 8 },
+					{ "time": 0.8, "x": 0.8, "y": 5.8 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 2.4, "y": 2.4 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -10.8, "y": -10.8 },
+					{ "time": 0.8, "x": -8.1, "y": -8.1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_hankie": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.4, "y": 1.1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 12.4, "y": 12.4 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_driver_body": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -3.1, "y": -2.8 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.9, "y": 1.7 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 4.4, "y": 4.4 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -0.2, "y": -0.2 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_crankarm": {
+				"rotate": [
+					{ "time": 0.9667, "value": 0.12 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": -4, "y": -19.2 },
+					{ "time": 0.1333, "x": 6.8, "y": -35.5 },
+					{ "time": 0.2, "x": 26, "y": -39.7 },
+					{ "time": 0.2667, "x": 42.5, "y": -29 },
+					{ "time": 0.3333, "x": 46.6, "y": -9.7 },
+					{ "time": 0.4, "x": 36.1, "y": 6.9 },
+					{ "time": 0.4667, "x": 16.6, "y": 11 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -7.3, "y": -8.1 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 44.9, "y": 44.9 },
+					{ "time": 0.1333, "x": 89.9, "y": 89.9 },
+					{ "time": 0.2, "x": 134.9, "y": 134.9 },
+					{ "time": 0.2667, "x": 179.9, "y": 179.9 },
+					{ "time": 0.3333, "x": 223.1, "y": 223.1 },
+					{ "time": 0.4, "x": 270.27, "y": 270.27 },
+					{ "time": 0.4667, "x": 314.33, "y": 314.63 },
+					{ "time": 0.5333, "x": 357.73, "y": 358.62, "curve": "stepped" },
+					{ "time": 0.5667, "x": 357.73, "y": 358.62 },
+					{ "time": 0.7, "x": 378.43, "y": 379.32 },
+					{ "time": 0.8, "x": 357.63, "y": 358.52, "curve": "stepped" },
+					{ "time": 0.9667, "x": -2.37, "y": -1.49, "curve": "stepped" },
+					{ "time": 1.0333, "x": -2.37, "y": -1.49 }
+				]
+			},
+			"Zombie_catapult_crank": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 5.9, "y": -8.1 },
+					{ "time": 0.1333, "x": 18.11, "y": -16.8 },
+					{ "time": 0.2, "x": 21.2, "y": -16.3 },
+					{ "time": 0.2667, "x": 21.1, "y": 1 },
+					{ "time": 0.3333, "x": 15.1, "y": 4.5 },
+					{ "time": 0.4, "x": 9.8, "y": 8.4 },
+					{ "time": 0.4667, "x": 1.7, "y": 4.3 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": 0.856, "y": 0.867 },
+					{ "time": 0.1333, "x": 0.489, "y": 0.5, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.489, "y": 0.5 },
+					{ "time": 0.2667, "x": 0.933, "y": 1.056 },
+					{ "time": 0.3333, "x": 0.922, "y": 1.056, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.922, "y": 1.056, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.922, "y": 1.056 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "x": -3.1, "y": -4.5 },
+					{ "time": 0.1333, "x": -9.1, "y": -13.7 },
+					{ "time": 0.2, "x": 19.2, "y": -14.7 },
+					{ "time": 0.2667, "x": 3.1, "y": -1.3 },
+					{ "time": 0.3333, "x": 15.7, "y": 11.2 },
+					{ "time": 0.4, "x": 11.8, "y": 7.3 },
+					{ "time": 0.4667, "x": 17, "y": 12.5 },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_body_overlay1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -1.5, "y": 2.6 },
+					{ "time": 0.8, "x": 0.1, "y": 0.1, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.1, "y": 0.1 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_body": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -3.5, "y": -1.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_basket_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": -1, "curve": "stepped" },
+					{ "time": 0.5667, "x": -1 },
+					{ "time": 0.7, "x": -4, "y": 3.3 },
+					{ "time": 0.8, "x": -0.8, "curve": "stepped" },
+					{ "time": 0.9667, "x": -0.8 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_basketball": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": -2.8, "y": 3.5 },
+					{ "time": 0.7667, "x": -1.9, "y": 4 },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.7667, "x": 1.7, "y": 1.7 },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_basket": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": -1 },
+					{ "time": 0.5667, "x": -0.7 },
+					{ "time": 0.7, "x": -4.1, "y": 2.7 },
+					{ "time": 0.8, "x": -0.7, "curve": "stepped" },
+					{ "time": 0.9667, "x": -0.7 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 2.7, "y": 2.7 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_tape": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": 0.2, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.2 },
+					{ "time": 0.7, "x": -1.4, "y": 1.6 },
+					{ "time": 0.7333, "x": -2.1, "y": 0.4 },
+					{ "time": 0.8, "x": 0.2 },
+					{ "time": 0.8667, "x": 0.7 },
+					{ "time": 0.9667, "x": 0.2 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "y": 1.1 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.7, "x": 7.5, "y": 7.5 },
+					{ "time": 0.7333, "x": 16.2, "y": 16.2 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				]
+			},
+			"Zombie_catapult_pole2": {
+				"translate": [
+					{},
+					{ "time": 0.5333, "x": 13.6, "y": 8.2 },
+					{ "time": 0.5667, "x": -16, "y": -15.1 },
+					{ "time": 0.7, "x": -21.9, "y": -18.1 },
+					{ "time": 0.7333, "x": -21.2, "y": -20 },
+					{ "time": 0.8, "x": -18.1, "y": -16.2 },
+					{ "time": 0.9667, "x": 1.8, "y": 1.5 },
+					{ "time": 1.0333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.5333, "x": -13.8, "y": -13.8 },
+					{ "time": 0.5667, "x": 29.7, "y": 29.7 },
+					{ "time": 0.7, "x": 32.5, "y": 32.5 },
+					{ "time": 0.7333, "x": 33.6, "y": 33.6 },
+					{ "time": 0.8, "x": 29.7, "y": 29.7 },
+					{ "time": 0.9667, "x": -1.8, "y": -1.5 },
+					{ "time": 1.0333 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.5667, "name": "fight" }
+		]
+	},
+	"anim_walk": {
+		"bones": {
+			"root": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear1": {
+				"rotate": [
+					{},
+					{ "time": 0.8, "value": 720 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_innerwheel_rear2": {
+				"rotate": [
+					{},
+					{ "time": 0.8, "value": 720 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_basketball4": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "y": 0.7 },
+					{ "time": 0.1, "y": 0.4 },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": 0.4 },
+					{ "time": 0.2333, "y": 0.7 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "y": 0.7 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": 0.7 },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "y": 0.4 },
+					{ "time": 0.4667, "y": 0.7 },
+					{ "time": 0.5 },
+					{ "time": 0.5333, "y": 0.4 },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6333, "y": 0.7 },
+					{ "time": 0.6667, "y": 0.4 },
+					{ "time": 0.7 },
+					{ "time": 0.7333, "y": 0.4 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_basketball3": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "y": 0.7 },
+					{ "time": 0.0667, "y": 0.4 },
+					{ "time": 0.1 },
+					{ "time": 0.1333, "y": 0.7 },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": 0.4 },
+					{ "time": 0.2333 },
+					{ "time": 0.2667, "y": 0.4 },
+					{ "time": 0.3, "y": 0.7 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": 0.7 },
+					{ "time": 0.4, "y": 0.4 },
+					{ "time": 0.4333 },
+					{ "time": 0.4667, "y": 0.4 },
+					{ "time": 0.5 },
+					{ "time": 0.5333, "y": 0.7 },
+					{ "time": 0.5667, "y": 0.4 },
+					{ "time": 0.6 },
+					{ "time": 0.6333, "y": 0.7 },
+					{ "time": 0.6667 },
+					{ "time": 0.7, "y": 0.7 },
+					{ "time": 0.7333, "y": 0.4 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_basketball2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.0667, "y": 0.7 },
+					{ "time": 0.1, "y": 0.4 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "y": 0.4 },
+					{ "time": 0.2, "y": 0.7 },
+					{ "time": 0.2333 },
+					{ "time": 0.2667, "y": 0.4 },
+					{ "time": 0.3, "y": 0.7 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": 0.7 },
+					{ "time": 0.4, "y": 0.4 },
+					{ "time": 0.4333 },
+					{ "time": 0.4667, "y": 0.7 },
+					{ "time": 0.5, "y": 0.4 },
+					{ "time": 0.5333 },
+					{ "time": 0.5667, "y": 0.7 },
+					{ "time": 0.6, "y": 0.4 },
+					{ "time": 0.6333 },
+					{ "time": 0.6667, "y": 0.7 },
+					{ "time": 0.7 },
+					{ "time": 0.7333, "y": 0.7 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"LawnMower_wheelpiece": {
+				"translate": [
+					{},
+					{ "time": 0.6, "y": 1 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_outerwheel_front1": {
+				"rotate": [
+					{},
+					{ "time": 0.8, "value": 720 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_body_overlay2": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.1, "y": 1.3 },
+					{ "time": 0.4, "x": 0.1, "y": 0.1 },
+					{ "time": 0.6, "x": 0.1, "y": 1.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_spring": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.2, "y": 2.7 },
+					{ "time": 0.2667, "x": 0.1, "y": 0.6 },
+					{ "time": 0.4, "x": 0.2 },
+					{ "time": 0.6, "x": 0.2, "y": 2.7 },
+					{ "time": 0.6667, "x": 0.4, "y": 0.6 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "y": 1.078 },
+					{ "time": 0.2667, "y": 0.989 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "y": 1.078 },
+					{ "time": 0.6667, "y": 0.989 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 1.5, "y": 1.5 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": 1.5, "y": 1.5 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_siding": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -1.2, "y": 0.2 },
+					{ "time": 0.2, "x": -0.4, "y": 2 },
+					{ "time": 0.3, "x": -0.4, "y": 1.5 },
+					{ "time": 0.4, "x": -0.2, "y": -0.3 },
+					{ "time": 0.5, "x": -0.4, "y": 0.2 },
+					{ "time": 0.6, "x": -0.2, "y": 2 },
+					{ "time": 0.7, "x": -0.7, "y": 1.5 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_pole": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 2.3, "y": 3.2 },
+					{ "time": 0.2667, "x": 0.5, "y": 0.9 },
+					{ "time": 0.4, "x": 1 },
+					{ "time": 0.6, "x": 2.6, "y": 3.2 },
+					{ "time": 0.6667, "x": 0.5, "y": 0.9 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -2, "y": -2 },
+					{ "time": 0.2667, "x": 0.2, "y": 0.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -2, "y": -2 },
+					{ "time": 0.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_manhole": {
+				"translate": [
+					{},
+					{ "time": 0.4, "y": 0.5 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_engine": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": 1.2 },
+					{ "time": 0.1333, "y": 0.5 },
+					{ "time": 0.2, "y": 1.2 },
+					{ "time": 0.2667, "y": -0.2 },
+					{ "time": 0.3333, "y": 1 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "y": 0.6 },
+					{ "time": 0.5333, "y": -0.5 },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "y": 1.5 },
+					{ "time": 0.7333, "y": -0.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.4, "y": 1.3 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -0.4, "y": 1.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -3.6, "y": -3.6 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -3.6, "y": -3.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_outerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 1, "y": 1.4 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 1, "y": 1.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -2.1, "y": -2.1 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -2.1, "y": -2.1 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.2, "y": 0.7 },
+					{ "time": 0.2667, "y": 0.5 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -0.2, "y": 0.7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 0.2, "y": 0.2 },
+					{ "time": 0.2667, "x": 0.1, "y": 0.1 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.2, "y": 0.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_outerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.9, "y": 0.8 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -4, "y": -5.1 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.5, "y": -0.6 },
+					{ "time": 0.2, "x": 2.5, "y": 6.1 },
+					{ "time": 0.2667, "x": 3, "y": 7.1 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.5, "y": -0.6 },
+					{ "time": 0.6, "x": 2.5, "y": 6.1 },
+					{ "time": 0.6667, "x": 3, "y": 7.1 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 0.6, "y": 0.6 },
+					{ "time": 0.2, "x": -7.9, "y": -7.9 },
+					{ "time": 0.2667, "x": -8.8, "y": -8.8 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.6, "y": 0.6 },
+					{ "time": 0.6, "x": -7.9, "y": -7.9 },
+					{ "time": 0.6667, "x": -8.8, "y": -8.8 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 1.3, "y": -3.7 },
+					{ "time": 0.4, "x": 1.3, "y": -4.3 },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 13.9, "y": 13.9, "curve": "stepped" },
+					{ "time": 0.4, "x": 13.9, "y": 13.9 },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_innerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -2.6, "y": 3.8 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -2.6, "y": 3.8 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 8.3, "y": 8.3 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 8.3, "y": 8.3 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.9, "y": 1.8 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -0.9, "y": 1.8 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 4.2, "y": 4.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 4.2, "y": 4.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_innerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.3, "y": 0.3 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -0.3, "y": 0.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 3, "y": 3 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 3, "y": 3 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_head": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": -0.1 },
+					{ "time": 0.2, "x": 6.6, "y": 6.8 },
+					{ "time": 0.2667, "x": 6.9, "y": 7 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.2, "y": -0.1 },
+					{ "time": 0.6, "x": 6.6, "y": 6.8 },
+					{ "time": 0.6667, "x": 6.9, "y": 7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 0.6, "y": 0.6 },
+					{ "time": 0.2, "x": -7.9, "y": -7.9 },
+					{ "time": 0.2667, "x": -8.8, "y": -8.8 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.6, "y": 0.6 },
+					{ "time": 0.6, "x": -7.9, "y": -7.9 },
+					{ "time": 0.6667, "x": -8.8, "y": -8.8 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_hankie": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.2 },
+					{ "time": 0.2, "x": -0.3, "y": -0.1 },
+					{ "time": 0.3333, "x": -1.4, "y": -1.1 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 },
+					{ "time": 0.6, "x": -0.3, "y": -0.3 },
+					{ "time": 0.7333, "x": -1.4, "y": -1.1 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "y": 1.041 },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -4.1, "y": -4.1 },
+					{ "time": 0.2, "x": -5.8, "y": -5.8 },
+					{ "time": 0.3333, "x": 8.9, "y": 8.9 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": -4.1, "y": -4.1 },
+					{ "time": 0.6, "x": -3.6, "y": -3.6 },
+					{ "time": 0.7333, "x": 8.9, "y": 8.9 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_driver_body": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.5, "y": 0.4 },
+					{ "time": 0.2, "x": 2.7, "y": 3.6 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.1, "y": 1.1 },
+					{ "time": 0.6, "x": 2.7, "y": 3.6 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.014, "y": 1.014 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 1.027, "y": 1.014 },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 0.1, "y": 0.1 },
+					{ "time": 0.2, "x": -3.6, "y": -3.6 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": -1, "y": -1 },
+					{ "time": 0.6, "x": -3.6, "y": -3.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_crankarm": {
+				"translate": [
+					{},
+					{ "time": 0.2, "y": 1.7 },
+					{ "time": 0.4, "y": 0.3 },
+					{ "time": 0.6, "y": 1 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_crank": {
+				"translate": [
+					{},
+					{ "time": 0.2, "y": 1.7 },
+					{ "time": 0.4, "y": 0.3 },
+					{ "time": 0.6, "y": 1 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_body_overlay1": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.1, "y": 1.3 },
+					{ "time": 0.4, "x": 0.1, "y": 0.1 },
+					{ "time": 0.6, "x": 0.1, "y": 1.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "y": 1.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "y": 1.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_basket_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.3, "y": -0.4 },
+					{ "time": 0.2333, "x": -0.5, "y": 0.9 },
+					{ "time": 0.4, "x": -0.8 },
+					{ "time": 0.5, "x": -0.3, "y": -0.4 },
+					{ "time": 0.6333, "x": -1.3, "y": 1.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_basketball": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "y": 0.7 },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "y": 0.7 },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "y": 0.7 },
+					{ "time": 0.2 },
+					{ "time": 0.2333, "y": 0.7 },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "y": 0.7 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": 0.7 },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "y": 0.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.5, "y": 0.7 },
+					{ "time": 0.5333 },
+					{ "time": 0.5667, "y": 0.7 },
+					{ "time": 0.6 },
+					{ "time": 0.6333, "y": 0.7 },
+					{ "time": 0.6667 },
+					{ "time": 0.7, "y": 0.7 },
+					{ "time": 0.7333 },
+					{ "time": 0.7667, "y": 0.7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_basket": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.2, "y": -0.2 },
+					{ "time": 0.2333, "x": -0.5, "y": 1 },
+					{ "time": 0.4, "x": -0.7 },
+					{ "time": 0.5, "x": -0.2, "y": -0.2 },
+					{ "time": 0.6333, "x": -1.2, "y": 1.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_tape": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.5, "y": 0.4 },
+					{ "time": 0.2, "x": 0.5, "y": 1.3 },
+					{ "time": 0.2667, "x": -0.3, "y": 2.6 },
+					{ "time": 0.4, "x": 0.5 },
+					{ "time": 0.4667, "x": 0.2, "y": 0.4 },
+					{ "time": 0.6, "y": 1.3 },
+					{ "time": 0.6667, "x": -0.1, "y": 2.6 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.044 },
+					{ "time": 0.2, "y": 0.9, "curve": "stepped" },
+					{ "time": 0.2667, "y": 0.9 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "y": 1.044 },
+					{ "time": 0.6, "y": 0.9, "curve": "stepped" },
+					{ "time": 0.6667, "y": 0.9 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -2.5, "y": -2.5 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": -2.5 },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_manhole_overlay": {
+				"rotate": [
+					{},
+					{ "time": 0.8, "value": 360 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_catapult_pole2": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 2.3, "y": 3.2 },
+					{ "time": 0.2667, "x": 0.5, "y": 0.9 },
+					{ "time": 0.4, "x": 1 },
+					{ "time": 0.6, "x": 2.6, "y": 3.2 },
+					{ "time": 0.6667, "x": 0.5, "y": 0.9 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -2, "y": -2 },
+					{ "time": 0.2667, "x": 0.2, "y": 0.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -2, "y": -2 },
+					{ "time": 0.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	}
+}
+}

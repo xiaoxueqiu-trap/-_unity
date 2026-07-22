@@ -1,0 +1,6 @@
+Zombie_surprise.png
+	size: 28, 46
+	filter: Linear, Linear
+	pma: true
+Zombie_questionmark
+	bounds: 2, 2, 24, 42

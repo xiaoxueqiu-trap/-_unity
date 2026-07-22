@@ -1,0 +1,79 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class Event_butter : throwbulletparent
+{
+    [Header("预制体引用")]
+    [SerializeField] private  GameObject obj_butter_part;
+    [SerializeField] private AudioClip snd_splat;
+
+    [Header("子弹旋转速度范围")]
+    [SerializeField] private Vector2 image_angle_speed = new Vector2(90f, 150f);
+    private float image_angle_real_speed;
+
+    private float new_angle;
+    private bool is_co = false;
+
+    // Start is called before the first frame update
+    protected override void Awake()
+    {
+        main = transform.GetChild(0);
+        sorting_group = main.GetComponent<SortingGroup>();
+        shadow_transform = transform.Find("obj_shadow");
+        image_angle_real_speed = UnityEngine.Random.Range(image_angle_speed.x, image_angle_speed.y);
+        base.Awake();
+    }
+    protected override void Start()
+    {
+        base.Start();
+        
+        new_angle = 90;
+    }
+
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+
+        new_angle -= image_angle_real_speed * Time.deltaTime;
+        main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+
+        Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !c.tuopan_xuwu && layer_num == c.layer_num);
+        Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && layer_num == c.layer_num);
+        var obj = collision_script.scr_collision_area_justify(main.transform.position + y_position_offset, new Vector3(0.2f, 0.1f, 0), _buffer, layer_mask, funcp, funcz, "栈位", gameObject);
+        if (obj != null)
+        {
+            int count = Physics.OverlapBoxNonAlloc(obj.self_transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, Quaternion.identity, LayerMask.GetMask("baohusan", "z_baohusan"));
+            if (count > 0)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (collision_script.collision_all.TryGetValue(_buffer[i], out var component))
+                    {
+                        if (component is Event_yezibaohusan y && is_plant != component.is_plant)
+                        {
+                            y.Play();
+                            Destroy(transform.gameObject);
+                            return;
+                        }
+                    }
+                }
+
+            }
+            p_and_z_script.scr_hurt_calculate(atk, obj, 0, 0, 1);
+            obj.butter = 3;
+            Destroy(transform.gameObject);
+        }
+    }
+    private void OnDestroy()
+    {
+        if (!gameObject.scene.isLoaded || global.process != 6)
+            return;
+
+        GameWorld.Instance.sound_play(snd_splat);
+        global.instance_create(obj_butter_part,transform.GetChild(0).position, Quaternion.identity,layer_id,0);
+    }
+}

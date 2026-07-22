@@ -1,0 +1,43 @@
+ThreePeater.png
+	size: 228, 76
+	filter: Linear, Linear
+	pma: true
+PeaShooter_backleaf
+	bounds: 158, 6, 44, 22
+PeaShooter_backleaf_lefttip
+	bounds: 118, 2, 15, 12
+	rotate: 90
+PeaShooter_backleaf_righttip
+	bounds: 184, 30, 12, 10
+	rotate: 90
+PeaShooter_frontleaf
+	bounds: 43, 7, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 204, 13, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 85, 2, 15, 31
+	rotate: 90
+ThreePeater_blink1
+	bounds: 121, 19, 10, 9
+ThreePeater_blink2
+	bounds: 133, 19, 10, 9
+ThreePeater_head
+	bounds: 184, 44, 30, 30
+ThreePeater_headleaf1
+	bounds: 132, 4, 13, 10
+	rotate: 90
+ThreePeater_headleaf2
+	bounds: 144, 4, 10, 13
+ThreePeater_headleaf3
+	bounds: 145, 20, 8, 11
+	rotate: 90
+ThreePeater_mouth
+	bounds: 163, 31, 19, 43
+ThreePeater_stem1
+	bounds: 121, 30, 44, 40
+	rotate: 90
+ThreePeater_stem2
+	bounds: 85, 19, 34, 55
+ThreePeater_stem3
+	bounds: 2, 5, 39, 69

@@ -1,0 +1,12 @@
+IceShroom.png
+	size: 184, 72
+	filter: Linear, Linear
+	pma: true
+IceShroom_base
+	bounds: 107, 2, 75, 21
+IceShroom_blink2
+	bounds: 2, 5, 33, 9
+IceShroom_body
+	bounds: 107, 25, 66, 45
+IceShroom_head
+	bounds: 2, 16, 103, 54

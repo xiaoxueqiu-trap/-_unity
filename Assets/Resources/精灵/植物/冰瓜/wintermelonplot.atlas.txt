@@ -1,0 +1,34 @@
+wintermelonplot.png
+	size: 148, 142
+	filter: Linear, Linear
+	pma: true
+PeaShooter_frontleaf
+	bounds: 47, 2, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 104, 86, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 129, 14, 15, 31
+WinterMelon_basket
+	bounds: 2, 71, 69, 50
+	rotate: 90
+WinterMelon_basket_overlay
+	bounds: 89, 14, 69, 38
+	rotate: 90
+WinterMelon_blink1
+	bounds: 129, 82, 33, 17
+	rotate: 90
+WinterMelon_blink2
+	bounds: 129, 47, 33, 17
+	rotate: 90
+WinterMelon_eyebrow
+	bounds: 54, 71, 12, 6
+	rotate: 90
+WinterMelon_melon
+	bounds: 2, 5, 64, 43
+	rotate: 90
+WinterMelon_projectile
+	bounds: 54, 85, 55, 48
+	rotate: 90
+WinterMelon_stalk
+	bounds: 104, 117, 41, 23

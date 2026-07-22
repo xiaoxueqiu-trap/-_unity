@@ -1,0 +1,16 @@
+tall_nut.png
+	size: 340, 150
+	filter: Linear, Linear
+	pma: true
+Tallnut_blink1
+	bounds: 305, 96, 52, 33
+	rotate: 90
+Tallnut_blink2
+	bounds: 305, 42, 52, 33
+	rotate: 90
+Tallnut_body
+	bounds: 2, 2, 99, 146
+Tallnut_cracked1
+	bounds: 103, 2, 99, 146
+Tallnut_cracked2
+	bounds: 204, 2, 99, 146

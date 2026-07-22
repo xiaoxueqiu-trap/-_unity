@@ -1,0 +1,40 @@
+Cattail.png
+	size: 250, 78
+	filter: Linear, Linear
+	pma: true
+Cattail_blink1
+	bounds: 170, 11, 40, 22
+Cattail_blink2
+	bounds: 197, 36, 40, 22
+	rotate: 90
+Cattail_eyebrow1
+	bounds: 221, 46, 13, 12
+	rotate: 90
+Cattail_eyebrow2
+	bounds: 68, 2, 11, 6
+	rotate: 90
+Cattail_hat
+	bounds: 2, 2, 74, 64
+	rotate: 90
+Cattail_head
+	bounds: 68, 15, 61, 48
+	rotate: 90
+Cattail_paw1
+	bounds: 118, 32, 44, 20
+	rotate: 90
+Cattail_paw2
+	bounds: 140, 34, 42, 22
+	rotate: 90
+Cattail_paw3
+	bounds: 147, 3, 29, 21
+	rotate: 90
+Cattail_spike
+	bounds: 221, 61, 15, 21
+	rotate: 90
+Cattail_tail
+	bounds: 212, 2, 36, 32
+Cattail_tail2
+	bounds: 164, 35, 31, 41
+Cattail_tail2_overlay
+	bounds: 118, 2, 28, 27
+	rotate: 90

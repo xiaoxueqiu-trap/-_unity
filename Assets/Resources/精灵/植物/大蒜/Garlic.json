@@ -1,0 +1,193 @@
+{
+"skeleton": {
+	"hash": "TJ74SY06F8w",
+	"spine": "4.2.43",
+	"x": -26.83,
+	"y": -7.27,
+	"width": 54.9,
+	"height": 55.7,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -40.83, "y": 65.93 },
+	{ "name": "Garlic_stink1", "parent": "root", "x": 34.1, "y": 9.9, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Garlic_body1", "parent": "root", "x": 14, "y": -20.1, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Garlic_stem3", "parent": "root", "x": 40.8, "y": -22.9, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Garlic_stem2", "parent": "root", "x": 39, "y": -17.5, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Garlic_stem1", "parent": "root", "x": 32, "y": -21.4, "scaleX": 0.9, "scaleY": 0.9 }
+],
+"slots": [
+	{ "name": "Garlic_stem1", "bone": "Garlic_stem1", "attachment": "Garlic_stem1" },
+	{ "name": "Garlic_stem2", "bone": "Garlic_stem2", "attachment": "Garlic_stem2" },
+	{ "name": "Garlic_stem3", "bone": "Garlic_stem3", "attachment": "Garlic_stem3" },
+	{ "name": "Garlic_body1", "bone": "Garlic_body1", "attachment": "Garlic_body1" },
+	{ "name": "Garlic_stink1", "bone": "Garlic_stink1" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Garlic_body1": {
+				"Garlic_body1": { "x": 30.5, "y": -29.5, "width": 61, "height": 59 },
+				"Garlic_body2": { "x": 30.5, "y": -29.5, "width": 61, "height": 59 },
+				"Garlic_body3": { "x": 30.5, "y": -29.5, "width": 61, "height": 59 }
+			},
+			"Garlic_stem1": {
+				"Garlic_stem1": { "x": 5.5, "y": -4.5, "width": 11, "height": 9 }
+			},
+			"Garlic_stem2": {
+				"Garlic_stem2": { "x": 6, "y": -3, "width": 12, "height": 6 }
+			},
+			"Garlic_stem3": {
+				"Garlic_stem3": { "x": 6.5, "y": -6, "width": 13, "height": 12 }
+			},
+			"Garlic_stink1": {
+				"Garlic_stink1": { "x": 9.5, "y": -30, "width": 19, "height": 60 },
+				"Garlic_stink2": { "x": 9.5, "y": -30, "width": 19, "height": 60 },
+				"Garlic_stink3": { "x": 9.5, "y": -30, "width": 19, "height": 60 },
+				"Garlic_stink4": { "x": 9.5, "y": -30, "width": 19, "height": 60 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"slots": {
+			"Garlic_stink1": {
+				"rgba": [
+					{ "time": 0.2, "color": "ffffff00" },
+					{ "time": 0.2667, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "time": 0.2, "name": "Garlic_stink1" },
+					{ "time": 0.3, "name": "Garlic_stink2" },
+					{ "time": 0.3333, "name": "Garlic_stink3" },
+					{ "time": 0.3667, "name": "Garlic_stink4" },
+					{ "time": 0.4 }
+				]
+			}
+		},
+		"bones": {
+			"Garlic_stink1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "y": 10 },
+					{ "time": 0.3, "y": 15 },
+					{ "time": 0.3333, "y": 20 },
+					{ "time": 0.3667, "y": 25 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "x": 1.111, "y": 1.111 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"Garlic_body1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.6, "y": 0.5 },
+					{ "time": 0.2333, "x": -1.8, "y": -4.1 },
+					{ "time": 0.3, "x": -2.7, "y": -4.7 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 0.978, "y": 1.011 },
+					{ "time": 0.2333, "x": 1.067, "y": 0.922 },
+					{ "time": 0.3, "x": 1.1, "y": 0.911 },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Garlic_stem3": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.3 },
+					{ "time": 0.2333, "y": -3.9 },
+					{ "time": 0.3, "y": -3.8 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.011, "y": 1.011 },
+					{ "time": 0.2333, "x": 1.067, "y": 0.922 },
+					{ "time": 0.3, "x": 1.1, "y": 0.933 },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 15 },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "x": -4.5 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Garlic_stem2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.4, "y": 0.4 },
+					{ "time": 0.2333, "x": -0.1, "y": -4.2 },
+					{ "time": 0.3, "x": -0.7, "y": -3.8 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.011 },
+					{ "time": 0.2333, "x": 1.067, "y": 0.922 },
+					{ "time": 0.3, "x": 1.111, "y": 0.933 },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 13.3 },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "x": -8.5 },
+					{ "time": 0.4667 }
+				]
+			},
+			"Garlic_stem1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": 2.5 },
+					{ "time": 0.2333, "x": -0.6, "y": -4 },
+					{ "time": 0.3, "x": -0.9, "y": -4.8 },
+					{ "time": 0.4667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.011 },
+					{ "time": 0.2333, "x": 1.067, "y": 0.922 },
+					{ "time": 0.3, "x": 1.111, "y": 0.933 },
+					{ "time": 0.4667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -12.3 },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "x": 8 },
+					{ "time": 0.4667 }
+				]
+			}
+		}
+	}
+}
+}

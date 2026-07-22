@@ -1,0 +1,12 @@
+SunShroom.png
+	size: 174, 68
+	filter: Linear, Linear
+	pma: true
+SunShroom_body
+	bounds: 100, 7, 59, 49
+	rotate: 90
+SunShroom_head
+	bounds: 2, 2, 96, 64
+SunShroom_sleep
+	bounds: 151, 40, 26, 21
+	rotate: 90

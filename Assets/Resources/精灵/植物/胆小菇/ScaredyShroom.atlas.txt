@@ -1,0 +1,34 @@
+ScaredyShroom.png
+	size: 205, 57
+	filter: Linear, Linear
+	pma: true
+ScaredyShroom_eye1
+	bounds: 193, 20, 8, 10
+	rotate: 90
+ScaredyShroom_eye2
+	bounds: 190, 11, 7, 10
+	rotate: 90
+ScaredyShroom_eye_big
+	bounds: 193, 41, 10, 14
+ScaredyShroom_eyebrow1
+	bounds: 181, 14, 11, 7
+	rotate: 90
+ScaredyShroom_eyebrow2
+	bounds: 193, 30, 9, 9
+ScaredyShroom_head
+	bounds: 2, 3, 61, 52
+ScaredyShroom_head2
+	bounds: 65, 3, 61, 52
+ScaredyShroom_head_inner
+	bounds: 151, 27, 40, 28
+ScaredyShroom_lips
+	bounds: 151, 7, 11, 24
+	rotate: 90
+ScaredyShroom_mouth
+	bounds: 151, 20, 5, 13
+	rotate: 90
+ScaredyShroom_stem
+	bounds: 128, 2, 21, 53
+ScaredyShroom_sweat
+	bounds: 166, 20, 5, 13
+	rotate: 90

@@ -1,0 +1,31 @@
+dddd.png
+	size: 126, 142
+	filter: Linear, Linear
+	pma: true
+PeaShooter_backleaf
+	bounds: 80, 59, 44, 22
+PeaShooter_backleaf_lefttip
+	bounds: 106, 45, 15, 12
+PeaShooter_backleaf_righttip
+	bounds: 106, 33, 12, 10
+PeaShooter_frontleaf
+	bounds: 2, 39, 67, 40
+PeaShooter_frontleaf_lefttip
+	bounds: 92, 5, 22, 29
+	rotate: 90
+PeaShooter_frontleaf_righttip
+	bounds: 54, 6, 15, 31
+SunFlower_double_petals
+	bounds: 2, 81, 76, 59
+SunFlower_head
+	bounds: 80, 83, 57, 43
+	rotate: 90
+TwinSunflower_leaf
+	bounds: 71, 2, 25, 19
+	rotate: 90
+TwinSunflower_stem1
+	bounds: 71, 29, 28, 33
+	rotate: 90
+TwinSunflower_stem2
+	bounds: 2, 11, 26, 50
+	rotate: 90

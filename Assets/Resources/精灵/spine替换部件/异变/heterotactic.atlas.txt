@@ -1,0 +1,6 @@
+heterotactic.png
+	size: 61, 70
+	filter: Linear, Linear
+	pma: true
+chocolate
+	bounds: 2, 2, 57, 66

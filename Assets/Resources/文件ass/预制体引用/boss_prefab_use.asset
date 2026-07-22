@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02be3e80fa7013140bbbfb9040505814, type: 3}
+  m_Name: boss_prefab_use
+  m_EditorClassIdentifier: 
+  obj_boss_image: {fileID: 8156182610421613051, guid: 6088d180c7d7ef84085f0fc46a1be2a4, type: 3}
+  obj_afterimage: {fileID: 6031831001844278274, guid: 47e2222413cb8024293bb6b579ca29d0, type: 3}

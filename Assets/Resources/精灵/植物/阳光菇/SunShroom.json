@@ -1,0 +1,297 @@
+{
+"skeleton": {
+	"hash": "hiR9PKUl4mY",
+	"spine": "4.2.43",
+	"x": -17.08,
+	"y": -4.3,
+	"width": 36.26,
+	"height": 38.8,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -41.17, "y": 61 },
+	{ "name": "SunShroom_body", "parent": "root", "x": 31, "y": -47.8, "scaleX": 0.37, "scaleY": 0.35 },
+	{
+		"name": "SunShroom_head",
+		"parent": "root",
+		"x": 25.9,
+		"y": -26.5,
+		"scaleX": 0.36,
+		"scaleY": 0.36,
+		"shearX": -4.5,
+		"shearY": -4.5
+	},
+	{ "name": "SunShroom_sleep", "parent": "root", "x": 36.9, "y": -50.4, "scaleX": 0.37, "scaleY": 0.38 }
+],
+"slots": [
+	{ "name": "SunShroom_body", "bone": "SunShroom_body", "attachment": "SunShroom_body" },
+	{ "name": "SunShroom_sleep", "bone": "SunShroom_sleep" },
+	{ "name": "SunShroom_head", "bone": "SunShroom_head", "attachment": "SunShroom_head" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"SunShroom_body": {
+				"SunShroom_body": { "x": 29.5, "y": -25.5, "width": 59, "height": 49 }
+			},
+			"SunShroom_head": {
+				"SunShroom_head": { "x": 48, "y": -32, "width": 96, "height": 64 }
+			},
+			"SunShroom_sleep": {
+				"SunShroom_sleep": { "x": 13, "y": -10.5, "width": 26, "height": 21 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_bigidle": {
+		"bones": {
+			"SunShroom_body": {
+				"translate": [
+					{ "x": -4.7, "y": 6.7 },
+					{ "time": 0.1667, "x": -6.7, "y": 3.4 },
+					{ "time": 0.3667, "x": -4.7, "y": 6.7 }
+				],
+				"scale": [
+					{ "x": 1.459, "y": 1.543 },
+					{ "time": 0.1667, "x": 1.622, "y": 1.371 },
+					{ "time": 0.3667, "x": 1.459, "y": 1.543 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"SunShroom_head": {
+				"translate": [
+					{ "x": -7.2, "y": 16.8 },
+					{ "time": 0.1667, "x": -9.8, "y": 10.8 },
+					{ "time": 0.2, "x": -10.7, "y": 8.7 },
+					{ "time": 0.3667, "x": -7.2, "y": 16.8 }
+				],
+				"scale": [
+					{ "x": 1.5, "y": 1.5 },
+					{ "time": 0.1667, "x": 1.611, "y": 1.333 },
+					{ "time": 0.2, "x": 1.639, "y": 1.222 },
+					{ "time": 0.3667, "x": 1.5, "y": 1.5 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			}
+		}
+	},
+	"anim_bigsleep": {
+		"slots": {
+			"SunShroom_sleep": {
+				"attachment": [
+					{ "name": "SunShroom_sleep" }
+				]
+			}
+		},
+		"bones": {
+			"SunShroom_body": {
+				"translate": [
+					{ "x": -4.7, "y": 6.7 },
+					{ "time": 0.1667, "x": -6.7, "y": 3.4 },
+					{ "time": 0.3667, "x": -4.7, "y": 6.7 }
+				],
+				"scale": [
+					{ "x": 1.459, "y": 1.543 },
+					{ "time": 0.1667, "x": 1.622, "y": 1.371 },
+					{ "time": 0.3667, "x": 1.459, "y": 1.543 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"SunShroom_head": {
+				"translate": [
+					{ "x": -7.2, "y": 16.8 },
+					{ "time": 0.1667, "x": -9.8, "y": 10.8 },
+					{ "time": 0.2, "x": -10.7, "y": 8.7 },
+					{ "time": 0.3667, "x": -7.2, "y": 16.8 }
+				],
+				"scale": [
+					{ "x": 1.5, "y": 1.5 },
+					{ "time": 0.1667, "x": 1.611, "y": 1.333 },
+					{ "time": 0.2, "x": 1.639, "y": 1.222 },
+					{ "time": 0.3667, "x": 1.5, "y": 1.5 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"SunShroom_sleep": {
+				"translate": [
+					{ "x": -2.3, "y": 5.7 },
+					{ "time": 0.1667, "x": -3, "y": 2.9 },
+					{ "time": 0.3667, "x": -2.3, "y": 5.7 }
+				],
+				"scale": [
+					{ "x": 1.514, "y": 1.474 },
+					{ "time": 0.1667, "x": 1.73, "y": 1.474 },
+					{ "time": 0.3667, "x": 1.514, "y": 1.474 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			}
+		}
+	},
+	"anim_grow": {
+		"bones": {
+			"SunShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.3667, "x": -7.2, "y": 16.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3667, "x": 1.5, "y": 1.5 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"SunShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.3667, "x": -4.7, "y": 6.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3667, "x": 1.459, "y": 1.543 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			}
+		}
+	},
+	"anim_idle": {
+		"bones": {
+			"SunShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -1.1, "y": -3.1 },
+					{ "time": 0.2, "x": -1.9, "y": -4.1 },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.056, "y": 0.917 },
+					{ "time": 0.2, "x": 1.083, "y": 0.889 },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"SunShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -0.4, "y": -1 },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.054, "y": 0.943 },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			}
+		}
+	},
+	"anim_sleep": {
+		"slots": {
+			"SunShroom_sleep": {
+				"attachment": [
+					{ "name": "SunShroom_sleep" }
+				]
+			}
+		},
+		"bones": {
+			"SunShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -1.1, "y": -3.1 },
+					{ "time": 0.1667, "x": -1.9, "y": -4.1 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.056, "y": 0.917 },
+					{ "time": 0.1667, "x": 1.083, "y": 0.889 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"SunShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.4, "y": -1 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.054, "y": 0.943 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"SunShroom_sleep": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.4, "y": -1.3 },
+					{ "time": 0.1667, "x": -0.4, "y": -1 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.108, "y": 0.895 },
+					{ "time": 0.1667, "x": 1.108, "y": 0.868 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "x": -1.2 },
+					{ "time": 0.3 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,22 @@
+Blover.png
+	size: 136, 46
+	filter: Linear, Linear
+	pma: true
+Blover_dirt_back
+	bounds: 78, 2, 12, 6
+Blover_dirt_front
+	bounds: 92, 4, 15, 4
+Blover_head
+	bounds: 2, 2, 42, 36
+	rotate: 90
+Blover_head2
+	bounds: 40, 2, 42, 36
+	rotate: 90
+Blover_petal
+	bounds: 78, 10, 33, 34
+Blover_stem1
+	bounds: 113, 22, 22, 21
+	rotate: 90
+Blover_stem2
+	bounds: 113, 3, 17, 21
+	rotate: 90

@@ -1,0 +1,35 @@
+Zombie_imp.png
+	size: 94, 78
+	filter: Linear, Linear
+	pma: true
+Zombie_imp_arm1
+	bounds: 32, 2, 15, 10
+	rotate: 90
+Zombie_imp_arm1_bone
+	bounds: 44, 2, 15, 10
+	rotate: 90
+Zombie_imp_arm2
+	bounds: 64, 27, 17, 11
+Zombie_imp_body1
+	bounds: 2, 39, 44, 37
+Zombie_imp_body2
+	bounds: 2, 19, 31, 18
+Zombie_imp_head
+	bounds: 48, 40, 36, 39
+	rotate: 90
+Zombie_imp_innerleg_foot
+	bounds: 68, 2, 12, 10
+Zombie_imp_innerleg_lower
+	bounds: 82, 14, 11, 10
+	rotate: 90
+Zombie_imp_innerleg_upper
+	bounds: 56, 2, 10, 15
+Zombie_imp_jaw
+	bounds: 35, 19, 27, 18
+Zombie_imp_outerleg_foot
+	bounds: 18, 2, 15, 12
+	rotate: 90
+Zombie_imp_outerleg_lower
+	bounds: 68, 14, 12, 11
+Zombie_imp_outerleg_upper
+	bounds: 2, 2, 14, 15

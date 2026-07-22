@@ -1,0 +1,79 @@
+Zombie_disco.png
+	size: 624, 78
+	filter: Linear, Linear
+	pma: true
+Zombie_disco_chops
+	bounds: 210, 2, 19, 23
+	rotate: 90
+Zombie_disco_collar_overlay
+	bounds: 293, 2, 20, 21
+Zombie_disco_fish
+	bounds: 315, 5, 18, 9
+	rotate: 90
+Zombie_disco_glasses
+	bounds: 180, 12, 64, 28
+	rotate: 90
+Zombie_disco_hair
+	bounds: 84, 12, 94, 64
+Zombie_disco_innerarm_lower
+	bounds: 597, 9, 25, 31
+Zombie_disco_innerarm_lowercuff
+	bounds: 84, 2, 17, 8
+Zombie_disco_innerarm_upper
+	bounds: 257, 3, 18, 34
+	rotate: 90
+Zombie_disco_innerfoot
+	bounds: 406, 28, 48, 39
+	rotate: 90
+Zombie_disco_innerhand
+	bounds: 450, 2, 25, 35
+	rotate: 90
+Zombie_disco_innerhand_point
+	bounds: 487, 2, 25, 35
+	rotate: 90
+Zombie_disco_innerleg_lower
+	bounds: 447, 29, 47, 42
+	rotate: 90
+Zombie_disco_innerleg_upper
+	bounds: 491, 32, 23, 44
+Zombie_disco_lowerbody
+	bounds: 516, 34, 42, 37
+	rotate: 90
+Zombie_disco_medalion
+	bounds: 235, 2, 19, 20
+	rotate: 90
+Zombie_disco_outerarm_lower
+	bounds: 524, 4, 28, 36
+	rotate: 90
+Zombie_disco_outerarm_upper
+	bounds: 590, 42, 24, 34
+Zombie_disco_outerarm_upper_bone
+	bounds: 406, 2, 24, 42
+	rotate: 90
+Zombie_disco_outerfoot_lower
+	bounds: 327, 25, 51, 30
+	rotate: 90
+Zombie_disco_outerfoot_lower_overlay
+	bounds: 260, 23, 53, 30
+	rotate: 90
+Zombie_disco_outerfoot_upper
+	bounds: 292, 25, 51, 33
+	rotate: 90
+Zombie_disco_outerhand
+	bounds: 555, 41, 33, 35
+Zombie_disco_outerhand_point
+	bounds: 562, 4, 33, 35
+Zombie_disco_outerleg_lower
+	bounds: 359, 28, 48, 45
+	rotate: 90
+Zombie_disco_outerleg_upper
+	bounds: 360, 2, 24, 44
+	rotate: 90
+Zombie_disco_upperbody
+	bounds: 2, 9, 67, 80
+	rotate: 90
+Zombie_head
+	bounds: 210, 23, 53, 48
+	rotate: 90
+Zombie_jaw
+	bounds: 326, 8, 32, 15

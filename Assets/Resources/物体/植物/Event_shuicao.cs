@@ -1,0 +1,134 @@
+using Spine;
+using Spine.Unity;
+using Spine.Unity.Examples;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using Unity.Burst.CompilerServices;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UIElements;
+
+public class Event_shuicao : plantparent
+{
+    [Header("预制体引用")]
+    [SerializeField] private GameObject 水草缠绕;
+    [SerializeField] private AudioClip fight_sound;
+    [SerializeField] private AudioClip inwater_sound;
+
+    [SpineAnimation]
+    public string ani_idle;
+
+    SkeletonAnimation skeletonAnimation;
+
+    // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
+    public Spine.AnimationState spineAnimationState;
+    public Spine.Skeleton skeleton;
+    private Renderer _renderer;
+
+    private MaterialPropertyBlock _propBlock;
+
+    private float anim_speed;
+    private int ani_action;
+
+    private gongyuan_parent[] gongyuan = new gongyuan_parent[2];
+    [Header("触发时间")]
+    public float chanrao_time = 1;
+    private bool is_chanrao = false;
+
+    // Start is called before the first frame update
+    protected override void Awake()
+    {
+        base.Awake();
+        main = transform.GetChild(0);
+        main_child = main.GetChild(0);
+        sorting_group = main.GetComponent<SortingGroup>();
+        _propBlock = new MaterialPropertyBlock();
+
+        _renderer = main_child.GetComponent<MeshRenderer>();
+        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
+
+        spineAnimationState = skeletonAnimation.AnimationState;
+        skeleton = skeletonAnimation.Skeleton;
+
+        init();
+    }
+    protected override void Start()
+    {
+        base.Start();
+
+        anim_speed = UnityEngine.Random.Range(0.45f, 0.55f);
+
+        //动画变量
+        ani_action = 0;
+
+        animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed);
+
+        //绘制
+        color_calculate();
+        if (_renderer != null)
+        {
+            _renderer.GetPropertyBlock(_propBlock);
+            draw_event(_propBlock);
+            _renderer.SetPropertyBlock(_propBlock);
+        }
+    }
+
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+
+        TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
+        float animationTime = currentEntry.AnimationTime;
+
+        currentEntry.TimeScale = now_speed * anim_speed;
+
+        //绘制
+        color_calculate();
+        if (_renderer != null)
+        {
+            _renderer.GetPropertyBlock(_propBlock);
+            draw_event(_propBlock);
+            _renderer.SetPropertyBlock(_propBlock);
+        }
+
+        if (is_delete_this)
+            return;
+
+        if (!is_chanrao)
+        {
+            if (!gongyuan[0])
+            {
+                Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
+                Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2 && c is zombie_normal);
+                gongyuan = collision_script.scr_collision_line_justify(transform.position - new Vector3(global.grass_dx / 2, 0), transform.position + new Vector3(global.grass_dx / 2, 0), false, _buffer, layer_mask, funcp, funcz, -2, gameObject);
+            }
+
+            if (gongyuan[0])
+            {
+                GameWorld.Instance.sound_play(fight_sound);
+                var a = global.instance_create(水草缠绕, gongyuan[0].view_pos, Quaternion.identity, "Default", 4, gongyuan[0].main).GetComponent<Event_shuicaochanrao>();
+                a.layer_num = layer_num;
+                a.gongyuan = gongyuan[0];
+                a.time = chanrao_time;
+                is_chanrao = true;
+            }
+        }
+        else
+        {
+            chanrao_time -= Time.deltaTime;
+            if(chanrao_time <= 0 )
+            {
+                var str = "layer_fight_line_bullet_" + layer_num.ToString();
+                var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
+                part.anim_name = "水花";
+                part.transform.localScale = Vector3.one * 0.6f;
+                scr_die(is_fuhuo, is_toumin);
+                GameWorld.Instance.sound_play(inwater_sound);
+            }
+        }
+    }
+}

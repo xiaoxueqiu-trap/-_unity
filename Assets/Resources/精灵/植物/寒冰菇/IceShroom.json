@@ -1,0 +1,192 @@
+{
+"skeleton": {
+	"hash": "DwQpnHGYvL0",
+	"spine": "4.2.43",
+	"x": -40.45,
+	"y": -9.59,
+	"width": 82.4,
+	"height": 75.4,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -38.95, "y": 67.31 },
+	{ "name": "IceShroom_base", "parent": "root", "x": 8.5, "y": -60.1, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "IceShroom_blink2", "parent": "root", "x": 27.3, "y": -37.9, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "IceShroom_body", "parent": "root", "x": 13.7, "y": -38.1, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "IceShroom_head", "parent": "root", "x": -1.5, "y": -1.5, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "IceShroom_body", "bone": "IceShroom_body", "attachment": "IceShroom_body" },
+	{ "name": "IceShroom_base", "bone": "IceShroom_base", "attachment": "IceShroom_base" },
+	{ "name": "IceShroom_blink2", "bone": "IceShroom_blink2" },
+	{ "name": "IceShroom_head", "bone": "IceShroom_head", "attachment": "IceShroom_head" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"IceShroom_base": {
+				"IceShroom_base": { "x": 37.5, "y": -10.5, "width": 75, "height": 21 }
+			},
+			"IceShroom_blink2": {
+				"IceShroom_blink2": { "x": 16.5, "y": -4.5, "width": 33, "height": 9 }
+			},
+			"IceShroom_body": {
+				"IceShroom_body": { "x": 33, "y": -22.5, "width": 66, "height": 45 }
+			},
+			"IceShroom_head": {
+				"IceShroom_head": { "x": 51.5, "y": -27, "width": 103, "height": 54 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"bones": {
+			"IceShroom_base": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"IceShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -0.8, "y": -3.4 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 1.037, "y": 0.9 },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"IceShroom_head": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.2667, "y": -3.1 },
+					{ "time": 0.3333, "y": -3.9 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.012 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": 0.962 },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			}
+		}
+	},
+	"anim_sleep": {
+		"slots": {
+			"IceShroom_blink2": {
+				"attachment": [
+					{ "name": "IceShroom_blink2" }
+				]
+			}
+		},
+		"bones": {
+			"IceShroom_blink2": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "y": -2.7 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"IceShroom_head": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.2667, "y": -3.1 },
+					{ "time": 0.3333, "y": -3.9 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 1.012 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": 0.962 },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"IceShroom_base": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"IceShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -0.8, "y": -3.4 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 1.037, "y": 0.9 },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,70 @@
+Zombie_ladder.png
+	size: 205, 366
+	filter: Linear, Linear
+	pma: true
+Zombie_innerarm_hand
+	bounds: 2, 6, 20, 23
+	rotate: 90
+Zombie_ladder_1
+	bounds: 2, 287, 77, 121
+	rotate: 90
+Zombie_ladder_2
+	bounds: 125, 243, 77, 121
+Zombie_ladder_3
+	bounds: 2, 208, 77, 121
+	rotate: 90
+Zombie_ladder_4
+	bounds: 125, 120, 77, 121
+Zombie_ladder_5
+	bounds: 2, 129, 77, 121
+	rotate: 90
+Zombie_ladder_body
+	bounds: 2, 76, 51, 61
+	rotate: 90
+Zombie_ladder_body2
+	bounds: 123, 54, 36, 30
+Zombie_ladder_hammer
+	bounds: 123, 86, 32, 42
+	rotate: 90
+Zombie_ladder_head
+	bounds: 65, 76, 56, 51
+Zombie_ladder_innerarm_hand
+	bounds: 66, 15, 11, 21
+	rotate: 90
+Zombie_ladder_innerarm_lower
+	bounds: 39, 8, 20, 25
+	rotate: 90
+Zombie_ladder_innerarm_upper
+	bounds: 76, 28, 21, 27
+	rotate: 90
+Zombie_ladder_innerleg_foot
+	bounds: 39, 52, 37, 22
+Zombie_ladder_innerleg_lower
+	bounds: 161, 28, 33, 26
+Zombie_ladder_innerleg_upper
+	bounds: 140, 20, 19, 32
+Zombie_ladder_jaw
+	bounds: 187, 2, 24, 16
+	rotate: 90
+Zombie_ladder_outerarm_hand2
+	bounds: 161, 7, 19, 24
+	rotate: 90
+Zombie_ladder_outerarm_lower
+	bounds: 78, 51, 23, 31
+	rotate: 90
+Zombie_ladder_outerarm_upper
+	bounds: 39, 30, 20, 35
+	rotate: 90
+Zombie_ladder_outerarm_upper2
+	bounds: 2, 28, 20, 35
+	rotate: 90
+Zombie_ladder_outerleg_lower
+	bounds: 167, 79, 33, 39
+Zombie_ladder_outerleg_upper
+	bounds: 2, 50, 24, 35
+	rotate: 90
+Zombie_outerarm_hand
+	bounds: 111, 27, 25, 27
+	rotate: 90
+Zombie_outerleg_foot
+	bounds: 161, 56, 42, 21

@@ -1,0 +1,40 @@
+SplitPea.png
+	size: 253, 78
+	filter: Linear, Linear
+	pma: true
+PeaShooter_Head
+	bounds: 2, 6, 70, 65
+	rotate: 90
+PeaShooter_backleaf
+	bounds: 200, 32, 44, 22
+	rotate: 90
+PeaShooter_backleaf_lefttip
+	bounds: 224, 33, 15, 12
+PeaShooter_backleaf_righttip
+	bounds: 241, 33, 12, 10
+	rotate: 90
+PeaShooter_blink1
+	bounds: 172, 2, 28, 23
+PeaShooter_blink2
+	bounds: 202, 2, 28, 23
+	rotate: 90
+PeaShooter_eyebrow
+	bounds: 227, 20, 22, 11
+PeaShooter_frontleaf
+	bounds: 69, 9, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 227, 47, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 139, 4, 15, 31
+	rotate: 90
+PeaShooter_mouth
+	bounds: 163, 27, 35, 49
+PeaShooter_stalk_bottom
+	bounds: 227, 3, 15, 19
+	rotate: 90
+PeaShooter_stalk_top
+	bounds: 111, 2, 26, 17
+Splitpea_head
+	bounds: 111, 21, 55, 50
+	rotate: 90

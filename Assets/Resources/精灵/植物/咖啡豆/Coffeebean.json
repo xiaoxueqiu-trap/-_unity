@@ -1,0 +1,158 @@
+{
+"skeleton": {
+	"hash": "FopsSVWJvms",
+	"spine": "4.2.43",
+	"x": -16.24,
+	"y": -21.6,
+	"width": 37.28,
+	"height": 104.24,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -30, "y": 88, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Coffeebean_leaf", "parent": "root", "x": 17.2, "y": -6.7, "scaleX": 0.5, "scaleY": 0.5 },
+	{ "name": "Coffeebean_head1", "parent": "root", "x": 18.2, "y": -12.2, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "Coffeebean_head1", "bone": "Coffeebean_head1", "attachment": "Coffeebean_head1" },
+	{ "name": "Coffeebean_leaf", "bone": "Coffeebean_leaf", "attachment": "Coffeebean_leaf" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Coffeebean_head1": {
+				"Coffeebean_head1": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head2": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head3": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head4": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head5": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head6": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head7": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head8": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head9": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head10": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head11": { "x": 28.5, "y": -78, "width": 57, "height": 156 },
+				"Coffeebean_head12": { "x": 28.5, "y": -78, "width": 57, "height": 156 }
+			},
+			"Coffeebean_leaf": {
+				"Coffeebean_leaf": { "x": 16, "y": -13.5, "width": 32, "height": 27 }
+			}
+		}
+	}
+],
+"events": {
+	"fight": {}
+},
+"animations": {
+	"anim_crumble": {
+		"slots": {
+			"Coffeebean_head1": {
+				"attachment": [
+					{ "time": 0.0667, "name": "Coffeebean_head2" },
+					{ "time": 0.1, "name": "Coffeebean_head3" },
+					{ "time": 0.1333, "name": "Coffeebean_head4" },
+					{ "time": 0.1667, "name": "Coffeebean_head5" },
+					{ "time": 0.2, "name": "Coffeebean_head6" },
+					{ "time": 0.2333, "name": "Coffeebean_head7" },
+					{ "time": 0.2667, "name": "Coffeebean_head8" },
+					{ "time": 0.3, "name": "Coffeebean_head9" },
+					{ "time": 0.3333, "name": "Coffeebean_head10" },
+					{ "time": 0.3667, "name": "Coffeebean_head11" },
+					{ "time": 0.4, "name": "Coffeebean_head12" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Coffeebean_leaf": {
+				"attachment": [
+					{ "time": 0.2333 }
+				]
+			}
+		},
+		"bones": {
+			"Coffeebean_head1": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -1.8 },
+					{ "time": 0.4333, "x": -0.8, "y": -13.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			},
+			"Coffeebean_leaf": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": 10.1, "y": -8.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "x": 0.22, "y": 0.22 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.2333, "name": "fight" }
+		]
+	},
+	"anim_idle": {
+		"bones": {
+			"Coffeebean_head1": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": -4.2 },
+					{ "time": 0.2667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667 }
+				]
+			},
+			"Coffeebean_leaf": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.1, "y": 1.2 },
+					{ "time": 0.1333, "y": -2 },
+					{ "time": 0.2, "x": -0.1, "y": -4.2 },
+					{ "time": 0.2667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.04 },
+					{ "time": 0.1333, "x": 1.02 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -13.3 },
+					{ "time": 0.1333, "x": -10.9 },
+					{ "time": 0.2, "x": 3.5 },
+					{ "time": 0.2667 }
+				]
+			}
+		}
+	}
+}
+}

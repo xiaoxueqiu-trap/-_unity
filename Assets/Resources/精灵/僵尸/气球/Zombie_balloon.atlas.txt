@@ -1,0 +1,64 @@
+Zombie_balloon.png
+	size: 466, 142
+	filter: Linear, Linear
+	pma: true
+Zombie_balloon_body1
+	bounds: 342, 17, 44, 50
+Zombie_balloon_body2
+	bounds: 356, 75, 30, 30
+Zombie_balloon_bottom
+	bounds: 2, 2, 17, 6
+Zombie_balloon_hat
+	bounds: 431, 2, 30, 16
+Zombie_balloon_head
+	bounds: 290, 13, 50, 54
+Zombie_balloon_innerarm_lower
+	bounds: 409, 75, 15, 22
+	rotate: 90
+Zombie_balloon_innerarm_upper
+	bounds: 402, 2, 14, 27
+	rotate: 90
+Zombie_balloon_innerleg_foot
+	bounds: 420, 20, 24, 29
+	rotate: 90
+Zombie_balloon_innerleg_lower
+	bounds: 408, 46, 27, 26
+	rotate: 90
+Zombie_balloon_innerleg_upper
+	bounds: 388, 34, 18, 39
+Zombie_balloon_jaw
+	bounds: 436, 52, 28, 16
+Zombie_balloon_outerarm_lower
+	bounds: 388, 18, 14, 30
+	rotate: 90
+Zombie_balloon_outerarm_upper
+	bounds: 387, 121, 19, 44
+	rotate: 90
+Zombie_balloon_outerarm_upper2
+	bounds: 388, 75, 19, 44
+Zombie_balloon_outerleg_FOOT
+	bounds: 356, 107, 29, 33
+Zombie_balloon_outerleg_lower
+	bounds: 436, 95, 25, 26
+Zombie_balloon_outerleg_upper
+	bounds: 433, 123, 17, 28
+	rotate: 90
+Zombie_balloon_pop1
+	bounds: 2, 10, 130, 142
+	rotate: 90
+Zombie_balloon_pop2
+	bounds: 146, 10, 130, 142
+	rotate: 90
+Zombie_balloon_propeller
+	bounds: 342, 2, 28, 13
+Zombie_balloon_propeller2
+	bounds: 372, 2, 28, 13
+Zombie_balloon_string
+	bounds: 290, 2, 9, 18
+	rotate: 90
+Zombie_balloon_top
+	bounds: 290, 69, 64, 71
+Zombie_innerarm_hand
+	bounds: 436, 70, 20, 23
+Zombie_outerarm_hand
+	bounds: 409, 92, 25, 27

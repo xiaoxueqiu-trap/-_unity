@@ -1,0 +1,24 @@
+1.png
+	size: 160, 510
+	filter: Linear, Linear
+	pma: true
+Zombie_ladder_1
+	bounds: 2, 387, 77, 121
+Zombie_ladder_1_damage1
+	bounds: 2, 264, 77, 121
+Zombie_ladder_1_damage2
+	bounds: 81, 387, 77, 121
+Zombie_paper_paper1
+	bounds: 70, 174, 86, 82
+	rotate: 90
+Zombie_paper_paper2
+	bounds: 70, 86, 86, 82
+	rotate: 90
+Zombie_paper_paper3
+	bounds: 70, 2, 86, 82
+Zombie_screendoor1
+	bounds: 2, 139, 66, 123
+Zombie_screendoor2
+	bounds: 2, 14, 66, 123
+Zombie_screendoor3
+	bounds: 81, 262, 66, 123

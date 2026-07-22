@@ -1,0 +1,29 @@
+PotatoMine.png
+	size: 119, 141
+	filter: Linear, Linear
+	pma: true
+PotatoMine_body
+	bounds: 2, 38, 101, 66
+	rotate: 90
+PotatoMine_eyes
+	bounds: 70, 47, 44, 24
+	rotate: 90
+PotatoMine_light1
+	bounds: 2, 8, 28, 28
+PotatoMine_light2
+	bounds: 70, 93, 46, 46
+PotatoMine_rock1
+	bounds: 53, 5, 10, 10
+PotatoMine_rock2
+	bounds: 32, 17, 34, 19
+PotatoMine_rock3
+	bounds: 68, 11, 20, 15
+PotatoMine_rock4
+	bounds: 96, 56, 35, 21
+	rotate: 90
+PotatoMine_rock5
+	bounds: 90, 14, 22, 12
+PotatoMine_rock6
+	bounds: 32, 2, 19, 13
+PotatoMine_stem
+	bounds: 70, 28, 45, 17

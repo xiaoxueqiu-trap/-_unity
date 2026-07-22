@@ -1,0 +1,37 @@
+GoldMagnet.png
+	size: 328, 229
+	filter: Linear, Linear
+	pma: true
+GoldMagnet_bigspark1
+	bounds: 68, 162, 60, 40
+GoldMagnet_bigspark2
+	bounds: 130, 162, 60, 40
+GoldMagnet_bigspark3
+	bounds: 192, 162, 60, 40
+GoldMagnet_eyebrow
+	bounds: 2, 219, 10, 8
+GoldMagnet_head1
+	bounds: 2, 2, 161, 158
+GoldMagnet_head2
+	bounds: 165, 2, 161, 158
+GoldMagnet_leaf1
+	bounds: 34, 176, 29, 32
+	rotate: 90
+GoldMagnet_leaf2
+	bounds: 2, 182, 27, 30
+	rotate: 90
+GoldMagnet_leaf3
+	bounds: 283, 203, 39, 24
+GoldMagnet_leaf4
+	bounds: 14, 211, 31, 16
+GoldMagnet_leaf5
+	bounds: 47, 209, 18, 18
+GoldMagnet_smallspark1
+	bounds: 106, 204, 57, 23
+GoldMagnet_smallspark2
+	bounds: 165, 204, 57, 23
+GoldMagnet_smallspark3
+	bounds: 224, 204, 57, 23
+GoldMagnet_stem
+	bounds: 67, 207, 20, 37
+	rotate: 90

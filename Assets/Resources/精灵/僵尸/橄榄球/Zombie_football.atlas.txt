@@ -1,0 +1,134 @@
+Zombie_football.png
+	size: 570, 269
+	filter: Linear, Linear
+	pma: true
+GatlingPea_barrel
+	bounds: 443, 87, 43, 27
+GatlingPea_blink1
+	bounds: 188, 2, 28, 23
+GatlingPea_blink2
+	bounds: 218, 2, 28, 23
+GatlingPea_head
+	bounds: 344, 116, 70, 65
+GatlingPea_helmet
+	bounds: 192, 94, 82, 87
+GatlingPea_mouth
+	bounds: 508, 215, 52, 60
+	rotate: 90
+GatlingPea_mouth_overlay
+	bounds: 508, 175, 38, 60
+	rotate: 90
+Jalapeno_body
+	bounds: 103, 124, 57, 86
+	rotate: 90
+Jalapeno_cheek
+	bounds: 556, 142, 13, 12
+	rotate: 90
+Jalapeno_eye1
+	bounds: 495, 32, 23, 23
+Jalapeno_eye2
+	bounds: 554, 100, 10, 11
+Jalapeno_eyebrow1
+	bounds: 65, 6, 19, 11
+Jalapeno_eyebrow2
+	bounds: 402, 2, 11, 10
+Jalapeno_mouth
+	bounds: 264, 27, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 36, 2, 27, 15
+PeaShooter_Head
+	bounds: 416, 116, 70, 65
+PeaShooter_blink1
+	bounds: 248, 2, 28, 23
+PeaShooter_blink2
+	bounds: 278, 2, 28, 23
+PeaShooter_eyebrow
+	bounds: 359, 2, 22, 11
+	rotate: 90
+PeaShooter_mouth
+	bounds: 331, 57, 35, 49
+PeaShooter_sprout
+	bounds: 554, 113, 18, 14
+	rotate: 90
+SnowPea_blink1
+	bounds: 286, 29, 28, 23
+SnowPea_blink2
+	bounds: 372, 3, 28, 23
+SnowPea_crystals1
+	bounds: 488, 133, 40, 66
+	rotate: 90
+SnowPea_crystals2
+	bounds: 368, 28, 35, 33
+	rotate: 90
+SnowPea_crystals3
+	bounds: 403, 73, 38, 41
+SnowPea_head
+	bounds: 192, 27, 70, 65
+SnowPea_mouth
+	bounds: 368, 65, 33, 49
+Squash_body
+	bounds: 104, 28, 86, 94
+Squash_eyebrows
+	bounds: 486, 57, 37, 18
+Squash_eyes
+	bounds: 327, 2, 21, 3
+Squash_stem
+	bounds: 327, 7, 30, 17
+Tallnut_body
+	bounds: 2, 121, 99, 146
+Wallnut_body
+	bounds: 2, 19, 100, 100
+Zombie_football_head
+	bounds: 276, 54, 53, 52
+Zombie_football_helmet
+	bounds: 276, 108, 66, 73
+Zombie_football_leftarm_eatinghand
+	bounds: 403, 14, 32, 29
+Zombie_football_leftarm_eatinglower
+	bounds: 264, 62, 30, 10
+	rotate: 90
+Zombie_football_leftarm_lower
+	bounds: 264, 62, 30, 10
+	rotate: 90
+Zombie_football_leftarm_hand
+	bounds: 443, 25, 32, 29
+Zombie_football_leftarm_upper
+	bounds: 556, 157, 12, 16
+Zombie_football_leftleg_foot
+	bounds: 403, 45, 38, 26
+Zombie_football_leftleg_lower
+	bounds: 477, 28, 16, 26
+Zombie_football_leftleg_upper
+	bounds: 525, 41, 34, 34
+Zombie_football_lowerbody
+	bounds: 104, 2, 50, 24
+Zombie_football_outerarm_eatinghand
+	bounds: 156, 2, 24, 30
+	rotate: 90
+Zombie_football_rightleg_foot
+	bounds: 488, 77, 47, 21
+Zombie_football_rightleg_lower
+	bounds: 437, 2, 21, 26
+	rotate: 90
+Zombie_football_rightleg_upper
+	bounds: 443, 56, 29, 41
+	rotate: 90
+Zombie_football_upperbody
+	bounds: 103, 183, 133, 84
+Zombie_football_upperbody2
+	bounds: 238, 183, 133, 84
+Zombie_football_upperbody3
+	bounds: 373, 183, 133, 84
+Zombie_hair
+	bounds: 488, 100, 64, 31
+Zombie_jaw
+	bounds: 2, 2, 32, 15
+zombie_football_leftarm_upper2
+	bounds: 308, 2, 17, 22
+zombie_football_rightarm_hand
+	bounds: 331, 26, 35, 29
+zombie_football_rightarm_lower
+	bounds: 537, 77, 31, 21
+zombie_football_rightarm_upper
+	bounds: 316, 34, 11, 18

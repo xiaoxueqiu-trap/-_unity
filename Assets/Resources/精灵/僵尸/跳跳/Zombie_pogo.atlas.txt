@@ -1,0 +1,63 @@
+Zombie_pogo.png
+	size: 110, 270
+	filter: Linear, Linear
+	pma: true
+Zombie_innerarm_hand
+	bounds: 82, 84, 20, 23
+	rotate: 90
+Zombie_outerarm_hand
+	bounds: 59, 22, 25, 27
+Zombie_outerarm_hand2
+	bounds: 61, 51, 24, 30
+Zombie_paper_glasses
+	bounds: 38, 103, 50, 19
+	rotate: 90
+Zombie_pogo_body
+	bounds: 2, 205, 53, 63
+Zombie_pogo_hair
+	bounds: 57, 204, 64, 31
+	rotate: 90
+Zombie_pogo_head
+	bounds: 2, 155, 53, 48
+Zombie_pogo_innerarm_lower
+	bounds: 86, 24, 19, 24
+Zombie_pogo_innerarm_upper
+	bounds: 60, 5, 15, 25
+	rotate: 90
+Zombie_pogo_innerleg_foot
+	bounds: 90, 204, 27, 17
+	rotate: 90
+Zombie_pogo_innerleg_lower
+	bounds: 2, 3, 32, 36
+	rotate: 90
+Zombie_pogo_innerleg_upper
+	bounds: 82, 106, 15, 26
+	rotate: 90
+Zombie_pogo_jaw
+	bounds: 87, 50, 32, 20
+	rotate: 90
+Zombie_pogo_outerarm_lower
+	bounds: 61, 83, 19, 28
+Zombie_pogo_outerarm_upper
+	bounds: 90, 233, 17, 35
+Zombie_pogo_outerarm_upper2
+	bounds: 40, 16, 17, 35
+Zombie_pogo_outerleg_foot
+	bounds: 59, 113, 42, 21
+	rotate: 90
+Zombie_pogo_outerleg_lower
+	bounds: 82, 123, 26, 32
+Zombie_pogo_outerleg_upper
+	bounds: 38, 53, 21, 48
+Zombie_pogo_stick
+	bounds: 2, 96, 57, 34
+	rotate: 90
+Zombie_pogo_stick2
+	bounds: 57, 157, 45, 38
+	rotate: 90
+Zombie_pogo_stick3
+	bounds: 40, 2, 12, 18
+	rotate: 90
+Zombie_pogo_stickhands
+	bounds: 2, 37, 57, 34
+	rotate: 90

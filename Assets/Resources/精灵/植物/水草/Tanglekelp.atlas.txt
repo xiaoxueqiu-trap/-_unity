@@ -1,0 +1,42 @@
+Tanglekelp.png
+	size: 289, 106
+	filter: Linear, Linear
+	pma: true
+Tanglekelp_arm 8
+	bounds: 274, 63, 17, 13
+	rotate: 90
+Tanglekelp_arm1
+	bounds: 242, 5, 28, 20
+	rotate: 90
+Tanglekelp_arm2
+	bounds: 259, 44, 22, 13
+	rotate: 90
+Tanglekelp_arm3
+	bounds: 264, 21, 21, 15
+	rotate: 90
+Tanglekelp_arm4
+	bounds: 242, 68, 36, 19
+	rotate: 90
+Tanglekelp_arm5
+	bounds: 242, 35, 31, 15
+	rotate: 90
+Tanglekelp_arm6
+	bounds: 264, 2, 17, 17
+Tanglekelp_arm7
+	bounds: 263, 82, 22, 13
+	rotate: 90
+Tanglekelp_body
+	bounds: 2, 6, 98, 82
+	rotate: 90
+Tanglekelp_body_zengarden
+	bounds: 86, 6, 98, 82
+	rotate: 90
+Tanglekelp_whitewater1
+	bounds: 170, 6, 98, 22
+	rotate: 90
+Tanglekelp_whitewater2
+	bounds: 194, 6, 98, 22
+	rotate: 90
+Tanglekelp_whitewater3
+	bounds: 218, 6, 98, 22
+	rotate: 90

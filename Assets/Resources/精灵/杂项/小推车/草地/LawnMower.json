@@ -1,0 +1,446 @@
+{
+"skeleton": {
+	"hash": "uxK+TbMGV70",
+	"spine": "4.2.43",
+	"x": -67.7,
+	"y": -25.35,
+	"width": 82.9,
+	"height": 67.6,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -65.4, "y": 44.85 },
+	{ "name": "LawnMower_body", "parent": "root", "x": -2.3, "y": -2.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "LawnMower_engine", "parent": "root", "x": 38, "y": -26.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "LawnMower_exhaust", "parent": "root", "x": 38.7, "y": -46.7, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_wheelshine1", "parent": "root", "x": 18.2, "y": -48.8, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_frontwheel2", "parent": "root", "x": 54.1, "y": -49.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "lawnmower_frontwheelpiece2", "parent": "root", "x": 54.5, "y": -47, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "LawnMower_wheelshine2", "parent": "root", "x": 53.1, "y": -49.4, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_frontwheel1", "parent": "root", "x": 19.4, "y": -49, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "lawnmower_frontwheelpiece1", "parent": "root", "x": 19.7, "y": -45.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "LawnMower_pull", "parent": "root", "x": 7.6, "y": -40.5, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_backwheel2", "parent": "root", "x": 58.6, "y": -29.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "lawnmower_backwheelpiece2", "parent": "root", "x": 59, "y": -26.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_backwheelshine2", "parent": "root", "x": 58.5, "y": -28.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_backwheelshine1", "parent": "root", "x": 25, "y": -28.4, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "lawnmower_backwheelpiece1", "parent": "root", "x": 25.8, "y": -26.1, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Lawnmower_backwheel1", "parent": "root", "x": 25.5, "y": -29, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "lawnmower_backwheelpiece1", "bone": "lawnmower_backwheelpiece1", "attachment": "LawnMower_wheelpiece" },
+	{ "name": "Lawnmower_backwheel1", "bone": "Lawnmower_backwheel1", "attachment": "LawnMower_wheel2" },
+	{ "name": "Lawnmower_backwheelshine1", "bone": "Lawnmower_backwheelshine1", "attachment": "LawnMower_wheelshine" },
+	{ "name": "lawnmower_backwheelpiece2", "bone": "lawnmower_backwheelpiece2", "attachment": "LawnMower_wheelpiece" },
+	{ "name": "Lawnmower_backwheel2", "bone": "Lawnmower_backwheel2", "attachment": "LawnMower_wheel2" },
+	{ "name": "Lawnmower_backwheelshine2", "bone": "Lawnmower_backwheelshine2", "attachment": "LawnMower_wheelshine" },
+	{ "name": "LawnMower_body", "bone": "LawnMower_body", "attachment": "LawnMower_body" },
+	{ "name": "LawnMower_pull", "bone": "LawnMower_pull", "attachment": "LawnMower_pull" },
+	{ "name": "LawnMower_engine", "bone": "LawnMower_engine", "attachment": "LawnMower_engine" },
+	{ "name": "lawnmower_frontwheelpiece1", "bone": "lawnmower_frontwheelpiece1", "attachment": "LawnMower_wheelpiece" },
+	{ "name": "Lawnmower_frontwheel1", "bone": "Lawnmower_frontwheel1", "attachment": "LawnMower_wheel1" },
+	{ "name": "Lawnmower_wheelshine1", "bone": "Lawnmower_wheelshine1", "attachment": "LawnMower_wheelshine" },
+	{ "name": "lawnmower_frontwheelpiece2", "bone": "lawnmower_frontwheelpiece2", "attachment": "LawnMower_wheelpiece" },
+	{ "name": "Lawnmower_frontwheel2", "bone": "Lawnmower_frontwheel2", "attachment": "LawnMower_wheel2" },
+	{ "name": "LawnMower_wheelshine2", "bone": "LawnMower_wheelshine2", "attachment": "LawnMower_wheelshine" },
+	{ "name": "LawnMower_exhaust", "bone": "LawnMower_exhaust", "attachment": "LawnMower_exhaust" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Lawnmower_backwheel1": {
+				"LawnMower_wheel2": { "width": 26, "height": 26 }
+			},
+			"Lawnmower_backwheel2": {
+				"LawnMower_wheel2": { "width": 26, "height": 26 }
+			},
+			"lawnmower_backwheelpiece1": {
+				"LawnMower_wheelpiece": { "x": 13.5, "y": -13, "width": 27, "height": 26 }
+			},
+			"lawnmower_backwheelpiece2": {
+				"LawnMower_wheelpiece": { "x": 13.5, "y": -13, "width": 27, "height": 26 }
+			},
+			"Lawnmower_backwheelshine1": {
+				"LawnMower_wheelshine": { "x": 13, "y": -13, "width": 26, "height": 26 }
+			},
+			"Lawnmower_backwheelshine2": {
+				"LawnMower_wheelshine": { "x": 13, "y": -13, "width": 26, "height": 26 }
+			},
+			"LawnMower_body": {
+				"LawnMower_body": { "x": 50, "y": -40.5, "width": 100, "height": 81 }
+			},
+			"LawnMower_engine": {
+				"LawnMower_engine": { "x": 19.5, "y": -18, "width": 39, "height": 36 }
+			},
+			"LawnMower_exhaust": {
+				"LawnMower_exhaust": { "x": 4.5, "y": -6.5, "width": 9, "height": 13 }
+			},
+			"Lawnmower_frontwheel1": {
+				"LawnMower_wheel1": { "width": 25, "height": 26 }
+			},
+			"Lawnmower_frontwheel2": {
+				"LawnMower_wheel2": { "width": 26, "height": 26 }
+			},
+			"lawnmower_frontwheelpiece1": {
+				"LawnMower_wheelpiece": { "x": 13.5, "y": -13, "width": 27, "height": 26 }
+			},
+			"lawnmower_frontwheelpiece2": {
+				"LawnMower_wheelpiece": { "x": 13.5, "y": -13, "width": 27, "height": 26 }
+			},
+			"LawnMower_pull": {
+				"LawnMower_pull": { "x": 8.5, "y": -8, "width": 17, "height": 16 }
+			},
+			"Lawnmower_wheelshine1": {
+				"LawnMower_wheelshine": { "x": 13, "y": -13, "width": 26, "height": 26 }
+			},
+			"LawnMower_wheelshine2": {
+				"LawnMower_wheelshine": { "x": 13, "y": -13, "width": 26, "height": 26 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_normal": {
+		"bones": {
+			"LawnMower_exhaust": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.5, "y": 0.9 },
+					{ "time": 0.2, "x": 0.2, "y": 0.9 },
+					{ "time": 0.4, "x": -0.5, "y": 1.1 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.15, "y": 1.15 },
+					{ "time": 0.2 },
+					{ "time": 0.4, "x": 1.15, "y": 1.15 },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"LawnMower_wheelshine2": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.8 },
+					{ "time": 0.3, "y": 0.6 },
+					{ "time": 0.4, "x": 0.3, "y": -0.5 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_frontwheel2": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "value": -359.97 }
+				],
+				"translate": [
+					{ "x": 11.89, "y": -10.09 },
+					{ "time": 0.1333, "x": 11.89, "y": -9.62 },
+					{ "time": 0.3, "x": 11.89, "y": -10.09, "curve": "stepped" },
+					{ "time": 0.5333, "x": 11.89, "y": -10.09 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"lawnmower_frontwheelpiece2": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.5 },
+					{ "time": 0.3, "x": -0.1, "y": 1 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_wheelshine1": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.1, "y": -0.8 },
+					{ "time": 0.3, "x": 0.5, "y": 0.5 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_frontwheel1": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "value": -359.52 }
+				],
+				"translate": [
+					{ "x": 9.97, "y": -10.64, "curve": "stepped" },
+					{ "time": 0.1333, "x": 9.97, "y": -10.64, "curve": "stepped" },
+					{ "time": 0.3, "x": 9.97, "y": -10.64, "curve": "stepped" },
+					{ "time": 0.5333, "x": 9.97, "y": -10.64 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"lawnmower_frontwheelpiece1": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -0.2, "y": 0.1 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"LawnMower_engine": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.5, "y": 1.2 },
+					{ "time": 0.3, "x": -0.2, "y": 1.1 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -1.8, "y": -1.8 },
+					{ "time": 0.3, "x": -0.3, "y": -0.3 },
+					{ "time": 0.5333 }
+				]
+			},
+			"LawnMower_pull": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": 0.7, "y": 1.6 },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "x": -8.3, "y": -8.3 },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"LawnMower_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -2.9, "y": -2.6 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 3.4, "y": 3.4 },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_backwheelshine2": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": -0.7 },
+					{ "time": 0.3, "y": 0.3 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_backwheel2": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "value": -359.68 }
+				],
+				"translate": [
+					{ "x": 10.81, "y": -10.27, "curve": "stepped" },
+					{ "time": 0.1333, "x": 10.81, "y": -10.27, "curve": "stepped" },
+					{ "time": 0.3, "x": 10.81, "y": -10.27, "curve": "stepped" },
+					{ "time": 0.5333, "x": 10.81, "y": -10.27 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"lawnmower_backwheelpiece2": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.1, "y": -0.5 },
+					{ "time": 0.3, "x": 0.1, "y": 0.6 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_backwheelshine1": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.3 },
+					{ "time": 0.3, "y": 0.3 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Lawnmower_backwheel1": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "value": -359.86 }
+				],
+				"translate": [
+					{ "x": 10.79, "y": -10.26, "curve": "stepped" },
+					{ "time": 0.1333, "x": 10.79, "y": -10.26, "curve": "stepped" },
+					{ "time": 0.3, "x": 10.79, "y": -10.26, "curve": "stepped" },
+					{ "time": 0.5333, "x": 10.79, "y": -10.26 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			},
+			"lawnmower_backwheelpiece1": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.7 },
+					{ "time": 0.3, "y": 0.8 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.5333 }
+				]
+			}
+		}
+	}
+}
+}

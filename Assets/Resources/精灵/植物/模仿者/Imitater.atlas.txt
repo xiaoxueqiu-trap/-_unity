@@ -1,0 +1,37 @@
+Imitater.png
+	size: 709, 70
+	filter: Linear, Linear
+	pma: true
+Imitater_body
+	bounds: 596, 10, 58, 85
+	rotate: 90
+Imitater_hat
+	bounds: 683, 25, 43, 24
+	rotate: 90
+Imitater_root1
+	bounds: 683, 12, 11, 10
+	rotate: 90
+Imitater_root2
+	bounds: 695, 13, 5, 10
+Imitater_root3
+	bounds: 683, 2, 10, 8
+Imitater_root4
+	bounds: 683, 2, 10, 8
+Imitater_spin1
+	bounds: 2, 2, 66, 97
+	rotate: 90
+Imitater_spin2
+	bounds: 101, 2, 66, 97
+	rotate: 90
+Imitater_spin3
+	bounds: 200, 2, 66, 97
+	rotate: 90
+Imitater_spin4
+	bounds: 299, 2, 66, 97
+	rotate: 90
+Imitater_spin5
+	bounds: 398, 2, 66, 97
+	rotate: 90
+Imitater_spin6
+	bounds: 497, 2, 66, 97
+	rotate: 90

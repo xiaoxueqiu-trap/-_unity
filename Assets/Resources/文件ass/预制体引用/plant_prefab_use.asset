@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 197b37c64e0de0e42a445b9715095efe, type: 3}
+  m_Name: plant_prefab_use
+  m_EditorClassIdentifier: 
+  obj_ice_break: {fileID: 3825517278355632276, guid: 1e33b1c0d21ef2843ab135364bc7468f, type: 3}
+  obj_plant_squash: {fileID: 6308699783795081959, guid: 8cffa3d5b1f85c44eb2ec07512c519b9, type: 3}
+  squash_sound:
+  - {fileID: 8300000, guid: 5cbf314b984775345bd4421d05533113, type: 3}
+  - {fileID: 8300000, guid: 5d4bfbbb1befd1c4f8b76ddd062c0c25, type: 3}
+  - {fileID: 8300000, guid: f36e9b37cb50aae44b9827a7e2489899, type: 3}

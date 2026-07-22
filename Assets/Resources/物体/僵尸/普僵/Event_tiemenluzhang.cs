@@ -1,0 +1,685 @@
+using Spine;
+using Spine.Unity;
+using Spine.Unity.Examples;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.Burst.CompilerServices;
+using Unity.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class Event_tiemenluzhang : zombie_normal
+{
+    [Header("预制体引用")]
+    [SerializeField] private Sprite spr_ZombieArm;
+    [SerializeField] private Sprite spr_ZombieHead;
+    [SerializeField] private Sprite spr_Zombie_cone3;
+    [SerializeField] private Sprite spr_Zombie_screendoor3;
+    [SerializeField] private AudioClip[] phy_throw_sound;
+    [SerializeField] private AudioClip[] phy_down_sound;
+
+    private Spine.AnimationState spineAnimationState;
+    private Spine.Skeleton skeleton;
+    private Renderer _renderer;
+    private MaterialPropertyBlock _propBlock;
+
+    SkeletonAnimation skeletonAnimation2;
+
+    private string ani_idle;
+    private string ani_fight;
+    private string ani_walk;
+    private string ani_death;
+    private string ani_la;
+    private float[] anim_speed;
+
+    private int ani_action;
+
+    [Header("伤害")]
+    public float atk = 100;
+    [Header("la时间1")]
+    public float la = 0.6f;
+    [Header("la时间2")]
+    public float la2 = 1f;
+    private float temp_time;
+
+    //插槽图ͣ插槽图
+    private float[][] walk_time_slot;
+    private float[][] walk_dis_slot;
+
+    Spine.EventData eventeatData;
+    Spine.EventData eventshootData;
+
+    [SpineEvent(dataField: "skeletonAnimation2", fallbackToTextField: true)]
+    public string eventeatName;
+    [SpineEvent(dataField: "skeletonAnimation2", fallbackToTextField: true)]
+    public string eventshootName;
+
+    // Start is called before the first frame update
+    protected override void Awake()
+    {
+        base.Awake();
+        main = transform.GetChild(0);
+        main_child = main.GetChild(0);
+        sorting_group = main.GetComponent<SortingGroup>();
+        _propBlock = new MaterialPropertyBlock();
+        
+        _renderer = main_child.GetComponent<MeshRenderer>();
+        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
+        spineAnimationState = skeletonAnimation.AnimationState;
+        skeleton = skeletonAnimation.Skeleton;
+
+        butter_hat = main.Find("Cornpult_butter_splat");
+        ice_shadow = main.Find("icetrap");
+
+        butter_hat.gameObject.SetActive(false);
+        ice_shadow.gameObject.SetActive(false);
+    }
+    protected override void Start()
+    {
+        base.Start();
+
+        if (hete_data != null)
+        {
+            if(hete_data.皮肤 != "")
+            {
+                Skin baseSkin = skeleton.Data.FindSkin(hete_data.皮肤 ); // 插槽图 "hero_base"
+                if (baseSkin != null)
+                {
+                    skeleton.SetSkin(baseSkin);
+                }
+                skeleton.SetSlotsToSetupPose();
+                skeletonAnimation.AnimationState.Apply(skeleton);
+
+                if (hete_data.动画 != "")
+                {
+                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.插槽图, true, hete_data.动画速度);
+                    hete_Entry = spineAnimationState.GetCurrent(1);
+                }
+            }
+            else
+            {
+                if(hete_data.插槽图 != null)
+                {
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_head", hete_data.插槽图, hete_data.位置.x, hete_data.位置.y);
+                    skeleton.FindSlot("Zombie_head").A = 0;
+                    skeleton.FindSlot("Zombie_hair").A = 0;
+                    skeleton.FindSlot("Zombie_tongue").A = 0;
+                    skeleton.FindSlot("Zombie_jaw").A = 0;
+                }
+            }
+        }
+
+        walk_time_slot = new float[2][];
+        walk_time_slot[0] = new float[] { 0f, 12f ,16f,20f,24f,32f,40f,46f};
+        walk_time_slot[1] = new float[] { 0f ,16f,23f,39f,46f};
+        walk_dis_slot = new float[2][];
+        walk_dis_slot[0] = new float[] { 9.9f, -7.1f ,-10.5f,-11f,-11f,-29.9f,-39.4f,-40f};
+        walk_dis_slot[1] = new float[] { 9.9f, -10.5f,-11f,-39.4f,-40f};
+
+        string[] _walk = { "anim_walk", "anim_walk2" };
+        string[] _idle = { "anim_idle", "anim_idle2" };
+        string[] _death = { "anim_death", "anim_death2" };
+        ani_idle = _idle[UnityEngine.Random.Range(0, _idle.Length)];
+        ani_walk = _walk[UnityEngine.Random.Range(0, _walk.Length)];
+        ani_fight = "anim_eat";
+        ani_death = _death[UnityEngine.Random.Range(0, _death.Length)];
+        ani_la = "anim_la";
+        if (ani_death == "anim_death2")
+        {
+            die_sprite_rank = 1;
+        }
+        else
+            die_sprite_rank = 0;
+
+        anim_speed = new float[] { UnityEngine.Random.Range(0.4f,0.6f), 1f, 0.7f ,0f};
+
+        // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
+        animation_script.animation_play(spineAnimationState,0, ani_walk, true, anim_speed[0]);
+        bool[] is_tongue = { false, true };
+        skeleton.FindSlot("Zombie_bucket1").Attachment = null;
+        skeleton.FindSlot("Zombie_outerarm_lower").A = 0;
+        skeleton.FindSlot("Zombie_outerarm_upper").A = 0;
+        skeleton.FindSlot("Zombie_outerarm_hand").A = 0;
+        skeleton.FindSlot("Zombie_innerarm_upper").A = 0;
+        skeleton.FindSlot("Zombie_innerarm_lower").A = 0;
+        skeleton.FindSlot("Zombie_innerarm_hand").A = 0;
+        skeleton.FindSlot("Zombie_duckytube_whole").A = 0;
+        skeleton.FindSlot("Zombie_flaghand").Attachment = null;
+        if (is_tongue[UnityEngine.Random.Range(0, is_tongue.Length)])
+            skeleton.FindSlot("Zombie_tongue").A = 0;
+
+        //插槽图插槽图
+        ani_action = 0;
+
+        ciligu_fangju = new ciligu_fangju_set[1];
+        ciligu_fangju[0] = new ciligu_fangju_set
+        {
+            fangju_sprite = ciligu_sprite[0],
+            bone_name = "Zombie_screendoor1"
+        };
+
+        eat_plant = null;
+        eventeatData = skeletonAnimation.Skeleton.Data.FindEvent(eventeatName);
+        eventshootData = skeletonAnimation.Skeleton.Data.FindEvent(eventshootName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
+        //插槽图
+        if (_renderer != null)
+        {
+            _renderer.GetPropertyBlock(_propBlock);
+            draw_event(_propBlock);
+            _renderer.SetPropertyBlock(_propBlock);
+        }
+    }
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+
+        TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
+        float animationTime = currentEntry.AnimationTime;
+
+        // ���㵱ǰ֡插槽图�趯插槽图30fps��
+        var currentFrame = animationTime * global.FPS;
+
+        //被灰烬炸死
+        if (byboom)
+        {
+            if (is_noyinxing == 1)
+            {
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                b.zhanwei_select = zhanwei_select;
+                b.zhanwei_id = zhanwei_id;
+                b.anim_name = "普僵";
+                b.draw_event(is_mask, view_pos.y - mask_depth);
+                is_recycle_zhanwei = false;
+            }
+            Destroy(gameObject);
+            return;
+        }
+        if (kill == 2)
+            return;
+
+        //插槽图��Ч
+        if (ice > 0)
+        {
+            if (!is_ice)
+            {
+                ice_shadow.gameObject.SetActive(true);
+                ice_shadow.transform.position = shadow.position;
+                is_ice = true;
+            }
+        }
+        else if (is_ice)
+        {
+            ice_shadow.gameObject.SetActive(false);
+            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            is_ice = false;
+        }
+
+        if (butter > 0)
+        {
+            if (!is_butter)
+            {
+                butter_hat.gameObject.SetActive(true);
+                Spine.Bone butter_bone = skeleton.FindSlot("Zombie_head").Bone;
+                Vector3 butter_wpos = skeletonAnimation.transform.TransformPoint(new Vector3(butter_bone.WorldX, butter_bone.WorldY));
+                butter_hat.transform.position = butter_wpos + butter_offset;
+                is_butter = true;
+            }
+        }
+        else if (is_butter)
+        {
+            butter_hat.gameObject.SetActive(false);
+            is_butter = false;
+        }
+
+        //插槽图ǰ�Ż���еĽ���
+        if (!is_die)
+        {
+            currentEntry.TimeScale = anim_speed[ani_action] * now_speed;
+            if(hete_Entry != null)
+                hete_Entry.TimeScale = now_speed * hete_data.动画速度;
+
+            color_calculate();
+
+            //���⻻��
+            if (phy_hp > head_throw_hp)
+            {
+                if (change_anim != 0)
+                {
+                    if (ani_action != 3)
+                    {
+                        if (change_anim == 1)
+                        {
+                            temp_time = la;
+                            change_anim = 2;
+                        }
+                        else
+                            temp_time -= Time.deltaTime;
+                        if (temp_time <= 0)
+                        {
+                            ani_action = 3;
+                            animation_script.animation_play(spineAnimationState, 0, ani_la, false, anim_speed[ani_action]);
+                            temp_time = la2;
+                            GameWorld.Instance.sound_play(zombie_prefab_use.la_sound[UnityEngine.Random.Range(0, zombie_prefab_use.la_sound.Length)]);
+                            if (defence_rank != 3)
+                            {
+                                skeleton.FindSlot("Zombie_innerarm_upper").A = 0;
+                                skeleton.FindSlot("Zombie_innerarm_lower").A = 0;
+                                skeleton.FindSlot("Zombie_innerarm_hand").A = 0;
+                                skeleton.FindSlot("Zombie_outerarm_upper").A = 0;
+                                skeleton.FindSlot("Zombie_outerarm_lower").A = 0;
+                                skeleton.FindSlot("Zombie_outerarm_hand").A = 0;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        temp_time -= Time.deltaTime;
+                        if (temp_time <= 0.5f && change_anim == 2)
+                        {
+                            change_line_set();
+                            change_anim = 3;
+                        }
+                        if (temp_time <= 0)
+                        {
+                            ani_action = 0;
+                            animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
+                            change_anim = 0;
+                            if (defence_rank != 3)
+                            {
+                                skeleton.FindSlot("Zombie_innerarm_upper").A = 0;
+                                skeleton.FindSlot("Zombie_innerarm_lower").A = 0;
+                                skeleton.FindSlot("Zombie_innerarm_hand").A = 0;
+                                skeleton.FindSlot("Zombie_outerarm_upper").A = 0;
+                                skeleton.FindSlot("Zombie_outerarm_lower").A = 0;
+                                skeleton.FindSlot("Zombie_outerarm_hand").A = 0;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (now_speed > 0)
+            {
+                if (phy_hp > head_throw_hp)
+                {
+                    eat_plant = scr_justify_zombie_eat(transform.position,eat_data);
+
+                    switch (ani_action)
+                    {
+                        case 0:
+                            if (eat_plant)
+                            {
+                                ani_action = 1;
+                                animation_script.animation_play(spineAnimationState, 0, ani_fight, true, anim_speed[ani_action]);
+                                if (defence_rank != 3)
+                                {
+                                    skeleton.FindSlot("Zombie_innerarm_upper").A = 1;
+                                    skeleton.FindSlot("Zombie_innerarm_lower").A = 1;
+                                    skeleton.FindSlot("Zombie_innerarm_hand").A = 1;
+                                    skeleton.FindSlot("Zombie_outerarm_upper").A = 1;
+                                    skeleton.FindSlot("Zombie_outerarm_lower").A = 1;
+                                    skeleton.FindSlot("Zombie_outerarm_hand").A = 1;
+                                }
+                            }
+                            break;
+                        case 1:
+                            if (!eat_plant)
+                            {
+                                ani_action = 0;
+                                animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
+                                if (defence_rank != 3)
+                                {
+                                    skeleton.FindSlot("Zombie_innerarm_upper").A = 0;
+                                    skeleton.FindSlot("Zombie_innerarm_lower").A = 0;
+                                    skeleton.FindSlot("Zombie_innerarm_hand").A = 0;
+                                    skeleton.FindSlot("Zombie_outerarm_upper").A = 0;
+                                    skeleton.FindSlot("Zombie_outerarm_lower").A = 0;
+                                    skeleton.FindSlot("Zombie_outerarm_hand").A = 0;
+                                }
+                            }
+                            else
+                            {
+                                if (change_anim == 0)
+                                    p_and_z_script.scr_hurt_calculate_zombie_atk(atk * now_speed * Time.deltaTime, eat_plant, this);
+                            }
+                            break;
+                    }
+                }
+                
+                //插槽图ͣ
+                if (ani_action == 0)
+                {
+                    int now_anim = 0;
+                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                    switch (ani_walk)
+                    {
+                        case "anim_walk":
+                            now_anim = 0;
+                            normal_hsp = 0.3f * the_speed;
+                            break;
+                        case "anim_walk2":
+                            now_anim = 1;
+                            normal_hsp = 0.3f * the_speed;
+                            break;
+                    }
+                    for (int i = 0; i < walk_dis_slot[now_anim].Length - 1; i++)
+                    {
+                        var max_frame = walk_time_slot[now_anim][i + 1];
+                        var min_frame = walk_time_slot[now_anim][i];
+
+                        if (currentFrame >= min_frame && currentFrame < max_frame)
+                        {
+                            Vector3 min_dis = new Vector3((walk_dis_slot[now_anim][i]) / 100f, 0, 0);
+                            Vector3 max_dis = new Vector3((walk_dis_slot[now_anim][i + 1]) / 100f, 0, 0);
+
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;
+                        }
+                    }
+                }
+                else
+                {
+                    normal_hsp = 0;
+                }
+            }
+            else
+            {
+                normal_hsp = 0;
+            }
+            //Ѫ��չʾ��ʬ��̬
+            if (defence_rank != 3)
+            {
+                if (defence_hp > defence_allhp)
+                    defence_hp = defence_allhp;
+
+
+                if (defence_hp > defence_hp1 && defence_rank != 0)
+                {
+                    defence_rank = 0;
+                    ciligu_fangju[0].fangju_sprite = ciligu_sprite[0];
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 2, "Zombie_screendoor1", "Zombie_screendoor1", 0f, 0f);
+                }
+
+                if (defence_hp <= defence_hp1 && defence_hp > defence_hp2 && defence_rank != 1)
+                {
+                    defence_rank = 1;
+                    ciligu_fangju[0].fangju_sprite = ciligu_sprite[1];
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 2, "Zombie_screendoor1", "Zombie_screendoor2", 0f, 0f);
+                }
+
+                if (defence_hp <= defence_hp2 && defence_rank != 2)
+                {
+                    defence_rank = 2;
+                    ciligu_fangju[0].fangju_sprite = ciligu_sprite[2];
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 2, "Zombie_screendoor1", "Zombie_screendoor3", 0f, 0f);
+                }
+
+                if (defence_hp <= 0 || ciligu_fangju[0].is_null == 1)
+                {
+                    defence_rank = 3;
+                    if (ciligu_fangju[0].is_null != 1)
+                    {
+                        Spine.Bone bone = skeleton.FindSlot("Zombie_screendoor1").Bone;
+                        Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid, spr_Zombie_screendoor3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 3, false);
+                        ciligu_fangju[0].is_null = 1;
+                    }
+                    defence_hp = 0;
+                    skeleton.FindSlot("Zombie_outerarm_screendoor").A = 0;
+                    skeleton.FindSlot("Zombie_innerarm_screendoor_hand").A = 0;
+                    skeleton.FindSlot("Zombie_screendoor1").A = 0;
+                    skeleton.FindSlot("Zombie_innerarm_screendoor").A = 0;
+                    skeleton.FindSlot("Zombie_innerarm_upper").A = 1;
+                    skeleton.FindSlot("Zombie_innerarm_lower").A = 1;
+                    skeleton.FindSlot("Zombie_innerarm_hand").A = 1;
+                    skeleton.FindSlot("Zombie_outerarm_lower").A = 1;
+                    skeleton.FindSlot("Zombie_outerarm_upper").A = 1;
+                    skeleton.FindSlot("Zombie_outerarm_hand").A = 1;
+                }
+            }
+            else
+                defence_hp = 0;
+
+            if (hat_rank != 3)
+            {
+                if (hat_hp > hat_allhp)
+                    hat_hp = hat_allhp;
+
+                if (hat_hp > hat_hp1 && hat_rank != 0)
+                {
+                    hat_rank = 0;
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_cone1", "Zombie_cone1", 0f, 0f);
+                }
+
+                if (hat_hp <= hat_hp1 && hat_hp > hat_hp2 && hat_rank != 1)
+                {
+                    hat_rank = 1;
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_cone1", "Zombie_cone2", 0f, 0f);
+                }
+
+                if (hat_hp <= hat_hp2 && hat_rank != 2)
+                {
+                    hat_rank = 2;
+                    animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_cone1", "Zombie_cone3", 0f, 0f);
+                }
+
+                if (hat_hp <= 0)
+                {
+                    hat_rank = 3;
+                    Spine.Bone bone = skeleton.FindSlot("Zombie_cone1").Bone;
+                    Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+                    scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid, spr_Zombie_cone3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 2, false);
+                    hat_hp = 0;
+                    skeleton.FindSlot("Zombie_cone1").Attachment = null;
+                }
+            }
+            else
+                hat_hp = 0;
+
+            if (phy_hp <= hand_throw_hp && !hand_is_throw && defence_rank == 3)
+            {
+                throw_hand();
+            }
+
+            if (phy_hp <= head_throw_hp && !head_is_throw)
+            {
+                for (int i = 0; i < ciligu_fangju.Length; i++)
+                    if(ciligu_fangju[i].is_null == 0)
+                        ciligu_fangju[i].is_null = 2;
+                throw_head();
+                no_butter = true;
+            }
+
+            if (head_is_throw)
+                phy_hp -= 20 * Time.deltaTime;
+
+            if (phy_hp <= 0)
+            {
+                if(boxcollider != null)
+                {
+                    if (defence_rank != 3)
+                    {
+                        defence_rank = 3;
+                        Spine.Bone bone = skeleton.FindSlot("Zombie_screendoor1").Bone;
+                        Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid, spr_Zombie_screendoor3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 3,false);
+                        defence_hp = 0;
+                        skeleton.FindSlot("Zombie_outerarm_screendoor").A = 0;
+                        skeleton.FindSlot("Zombie_innerarm_screendoor_hand").A = 0;
+                        skeleton.FindSlot("Zombie_screendoor1").A = 0;
+                        skeleton.FindSlot("Zombie_innerarm_screendoor").A= 0;
+                        skeleton.FindSlot("Zombie_innerarm_upper").A = 1;
+                        skeleton.FindSlot("Zombie_innerarm_lower").A = 1;
+                        skeleton.FindSlot("Zombie_innerarm_hand").A = 1;
+                        skeleton.FindSlot("Zombie_outerarm_lower").A = 1;
+                        skeleton.FindSlot("Zombie_outerarm_upper").A = 1;
+                        skeleton.FindSlot("Zombie_outerarm_hand").A = 1;
+                    }
+
+                    if (hat_rank != 3)
+                    {
+                        hat_rank = 3;
+                        Spine.Bone bone = skeleton.FindSlot("Zombie_cone1").Bone;
+                        Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid, spr_Zombie_cone3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 2, false);
+                        skeleton.FindSlot("Zombie_cone1").Attachment = null;
+                    }
+
+                    Destroy(boxcollider);;
+                    throw_hand();
+                    hat_hp = 0;
+                    defence_hp = 0;
+                    phy_hp = 0;
+
+                    butter = 0;
+                    ice = 0;
+                    dizzy = 0;
+                    now_speed = cool_speed * global.zombierampage;
+                    currentEntry.TimeScale = anim_speed[2] * now_speed;
+                    ani_action = 2;
+                    animation_script.animation_play(spineAnimationState,0,ani_death, false, anim_speed[ani_action]);
+
+                    is_die = true;
+                }
+            }
+        }
+        //插槽图��Ż插槽图�
+        else
+        {
+            if(boxcollider != null)
+                Destroy(boxcollider);;
+
+            if (currentEntry.IsComplete)
+            {
+                if (!is_die_stop)
+                {
+                    currentEntry.TimeScale = 0;
+                    is_die_stop = true;
+                    GameWorld.Instance.sound_play(phy_down_sound[UnityEngine.Random.Range(0, phy_down_sound.Length)]);
+                }
+            }
+            if (is_die_stop)
+            {
+                die_time -= Time.deltaTime;
+                if (die_time <= 0)
+                {
+                    if (is_fuhuo)
+                    {
+                        var a = global.instance_create(zombie_prefab_use.obj_boss8fuhuopartical, view_pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_boss8fuhuopartical>();
+                        a.zombie_Data = zombiedata;
+                        a.hete_data = hete_data;
+                        a.layer_num = layer_num;
+                    }
+                    if (is_noyinxing == 1)
+                    {
+                        var b = global.instance_create(zombie_prefab_use.zombie_death, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombie_death>();
+                        b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                        b.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
+                        b.is_fuhuo = is_fuhuo;
+                        b.zhanwei_select = zhanwei_select;
+                        b.zhanwei_id = zhanwei_id;
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        is_recycle_zhanwei = false;
+                    }
+                    Destroy(gameObject);
+                }
+            }
+        }
+        //插槽图
+        if (_renderer != null)
+        {
+            _renderer.GetPropertyBlock(_propBlock);
+            draw_event(_propBlock);
+            _renderer.SetPropertyBlock(_propBlock);
+        }
+    }
+
+    private void throw_hand()
+    {
+        skeleton.SetAttachment("Zombie_outerarm_upper", "Zombie_outerarm_upper2");
+
+        skeleton.FindSlot("Zombie_outerarm_lower").Attachment = null;
+
+        skeleton.FindSlot("Zombie_outerarm_hand").A = 0;
+
+        if (!hand_is_throw)
+        {
+            GameWorld.Instance.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
+            Spine.Bone bone = skeleton.FindBone("Zombie_outerarm_lowerthrow");
+            Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+            var bone_ag = bone.WorldRotationY - 90;
+            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_ZombieArm, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 1);
+            hand_is_throw = true;
+        }
+    }
+
+    private void throw_head()
+    {
+        if (!head_is_throw)
+        {
+            GameWorld.Instance.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
+            if (hete_data != null)
+            {
+                Spine.Bone rootBone = skeleton.FindBone("Zombie_allhead");
+
+                if (rootBone == null)
+                {
+                    Debug.LogWarning($"δ�ҵ插槽图�: Zombie_allhead");
+                    return;
+                }
+
+                // �ռ插槽图��㼶�µ插槽图й插槽图插槽图插槽图��
+                List<Spine.Bone> boneHierarchy = new List<Spine.Bone>();
+                CollectBoneHierarchy(rootBone, boneHierarchy);
+
+                // 插槽图��Щ插槽图�µ插槽图в��
+                HideSlotsUnderBones(skeleton, boneHierarchy);
+
+                if (hete_parent != null)
+                    Destroy(hete_parent.gameObject);
+            }
+
+            skeleton.FindSlot("Zombie_hair").Attachment = null;
+            skeleton.FindSlot("Zombie_tongue").Attachment = null;
+            skeleton.FindSlot("Zombie_head").A = 0;
+            skeleton.FindSlot("Zombie_jaw").Attachment = null;
+
+            Spine.Bone bone = skeleton.FindSlot("Zombie_head").Bone;
+            Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+            var bone_ag = bone.WorldRotationY - 90f;
+            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_ZombieHead, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 0);
+            head_is_throw = true;
+        }
+    }
+    protected override void car_kill()
+    {
+        base.car_kill();
+        throw_hand();
+        throw_head();
+    }
+    private void HandleAnimationStateEvent(TrackEntry trackEntry, Spine.Event e)
+    {
+        //bool eventMatch = string.Equals(e.Data.Name, eventName, System.StringComparison.Ordinal); // Testing recommendation: String compare.
+        bool eventMatch = (eventeatData == e.Data); // Performance recommendation: Match cached reference instead of string.
+        if (eventMatch && phy_hp > head_throw_hp && eat_plant != null)
+        {
+            p_and_z_script.scr_hurt_calculate_zombie_hit(atk * Time.deltaTime * now_speed, eat_plant,this);
+
+            if (eat_plant.eat_change_line)
+            {
+                change_anim = 1;
+            }
+        }
+            
+
+        bool eventMatch2 = (eventshootData == e.Data);
+        if (eventMatch2 && hete_parent != null && hete_data.is_fight)
+        {
+            hete_parent.is_fight = true;
+        }
+    }
+}

@@ -1,0 +1,394 @@
+{
+"skeleton": {
+	"hash": "aVX+DO8rN8s",
+	"spine": "4.2.43",
+	"x": -35.01,
+	"y": -12.07,
+	"width": 68.8,
+	"height": 82.3,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -41.61, "y": 68.33 },
+	{ "name": "Squash_body", "parent": "root", "x": 6.6, "y": -5.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Squash_eyebrows", "parent": "root", "x": 25.3, "y": -18.9, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Squash_eyes", "parent": "root", "x": 33.2, "y": -30, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Squash_stem", "parent": "root", "x": 33.4, "y": 1.9, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "Squash_stem", "bone": "Squash_stem", "attachment": "Squash_stem" },
+	{ "name": "Squash_body", "bone": "Squash_body", "attachment": "Squash_body" },
+	{ "name": "Squash_eyes", "bone": "Squash_eyes", "attachment": "Squash_eyes" },
+	{ "name": "Squash_eyebrows", "bone": "Squash_eyebrows", "attachment": "Squash_eyebrows" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Squash_body": {
+				"Squash_body": { "x": 43, "y": -47, "width": 86, "height": 94 }
+			},
+			"Squash_eyebrows": {
+				"Squash_eyebrows": { "x": 18.5, "y": -9, "width": 37, "height": 18 }
+			},
+			"Squash_eyes": {
+				"Squash_eyes": { "x": 10.5, "y": -1.5, "width": 21, "height": 3 }
+			},
+			"Squash_stem": {
+				"Squash_stem": { "x": 15, "y": -8.5, "width": 30, "height": 17 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"bones": {
+			"Squash_eyebrows": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 1.4, "y": 4.1 },
+					{ "time": 0.4, "y": -5.1 },
+					{ "time": 0.6 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 0.962, "y": 1.037 },
+					{ "time": 0.4, "y": 0.913 },
+					{ "time": 0.6 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 }
+				]
+			},
+			"Squash_eyes": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 1, "y": 3.4 },
+					{ "time": 0.4, "y": -4.1 },
+					{ "time": 0.6 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 0.962, "y": 1.037 },
+					{ "time": 0.4, "y": 0.913 },
+					{ "time": 0.6 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 }
+				]
+			},
+			"Squash_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 2.3, "y": 6.3 },
+					{ "time": 0.4, "x": -1.8, "y": -6.3 },
+					{ "time": 0.6 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 0.95, "y": 1.087 },
+					{ "time": 0.4, "x": 1.05, "y": 0.913 },
+					{ "time": 0.6 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 }
+				]
+			},
+			"Squash_stem": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 3.9, "y": 6.7 },
+					{ "time": 0.4, "x": -1.4, "y": -7.5 },
+					{ "time": 0.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -15, "y": -15 },
+					{ "time": 0.4, "x": 14.9, "y": 14.9 },
+					{ "time": 0.6 }
+				]
+			}
+		}
+	},
+	"anim_jumpdown": {
+		"bones": {
+			"Squash_eyebrows": {
+				"translate": [
+					{ "x": 1.3, "y": 13.9 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": -7.9, "y": -30.6 }
+				],
+				"scale": [
+					{ "x": 0.938, "y": 1.15 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": 1.388, "y": 0.575 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333 }
+				]
+			},
+			"Squash_eyes": {
+				"translate": [
+					{ "x": 0.9, "y": 7.3 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": -4, "y": -23.4 }
+				],
+				"scale": [
+					{ "x": 0.938, "y": 1.15 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": 1.287, "y": 0.538 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333 }
+				]
+			},
+			"Squash_body": {
+				"translate": [
+					{ "x": 2.4, "y": 10.7 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": -14.4, "y": -34.9 }
+				],
+				"scale": [
+					{ "x": 0.938, "y": 1.15 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": 1.363, "y": 0.538 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2333 }
+				]
+			},
+			"Squash_stem": {
+				"translate": [
+					{ "x": 6.3, "y": 13.5 },
+					{ "time": 0.1, "x": -0.3, "y": -0.9 },
+					{ "time": 0.2333, "x": 0.6, "y": -38.2 }
+				],
+				"scale": [
+					{ "x": 0.938, "y": 1.15 },
+					{ "time": 0.1 },
+					{ "time": 0.2333, "x": 1.262, "y": 0.55 }
+				],
+				"shear": [
+					{ "x": -18.7, "y": -18.7 },
+					{ "time": 0.1, "x": 14.9, "y": 14.9 },
+					{ "time": 0.2333, "x": -10.9, "y": -20.5 }
+				]
+			}
+		}
+	},
+	"anim_jumpup": {
+		"bones": {
+			"Squash_eyebrows": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -4.5, "y": -22.5 },
+					{ "time": 0.4667, "x": 1.7, "y": 18.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.237, "y": 0.712 },
+					{ "time": 0.4667, "x": 0.925, "y": 1.188 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Squash_eyes": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -1.9, "y": -15 },
+					{ "time": 0.4667, "x": 1.2, "y": 9.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.15, "y": 0.662 },
+					{ "time": 0.4667, "x": 0.925, "y": 1.188 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Squash_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -8.2, "y": -25.4 },
+					{ "time": 0.4667, "x": 3.1, "y": 14.4 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.212, "y": 0.662 },
+					{ "time": 0.4667, "x": 0.925, "y": 1.188 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Squash_stem": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 2.1, "y": -26.4 },
+					{ "time": 0.4667, "x": 9.4, "y": 17.4 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.15, "y": 0.662 },
+					{ "time": 0.4667, "x": 0.925, "y": 1.188 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -15, "y": -15 },
+					{ "time": 0.4667, "x": -30, "y": -30 }
+				]
+			}
+		}
+	},
+	"anim_lookleft": {
+		"bones": {
+			"Squash_eyebrows": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 0.4, "y": 4.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.025 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -12.6 }
+				]
+			},
+			"Squash_eyes": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -2.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				]
+			},
+			"Squash_body": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				]
+			},
+			"Squash_stem": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				]
+			}
+		}
+	},
+	"anim_lookright": {
+		"bones": {
+			"Squash_eyebrows": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": -4.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.037 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": 16.3 }
+				]
+			},
+			"Squash_eyes": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 1.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				]
+			},
+			"Squash_body": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				]
+			},
+			"Squash_stem": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 }
+				]
+			}
+		}
+	}
+}
+}

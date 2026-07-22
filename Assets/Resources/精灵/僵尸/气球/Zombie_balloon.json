@@ -1,0 +1,4485 @@
+{
+"skeleton": {
+	"hash": "0R677+oj6sg",
+	"spine": "4.2.43",
+	"x": -53.29,
+	"y": 15.17,
+	"width": 78.77,
+	"height": 127.6,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -46.89, "y": 130.17 },
+	{ "name": "Zombie_balloon_innerleg_lower", "parent": "root", "x": 36.5, "y": -73.7, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_innerleg_foot", "parent": "root", "x": 38.4, "y": -88.3, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_innerleg_upper", "parent": "root", "x": 35.4, "y": -59.7, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_innerarm_hand", "parent": "root", "x": 9.9, "y": -95.1, "scaleX": 0.66, "scaleY": 0.7 },
+	{ "name": "Zombie_balloon_innerarm_upper", "parent": "root", "x": 15.1, "y": -67.1, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "Zombie_balloon_innerarm_lower", "parent": "root", "x": 12.1, "y": -82.4, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "Zombie_balloon_string", "parent": "root", "x": 38.8, "y": -26.3, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_bottom", "parent": "root", "x": 35.9, "y": -28.9, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_top", "parent": "root", "x": 24.4, "y": 12.6, "scaleX": 0.6, "scaleY": 0.6 },
+	{ "name": "Zombie_balloon_body2", "parent": "root", "x": 38.5, "y": -43.3, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_body1", "parent": "root", "x": 16.8, "y": -36.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_outerleg_FOOT", "parent": "root", "x": 49.17, "y": -86.3, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_outerleg_lower", "parent": "root", "x": 51.2, "y": -79.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_outerleg_upper", "parent": "root", "x": 50, "y": -54.4, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_allhead", "parent": "root", "x": -6.4, "y": -32.4, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_balloon_head2", "parent": "root", "x": 4.2, "y": -68, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Zombie_outerarm_hand", "parent": "root", "x": 23.6, "y": -96.1, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "Zombie_balloon_outerarm_upper", "parent": "root", "x": 26.5, "y": -59.4, "scaleX": 0.6, "scaleY": 0.6 },
+	{ "name": "Zombie_balloon_outerarm_lower", "parent": "root", "x": 29, "y": -82, "scaleX": 0.6, "scaleY": 0.6 },
+	{ "name": "Zombie_balloon_hat", "parent": "root", "x": -1.5, "y": -34.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{
+		"name": "Zombie_balloon_pop1",
+		"parent": "root",
+		"x": -3.8,
+		"y": 42.1,
+		"scaleX": 0.65,
+		"scaleY": 0.72,
+		"shearX": 6.9,
+		"shearY": 6.9
+	},
+	{ "name": "Zombie_balloon_head", "parent": "Zombie_balloon_allhead", "x": 25, "y": -27 },
+	{ "name": "Zombie_balloon_outerarm_lower_throw", "parent": "Zombie_balloon_outerarm_lower", "x": 5.25, "y": -25.07, "scaleX": 1.1, "scaleY": 1.1 }
+],
+"slots": [
+	{ "name": "Zombie_balloon_innerleg_lower", "bone": "Zombie_balloon_innerleg_lower", "attachment": "Zombie_balloon_innerleg_lower" },
+	{ "name": "Zombie_balloon_innerleg_foot", "bone": "Zombie_balloon_innerleg_foot", "attachment": "Zombie_balloon_innerleg_foot" },
+	{ "name": "Zombie_balloon_innerleg_upper", "bone": "Zombie_balloon_innerleg_upper", "attachment": "Zombie_balloon_outerleg_upper" },
+	{ "name": "Zombie_innerarm_hand", "bone": "Zombie_innerarm_hand", "attachment": "Zombie_innerarm_hand" },
+	{ "name": "Zombie_balloon_innerarm_upper", "bone": "Zombie_balloon_innerarm_upper", "attachment": "Zombie_balloon_innerarm_upper" },
+	{ "name": "Zombie_balloon_innerarm_lower", "bone": "Zombie_balloon_innerarm_lower", "attachment": "Zombie_balloon_innerarm_lower" },
+	{ "name": "Zombie_balloon_string", "bone": "Zombie_balloon_string", "attachment": "Zombie_balloon_string" },
+	{ "name": "Zombie_balloon_bottom", "bone": "Zombie_balloon_bottom", "attachment": "Zombie_balloon_bottom" },
+	{ "name": "Zombie_balloon_top", "bone": "Zombie_balloon_top", "attachment": "Zombie_balloon_top" },
+	{ "name": "Zombie_balloon_body2", "bone": "Zombie_balloon_body2", "attachment": "Zombie_balloon_body2" },
+	{ "name": "Zombie_balloon_body1", "bone": "Zombie_balloon_body1", "attachment": "Zombie_balloon_body1" },
+	{ "name": "Zombie_balloon_outerleg_FOOT", "bone": "Zombie_balloon_outerleg_FOOT", "attachment": "Zombie_balloon_outerleg_FOOT" },
+	{ "name": "Zombie_balloon_outerleg_lower", "bone": "Zombie_balloon_outerleg_lower", "attachment": "Zombie_balloon_outerleg_lower" },
+	{ "name": "Zombie_balloon_outerleg_upper", "bone": "Zombie_balloon_outerleg_upper", "attachment": "Zombie_balloon_innerleg_upper" },
+	{ "name": "Zombie_balloon_head", "bone": "Zombie_balloon_head", "attachment": "Zombie_balloon_head" },
+	{ "name": "Zombie_balloon_head2", "bone": "Zombie_balloon_head2", "attachment": "Zombie_balloon_jaw" },
+	{ "name": "Zombie_outerarm_hand", "bone": "Zombie_outerarm_hand", "attachment": "Zombie_outerarm_hand" },
+	{ "name": "Zombie_balloon_outerarm_upper", "bone": "Zombie_balloon_outerarm_upper", "attachment": "Zombie_balloon_outerarm_upper" },
+	{ "name": "Zombie_balloon_outerarm_lower", "bone": "Zombie_balloon_outerarm_lower", "attachment": "Zombie_balloon_outerarm_lower" },
+	{ "name": "Zombie_balloon_hat", "bone": "Zombie_balloon_hat", "attachment": "Zombie_balloon_hat" },
+	{ "name": "Zombie_balloon_propeller", "bone": "Zombie_balloon_hat", "attachment": "Zombie_balloon_propeller2" },
+	{ "name": "Zombie_balloon_pop1", "bone": "Zombie_balloon_pop1" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Zombie_balloon_body1": {
+				"Zombie_balloon_body1": { "x": 22, "y": -25, "width": 44, "height": 50 }
+			},
+			"Zombie_balloon_body2": {
+				"Zombie_balloon_body2": { "x": 15, "y": -15, "width": 30, "height": 30 }
+			},
+			"Zombie_balloon_bottom": {
+				"Zombie_balloon_bottom": { "x": 8.5, "y": -3, "width": 17, "height": 6 }
+			},
+			"Zombie_balloon_hat": {
+				"Zombie_balloon_hat": { "x": 15, "y": -8, "width": 30, "height": 16 }
+			},
+			"Zombie_balloon_head": {
+				"Zombie_balloon_head": { "width": 50, "height": 54 }
+			},
+			"Zombie_balloon_head2": {
+				"Zombie_balloon_jaw": { "x": 14, "y": -8, "width": 28, "height": 16 }
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"Zombie_balloon_innerarm_lower": { "x": 7.5, "y": -11, "width": 15, "height": 22 }
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"Zombie_balloon_innerarm_upper": { "x": 7, "y": -13.5, "width": 14, "height": 27 }
+			},
+			"Zombie_balloon_innerleg_foot": {
+				"Zombie_balloon_innerleg_foot": { "x": 12, "y": -14.5, "width": 24, "height": 29 }
+			},
+			"Zombie_balloon_innerleg_lower": {
+				"Zombie_balloon_innerleg_lower": { "x": 13.5, "y": -13, "width": 27, "height": 26 }
+			},
+			"Zombie_balloon_innerleg_upper": {
+				"Zombie_balloon_outerleg_upper": { "x": 8.5, "y": -14, "width": 17, "height": 28 }
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"Zombie_balloon_outerarm_lower": { "x": 7, "y": -15, "width": 14, "height": 30 }
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"Zombie_balloon_outerarm_upper": { "x": 9.5, "y": -22, "width": 19, "height": 44 },
+				"Zombie_balloon_outerarm_upper2": { "x": 9.5, "y": -22, "width": 19, "height": 44 }
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"Zombie_balloon_outerleg_FOOT": { "x": 14.5, "y": -16.5, "width": 29, "height": 33 }
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"Zombie_balloon_outerleg_lower": { "x": 12.5, "y": -13, "width": 25, "height": 26 }
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"Zombie_balloon_innerleg_upper": { "x": 9, "y": -19.5, "width": 18, "height": 39 }
+			},
+			"Zombie_balloon_pop1": {
+				"Zombie_balloon_pop1": { "x": 65, "y": -71, "width": 130, "height": 142 },
+				"Zombie_balloon_pop2": { "x": 65, "y": -71, "width": 130, "height": 142 }
+			},
+			"Zombie_balloon_propeller": {
+				"Zombie_balloon_propeller": { "x": 12, "y": 0.7, "scaleX": 0.8, "scaleY": 0.8, "width": 28, "height": 13 },
+				"Zombie_balloon_propeller2": { "x": 12, "y": 0.7, "scaleX": 0.8, "scaleY": 0.8, "width": 28, "height": 13 }
+			},
+			"Zombie_balloon_string": {
+				"Zombie_balloon_string": { "x": 4.5, "y": -9, "width": 9, "height": 18 }
+			},
+			"Zombie_balloon_top": {
+				"Zombie_balloon_top": { "x": 32, "y": -35.5, "width": 64, "height": 71 }
+			},
+			"Zombie_innerarm_hand": {
+				"Zombie_innerarm_hand": { "x": 10, "y": -11.5, "width": 20, "height": 23 }
+			},
+			"Zombie_outerarm_hand": {
+				"Zombie_outerarm_hand": { "x": 12.5, "y": -13.5, "width": 25, "height": 27 }
+			}
+		}
+	}
+],
+"events": {
+	"fight": {}
+},
+"animations": {
+	"anim_death": {
+		"slots": {
+			"Zombie_balloon_bottom": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_hat": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_head": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_head2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"attachment": [
+					{ "name": "Zombie_balloon_outerarm_upper2" }
+				]
+			},
+			"Zombie_balloon_propeller": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_string": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_top": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Zombie_balloon_innerleg_foot": {
+				"translate": [
+					{ "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.1, "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.6, "y": -21.4 },
+					{ "time": 0.3, "x": 12.6, "y": -21.5 },
+					{ "time": 0.4, "x": 17.7, "y": -20.5 },
+					{ "time": 0.5, "x": 23.6, "y": -17.1 },
+					{ "time": 0.6, "x": 36.9, "y": -9.1 },
+					{ "time": 0.7, "x": 40.5, "y": -27.6 },
+					{ "time": 0.7333, "x": 38.9, "y": -29.5 },
+					{ "time": 0.8333, "x": 40.5, "y": -27.6, "curve": "stepped" },
+					{ "time": 0.9, "x": 40.5, "y": -27.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.988, "y": 0.988 },
+					{ "time": 0.7333, "x": 0.938, "y": 0.988 },
+					{ "time": 0.8333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.988, "y": 0.988 }
+				],
+				"shear": [
+					{ "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.1, "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.2, "x": -46.9, "y": -46.9 },
+					{ "time": 0.3, "x": -90, "y": -90 },
+					{ "time": 0.4, "x": -105.6, "y": -105.6 },
+					{ "time": 0.5, "x": -112.9, "y": -112.9 },
+					{ "time": 0.6, "x": -165.3, "y": -165.8 },
+					{ "time": 0.7, "x": -123.4, "y": -123.9 },
+					{ "time": 0.7333, "x": -127.6, "y": -119.9 },
+					{ "time": 0.8333, "x": -123.4, "y": -123.9, "curve": "stepped" },
+					{ "time": 0.9, "x": -123.4, "y": -123.9 }
+				]
+			},
+			"Zombie_balloon_innerleg_lower": {
+				"translate": [
+					{ "x": -3.2, "y": -24.5 },
+					{ "time": 0.1, "x": -4.8, "y": -26.4, "curve": "stepped" },
+					{ "time": 0.2, "x": -4.8, "y": -26.4 },
+					{ "time": 0.3, "x": 9.1, "y": -21.8 },
+					{ "time": 0.4, "x": 18.3, "y": -19.9 },
+					{ "time": 0.5, "x": 37.6, "y": -22.3 },
+					{ "time": 0.6, "x": 51.7, "y": -28 },
+					{ "time": 0.7, "x": 54.8, "y": -36.8 },
+					{ "time": 0.7333, "x": 53.8, "y": -39.3 },
+					{ "time": 0.8333, "x": 54.8, "y": -36.8, "curve": "stepped" },
+					{ "time": 0.9, "x": 54.8, "y": -36.8 }
+				],
+				"scale": [
+					{ "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.95, "y": 1.15 },
+					{ "time": 0.6, "x": 0.95, "y": 1.138, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.95, "y": 1.138 },
+					{ "time": 0.7333, "x": 0.85, "y": 1.188 },
+					{ "time": 0.8333, "x": 0.95, "y": 1.138, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.95, "y": 1.138 }
+				],
+				"shear": [
+					{ "x": -5.8, "y": -5.8 },
+					{ "time": 0.1, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.2, "x": -0.8, "y": -0.8 },
+					{ "time": 0.3, "x": -32.7, "y": -32.7 },
+					{ "time": 0.4, "x": -48.2, "y": -48.2 },
+					{ "time": 0.5, "x": -83.1, "y": -83.1 },
+					{ "time": 0.6, "x": -124.7, "y": -137.9 },
+					{ "time": 0.7, "x": -92.8, "y": -93.1 },
+					{ "time": 0.7333, "x": -93.2, "y": -92.6 },
+					{ "time": 0.8333, "x": -92.8, "y": -93.1, "curve": "stepped" },
+					{ "time": 0.9, "x": -92.8, "y": -93.1 }
+				]
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"translate": [
+					{ "x": 4, "y": -27.6 },
+					{ "time": 0.1, "x": 6.4, "y": -29.8 },
+					{ "time": 0.2, "x": 9.9, "y": -31.9 },
+					{ "time": 0.3, "x": 25.2, "y": -36.9 },
+					{ "time": 0.4, "x": 34.3, "y": -43.1 },
+					{ "time": 0.5, "x": 49.8, "y": -50.4 },
+					{ "time": 0.6, "x": 55, "y": -66.1 },
+					{ "time": 0.7, "x": 56.9, "y": -65.1 },
+					{ "time": 0.7333, "x": 56.6, "y": -66.6 },
+					{ "time": 0.8333, "x": 56.9, "y": -66.2 },
+					{ "time": 0.9, "x": 56.9, "y": -65.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "y": 0.988 },
+					{ "time": 0.7333, "x": 0.9, "y": 1.037 },
+					{ "time": 0.8333, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9, "y": 0.988 }
+				],
+				"shear": [
+					{ "x": -14.9, "y": -14.9 },
+					{ "time": 0.1, "x": -19.7, "y": -19.7 },
+					{ "time": 0.2, "x": -25.5, "y": -25.5 },
+					{ "time": 0.3, "x": -50.1, "y": -50.1 },
+					{ "time": 0.4, "x": -65.6, "y": -65.6 },
+					{ "time": 0.5, "x": -81.2, "y": -81.2 },
+					{ "time": 0.6, "x": -111.4, "y": -111.7 },
+					{ "time": 0.7, "x": -94.4, "y": -94.6 },
+					{ "time": 0.7333, "x": -95.1, "y": -94 },
+					{ "time": 0.8333, "x": -98.7, "y": -98.9 },
+					{ "time": 0.9, "x": -94.4, "y": -94.6 }
+				]
+			},
+			"Zombie_innerarm_hand": {
+				"translate": [
+					{ "x": -4.3, "y": 17.7 },
+					{ "time": 0.1, "x": -5.6, "y": -3.3 },
+					{ "time": 0.2, "x": 12.8, "y": -21.3 },
+					{ "time": 0.3, "x": 17.2, "y": -14.2 },
+					{ "time": 0.4, "x": 29.5, "y": -1 },
+					{ "time": 0.5, "x": 54.1, "y": 20.1 },
+					{ "time": 0.6, "x": 76.1, "y": 17.2 },
+					{ "time": 0.6333, "x": 103.4, "y": 24.1 },
+					{ "time": 0.6667, "x": 139.1, "y": 9.9 },
+					{ "time": 0.7, "x": 150.4, "y": -33.3 },
+					{ "time": 0.7333, "x": 152.5, "y": -33.9 },
+					{ "time": 0.8333, "x": 149.9, "y": -28.3 },
+					{ "time": 0.9, "x": 150.4, "y": -33.3 }
+				],
+				"scale": [
+					{ "x": 0.924 },
+					{ "time": 0.1, "x": 0.924, "y": 0.986 },
+					{ "time": 0.2, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.909, "y": 0.986 },
+					{ "time": 0.6333, "x": 0.909, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.909, "y": 0.971 },
+					{ "time": 0.7, "x": 0.894, "y": 0.971 },
+					{ "time": 0.7333, "x": 0.818, "y": 1.014 },
+					{ "time": 0.8333, "x": 0.894, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.894, "y": 0.971 }
+				],
+				"shear": [
+					{ "x": -101.1, "y": -97 },
+					{ "time": 0.1, "x": -43.1, "y": -39.1 },
+					{ "time": 0.2, "x": -72, "y": -68 },
+					{ "time": 0.3, "x": -43.7, "y": -39.7 },
+					{ "time": 0.4, "x": -50.7, "y": -46.7 },
+					{ "time": 0.5, "x": -92.8, "y": -88.8 },
+					{ "time": 0.6, "x": -117.4, "y": -113.4 },
+					{ "time": 0.6333, "x": -166, "y": -162 },
+					{ "time": 0.6667, "x": -227.5, "y": -223.63 },
+					{ "time": 0.7, "x": -285.21, "y": -282.09 },
+					{ "time": 0.7333, "x": -285.82, "y": -282.09 },
+					{ "time": 0.8333, "x": -296.96, "y": -291.41 },
+					{ "time": 0.9, "x": -285.21, "y": -282.09 }
+				]
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"translate": [
+					{ "x": 5.8, "y": -6.6 },
+					{ "time": 0.1, "x": 5.9, "y": -16.6 },
+					{ "time": 0.2, "x": 10.8, "y": -33 },
+					{ "time": 0.3, "x": 22.8, "y": -23.1 },
+					{ "time": 0.4, "x": 40.9, "y": -12.5 },
+					{ "time": 0.5, "x": 72.3, "y": -6.8 },
+					{ "time": 0.6, "x": 92.6, "y": -19.5 },
+					{ "time": 0.6333, "x": 106, "y": -25.9 },
+					{ "time": 0.6667, "x": 118.4, "y": -35.4 },
+					{ "time": 0.7, "x": 122.3, "y": -47.7 },
+					{ "time": 0.7333, "x": 123.4, "y": -49.7 },
+					{ "time": 0.8333, "x": 122, "y": -46.7 },
+					{ "time": 0.9, "x": 122.3, "y": -47.7 }
+				],
+				"scale": [
+					{ "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.986, "y": 0.986 },
+					{ "time": 0.6333, "x": 0.971, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.971, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.971, "y": 0.971 },
+					{ "time": 0.7333, "x": 0.886 },
+					{ "time": 0.8333, "x": 0.971, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.971, "y": 0.971 }
+				],
+				"shear": [
+					{ "x": -46.8, "y": -46.8 },
+					{ "time": 0.1, "x": -23.7, "y": -23.7 },
+					{ "time": 0.2, "x": -1.7, "y": -1.7 },
+					{ "time": 0.3, "x": -13.5, "y": -13.5 },
+					{ "time": 0.4, "x": -33.5, "y": -33.5 },
+					{ "time": 0.5, "x": -75.6, "y": -75.6 },
+					{ "time": 0.6, "x": -100.2, "y": -100.2 },
+					{ "time": 0.6333, "x": -148.8, "y": -148.8 },
+					{ "time": 0.6667, "x": -210.7, "y": -210.17 },
+					{ "time": 0.7, "x": -289.01, "y": -289.62 },
+					{ "time": 0.7333, "x": -292.01, "y": -287.85 },
+					{ "time": 0.8333, "x": -278.64, "y": -279.82 },
+					{ "time": 0.9, "x": -289.01, "y": -289.62 }
+				]
+			},
+			"Zombie_balloon_bottom": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"translate": [
+					{ "x": 2.4, "y": -0.4 },
+					{ "time": 0.1, "x": 4, "y": -13.2 },
+					{ "time": 0.2, "x": 13.2, "y": -29.7 },
+					{ "time": 0.3, "x": 20.9, "y": -21.3 },
+					{ "time": 0.4, "x": 33.7, "y": -8.8 },
+					{ "time": 0.5, "x": 60, "y": 6.6 },
+					{ "time": 0.6, "x": 80.9, "y": 0.4 },
+					{ "time": 0.6333, "x": 102.7, "y": 3.5 },
+					{ "time": 0.6667, "x": 130.7, "y": -7.9 },
+					{ "time": 0.7, "x": 139.2, "y": -39.2 },
+					{ "time": 0.7333, "x": 141, "y": -40.5 },
+					{ "time": 0.8333, "x": 139.7, "y": -35.6 },
+					{ "time": 0.9, "x": 139.2, "y": -39.2 }
+				],
+				"scale": [
+					{ "x": 0.943, "y": 0.886 },
+					{ "time": 0.1, "x": 0.943, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.943, "y": 0.871 },
+					{ "time": 0.3, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.929, "y": 0.871 },
+					{ "time": 0.6667, "x": 0.929, "y": 0.857, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.929, "y": 0.857 },
+					{ "time": 0.7333, "x": 0.843, "y": 0.886 },
+					{ "time": 0.8333, "x": 0.929, "y": 0.857, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.929, "y": 0.857 }
+				],
+				"shear": [
+					{ "x": -106.4, "y": -108.2 },
+					{ "time": 0.1, "x": -63.8, "y": -65.5 },
+					{ "time": 0.2, "x": -35, "y": -36.8 },
+					{ "time": 0.3, "x": -28.6, "y": -30.3 },
+					{ "time": 0.4, "x": -35.6, "y": -37.3 },
+					{ "time": 0.5, "x": -77.7, "y": -79.4 },
+					{ "time": 0.6, "x": -102.2, "y": -104 },
+					{ "time": 0.6333, "x": -151.62, "y": -152.6 },
+					{ "time": 0.6667, "x": -213.66, "y": -216.81 },
+					{ "time": 0.7, "x": -291.33, "y": -291.04 },
+					{ "time": 0.7333, "x": -292.68, "y": -291.04 },
+					{ "time": 0.8333, "x": -290.44, "y": -291.04 },
+					{ "time": 0.9, "x": -291.33, "y": -291.04 }
+				]
+			},
+			"Zombie_balloon_head2": {
+				"translate": [
+					{ "x": 8.1, "y": -3.7 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{ "x": -7.6, "y": -7.6 }
+				]
+			},
+			"Zombie_balloon_body1": {
+				"translate": [
+					{ "x": 24.6, "y": -10.8 },
+					{ "time": 0.1, "x": 16.7, "y": -16.9 },
+					{ "time": 0.2, "x": 13, "y": -30.2 },
+					{ "time": 0.3, "x": 39.2, "y": -24.5 },
+					{ "time": 0.4, "x": 68.5, "y": -24.9 },
+					{ "time": 0.5, "x": 103.8, "y": -38.2 },
+					{ "time": 0.6, "x": 120.7, "y": -64.7 },
+					{ "time": 0.7, "x": 119.4, "y": -104.9 },
+					{ "time": 0.7333, "x": 120.5, "y": -104.1 },
+					{ "time": 0.8333, "x": 120.9, "y": -103.6 },
+					{ "time": 0.9, "x": 119.4, "y": -104.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.988, "y": 0.988 },
+					{ "time": 0.7333, "x": 1.025, "y": 0.9 },
+					{ "time": 0.8333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.988, "y": 0.988 }
+				],
+				"shear": [
+					{ "x": -38.4, "y": -38.4 },
+					{ "time": 0.1, "x": -25.4, "y": -25.4 },
+					{ "time": 0.2, "x": -9.1, "y": -9.1 },
+					{ "time": 0.3, "x": -33.7, "y": -33.7 },
+					{ "time": 0.4, "x": -62.1, "y": -62.1 },
+					{ "time": 0.5, "x": -95.4, "y": -95.4 },
+					{ "time": 0.6, "x": -119.9, "y": -119.9 },
+					{ "time": 0.7, "x": -197.01, "y": -197.01 },
+					{ "time": 0.7333, "x": -194.77, "y": -201.37 },
+					{ "time": 0.8333, "x": -194.52, "y": -192.24 },
+					{ "time": 0.9, "x": -197.01, "y": -197.01 }
+				]
+			},
+			"Zombie_balloon_top": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"translate": [
+					{ "x": 14.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "x": 0.846, "y": 0.764 }
+				],
+				"shear": [
+					{ "x": -6.9, "y": -6.9 }
+				]
+			},
+			"Zombie_balloon_hat": {
+				"translate": [
+					{ "x": 9, "y": -6.6 }
+				],
+				"scale": [
+					{ "x": 1.075, "y": 0.95 }
+				],
+				"shear": [
+					{ "x": 3.4, "y": 3.4 }
+				]
+			},
+			"Zombie_balloon_body2": {
+				"translate": [
+					{ "x": 7.1, "y": -26.2 },
+					{ "time": 0.1, "x": 8.9, "y": -28.2 },
+					{ "time": 0.2, "x": 12.3, "y": -31.5 },
+					{ "time": 0.3, "x": 33.2, "y": -33.9 },
+					{ "time": 0.4, "x": 46.3, "y": -39.7 },
+					{ "time": 0.5, "x": 65.6, "y": -47.7 },
+					{ "time": 0.6, "x": 77.2, "y": -65.8 },
+					{ "time": 0.7, "x": 84, "y": -73.7, "curve": "stepped" },
+					{ "time": 0.7333, "x": 84, "y": -73.7, "curve": "stepped" },
+					{ "time": 0.8333, "x": 84, "y": -73.7, "curve": "stepped" },
+					{ "time": 0.9, "x": 84, "y": -73.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.988, "y": 0.988 }
+				],
+				"shear": [
+					{ "x": -17.9, "y": -17.9 },
+					{ "time": 0.1, "x": -16.6, "y": -16.6 },
+					{ "time": 0.2, "x": -13.9, "y": -13.9 },
+					{ "time": 0.3, "x": -38.5, "y": -38.5 },
+					{ "time": 0.4, "x": -54, "y": -54 },
+					{ "time": 0.5, "x": -69.6, "y": -69.6 },
+					{ "time": 0.6, "x": -94.1, "y": -94.1 },
+					{ "time": 0.7, "x": -120, "y": -120, "curve": "stepped" },
+					{ "time": 0.7333, "x": -120, "y": -120, "curve": "stepped" },
+					{ "time": 0.8333, "x": -120, "y": -120, "curve": "stepped" },
+					{ "time": 0.9, "x": -120, "y": -120 }
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"translate": [
+					{ "x": -6.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "x": 0.917, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -81.6, "y": -81.6 }
+				]
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"translate": [
+					{ "x": -3.3, "y": -29.3 },
+					{ "time": 0.1, "x": -4.4, "y": -30.5, "curve": "stepped" },
+					{ "time": 0.2, "x": -4.4, "y": -30.5 },
+					{ "time": 0.3, "x": 1.6, "y": -28 },
+					{ "time": 0.4, "x": 7.3, "y": -27.6 },
+					{ "time": 0.5, "x": 23.3, "y": -30 },
+					{ "time": 0.6, "x": 30.9, "y": -34.1 },
+					{ "time": 0.7, "x": 34.6, "y": -40.8 },
+					{ "time": 0.7333, "x": 33.3, "y": -42.3 },
+					{ "time": 0.8333, "x": 34.5, "y": -39.8 },
+					{ "time": 0.9, "x": 34.6, "y": -40.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "y": 1.087 },
+					{ "time": 0.7, "y": 1.225 },
+					{ "time": 0.7333, "x": 0.913, "y": 1.262 },
+					{ "time": 0.8333, "y": 1.225, "curve": "stepped" },
+					{ "time": 0.9, "y": 1.225 }
+				],
+				"shear": [
+					{ "x": -5.1, "y": -5.1 },
+					{ "time": 0.1, "x": 1.8, "y": 1.8, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.8, "y": 1.8 },
+					{ "time": 0.3, "x": -16.2, "y": -16.2 },
+					{ "time": 0.4, "x": -31.7, "y": -31.7 },
+					{ "time": 0.5, "x": -76.4, "y": -76.4 },
+					{ "time": 0.6, "x": -119.7, "y": -119.9 },
+					{ "time": 0.7, "x": -110.9, "y": -111.1 },
+					{ "time": 0.7333, "x": -114, "y": -108.3 },
+					{ "time": 0.8333, "x": -111.9, "y": -112.1 },
+					{ "time": 0.9, "x": -110.9, "y": -111.1 }
+				]
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"translate": [
+					{ "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.1, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.63, "y": -25.4 },
+					{ "time": 0.3, "x": 6.83, "y": -24 },
+					{ "time": 0.4, "x": 11.63, "y": -24.4 },
+					{ "time": 0.5, "x": 17.33, "y": -24.9 },
+					{ "time": 0.6, "x": 24.53, "y": -22.3 },
+					{ "time": 0.7, "x": 28.83, "y": -32.1 },
+					{ "time": 0.7333, "x": 27.13, "y": -33.8 },
+					{ "time": 0.8333, "x": 28.83, "y": -31 },
+					{ "time": 0.9, "x": 28.83, "y": -32.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "y": 0.988 },
+					{ "time": 0.7333, "x": 0.95, "y": 0.988 },
+					{ "time": 0.8333, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9, "y": 0.988 }
+				],
+				"shear": [
+					{ "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.1, "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.2, "x": -40.2, "y": -40.2 },
+					{ "time": 0.3, "x": -58.2, "y": -58.2 },
+					{ "time": 0.4, "x": -73.8, "y": -73.8 },
+					{ "time": 0.5, "x": -89.4, "y": -89.4 },
+					{ "time": 0.6, "x": -132.6, "y": -132.9 },
+					{ "time": 0.7, "x": -126.8, "y": -127.2 },
+					{ "time": 0.7333, "x": -131.2, "y": -123 },
+					{ "time": 0.8333, "x": -127.8, "y": -128.2 },
+					{ "time": 0.9, "x": -126.8, "y": -127.2 }
+				]
+			},
+			"Zombie_balloon_allhead": {
+				"translate": [
+					{ "x": 14.1, "y": -2 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{ "x": -10.1, "y": -10.1 }
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"translate": [
+					{ "x": 7.4, "y": -13.1 },
+					{ "time": 0.1, "x": 5.4, "y": -21.2 },
+					{ "time": 0.2, "x": 8.3, "y": -30.2 },
+					{ "time": 0.3, "x": 23.5, "y": -25.2 },
+					{ "time": 0.4, "x": 43.4, "y": -19.4 },
+					{ "time": 0.5, "x": 71.7, "y": -21.4 },
+					{ "time": 0.6, "x": 88.1, "y": -37.9 },
+					{ "time": 0.6333, "x": 95.6, "y": -43.4 },
+					{ "time": 0.6667, "x": 101.9, "y": -53.4 },
+					{ "time": 0.7, "x": 95.6, "y": -55.9 },
+					{ "time": 0.7333, "x": 96, "y": -57.9 },
+					{ "time": 0.8333, "x": 96, "y": -57.4 },
+					{ "time": 0.9, "x": 95.6, "y": -55.9 }
+				],
+				"scale": [
+					{ "y": 0.833, "curve": "stepped" },
+					{ "time": 0.1, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.2, "y": 0.833 },
+					{ "time": 0.3, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.983, "y": 0.833 },
+					{ "time": 0.6333, "x": 0.983, "y": 0.817, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.983, "y": 0.817, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.983, "y": 0.817 },
+					{ "time": 0.7333, "x": 0.917, "y": 0.833 },
+					{ "time": 0.8333, "x": 0.983, "y": 0.817, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.983, "y": 0.817 }
+				],
+				"shear": [
+					{ "x": -48.5, "y": -48.5 },
+					{ "time": 0.1, "x": -25.1, "y": -25.1 },
+					{ "time": 0.2, "x": -6.6, "y": -6.6 },
+					{ "time": 0.3, "x": -16.4, "y": -16.4 },
+					{ "time": 0.4, "x": -38, "y": -38 },
+					{ "time": 0.5, "x": -71.3, "y": -71.3 },
+					{ "time": 0.6, "x": -95.9, "y": -95.9 },
+					{ "time": 0.6333, "x": -133.5, "y": -133.5 },
+					{ "time": 0.6667, "x": -212.01, "y": -213.21 },
+					{ "time": 0.7, "x": -297.24, "y": -296.72 },
+					{ "time": 0.7333, "x": -301.69, "y": -294.49 },
+					{ "time": 0.8333, "x": -280.99, "y": -281.02 },
+					{ "time": 0.9, "x": -297.24, "y": -296.72 }
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"translate": [
+					{ "x": -14.2, "y": 13.3 }
+				],
+				"scale": [
+					{ "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "x": -70.5, "y": -70.5 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_balloon_innerleg_upper": {
+				"translate": [
+					{ "x": 6.6, "y": -23.1 },
+					{ "time": 0.1, "x": 9.2, "y": -25.2 },
+					{ "time": 0.2, "x": 12.6, "y": -26.1 },
+					{ "time": 0.3, "x": 29, "y": -28.3 },
+					{ "time": 0.4, "x": 39.4, "y": -31.7 },
+					{ "time": 0.5, "x": 56.8, "y": -36.8 },
+					{ "time": 0.6, "x": 67.3, "y": -49.7 },
+					{ "time": 0.7, "x": 71.9, "y": -46.9 },
+					{ "time": 0.7333, "x": 71.9, "y": -49.8 },
+					{ "time": 0.8333, "x": 71.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.9, "x": 71.9, "y": -46.9 }
+				],
+				"scale": [
+					{ "y": 1.175, "curve": "stepped" },
+					{ "time": 0.1, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.2, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.3, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.4, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.5, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.6, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.7, "y": 1.175 },
+					{ "time": 0.7333, "x": 0.887, "y": 1.225 },
+					{ "time": 0.8333, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.9, "y": 1.175 }
+				],
+				"shear": [
+					{ "x": -26.2, "y": -26.2 },
+					{ "time": 0.1, "x": -34.3, "y": -34.3 },
+					{ "time": 0.2, "x": -40.1, "y": -40.1 },
+					{ "time": 0.3, "x": -64.7, "y": -64.7 },
+					{ "time": 0.4, "x": -80.3, "y": -80.3 },
+					{ "time": 0.5, "x": -95.8, "y": -95.8 },
+					{ "time": 0.6, "x": -125.9, "y": -126.4 },
+					{ "time": 0.7, "x": -84.1, "y": -84.5 },
+					{ "time": 0.7333, "x": -83.1, "y": -85.3 },
+					{ "time": 0.8333, "x": -84.1, "y": -84.5, "curve": "stepped" },
+					{ "time": 0.9, "x": -84.1, "y": -84.5 }
+				]
+			}
+		}
+	},
+	"anim_eat": {
+		"slots": {
+			"Zombie_balloon_bottom": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_string": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_top": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Zombie_balloon_innerleg_upper": {
+				"translate": [
+					{ "x": 6.6, "y": -23.1 },
+					{ "time": 0.1, "x": 7.2, "y": -23.4 },
+					{ "time": 0.2, "x": 7.2, "y": -22.7 },
+					{ "time": 0.3, "x": 5.4, "y": -23.9 },
+					{ "time": 0.4, "x": 6.6, "y": -23.1 },
+					{ "time": 0.5, "x": 7.2, "y": -23.4 },
+					{ "time": 0.6, "x": 7.2, "y": -22.7 },
+					{ "time": 0.7, "x": 5.4, "y": -23.9 },
+					{ "time": 0.8, "x": 6.6, "y": -23.1 }
+				],
+				"scale": [
+					{ "y": 1.175, "curve": "stepped" },
+					{ "time": 0.1, "y": 1.175 },
+					{ "time": 0.2, "y": 1.225, "curve": "stepped" },
+					{ "time": 0.3, "y": 1.225 },
+					{ "time": 0.4, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.5, "y": 1.175 },
+					{ "time": 0.6, "y": 1.225, "curve": "stepped" },
+					{ "time": 0.7, "y": 1.225 },
+					{ "time": 0.8, "y": 1.175 }
+				],
+				"shear": [
+					{ "x": -26.2, "y": -26.2 },
+					{ "time": 0.1, "x": -27.5, "y": -27.5 },
+					{ "time": 0.2, "x": -29.8, "y": -29.8 },
+					{ "time": 0.3, "x": -29.9, "y": -29.9 },
+					{ "time": 0.4, "x": -26.2, "y": -26.2 },
+					{ "time": 0.5, "x": -27.5, "y": -27.5 },
+					{ "time": 0.6, "x": -29.8, "y": -29.8 },
+					{ "time": 0.7, "x": -29.9, "y": -29.9 },
+					{ "time": 0.8, "x": -26.2, "y": -26.2 }
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"translate": [
+					{ "x": -14.2, "y": 13.3 },
+					{ "time": 0.1, "x": -4.3, "y": 15.4 },
+					{ "time": 0.2, "x": -4, "y": 22.4 },
+					{ "time": 0.3, "x": -6.1, "y": 23.1 },
+					{ "time": 0.4, "x": -15, "y": 7.9 },
+					{ "time": 0.5, "x": -10.1, "y": 5.3 },
+					{ "time": 0.6, "x": -9.7, "y": 6.3 },
+					{ "time": 0.7, "x": -14.6, "y": -5 },
+					{ "time": 0.8, "x": -14.2, "y": 13.3 }
+				],
+				"scale": [
+					{ "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "x": -70.5, "y": -70.5 },
+					{ "time": 0.1, "x": -112.4, "y": -112.4 },
+					{ "time": 0.2, "x": -128.6, "y": -128.6 },
+					{ "time": 0.3, "x": -93.1, "y": -93.1 },
+					{ "time": 0.4, "x": -33.3, "y": -33.3 },
+					{ "time": 0.5, "x": -23.5, "y": -23.5 },
+					{ "time": 0.6, "x": -29.1, "y": -29.1 },
+					{ "time": 0.7, "x": -0.9, "y": -0.9 },
+					{ "time": 0.8, "x": -70.5, "y": -70.5 }
+				]
+			},
+			"Zombie_balloon_bottom": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"translate": [
+					{ "x": -6.5, "y": -6.1 },
+					{ "time": 0.1, "x": -1.6, "y": -4.5 },
+					{ "time": 0.2, "x": -2.9, "y": -1.4 },
+					{ "time": 0.3, "x": -2.4, "y": -5.8 },
+					{ "time": 0.4, "x": -4, "y": -5 },
+					{ "time": 0.5, "x": 0.5, "y": -4.3 },
+					{ "time": 0.6, "x": 1.1, "y": -5.2 },
+					{ "time": 0.7, "x": -5.8, "y": -8.7 },
+					{ "time": 0.8, "x": -6.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.917, "y": 0.8 },
+					{ "time": 0.3, "x": 0.917, "y": 0.783 },
+					{ "time": 0.4, "x": 0.933, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.933, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.933, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.933, "y": 0.783 },
+					{ "time": 0.8, "x": 0.917, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -81.6, "y": -81.6 },
+					{ "time": 0.1, "x": -89.7, "y": -96.7 },
+					{ "time": 0.2, "x": -112.3, "y": -119.4 },
+					{ "time": 0.3, "x": -124, "y": -131 },
+					{ "time": 0.4, "x": -57.7, "y": -65.1 },
+					{ "time": 0.5, "x": -47.9, "y": -55.3 },
+					{ "time": 0.6, "x": -53.4, "y": -60.9 },
+					{ "time": 0.7, "x": -29.3, "y": -36.7 },
+					{ "time": 0.8, "x": -81.6, "y": -81.6 }
+				]
+			},
+			"Zombie_balloon_hat": {
+				"translate": [
+					{ "x": 9, "y": -6.6 },
+					{ "time": 0.1, "x": 18.8, "y": 1.1 },
+					{ "time": 0.2, "x": 23.9, "y": 4.4 },
+					{ "time": 0.3, "x": 12.9, "y": -0.5 },
+					{ "time": 0.3333, "x": 9, "y": -3.2 },
+					{ "time": 0.4, "x": 10.2, "y": -4.2 },
+					{ "time": 0.5, "x": 18.7, "y": 1.7 },
+					{ "time": 0.6, "x": 25.6, "y": 4.9 },
+					{ "time": 0.7, "x": 12.8, "y": -1.2 },
+					{ "time": 0.8, "x": 9, "y": -6.6 }
+				],
+				"scale": [
+					{ "x": 1.075, "y": 0.95 },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7 },
+					{ "time": 0.8, "x": 1.075, "y": 0.95 }
+				],
+				"shear": [
+					{ "x": 3.4, "y": 3.4 },
+					{ "time": 0.1, "x": -15.1, "y": -15.1 },
+					{ "time": 0.2, "x": -19.6, "y": -19.6 },
+					{ "time": 0.3, "x": -11, "y": -11 },
+					{ "time": 0.3333, "x": -5.8, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.4, "x": -5.8, "y": -5.8 },
+					{ "time": 0.5, "x": -13.8, "y": -13.8 },
+					{ "time": 0.6, "x": -22.3, "y": -22.3 },
+					{ "time": 0.7, "x": -7.6, "y": -7.6 },
+					{ "time": 0.8, "x": 3.4, "y": 3.4 }
+				]
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"translate": [
+					{ "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.1, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.63, "y": -25.4 },
+					{ "time": 0.3, "x": 1.03, "y": -25 },
+					{ "time": 0.4, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.5, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.6, "x": 1.63, "y": -25.4 },
+					{ "time": 0.7, "x": 1.03, "y": -25 },
+					{ "time": 0.8, "x": 1.63, "y": -25.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.1, "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.2, "x": -40.2, "y": -40.2 },
+					{ "time": 0.3, "x": -38.1, "y": -38.1 },
+					{ "time": 0.4, "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.5, "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.6, "x": -40.2, "y": -40.2 },
+					{ "time": 0.7, "x": -38.1, "y": -38.1 },
+					{ "time": 0.8, "x": -40.2, "y": -40.2 }
+				]
+			},
+			"Zombie_balloon_innerleg_foot": {
+				"translate": [
+					{ "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.1, "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.6, "y": -21.4 },
+					{ "time": 0.3, "x": 0.6, "y": -20.5 },
+					{ "time": 0.4, "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.5, "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.6, "x": 1.6, "y": -21.4 },
+					{ "time": 0.7, "x": 0.6, "y": -20.5 },
+					{ "time": 0.8, "x": 1.6, "y": -21.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.1, "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.2, "x": -46.9, "y": -46.9 },
+					{ "time": 0.3, "x": -42.6, "y": -42.6 },
+					{ "time": 0.4, "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.5, "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.6, "x": -46.9, "y": -46.9 },
+					{ "time": 0.7, "x": -42.6, "y": -42.6 },
+					{ "time": 0.8, "x": -46.9, "y": -46.9 }
+				]
+			},
+			"Zombie_balloon_innerleg_lower": {
+				"translate": [
+					{ "x": -3.2, "y": -24.5, "curve": "stepped" },
+					{ "time": 0.1, "x": -3.2, "y": -24.5 },
+					{ "time": 0.2, "x": -4.5, "y": -24.5 },
+					{ "time": 0.3, "x": -6.8, "y": -26.9 },
+					{ "time": 0.4, "x": -3.2, "y": -24.5, "curve": "stepped" },
+					{ "time": 0.5, "x": -3.2, "y": -24.5 },
+					{ "time": 0.6, "x": -4.5, "y": -24.5 },
+					{ "time": 0.7, "x": -6.8, "y": -26.9 },
+					{ "time": 0.8, "x": -3.2, "y": -24.5 }
+				],
+				"scale": [
+					{ "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.95, "y": 1.15 }
+				],
+				"shear": [
+					{ "x": -5.8, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.1, "x": -5.8, "y": -5.8 },
+					{ "time": 0.2, "x": -1.5, "y": -1.5 },
+					{ "time": 0.3, "x": 6.9, "y": 6.9 },
+					{ "time": 0.4, "x": -5.8, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.5, "x": -5.8, "y": -5.8 },
+					{ "time": 0.6, "x": -1.5, "y": -1.5 },
+					{ "time": 0.7, "x": 6.9, "y": 6.9 },
+					{ "time": 0.8, "x": -5.8, "y": -5.8 }
+				]
+			},
+			"Zombie_innerarm_hand": {
+				"translate": [
+					{ "x": -4.3, "y": 17.7 },
+					{ "time": 0.0667, "x": -4.5, "y": 19.1 },
+					{ "time": 0.1667, "x": -6.1, "y": 25.1 },
+					{ "time": 0.2667, "x": -8.4, "y": 19.5 },
+					{ "time": 0.3667, "x": -3.1, "y": 15.7 },
+					{ "time": 0.4667, "x": 3.6, "y": 17.7 },
+					{ "time": 0.5667, "x": 1.8, "y": 23.3 },
+					{ "time": 0.6667, "x": -1.2, "y": 21.9 },
+					{ "time": 0.7667, "x": -6.6, "y": 18.4 },
+					{ "time": 0.8, "x": -4.3, "y": 17.7 }
+				],
+				"scale": [
+					{ "x": 0.924, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.924, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.924, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.924 },
+					{ "time": 0.3667, "x": 0.924, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.924, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.924, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.924, "y": 0.986 },
+					{ "time": 0.7667, "x": 0.924, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.924 }
+				],
+				"shear": [
+					{ "x": -101.1, "y": -97 },
+					{ "time": 0.0667, "x": -102.4, "y": -98.3 },
+					{ "time": 0.1667, "x": -108.2, "y": -104.2 },
+					{ "time": 0.2667, "x": -101.4, "y": -97.4 },
+					{ "time": 0.3667, "x": -128.9, "y": -124.9 },
+					{ "time": 0.4667, "x": -146.8, "y": -142.7 },
+					{ "time": 0.5667, "x": -127.3, "y": -123.2 },
+					{ "time": 0.6667, "x": -115, "y": -111 },
+					{ "time": 0.7667, "x": -101.1, "y": -97, "curve": "stepped" },
+					{ "time": 0.8, "x": -101.1, "y": -97 }
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"translate": [
+					{ "x": 7.4, "y": -13.1 },
+					{ "time": 0.1, "x": 9.5, "y": -10.9 },
+					{ "time": 0.2, "x": 11.1, "y": -8.1 },
+					{ "time": 0.3, "x": 6.4, "y": -10.7 },
+					{ "time": 0.4, "x": 8.5, "y": -10.7 },
+					{ "time": 0.5, "x": 10.8, "y": -8.6 },
+					{ "time": 0.6, "x": 10.7, "y": -9.4 },
+					{ "time": 0.7, "x": 4.2, "y": -12.1 },
+					{ "time": 0.8, "x": 7.4, "y": -13.1 }
+				],
+				"scale": [
+					{ "y": 0.833, "curve": "stepped" },
+					{ "time": 0.1, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.2, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.3, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.4, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.5, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.6, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.7, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.833 }
+				],
+				"shear": [
+					{ "x": -48.5, "y": -48.5 },
+					{ "time": 0.1, "x": -43.5, "y": -43.5 },
+					{ "time": 0.2, "x": -62, "y": -53.2 },
+					{ "time": 0.3, "x": -46.5, "y": -43.3 },
+					{ "time": 0.4, "x": -39.8, "y": -39.8 },
+					{ "time": 0.5, "x": -31.8, "y": -31.8, "curve": "stepped" },
+					{ "time": 0.6, "x": -31.8, "y": -31.8 },
+					{ "time": 0.7, "x": -27.5, "y": -27.4 },
+					{ "time": 0.8, "x": -48.5, "y": -48.5 }
+				]
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"translate": [
+					{ "x": 5.8, "y": -6.6 },
+					{ "time": 0.0667, "x": 7, "y": -5.1 },
+					{ "time": 0.1667, "x": 6.1, "y": -1.2 },
+					{ "time": 0.2667, "x": 3, "y": -4.6 },
+					{ "time": 0.3667, "x": 5.1, "y": -6.6 },
+					{ "time": 0.4667, "x": 6.3, "y": -3.5 },
+					{ "time": 0.5667, "x": 9.3, "y": -4.1 },
+					{ "time": 0.6667, "x": 2.9, "y": -4.2 },
+					{ "time": 0.7667, "x": 3.6, "y": -5.3 },
+					{ "time": 0.8, "x": 5.8, "y": -6.6 }
+				],
+				"scale": [
+					{ "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.3667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "x": -46.8, "y": -46.8 },
+					{ "time": 0.0667, "x": -48.1, "y": -48.1 },
+					{ "time": 0.1667, "x": -54, "y": -54 },
+					{ "time": 0.2667, "x": -47.2, "y": -47.2 },
+					{ "time": 0.3667, "x": -46.8, "y": -46.8 },
+					{ "time": 0.4667, "x": -38.3, "y": -38.3 },
+					{ "time": 0.5667, "x": -53.2, "y": -53.2 },
+					{ "time": 0.6667, "x": -42.7, "y": -42.7 },
+					{ "time": 0.7667, "x": -41.7, "y": -41.7 },
+					{ "time": 0.8, "x": -46.8, "y": -46.8 }
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"translate": [
+					{ "x": 14.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "x": 0.846, "y": 0.764 }
+				],
+				"shear": [
+					{ "x": -6.9, "y": -6.9 }
+				]
+			},
+			"Zombie_balloon_allhead": {
+				"translate": [
+					{ "x": 14.1, "y": -2 },
+					{ "time": 0.1, "x": 21.8, "y": 3 },
+					{ "time": 0.2, "x": 29.8, "y": 8.1 },
+					{ "time": 0.3, "x": 15.3, "y": 1.2 },
+					{ "time": 0.3333, "x": 10, "y": -3 },
+					{ "time": 0.4, "x": 12.3, "y": -2.7 },
+					{ "time": 0.5, "x": 21.8, "y": 4 },
+					{ "time": 0.6, "x": 30, "y": 7.6 },
+					{ "time": 0.7, "x": 15, "y": 1.2 },
+					{ "time": 0.8, "x": 14.1, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": 0.975, "y": 1.025 },
+					{ "time": 0.3, "x": 0.988, "y": 1.012 },
+					{ "time": 0.3333, "x": 0.988, "y": 0.988 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "x": 0.975, "y": 1.025 },
+					{ "time": 0.7, "x": 0.988, "y": 1.012 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -10.1, "y": -10.1 },
+					{ "time": 0.1, "x": -19.2, "y": -19.2 },
+					{ "time": 0.2, "x": -29.1, "y": -29.1 },
+					{ "time": 0.3, "x": -14.2, "y": -15.5 },
+					{ "time": 0.3333, "x": -7.4, "y": -8.8 },
+					{ "time": 0.4, "x": -10.1, "y": -10.1 },
+					{ "time": 0.5, "x": -19.2, "y": -19.2 },
+					{ "time": 0.6, "x": -29.1, "y": -29.1 },
+					{ "time": 0.7, "x": -14.2, "y": -15.5 },
+					{ "time": 0.8, "x": -10.1, "y": -10.1 }
+				]
+			},
+			"Zombie_balloon_top": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"translate": [
+					{ "x": -3.3, "y": -29.3, "curve": "stepped" },
+					{ "time": 0.1, "x": -3.3, "y": -29.3 },
+					{ "time": 0.2, "x": -4.8, "y": -30.3 },
+					{ "time": 0.3, "x": -6.6, "y": -30.6 },
+					{ "time": 0.4, "x": -3.3, "y": -29.3, "curve": "stepped" },
+					{ "time": 0.5, "x": -3.3, "y": -29.3 },
+					{ "time": 0.6, "x": -4.8, "y": -30.3 },
+					{ "time": 0.7, "x": -6.6, "y": -30.6 },
+					{ "time": 0.8, "x": -3.3, "y": -29.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 1.05 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 1.05 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -5.1, "y": -5.1, "curve": "stepped" },
+					{ "time": 0.1, "x": -5.1, "y": -5.1 },
+					{ "time": 0.2, "x": 0.1, "y": 0.1 },
+					{ "time": 0.3, "x": 7.6, "y": 7.6 },
+					{ "time": 0.4, "x": -5.1, "y": -5.1, "curve": "stepped" },
+					{ "time": 0.5, "x": -5.1, "y": -5.1 },
+					{ "time": 0.6, "x": 0.1, "y": 0.1 },
+					{ "time": 0.7, "x": 7.6, "y": 7.6 },
+					{ "time": 0.8, "x": -5.1, "y": -5.1 }
+				]
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"translate": [
+					{ "x": 4, "y": -27.6 },
+					{ "time": 0.1, "x": 4.7, "y": -28.1 },
+					{ "time": 0.2, "x": 4.4, "y": -28.3 },
+					{ "time": 0.3, "x": 2.8, "y": -27.9 },
+					{ "time": 0.4, "x": 4, "y": -27.6 },
+					{ "time": 0.5, "x": 4.7, "y": -28.1 },
+					{ "time": 0.6, "x": 4.4, "y": -28.3 },
+					{ "time": 0.7, "x": 2.8, "y": -27.9 },
+					{ "time": 0.8, "x": 4, "y": -27.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -14.9, "y": -14.9 },
+					{ "time": 0.1, "x": -16.2, "y": -16.2 },
+					{ "time": 0.2, "x": -18.5, "y": -18.5 },
+					{ "time": 0.3, "x": -19, "y": -19 },
+					{ "time": 0.4, "x": -14.9, "y": -14.9 },
+					{ "time": 0.5, "x": -16.2, "y": -16.2 },
+					{ "time": 0.6, "x": -18.5, "y": -18.5 },
+					{ "time": 0.7, "x": -19, "y": -19 },
+					{ "time": 0.8, "x": -14.9, "y": -14.9 }
+				]
+			},
+			"Zombie_balloon_head2": {
+				"translate": [
+					{ "x": 8.1, "y": -3.7 },
+					{ "time": 0.1, "x": 8.2, "y": -0.8 },
+					{ "time": 0.2, "x": 7.5, "y": 3.7 },
+					{ "time": 0.3, "x": 1.1, "y": 1.8 },
+					{ "time": 0.3333, "x": 1.8, "y": -1 },
+					{ "time": 0.4, "x": 6.3, "y": -4.5 },
+					{ "time": 0.5, "x": 8.2, "y": 0.2 },
+					{ "time": 0.6, "x": 7.7, "y": 3.2, "curve": "stepped" },
+					{ "time": 0.7, "x": 7.7, "y": 3.2 },
+					{ "time": 0.8, "x": 8.1, "y": -3.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.037, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.037 },
+					{ "time": 0.3, "x": 1.112, "y": 0.988 },
+					{ "time": 0.3333, "x": 1.075, "y": 0.962 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": 1.037, "curve": "stepped" },
+					{ "time": 0.6, "x": 1.037, "curve": "stepped" },
+					{ "time": 0.7, "x": 1.037 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -7.6, "y": -7.6 },
+					{ "time": 0.1, "x": -8.4, "y": -8.4 },
+					{ "time": 0.2, "x": -16.2, "y": -16.2 },
+					{ "time": 0.3, "x": -14, "y": -14.6 },
+					{ "time": 0.3333, "x": -6.5, "y": -7.3 },
+					{ "time": 0.4, "x": -7.6, "y": -7.6 },
+					{ "time": 0.5, "x": -8.4, "y": -8.4 },
+					{ "time": 0.6, "x": -16.2, "y": -16.2, "curve": "stepped" },
+					{ "time": 0.7, "x": -16.2, "y": -16.2 },
+					{ "time": 0.8, "x": -7.6, "y": -7.6 }
+				]
+			},
+			"Zombie_balloon_body1": {
+				"translate": [
+					{ "x": 24.6, "y": -10.8 },
+					{ "time": 0.1, "x": 28.6, "y": -10.9 },
+					{ "time": 0.2, "x": 31.2, "y": -9.3 },
+					{ "time": 0.3, "x": 24, "y": -10.5 },
+					{ "time": 0.4, "x": 22.8, "y": -11.5 },
+					{ "time": 0.5, "x": 28.6, "y": -9.9 },
+					{ "time": 0.6, "x": 31.4, "y": -9.8 },
+					{ "time": 0.7, "x": 23.7, "y": -10.5 },
+					{ "time": 0.8, "x": 24.6, "y": -10.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -38.4, "y": -38.4 },
+					{ "time": 0.1, "x": -45.1, "y": -45.1 },
+					{ "time": 0.2, "x": -50.9, "y": -50.9 },
+					{ "time": 0.3, "x": -44.1, "y": -44.1 },
+					{ "time": 0.4, "x": -38.4, "y": -38.4 },
+					{ "time": 0.5, "x": -45.1, "y": -45.1 },
+					{ "time": 0.6, "x": -50.9, "y": -50.9 },
+					{ "time": 0.7, "x": -44.1, "y": -44.1 },
+					{ "time": 0.8, "x": -38.4, "y": -38.4 }
+				]
+			},
+			"Zombie_balloon_body2": {
+				"translate": [
+					{ "x": 7.1, "y": -26.2 },
+					{ "time": 0.1, "x": 8.1, "y": -26.5 },
+					{ "time": 0.2, "x": 8.5, "y": -25.9 },
+					{ "time": 0.3, "x": 5.8, "y": -26.8 },
+					{ "time": 0.4, "x": 7.1, "y": -26.2 },
+					{ "time": 0.5, "x": 8.1, "y": -26.5 },
+					{ "time": 0.6, "x": 8.5, "y": -25.9 },
+					{ "time": 0.7, "x": 5.8, "y": -26.8 },
+					{ "time": 0.8, "x": 7.1, "y": -26.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -17.9, "y": -17.9 },
+					{ "time": 0.1, "x": -19.2, "y": -19.2 },
+					{ "time": 0.2, "x": -21.5, "y": -21.5 },
+					{ "time": 0.3, "x": -18.2, "y": -18.2 },
+					{ "time": 0.4, "x": -17.9, "y": -17.9 },
+					{ "time": 0.5, "x": -19.2, "y": -19.2 },
+					{ "time": 0.6, "x": -21.5, "y": -21.5 },
+					{ "time": 0.7, "x": -18.2, "y": -18.2 },
+					{ "time": 0.8, "x": -17.9, "y": -17.9 }
+				]
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"translate": [
+					{ "x": 2.4, "y": -0.4 },
+					{ "time": 0.0667, "x": 2.8, "y": 0.6 },
+					{ "time": 0.1667, "x": 1.1, "y": 5.5 },
+					{ "time": 0.2667, "x": -0.9, "y": 1.1 },
+					{ "time": 0.3667, "x": 1.1, "y": -0.9 },
+					{ "time": 0.4667, "x": 6.8, "y": 1 },
+					{ "time": 0.5667, "x": 6.1, "y": -0.5 },
+					{ "time": 0.6667, "x": 3, "y": -0.2 },
+					{ "time": 0.7667, "x": 1.1, "y": 0.1 },
+					{ "time": 0.8, "x": 2.4, "y": -0.4 }
+				],
+				"scale": [
+					{ "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.3667, "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.943, "y": 0.886 },
+					{ "time": 0.5667, "x": 0.943, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.943, "y": 0.871 },
+					{ "time": 0.7667, "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.943, "y": 0.886 }
+				],
+				"shear": [
+					{ "x": -106.4, "y": -108.2 },
+					{ "time": 0.0667, "x": -107.7, "y": -109.5 },
+					{ "time": 0.1667, "x": -113.6, "y": -115.3 },
+					{ "time": 0.2667, "x": -106.8, "y": -108.6 },
+					{ "time": 0.3667, "x": -106.4, "y": -108.2 },
+					{ "time": 0.4667, "x": -118.1, "y": -119.8 },
+					{ "time": 0.5667, "x": -138.9, "y": -140.7 },
+					{ "time": 0.6667, "x": -130.1, "y": -131.8 },
+					{ "time": 0.7667, "x": -106.4, "y": -108.2, "curve": "stepped" },
+					{ "time": 0.8, "x": -106.4, "y": -108.2 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.3, "name": "fight" },
+			{ "time": 0.7, "name": "fight" }
+		]
+	},
+	"anim_idle": {
+		"bones": {
+			"Zombie_balloon_innerleg_lower": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 2, "y": -3.6 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": -0.7, "y": -6.6 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.6, "y": 8.6 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -1.3, "y": -1.3 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_innerleg_foot": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 4.5, "y": -0.9 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": -2.8, "y": -8.4 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -1.9, "y": -1.9 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 6.4, "y": 6.4 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_innerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 2.5, "y": -3.1 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": -0.4, "y": -3.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -1.3, "y": -1.3 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_innerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -4.3, "y": 2.3 },
+					{ "time": 0.2, "y": -10.4 },
+					{ "time": 0.3, "x": 0.9, "y": -11.1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -8.6, "y": -8.6 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -1.9, "y": 0.5 },
+					{ "time": 0.2, "y": -10.4 },
+					{ "time": 0.3, "x": 0.4, "y": -11.6 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -12.4, "y": -12.4 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -6.1, "y": -2 },
+					{ "time": 0.2, "y": -10.4 },
+					{ "time": 0.3, "x": 0.7, "y": -13.4 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 7.9, "y": 7.9 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": -3.3 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "y": -3.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_bottom": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 1.2, "y": -1.8 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": -0.4, "y": -6.1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.812, "y": 1.787 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.1, "y": 0.925 },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_top": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.9, "y": 0.6 },
+					{ "time": 0.2, "y": -8.92 },
+					{ "time": 0.3, "x": -1.5, "y": -8.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.95, "y": 1.05 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.1, "y": 0.917 },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_body2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.1, "y": -3.3 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": 1.6, "y": -5.2 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 4.8, "y": 4.8 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -6.4, "y": -6.4 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_body1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.4, "y": -1.4 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": 0.2, "y": -7.4 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -4.6, "y": -4.6 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 7.03, "y": -0.4 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": -2.57, "y": -8.7 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 4.8, "y": 4.8 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 2.9, "y": 2.9 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 5.3, "y": -1.8 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": 0.3, "y": -4.9 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 1.1 },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 10.3, "y": 10.3 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -5.1, "y": -5.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 1.5, "y": -2.1 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": 0.5, "y": -5.1 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 1.05 },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.3, "y": 8.3 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -0.8, "y": -0.8 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_allhead": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 5.1, "y": 3.5 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": -2.1, "y": -12.5 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -11.1, "y": -11.1 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 6.1, "y": 6.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_head2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -1.7, "y": 4.7 },
+					{ "time": 0.2, "y": -11.89 },
+					{ "time": 0.3, "x": 1.8, "y": -14.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -11.1, "y": -11.1 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 11.2, "y": 6.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -3.4, "y": -2.1 },
+					{ "time": 0.2, "y": -10.4 },
+					{ "time": 0.3, "x": 0.8, "y": -11.3 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.4, "y": 8.4 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.8, "y": -2.1 },
+					{ "time": 0.2, "y": -8.92 },
+					{ "time": 0.3, "x": 0.3, "y": -9.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 5.9, "y": 5.9 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 1.4, "y": -0.9 },
+					{ "time": 0.2, "y": -8.92 },
+					{ "time": 0.3, "x": 0.6, "y": -11.8 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -13, "y": -13 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_hat": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 3.4, "y": 1.7 },
+					{ "time": 0.2, "x": -1.6, "y": -10.2 },
+					{ "time": 0.3, "x": -3, "y": -13.2 },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -8.3, "y": -8.3 },
+					{ "time": 0.2, "x": 4.6, "y": 4.6 },
+					{ "time": 0.3, "x": 10.9, "y": 10.9 },
+					{ "time": 0.4 }
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.4 }
+				]
+			},
+			"root": {
+				"translate": [
+					{ "y": 30 }
+				]
+			}
+		}
+	},
+	"anim_maozi": {
+		"slots": {
+			"Zombie_balloon_propeller": {
+				"attachment": [
+					{ "name": "Zombie_balloon_propeller2" },
+					{ "time": 0.0667, "name": "Zombie_balloon_propeller" },
+					{ "time": 0.1, "name": "Zombie_balloon_propeller2" },
+					{ "time": 0.1333, "name": "Zombie_balloon_propeller" }
+				]
+			}
+		}
+	},
+	"anim_pop": {
+		"slots": {
+			"Zombie_balloon_bottom": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"attachment": [
+					{ "name": "Zombie_balloon_pop1" },
+					{ "time": 0.0333, "name": "Zombie_balloon_pop2" },
+					{ "time": 0.0667 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"attachment": [
+					{}
+				]
+			},
+			"Zombie_balloon_top": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Zombie_balloon_top": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Zombie_balloon_bottom": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Zombie_balloon_hat": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.3333, "y": -16.5 },
+					{ "time": 0.4, "x": 0.9, "y": -16.8 },
+					{ "time": 0.4667, "x": 8.5, "y": -1.8 },
+					{ "time": 0.6333, "x": 9.1, "y": 19.7 },
+					{ "time": 0.8667, "x": 6.6, "y": -9 },
+					{ "time": 0.9, "x": 9, "y": -6.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 1.063, "y": 0.863 },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.8667 },
+					{ "time": 0.9, "x": 1.075, "y": 0.95 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.3333 },
+					{ "time": 0.4, "x": 6.2, "y": 6.2 },
+					{ "time": 0.4667, "x": 3.4, "y": 3.4, "curve": "stepped" },
+					{ "time": 0.6333, "x": 3.4, "y": 3.4, "curve": "stepped" },
+					{ "time": 0.8667, "x": 3.4, "y": 3.4, "curve": "stepped" },
+					{ "time": 0.9, "x": 3.4, "y": 3.4 }
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -6.9, "y": -5 },
+					{ "time": 0.1667, "x": -11.8, "y": 3.6 },
+					{ "time": 0.2, "x": -12.4, "y": 0.7 },
+					{ "time": 0.2333, "x": -14.2, "y": -12.1 },
+					{ "time": 0.2667, "x": -12.7, "y": -41.7 },
+					{ "time": 0.3, "x": -11.8, "y": -38.2 },
+					{ "time": 0.3333, "x": -9, "y": -29.8 },
+					{ "time": 0.4, "x": 0.4, "y": -14.3 },
+					{ "time": 0.4667, "x": 5, "y": -7 },
+					{ "time": 0.5, "x": 3, "y": -0.2 },
+					{ "time": 0.5333, "x": 8.8, "y": 8.2 },
+					{ "time": 0.5667, "x": 16.5, "y": 15.9 },
+					{ "time": 0.6333, "x": 11.1, "y": 21.5 },
+					{ "time": 0.7667, "x": -5.5, "y": -4.6 },
+					{ "time": 0.8333, "x": -7.9, "y": -10.2 },
+					{ "time": 0.9, "x": -6.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "x": 0.983, "y": 0.933 },
+					{ "time": 0.2333, "x": 0.983, "y": 0.883 },
+					{ "time": 0.2667, "x": 0.967, "y": 0.867 },
+					{ "time": 0.3, "x": 0.933, "y": 0.883 },
+					{ "time": 0.3333, "x": 0.95, "y": 0.833 },
+					{ "time": 0.4, "x": 0.933, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.933, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.933, "y": 0.8 },
+					{ "time": 0.5333, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.917, "y": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -43.7, "y": -43.7 },
+					{ "time": 0.1667, "x": -114.4, "y": -114.4 },
+					{ "time": 0.2, "x": -125.3, "y": -127.6 },
+					{ "time": 0.2333, "x": -125.8, "y": -130.6 },
+					{ "time": 0.2667, "x": -61.1, "y": -66.1 },
+					{ "time": 0.3, "x": -56.6, "y": -66.2 },
+					{ "time": 0.3333, "x": -31.3, "y": -37.1 },
+					{ "time": 0.4, "x": -5, "y": -11.6 },
+					{ "time": 0.4667, "x": 3.7, "y": -2.7 },
+					{ "time": 0.5, "x": 2.6, "y": -3.8 },
+					{ "time": 0.5333, "x": -42.6, "y": -49.1 },
+					{ "time": 0.5667, "x": -89.6, "y": -96.1 },
+					{ "time": 0.6333, "x": -118.4, "y": -124.9 },
+					{ "time": 0.7667, "x": -81.6, "y": -88.6 },
+					{ "time": 0.8333, "x": -66.8, "y": -73.9 },
+					{ "time": 0.9, "x": -81.6, "y": -81.6 }
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 4.8, "y": -8.4 },
+					{ "time": 0.1667, "x": 10, "y": -7.4 },
+					{ "time": 0.2, "x": 9.2, "y": -13.4 },
+					{ "time": 0.2333, "x": 6.3, "y": -28.4 },
+					{ "time": 0.2667, "x": -2, "y": -45.6 },
+					{ "time": 0.3, "x": -2.6, "y": -42.7 },
+					{ "time": 0.3333, "x": 0.6, "y": -32.8 },
+					{ "time": 0.4, "x": 3, "y": -15.6 },
+					{ "time": 0.4667, "x": 6.8, "y": -10.1 },
+					{ "time": 0.5, "x": 15, "y": -1.8 },
+					{ "time": 0.5667, "x": 37.1, "y": 1.8 },
+					{ "time": 0.6333, "x": 33.5, "y": -0.7 },
+					{ "time": 0.7667, "x": 8.4, "y": -11.9 },
+					{ "time": 0.8333, "x": 5, "y": -15.8 },
+					{ "time": 0.9, "x": 7.4, "y": -13.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "x": 0.983, "y": 0.933 },
+					{ "time": 0.2333, "x": 0.983, "y": 0.867, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.983, "y": 0.867 },
+					{ "time": 0.3, "y": 0.833 },
+					{ "time": 0.3333, "x": 0.983, "y": 0.85 },
+					{ "time": 0.4, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.983, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.983, "y": 0.833 },
+					{ "time": 0.7667, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.8333, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.9, "y": 0.833 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -32.9, "y": -32.9 },
+					{ "time": 0.1667, "x": -70.1, "y": -70.1 },
+					{ "time": 0.2, "x": -77.5, "y": -77.5 },
+					{ "time": 0.2333, "x": -82.7, "y": -82.7 },
+					{ "time": 0.2667, "x": -31.6, "y": -31.6 },
+					{ "time": 0.3, "x": -26.6, "y": -31 },
+					{ "time": 0.3333, "x": -26.8, "y": -26.8 },
+					{ "time": 0.4, "x": -6.5, "y": -6.5 },
+					{ "time": 0.4667, "x": -4.7, "y": -4.7 },
+					{ "time": 0.5, "x": -29.8, "y": -29.8 },
+					{ "time": 0.5667, "x": -73, "y": -73 },
+					{ "time": 0.6333, "x": -96.1, "y": -96.1 },
+					{ "time": 0.7667, "x": -48.5, "y": -48.5 },
+					{ "time": 0.8333, "x": -41.1, "y": -41.1 },
+					{ "time": 0.9, "x": -48.5, "y": -48.5 }
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.3, "y": 3.1 },
+					{ "time": 0.1333, "x": -14.7, "y": 15.9 },
+					{ "time": 0.1667, "x": -14.4, "y": 24.4 },
+					{ "time": 0.2, "x": -12.4, "y": 24.2 },
+					{ "time": 0.2333, "x": -13.2, "y": 10.8 },
+					{ "time": 0.2667, "x": -18.4, "y": -27.2 },
+					{ "time": 0.3, "x": -22.3, "y": -25 },
+					{ "time": 0.3333, "x": -16.5, "y": -22.9 },
+					{ "time": 0.4, "x": -2.8, "y": -13.5 },
+					{ "time": 0.4667, "x": 3.7, "y": -7.9 },
+					{ "time": 0.5, "x": 1.9, "y": 0.4 },
+					{ "time": 0.5333, "x": 0.1, "y": 17.9 },
+					{ "time": 0.5667, "x": 9.7, "y": 37.2 },
+					{ "time": 0.6333, "x": 11.9, "y": 44 },
+					{ "time": 0.7667, "x": -14, "y": 15.5 },
+					{ "time": 0.8333, "x": -17.3, "y": 5.9 },
+					{ "time": 0.9, "x": -14.2, "y": 13.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.1333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.986, "y": 0.986 },
+					{ "time": 0.3, "x": 0.943 },
+					{ "time": 0.3333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.986, "y": 0.986 },
+					{ "time": 0.5333, "x": 0.971, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.971, "y": 0.971, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.971, "y": 0.971 },
+					{ "time": 0.7667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -57.5, "y": -57.5 },
+					{ "time": 0.1333, "x": -105.8, "y": -105.8 },
+					{ "time": 0.1667, "x": -154.2, "y": -154.2 },
+					{ "time": 0.2, "x": -154.1, "y": -154.1 },
+					{ "time": 0.2333, "x": -155.7, "y": -155.7 },
+					{ "time": 0.2667, "x": -82.8, "y": -82.8 },
+					{ "time": 0.3, "x": -44.3, "y": -47.8 },
+					{ "time": 0.3333, "x": -23, "y": -23 },
+					{ "time": 0.4, "x": 13.9, "y": 13.9 },
+					{ "time": 0.4667, "x": 22.8, "y": 22.8 },
+					{ "time": 0.5, "x": 16.4, "y": 16.4 },
+					{ "time": 0.5333, "x": -26.6, "y": -26.6 },
+					{ "time": 0.5667, "x": -88.6, "y": -88.6 },
+					{ "time": 0.6333, "x": -147.5, "y": -147.5 },
+					{ "time": 0.7667, "x": -70.5, "y": -70.5 },
+					{ "time": 0.8333, "x": -57.1, "y": -57.1 },
+					{ "time": 0.9, "x": -70.5, "y": -70.5 }
+				]
+			},
+			"Zombie_balloon_head2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 2.8, "y": 1.1 },
+					{ "time": 0.1667, "x": 6.1, "y": -1 },
+					{ "time": 0.2, "x": 4.6, "y": -10.8 },
+					{ "time": 0.2667, "x": 5, "y": -61.9 },
+					{ "time": 0.3, "x": 2, "y": -55.9 },
+					{ "time": 0.3333, "x": 1.5, "y": -41.7 },
+					{ "time": 0.4, "x": 3.6, "y": -19.1 },
+					{ "time": 0.4667, "x": 4.7, "y": 0.8 },
+					{ "time": 0.5, "x": 16.3, "y": 17 },
+					{ "time": 0.5667, "x": 47.2, "y": 30.2 },
+					{ "time": 0.6333, "x": 45.3, "y": 31.2 },
+					{ "time": 0.6667, "x": 26, "y": 22 },
+					{ "time": 0.7667, "x": 6.6, "y": -3.7 },
+					{ "time": 0.8333, "x": 6.5, "y": -11.8 },
+					{ "time": 0.9, "x": 8.1, "y": -3.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.988, "y": 0.988 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.988, "y": 0.988 },
+					{ "time": 0.5, "y": 0.988 },
+					{ "time": 0.5667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.988, "y": 0.988 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -20.1, "y": -20.1 },
+					{ "time": 0.1667, "x": -7.6, "y": -7.6 },
+					{ "time": 0.2, "x": 4, "y": 4 },
+					{ "time": 0.2667, "x": 53.3, "y": 53.3 },
+					{ "time": 0.3, "x": 44.5, "y": 49.6 },
+					{ "time": 0.3333, "x": 30.5, "y": 30.5 },
+					{ "time": 0.4, "x": 7.4, "y": 7.4 },
+					{ "time": 0.4667, "x": -13, "y": -13 },
+					{ "time": 0.5, "x": -35.1, "y": -40.2 },
+					{ "time": 0.5667, "x": -72.5, "y": -77.6 },
+					{ "time": 0.6333, "x": -73.6, "y": -77.3 },
+					{ "time": 0.6667, "x": -45.1, "y": -47.6 },
+					{ "time": 0.7667, "x": -7.6, "y": -7.6 },
+					{ "time": 0.8333, "x": 5, "y": 5 },
+					{ "time": 0.9, "x": -7.6, "y": -7.6 }
+				]
+			},
+			"Zombie_balloon_allhead": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 17, "y": 3.1 },
+					{ "time": 0.1667, "x": 12.1, "y": 0.8 },
+					{ "time": 0.2, "x": 4, "y": -8.4 },
+					{ "time": 0.2667, "x": -12.9, "y": -79.5 },
+					{ "time": 0.3, "x": -16.1, "y": -70.9 },
+					{ "time": 0.3333, "x": -11.6, "y": -46.4 },
+					{ "time": 0.4, "x": 1.4, "y": -17.2 },
+					{ "time": 0.4667, "x": 16.3, "y": 4.7 },
+					{ "time": 0.5, "x": 43.9, "y": 16.7 },
+					{ "time": 0.5667, "x": 92.7, "y": 12.2 },
+					{ "time": 0.6333, "x": 86.9, "y": 11.7 },
+					{ "time": 0.6667, "x": 56.3, "y": 16.4 },
+					{ "time": 0.7667, "x": 12.6, "y": -2 },
+					{ "time": 0.8333, "x": 4.5, "y": -12.1 },
+					{ "time": 0.9, "x": 14.1, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.988, "y": 0.988 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.988, "y": 0.988 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -22.6, "y": -22.6 },
+					{ "time": 0.1667, "x": -10.1, "y": -10.1 },
+					{ "time": 0.2, "x": 2, "y": 2 },
+					{ "time": 0.2667, "x": 51.5, "y": 51.5 },
+					{ "time": 0.3, "x": 42.5, "y": 47.6 },
+					{ "time": 0.3333, "x": 28.2, "y": 28.2 },
+					{ "time": 0.4, "x": 5.2, "y": 5.2 },
+					{ "time": 0.4667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.5, "x": -42.5, "y": -42.5 },
+					{ "time": 0.5667, "x": -79.9, "y": -79.9 },
+					{ "time": 0.6333, "x": -79.6, "y": -79.6 },
+					{ "time": 0.6667, "x": -50.1, "y": -50.1 },
+					{ "time": 0.7667, "x": -10.1, "y": -10.1 },
+					{ "time": 0.8333, "x": 2.5, "y": 2.5 },
+					{ "time": 0.9, "x": -10.1, "y": -10.1 }
+				]
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 4, "y": -21.1 },
+					{ "time": 0.1667, "x": 4, "y": -27.6 },
+					{ "time": 0.2, "x": 3.5, "y": -31.7 },
+					{ "time": 0.4667, "x": 3, "y": -29.7, "curve": "stepped" },
+					{ "time": 0.5, "x": 3, "y": -29.7 },
+					{ "time": 0.5667, "x": 10.4, "y": -31.1 },
+					{ "time": 0.7667, "x": 4, "y": -27.6 },
+					{ "time": 0.8333, "x": 3.9, "y": -27.4 },
+					{ "time": 0.9, "x": 4, "y": -27.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": 0.863 },
+					{ "time": 0.4667, "y": 0.975, "curve": "stepped" },
+					{ "time": 0.5, "y": 0.975, "curve": "stepped" },
+					{ "time": 0.5667, "y": 0.975 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.9, "y": -14.9, "curve": "stepped" },
+					{ "time": 0.1667, "x": -14.9, "y": -14.9 },
+					{ "time": 0.2, "x": -21.4, "y": -21.4 },
+					{ "time": 0.4667, "x": -18.3, "y": -18.3, "curve": "stepped" },
+					{ "time": 0.5, "x": -18.3, "y": -18.3 },
+					{ "time": 0.5667, "x": -36.9, "y": -36.9 },
+					{ "time": 0.7667, "x": -14.9, "y": -14.9 },
+					{ "time": 0.8333, "x": -17.8, "y": -17.8 },
+					{ "time": 0.9, "x": -14.9, "y": -14.9 }
+				]
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -2.3, "y": -20.5 },
+					{ "time": 0.1667, "x": -3.3, "y": -29.3 },
+					{ "time": 0.2, "x": -6.5, "y": -30.8 },
+					{ "time": 0.4667, "x": -6.4, "y": -30.2, "curve": "stepped" },
+					{ "time": 0.5, "x": -6.4, "y": -30.2 },
+					{ "time": 0.5667, "x": -8.2, "y": -30.8 },
+					{ "time": 0.7667, "x": -3.3, "y": -29.3 },
+					{ "time": 0.8333, "x": -4.6, "y": -30.1 },
+					{ "time": 0.9, "x": -3.3, "y": -29.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.9, "y": -14.9 },
+					{ "time": 0.1667, "x": -5.1, "y": -5.1 },
+					{ "time": 0.2, "x": 3.6, "y": 3.6 },
+					{ "time": 0.4667, "x": 4.7, "y": 4.7, "curve": "stepped" },
+					{ "time": 0.5, "x": 4.7, "y": 4.7 },
+					{ "time": 0.5667, "x": 10.9, "y": 10.9 },
+					{ "time": 0.7667, "x": -5.1, "y": -5.1 },
+					{ "time": 0.8333, "x": -0.5, "y": -0.5 },
+					{ "time": 0.9, "x": -5.1, "y": -5.1 }
+				]
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -4.37, "y": -19.6 },
+					{ "time": 0.1667, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.63, "y": -25.4 },
+					{ "time": 0.4667, "x": -0.17, "y": -25.1, "curve": "stepped" },
+					{ "time": 0.5, "x": -0.17, "y": -25.1 },
+					{ "time": 0.5667, "x": -0.77, "y": -24.6 },
+					{ "time": 0.7667, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.8333, "x": 1.63, "y": -25.4, "curve": "stepped" },
+					{ "time": 0.9, "x": 1.63, "y": -25.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.9, "y": -14.9 },
+					{ "time": 0.1667, "x": -40.2, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.2, "x": -40.2, "y": -40.2 },
+					{ "time": 0.4667, "x": -33.8, "y": -33.8, "curve": "stepped" },
+					{ "time": 0.5, "x": -33.8, "y": -33.8 },
+					{ "time": 0.5667, "x": -29.3, "y": -29.3 },
+					{ "time": 0.7667, "x": -40.2, "y": -40.2 },
+					{ "time": 0.8333, "x": -40.1, "y": -40.1 },
+					{ "time": 0.9, "x": -40.2, "y": -40.2 }
+				]
+			},
+			"Zombie_balloon_body1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 13.7, "y": -5.5 },
+					{ "time": 0.1667, "x": 22.6, "y": -8 },
+					{ "time": 0.2, "x": 21.2, "y": -11.3 },
+					{ "time": 0.2667, "x": -3, "y": -41.4 },
+					{ "time": 0.3, "x": -2.6, "y": -39.6 },
+					{ "time": 0.3333, "x": 5.8, "y": -27.5 },
+					{ "time": 0.4, "x": 15.6, "y": -15.2 },
+					{ "time": 0.4667, "x": 28.8, "y": -7.7 },
+					{ "time": 0.5, "x": 45.7, "y": -8.9 },
+					{ "time": 0.5333, "x": 59.6, "y": -14.7 },
+					{ "time": 0.5667, "x": 71.2, "y": -22.2 },
+					{ "time": 0.6333, "x": 67.5, "y": -22.3 },
+					{ "time": 0.7667, "x": 23.1, "y": -10.8 },
+					{ "time": 0.8333, "x": 19.5, "y": -13.7 },
+					{ "time": 0.9, "x": 24.6, "y": -10.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 0.988, "y": 0.988 },
+					{ "time": 0.3, "x": 1.025, "y": 0.95 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667 },
+					{ "time": 0.5, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.988, "y": 0.988 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -22.6, "y": -22.6 },
+					{ "time": 0.1667, "x": -38.4, "y": -38.4 },
+					{ "time": 0.2, "x": -34.9, "y": -34.9 },
+					{ "time": 0.2667, "x": 2.9, "y": 2.9 },
+					{ "time": 0.3, "x": -0.6, "y": -0.9 },
+					{ "time": 0.3333, "x": -12.5, "y": -12.5 },
+					{ "time": 0.4, "x": -28.1, "y": -28.1 },
+					{ "time": 0.4667, "x": -48.6, "y": -48.6 },
+					{ "time": 0.5, "x": -73.7, "y": -73.7 },
+					{ "time": 0.5333, "x": -92.4, "y": -92.4 },
+					{ "time": 0.5667, "x": -111.1, "y": -111.1 },
+					{ "time": 0.6333, "x": -110.5, "y": -110.5 },
+					{ "time": 0.7667, "x": -38.4, "y": -38.4 },
+					{ "time": 0.8333, "x": -32.3, "y": -32.3 },
+					{ "time": 0.9, "x": -38.4, "y": -38.4 }
+				]
+			},
+			"Zombie_balloon_body2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 4.7, "y": -19.9 },
+					{ "time": 0.1667, "x": 7.1, "y": -26.2 },
+					{ "time": 0.2, "x": 6.78, "y": -28.1 },
+					{ "time": 0.2667, "x": -1.15, "y": -34.97 },
+					{ "time": 0.3333, "x": 3.68, "y": -29.99 },
+					{ "time": 0.4, "x": 5.18, "y": -28.79 },
+					{ "time": 0.4667, "x": 9.5, "y": -25.5, "curve": "stepped" },
+					{ "time": 0.5, "x": 9.5, "y": -25.5 },
+					{ "time": 0.5667, "x": 27.1, "y": -27.8 },
+					{ "time": 0.7667, "x": 7.1, "y": -26.2 },
+					{ "time": 0.8333, "x": 7.1, "y": -27.2 },
+					{ "time": 0.9, "x": 7.1, "y": -26.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 1.087 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -8.1, "y": -8.1 },
+					{ "time": 0.1667, "x": -17.9, "y": -17.9, "curve": "stepped" },
+					{ "time": 0.2, "x": -17.9, "y": -17.9 },
+					{ "time": 0.2667, "x": 3.7, "y": 5.8 },
+					{ "time": 0.3333, "x": -9.3, "y": -9.3 },
+					{ "time": 0.4, "x": -14.3, "y": -14.3 },
+					{ "time": 0.4667, "x": -28.1, "y": -28.1, "curve": "stepped" },
+					{ "time": 0.5, "x": -28.1, "y": -28.1 },
+					{ "time": 0.5667, "x": -60.3, "y": -60.3 },
+					{ "time": 0.7667, "x": -17.9, "y": -17.9 },
+					{ "time": 0.8333, "x": -17.8, "y": -17.8 },
+					{ "time": 0.9, "x": -17.9, "y": -17.9 }
+				]
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -2.7, "y": 1.6 },
+					{ "time": 0.1667, "y": 9.2 },
+					{ "time": 0.2, "x": -4.3, "y": 7 },
+					{ "time": 0.2333, "x": -9.1, "y": -13.7 },
+					{ "time": 0.2667, "x": -10.6, "y": -38.1 },
+					{ "time": 0.3, "x": -12.8, "y": -37.4 },
+					{ "time": 0.3333, "x": -9.1, "y": -29 },
+					{ "time": 0.4, "x": -2.9, "y": -17.4 },
+					{ "time": 0.4667, "x": 4.2, "y": -6.1 },
+					{ "time": 0.5, "x": 4, "y": 3.9 },
+					{ "time": 0.5333, "x": 15.4, "y": 21.9 },
+					{ "time": 0.5667, "x": 30.8, "y": 33.5 },
+					{ "time": 0.6333, "x": 27, "y": 29.4 },
+					{ "time": 0.7667, "x": 1.1, "y": -0.7 },
+					{ "time": 0.8333, "x": 0.1, "y": -4.4 },
+					{ "time": 0.9, "x": 2.4, "y": -0.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.986, "y": 0.986 },
+					{ "time": 0.2, "x": 0.957, "y": 0.957 },
+					{ "time": 0.2333, "x": 0.929, "y": 0.929 },
+					{ "time": 0.2667, "x": 0.914, "y": 0.9 },
+					{ "time": 0.3, "x": 0.871, "y": 0.929 },
+					{ "time": 0.3333, "x": 0.914, "y": 0.886 },
+					{ "time": 0.4, "x": 0.929, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.929, "y": 0.886 },
+					{ "time": 0.5, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.929, "y": 0.871 },
+					{ "time": 0.7667, "x": 0.943, "y": 0.886 },
+					{ "time": 0.8333, "x": 0.943, "y": 0.871 },
+					{ "time": 0.9, "x": 0.943, "y": 0.886 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -38.7, "y": -38.7 },
+					{ "time": 0.1667, "x": -114.5, "y": -114.5 },
+					{ "time": 0.2, "x": -134.6, "y": -134.9 },
+					{ "time": 0.2333, "x": -124.9, "y": -125.2 },
+					{ "time": 0.2667, "x": -84.5, "y": -85 },
+					{ "time": 0.3, "x": -71, "y": -74.4 },
+					{ "time": 0.3333, "x": -51.9, "y": -52.9 },
+					{ "time": 0.4, "x": 1.7, "y": 0.2 },
+					{ "time": 0.4667, "x": -2.2, "y": -3.7 },
+					{ "time": 0.5, "x": 0.9, "y": -0.5 },
+					{ "time": 0.5333, "x": -57.4, "y": -58.9 },
+					{ "time": 0.5667, "x": -115.6, "y": -117.1 },
+					{ "time": 0.6333, "x": -140, "y": -141.5 },
+					{ "time": 0.7667, "x": -106.4, "y": -108.2 },
+					{ "time": 0.8333, "x": -85.8, "y": -87.7 },
+					{ "time": 0.9, "x": -106.4, "y": -108.2 }
+				]
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 3.1, "y": -1 },
+					{ "time": 0.1667, "x": 7, "y": -1.4 },
+					{ "time": 0.2, "x": 5.1, "y": -10.4 },
+					{ "time": 0.2333, "x": -1.2, "y": -25.6 },
+					{ "time": 0.2667, "x": -3.7, "y": -45.9 },
+					{ "time": 0.3, "x": -6.4, "y": -43.9 },
+					{ "time": 0.3333, "x": -4.2, "y": -32.1 },
+					{ "time": 0.4, "x": 0.5, "y": -14.1 },
+					{ "time": 0.4667, "x": 5, "y": -5 },
+					{ "time": 0.5, "x": 11.9, "y": 5.8 },
+					{ "time": 0.5333, "x": 28.7, "y": 9.7 },
+					{ "time": 0.5667, "x": 42.3, "y": 10.1 },
+					{ "time": 0.6333, "x": 37.2, "y": 9.7 },
+					{ "time": 0.7667, "x": 4.3, "y": -6.6 },
+					{ "time": 0.8333, "x": 3.9, "y": -10.2 },
+					{ "time": 0.9, "x": 5.8, "y": -6.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.986, "y": 0.986 },
+					{ "time": 0.3, "x": 0.986, "y": 0.971 },
+					{ "time": 0.3333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -24.9, "y": -24.9 },
+					{ "time": 0.1667, "x": -66.6, "y": -66.6 },
+					{ "time": 0.2, "x": -96.2, "y": -96.2 },
+					{ "time": 0.2333, "x": -75.5, "y": -75.5 },
+					{ "time": 0.2667, "x": -50.7, "y": -50.7 },
+					{ "time": 0.3, "x": -39, "y": -44.1 },
+					{ "time": 0.3333, "x": -27.6, "y": -27.6 },
+					{ "time": 0.4, "x": -12, "y": -12 },
+					{ "time": 0.4667, "x": -3.8, "y": -3.8 },
+					{ "time": 0.5, "x": -28.9, "y": -28.9 },
+					{ "time": 0.5333, "x": -69.6, "y": -69.6 },
+					{ "time": 0.5667, "x": -110.4, "y": -110.4 },
+					{ "time": 0.6333, "x": -105.4, "y": -105.4 },
+					{ "time": 0.7667, "x": -46.8, "y": -46.8 },
+					{ "time": 0.8333, "x": -37.5, "y": -37.5 },
+					{ "time": 0.9, "x": -46.8, "y": -46.8 }
+				]
+			},
+			"Zombie_innerarm_hand": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -9.9, "y": 7.3 },
+					{ "time": 0.1667, "x": -7.9, "y": 29.4 },
+					{ "time": 0.2, "x": -8, "y": 29.4 },
+					{ "time": 0.2333, "x": -12.7, "y": 5.9 },
+					{ "time": 0.2667, "x": -19.2, "y": -23.4 },
+					{ "time": 0.3, "x": -20.3, "y": -24.7 },
+					{ "time": 0.3333, "x": -17.3, "y": -21.6 },
+					{ "time": 0.4, "x": -2.6, "y": -13.5 },
+					{ "time": 0.4667, "x": 3.3, "y": -4.6 },
+					{ "time": 0.5, "x": 3.3, "y": 4.4 },
+					{ "time": 0.5333, "x": 7.2, "y": 30.6 },
+					{ "time": 0.5667, "x": 27.6, "y": 50.1 },
+					{ "time": 0.6333, "x": 25.4, "y": 45.2 },
+					{ "time": 0.7667, "x": -6.1, "y": 17.7 },
+					{ "time": 0.8333, "x": -7.5, "y": 10.2 },
+					{ "time": 0.9, "x": -4.3, "y": 17.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.1667, "x": 0.985 },
+					{ "time": 0.2, "x": 0.985, "y": 0.986 },
+					{ "time": 0.2333, "x": 0.97, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.97, "y": 0.986 },
+					{ "time": 0.3, "x": 0.97, "y": 1.057 },
+					{ "time": 0.3333, "x": 0.894, "y": 1.029 },
+					{ "time": 0.4, "x": 0.939 },
+					{ "time": 0.4667, "x": 0.924, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.924, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.924, "y": 0.986 },
+					{ "time": 0.5667, "x": 0.924, "y": 0.971 },
+					{ "time": 0.6333, "x": 0.909, "y": 0.971 },
+					{ "time": 0.7667, "x": 0.924 },
+					{ "time": 0.8333, "x": 0.924, "y": 0.986 },
+					{ "time": 0.9, "x": 0.924 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -38.7, "y": -38.7 },
+					{ "time": 0.1667, "x": -114.5, "y": -114.5 },
+					{ "time": 0.2, "x": -135.3, "y": -135.1 },
+					{ "time": 0.2333, "x": -142.7, "y": -142.2 },
+					{ "time": 0.2667, "x": -86.2, "y": -85.5 },
+					{ "time": 0.3, "x": -82, "y": -81 },
+					{ "time": 0.3333, "x": -34.6, "y": -32.8 },
+					{ "time": 0.4, "x": -6, "y": -3.3 },
+					{ "time": 0.4667, "x": 8.2, "y": 11.7 },
+					{ "time": 0.5, "x": 18.2, "y": 21.7 },
+					{ "time": 0.5333, "x": -53.9, "y": -50.4 },
+					{ "time": 0.5667, "x": -147, "y": -143.5 },
+					{ "time": 0.6333, "x": -192.08, "y": -187.65 },
+					{ "time": 0.7667, "x": -101.1, "y": -97 },
+					{ "time": 0.8333, "x": -80.6, "y": -76.6 },
+					{ "time": 0.9, "x": -101.1, "y": -97 }
+				]
+			},
+			"Zombie_balloon_innerleg_upper": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 3.3, "y": -17.2 },
+					{ "time": 0.1667, "x": 6.6, "y": -23.1 },
+					{ "time": 0.2, "x": 6.7, "y": -26 },
+					{ "time": 0.4667, "x": 5.7, "y": -24.5, "curve": "stepped" },
+					{ "time": 0.5, "x": 5.7, "y": -24.5 },
+					{ "time": 0.5667, "x": 13.4, "y": -22.4 },
+					{ "time": 0.7667, "x": 6.6, "y": -23.1 },
+					{ "time": 0.8333, "x": 7.3, "y": -23.2 },
+					{ "time": 0.9, "x": 6.6, "y": -23.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.1667, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.2, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.4667, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.5, "y": 1.175 },
+					{ "time": 0.5667, "y": 1.212 },
+					{ "time": 0.7667, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.8333, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.9, "y": 1.175 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.9, "y": -14.9 },
+					{ "time": 0.1667, "x": -26.2, "y": -26.2 },
+					{ "time": 0.2, "x": -32.7, "y": -32.7 },
+					{ "time": 0.4667, "x": -29.8, "y": -29.8, "curve": "stepped" },
+					{ "time": 0.5, "x": -29.8, "y": -29.8 },
+					{ "time": 0.5667, "x": -43.6, "y": -43.6 },
+					{ "time": 0.7667, "x": -26.2, "y": -26.2 },
+					{ "time": 0.8333, "x": -30.6, "y": -30.6 },
+					{ "time": 0.9, "x": -26.2, "y": -26.2 }
+				]
+			},
+			"Zombie_balloon_innerleg_foot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -4.1, "y": -16.9 },
+					{ "time": 0.1667, "x": 2.2, "y": -22, "curve": "stepped" },
+					{ "time": 0.2, "x": 2.2, "y": -22 },
+					{ "time": 0.4667, "x": 2, "y": -21.7, "curve": "stepped" },
+					{ "time": 0.5, "x": 2, "y": -21.7 },
+					{ "time": 0.5667, "x": -0.7, "y": -21.2 },
+					{ "time": 0.7667, "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.8333, "x": 1.6, "y": -21.4, "curve": "stepped" },
+					{ "time": 0.9, "x": 1.6, "y": -21.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.5667, "x": 0.988, "y": 0.988 },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.9, "y": -14.9 },
+					{ "time": 0.1667, "x": -49.7, "y": -49.7, "curve": "stepped" },
+					{ "time": 0.2, "x": -49.7, "y": -49.7 },
+					{ "time": 0.4667, "x": -48.6, "y": -48.6, "curve": "stepped" },
+					{ "time": 0.5, "x": -48.6, "y": -48.6 },
+					{ "time": 0.5667, "x": -39.8, "y": -39.8 },
+					{ "time": 0.7667, "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.8333, "x": -46.9, "y": -46.9, "curve": "stepped" },
+					{ "time": 0.9, "x": -46.9, "y": -46.9 }
+				]
+			},
+			"Zombie_balloon_innerleg_lower": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -0.4, "y": -16.9 },
+					{ "time": 0.1667, "x": -2, "y": -25 },
+					{ "time": 0.2, "x": -6.7, "y": -29.1 },
+					{ "time": 0.4667, "x": -5.9, "y": -26.5, "curve": "stepped" },
+					{ "time": 0.5, "x": -5.9, "y": -26.5 },
+					{ "time": 0.5667, "x": -3.1, "y": -21.2 },
+					{ "time": 0.7667, "x": -3.2, "y": -24.5 },
+					{ "time": 0.8333, "x": -4.5, "y": -25.1 },
+					{ "time": 0.9, "x": -3.2, "y": -24.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.1667, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.95, "y": 1.15 },
+					{ "time": 0.5667, "x": 0.95, "y": 1.237 },
+					{ "time": 0.7667, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.95, "y": 1.15 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -14.9, "y": -14.9 },
+					{ "time": 0.1667, "x": -9.6, "y": -9.6 },
+					{ "time": 0.2, "x": 6.9, "y": 6.9 },
+					{ "time": 0.4667, "x": 1.2, "y": 1.2, "curve": "stepped" },
+					{ "time": 0.5, "x": 1.2, "y": 1.2 },
+					{ "time": 0.5667, "x": -7.5, "y": -7.5 },
+					{ "time": 0.7667, "x": -5.8, "y": -5.8 },
+					{ "time": 0.8333, "x": -1.7, "y": -1.7 },
+					{ "time": 0.9, "x": -5.8, "y": -5.8 }
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "x": 14.5, "y": -6.1, "curve": "stepped" },
+					{ "time": 0.0667, "x": 14.5, "y": -6.1, "curve": "stepped" },
+					{ "time": 0.9, "x": 14.5, "y": -6.1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "x": 0.846, "y": 0.764, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.846, "y": 0.764, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.846, "y": 0.764 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -6.9, "y": -6.9, "curve": "stepped" },
+					{ "time": 0.0667, "x": -6.9, "y": -6.9, "curve": "stepped" },
+					{ "time": 0.9, "x": -6.9, "y": -6.9 }
+				]
+			},
+			"root": {
+				"translate": [
+					{ "y": 30 },
+					{ "time": 0.1667 }
+				]
+			}
+		}
+	},
+	"anim_swing": {
+		"bones": {
+			"Zombie_balloon_innerleg_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 0.6, "y": -1.6 },
+					{ "time": 0.3667, "x": -36.5, "y": 3.1 },
+					{ "time": 0.4667, "x": -16.2, "y": 0.2 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667 },
+					{ "time": 0.4667, "x": 0.95 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 10.5, "y": 10.5 },
+					{ "time": 0.3667, "x": -24, "y": -24 },
+					{ "time": 0.4667, "x": 13.5, "y": 13.5 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_innerleg_foot": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 2.7, "y": -1.9 },
+					{ "time": 0.3667, "x": -40.3, "y": 4.6 },
+					{ "time": 0.4667, "x": -12.9, "y": -0.9 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 11, "y": 11 },
+					{ "time": 0.3667, "x": -41.4, "y": -41.4 },
+					{ "time": 0.4667, "x": 19.3, "y": 19.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_innerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -1, "y": -1.5 },
+					{ "time": 0.3667, "x": -33.2, "y": 2.3 },
+					{ "time": 0.4667, "x": -20.5, "y": -1.1 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 9.3, "y": 9.3 },
+					{ "time": 0.3667, "x": -15.4, "y": -15.4 },
+					{ "time": 0.4667, "x": 14.5, "y": 14.5 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_innerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 5.3, "y": -4 },
+					{ "time": 0.3667, "x": -41.3, "y": 9.4 },
+					{ "time": 0.4667, "x": -12.4, "y": -6.4 },
+					{ "time": 0.5667, "x": -25.6, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 8.8, "y": 8.8 },
+					{ "time": 0.3667, "x": -35.7, "y": -35.7 },
+					{ "time": 0.4667, "x": 24.6, "y": 24.6 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 0.5, "y": -3.6 },
+					{ "time": 0.3667, "x": -34.3, "y": 4.5 },
+					{ "time": 0.4667, "x": -19.7, "y": -4.5 },
+					{ "time": 0.5667, "x": -25.4, "y": -1.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 8.8, "y": 8.8 },
+					{ "time": 0.3667, "x": -16.7, "y": -16.7 },
+					{ "time": 0.4667, "x": 13.3, "y": 13.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.6, "y": -5.2 },
+					{ "time": 0.3667, "x": -39.6, "y": 4.2 },
+					{ "time": 0.4667, "x": -15.3, "y": -6.6 },
+					{ "time": 0.5667, "x": -25.4, "y": -3.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 8.8, "y": 8.8 },
+					{ "time": 0.3667, "x": -16.2, "y": -16.2 },
+					{ "time": 0.4667, "x": 13.3, "y": 13.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -13.8, "y": -7.2 },
+					{ "time": 0.3667, "x": -28.3, "y": -0.6 },
+					{ "time": 0.4667, "x": -24.3, "y": 0.3 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 1.212 },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 58.1, "y": 58.1 },
+					{ "time": 0.3667, "x": -16.9, "y": -16.9 },
+					{ "time": 0.4667, "x": 4.2, "y": 4.2 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_bottom": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -14.6, "y": 2.7 },
+					{ "time": 0.3667, "x": -27.5, "y": -0.4 },
+					{ "time": 0.4667, "x": -22.8, "y": -0.4 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 0.775, "y": 1.85 },
+					{ "time": 0.3667, "x": 0.75, "y": 1.425 },
+					{ "time": 0.4667, "x": 0.737, "y": 1.163 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 11.3, "y": 26.8 },
+					{ "time": 0.3667, "x": -5, "y": -5 },
+					{ "time": 0.4667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_top": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -19.2, "y": 0.2 },
+					{ "time": 0.3667, "x": -24.1, "y": 2.1 },
+					{ "time": 0.4667, "x": -26.3, "y": 0.4 },
+					{ "time": 0.5667, "x": -25.4, "y": 0.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 1.067, "y": 1.033 },
+					{ "time": 0.3667, "y": 1.05 },
+					{ "time": 0.4667, "y": 1.033 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 7.2, "y": 14.5 },
+					{ "time": 0.3667, "x": -5, "y": -5 },
+					{ "time": 0.4667, "x": 2.2, "y": 2.2 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_body2": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -1.1, "y": 0.3 },
+					{ "time": 0.3667, "x": -29.7, "y": 2.3 },
+					{ "time": 0.4667, "x": -22.3, "y": 0.3 },
+					{ "time": 0.5667, "x": -25.5, "y": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 2.2, "y": 2.2 },
+					{ "time": 0.3667, "x": -16.9, "y": -16.9 },
+					{ "time": 0.4667, "x": 7.8, "y": 7.8 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_body1": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -2.2, "y": -1.5 },
+					{ "time": 0.3667, "x": -31.6, "y": 3.6 },
+					{ "time": 0.4667, "x": -23.6, "y": -2.4 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 5, "y": 5 },
+					{ "time": 0.3667, "x": -7.6, "y": -7.6 },
+					{ "time": 0.4667, "x": 5.5, "y": 5.5 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.03, "y": -0.6 },
+					{ "time": 0.3667, "x": -39.47, "y": 3 },
+					{ "time": 0.4667, "x": -14.37, "y": -0.7 },
+					{ "time": 0.5667, "x": -25.87 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 9.5, "y": 9.5 },
+					{ "time": 0.3667, "x": -40, "y": -40 },
+					{ "time": 0.4667, "x": 26.1, "y": 26.1 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 1.3, "y": 0.7 },
+					{ "time": 0.3667, "x": -38.1, "y": 2.1 },
+					{ "time": 0.4667, "x": -15.4, "y": 2.4 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 9.8, "y": 9.8 },
+					{ "time": 0.3667, "x": -33, "y": -28.4 },
+					{ "time": 0.4667, "x": 16.3, "y": 16.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -1.1, "y": 1.1 },
+					{ "time": 0.3667, "x": -33.7, "y": 0.4 },
+					{ "time": 0.4667, "x": -20.7, "y": 1.9 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 6.5, "y": 6.5 },
+					{ "time": 0.3667, "x": -19.8, "y": -13.6 },
+					{ "time": 0.4667, "x": 12, "y": 12 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_allhead": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -3.3, "y": -6.7 },
+					{ "time": 0.3667, "x": -31, "y": 6.6 },
+					{ "time": 0.4667, "x": -24.9, "y": -7 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333 },
+					{ "time": 0.3667, "x": 1.037 },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 8.7, "y": 8.7 },
+					{ "time": 0.3667, "x": -7.4, "y": -7.9 },
+					{ "time": 0.4667, "x": 9.3, "y": 9.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_head2": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 2.3, "y": -6.1 },
+					{ "time": 0.3667, "x": -38.7, "y": 6.5 },
+					{ "time": 0.4667, "x": -18.7, "y": -6.3 },
+					{ "time": 0.5667, "x": -25.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333 },
+					{ "time": 0.3667, "x": 1.037 },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 8.7, "y": 8.7 },
+					{ "time": 0.3667, "x": -9.9, "y": -10.4 },
+					{ "time": 0.4667, "x": 9.3, "y": 9.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 5.2, "y": -4.2 },
+					{ "time": 0.3667, "x": -44.9, "y": 5.1 },
+					{ "time": 0.4, "x": -37.3, "y": 1.5 },
+					{ "time": 0.4667, "x": -13.9, "y": -4.6 },
+					{ "time": 0.5667, "x": -25.7, "y": -1.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 7.5, "y": 7.5 },
+					{ "time": 0.3667, "x": -37, "y": -37 },
+					{ "time": 0.4, "x": -23.6, "y": -23.6 },
+					{ "time": 0.4667, "x": 20.3, "y": 20.3 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 0.1, "y": -1.6 },
+					{ "time": 0.3667, "x": -35.1, "y": 2.4 },
+					{ "time": 0.4, "x": -29.5, "y": 1.2 },
+					{ "time": 0.4667, "x": -21.3, "y": -2.2 },
+					{ "time": 0.5667, "x": -25.5, "y": -0.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 7.5, "y": 7.5 },
+					{ "time": 0.3667, "x": -13.9, "y": -13.9 },
+					{ "time": 0.4, "x": -11.3, "y": -11.3 },
+					{ "time": 0.4667, "x": 11, "y": 11 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.3, "y": -3.8 },
+					{ "time": 0.3667, "x": -41.6, "y": 0.7 },
+					{ "time": 0.4, "x": -34.5, "y": -1.2 },
+					{ "time": 0.4667, "x": -16.7, "y": -3.1 },
+					{ "time": 0.5667, "x": -25.9, "y": -1.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 7.5, "y": 7.5 },
+					{ "time": 0.3667, "x": -20.9, "y": -20.9 },
+					{ "time": 0.4, "x": -16.1, "y": -16.1 },
+					{ "time": 0.4667, "x": 11, "y": 11 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_hat": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -2.5, "y": -5 },
+					{ "time": 0.3667, "x": -27.5, "y": 7.2 },
+					{ "time": 0.4, "x": -30.7, "y": 5.3 },
+					{ "time": 0.4667, "x": -26.3, "y": -8.6 },
+					{ "time": 0.5333, "x": -25.3, "y": -2.4 },
+					{ "time": 0.5667, "x": -25, "y": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 8.9, "y": 8.9 },
+					{ "time": 0.3667, "x": -10, "y": -10 },
+					{ "time": 0.4, "x": -0.2, "y": -0.2 },
+					{ "time": 0.4667, "x": 17.4, "y": 17.4 },
+					{ "time": 0.5333, "x": 5.7, "y": 5.7 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333 }
+				]
+			},
+			"root": {
+				"translate": [
+					{ "y": 30 }
+				]
+			}
+		}
+	},
+	"anim_walk": {
+		"slots": {
+			"Zombie_balloon_bottom": {
+				"attachment": [
+					{},
+					{ "time": 1.3333 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"attachment": [
+					{},
+					{ "time": 1.3333 }
+				]
+			},
+			"Zombie_balloon_top": {
+				"attachment": [
+					{},
+					{ "time": 1.3333 }
+				]
+			}
+		},
+		"bones": {
+			"Zombie_innerarm_hand": {
+				"translate": [
+					{ "x": -4.3, "y": 17.7 },
+					{ "time": 0.1333, "y": 26.3 },
+					{ "time": 0.2667, "x": 0.2, "y": 29.3 },
+					{ "time": 0.4, "x": -0.8, "y": 30.3 },
+					{ "time": 0.5333, "x": -2.1, "y": 36.7 },
+					{ "time": 0.6667, "x": -8.9, "y": 12.8 },
+					{ "time": 0.8, "x": 0.4, "y": 22.8 },
+					{ "time": 0.9333, "x": 2.3, "y": 14.9 },
+					{ "time": 1.0667, "x": 6, "y": 19.3 },
+					{ "time": 1.2, "x": -0.8, "y": 15.9 },
+					{ "time": 1.3333, "x": -4.3, "y": 17.7 }
+				],
+				"scale": [
+					{ "x": 0.924 },
+					{ "time": 0.1333, "x": 0.924, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.924, "y": 0.986 },
+					{ "time": 0.4, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.909, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.909, "y": 0.986 },
+					{ "time": 0.9333, "x": 0.909, "y": 0.971 },
+					{ "time": 1.0667, "x": 0.894, "y": 0.971, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.894, "y": 0.971 },
+					{ "time": 1.3333, "x": 0.924 }
+				],
+				"shear": [
+					{ "x": -101.1, "y": -97 },
+					{ "time": 0.1333, "x": -123.2, "y": -119.2 },
+					{ "time": 0.2667, "x": -107.6, "y": -103.5 },
+					{ "time": 0.4, "x": -124.3, "y": -120.2 },
+					{ "time": 0.5333, "x": -138, "y": -134 },
+					{ "time": 0.6667, "x": -66.2, "y": -62.2 },
+					{ "time": 0.8, "x": -79.4, "y": -75.3 },
+					{ "time": 0.9333, "x": -72.1, "y": -68.1 },
+					{ "time": 1.0667, "x": -64.4, "y": -60.4 },
+					{ "time": 1.2, "x": -86.5, "y": -82.5 },
+					{ "time": 1.3333, "x": -101.1, "y": -97 }
+				]
+			},
+			"Zombie_balloon_outerleg_lower": {
+				"translate": [
+					{ "x": -3.3, "y": -29.3 },
+					{ "time": 0.1333, "x": -7, "y": -28.9 },
+					{ "time": 0.2667, "x": -7.4, "y": -26.3 },
+					{ "time": 0.4, "x": -10.7, "y": -25.1 },
+					{ "time": 0.5333, "x": -10.5, "y": -23.5 },
+					{ "time": 0.6667, "x": -15.5, "y": -26.4 },
+					{ "time": 0.8, "x": -12.6, "y": -27.8 },
+					{ "time": 0.9333, "x": -8.4, "y": -29.3 },
+					{ "time": 1.0667, "x": -8.4, "y": -27.6 },
+					{ "time": 1.2, "x": -3.9, "y": -28.7 },
+					{ "time": 1.3333, "x": -3.3, "y": -29.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5333, "x": 0.988, "y": 0.988 },
+					{ "time": 0.6667, "x": 0.988, "y": 1.237, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.988, "y": 1.237, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.988, "y": 1.237 },
+					{ "time": 1.0667, "x": 0.988, "y": 1.225, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.988, "y": 1.225 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -5.1, "y": -5.1 },
+					{ "time": 0.1333, "x": 0.9, "y": 0.9 },
+					{ "time": 0.2667, "x": -15.4, "y": -15.4 },
+					{ "time": 0.4, "x": -16.9, "y": -16.9 },
+					{ "time": 0.5333, "x": -25.7, "y": -25.7 },
+					{ "time": 0.6667, "x": -3.9, "y": -3.9 },
+					{ "time": 0.8, "x": 4, "y": 4 },
+					{ "time": 0.9333, "x": 13, "y": 13 },
+					{ "time": 1.0667, "x": 12.5, "y": 12.5 },
+					{ "time": 1.2, "x": 20.8, "y": 20.8 },
+					{ "time": 1.3333, "x": -5.1, "y": -5.1 }
+				]
+			},
+			"Zombie_balloon_innerleg_foot": {
+				"translate": [
+					{ "x": 1.6, "y": -21.4 },
+					{ "time": 0.1333, "x": 9.1, "y": -21 },
+					{ "time": 0.2667, "x": 14.5, "y": -20.9 },
+					{ "time": 0.4, "x": 17.9, "y": -21.3 },
+					{ "time": 0.5333, "x": 22.6, "y": -19.3 },
+					{ "time": 0.6667, "x": 18.6, "y": -23.8 },
+					{ "time": 0.8, "x": 12.1, "y": -23.8 },
+					{ "time": 0.9333, "x": 6, "y": -20.7 },
+					{ "time": 1.0667, "x": 4.6, "y": -18.4 },
+					{ "time": 1.2, "x": 4.6, "y": -23.3 },
+					{ "time": 1.3333, "x": 1.6, "y": -21.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333 },
+					{ "time": 0.2667, "x": 0.988, "y": 0.988 },
+					{ "time": 0.4, "x": 0.975, "y": 1.012 },
+					{ "time": 0.5333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.988, "y": 0.988 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -46.9, "y": -46.9 },
+					{ "time": 0.1333, "x": -46.2, "y": -46.2 },
+					{ "time": 0.2667, "x": -55.5, "y": -55.5 },
+					{ "time": 0.4, "x": -50.1, "y": -50.1 },
+					{ "time": 0.5333, "x": -43.1, "y": -43.1 },
+					{ "time": 0.6667, "x": 1.6, "y": 1.6 },
+					{ "time": 0.8, "x": 10, "y": 10 },
+					{ "time": 0.9333, "x": -18.5, "y": -18.5 },
+					{ "time": 1.0667, "x": -44.5, "y": -44.5 },
+					{ "time": 1.2, "x": -58.8, "y": -58.8 },
+					{ "time": 1.3333, "x": -46.9, "y": -46.9 }
+				]
+			},
+			"Zombie_balloon_bottom": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				]
+			},
+			"Zombie_balloon_body1": {
+				"translate": [
+					{ "x": 24.6, "y": -10.8 },
+					{ "time": 0.1333, "x": 27.8, "y": -7.5 },
+					{ "time": 0.2667, "x": 32.3, "y": -6.2 },
+					{ "time": 0.4, "x": 33.7, "y": -3.5 },
+					{ "time": 0.5333, "x": 36.6, "y": -4.5 },
+					{ "time": 0.6667, "x": 27.7, "y": -11.2 },
+					{ "time": 0.8, "x": 34.5, "y": -7.5 },
+					{ "time": 0.9333, "x": 36.7, "y": -7.9 },
+					{ "time": 1.0667, "x": 40.2, "y": -5.9 },
+					{ "time": 1.2, "x": 26.6, "y": -10.3 },
+					{ "time": 1.3333, "x": 24.6, "y": -10.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 },
+					{ "time": 0.9333, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.0667, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.2, "y": 0.988 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -38.4, "y": -38.4 },
+					{ "time": 0.1333, "x": -43.7, "y": -43.7 },
+					{ "time": 0.2667, "x": -51.2, "y": -51.2 },
+					{ "time": 0.4, "x": -52.9, "y": -52.9 },
+					{ "time": 0.5333, "x": -57.5, "y": -57.6 },
+					{ "time": 0.6667, "x": -47.3, "y": -47.5 },
+					{ "time": 0.8, "x": -59.2, "y": -59.3 },
+					{ "time": 0.9333, "x": -62, "y": -62.1 },
+					{ "time": 1.0667, "x": -66.1, "y": -66.2 },
+					{ "time": 1.2, "x": -45.3, "y": -45.4 },
+					{ "time": 1.3333, "x": -38.4, "y": -38.4 }
+				]
+			},
+			"Zombie_balloon_hat": {
+				"translate": [
+					{ "x": 9, "y": -6.6 },
+					{ "time": 0.0333, "x": 8.6, "y": -5.6 },
+					{ "time": 0.0667, "x": 10.7, "y": -2.2 },
+					{ "time": 0.1667, "x": 16.8, "y": 3.2 },
+					{ "time": 0.2667, "x": 19.6, "y": 6 },
+					{ "time": 0.4, "x": 23.9, "y": 9.6 },
+					{ "time": 0.5333, "x": 30.4, "y": 13.2 },
+					{ "time": 0.6667, "x": 22.7, "y": 7.9 },
+					{ "time": 0.7667, "x": 21.3, "y": 5.3 },
+					{ "time": 0.8, "x": 21.6, "y": 6.9 },
+					{ "time": 0.9333, "x": 24.7, "y": 9.3 },
+					{ "time": 1.0667, "x": 25, "y": 12.6 },
+					{ "time": 1.2, "x": 17.9, "y": 7.2 },
+					{ "time": 1.3333, "x": 9, "y": -6.6 }
+				],
+				"scale": [
+					{ "x": 1.075, "y": 0.95 },
+					{ "time": 0.0333, "x": 1.125, "y": 0.875 },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7667 },
+					{ "time": 0.8, "x": 1.037, "y": 0.9 },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2 },
+					{ "time": 1.3333, "x": 1.075, "y": 0.95 }
+				],
+				"shear": [
+					{ "x": 3.4, "y": 3.4 },
+					{ "time": 0.0333, "x": 2.2, "y": 2.2 },
+					{ "time": 0.0667, "x": 0.9, "y": 0.9 },
+					{ "time": 0.1667, "x": -7.1, "y": -7.1 },
+					{ "time": 0.2667, "x": -11.6, "y": -11.6 },
+					{ "time": 0.4, "x": -18.7, "y": -18.7 },
+					{ "time": 0.5333, "x": -23.3, "y": -23.3 },
+					{ "time": 0.6667, "x": -10.7, "y": -10.7 },
+					{ "time": 0.7667, "x": -16.8, "y": -16.8, "curve": "stepped" },
+					{ "time": 0.8, "x": -16.8, "y": -16.8 },
+					{ "time": 0.9333, "x": -17.3, "y": -17.3, "curve": "stepped" },
+					{ "time": 1.0667, "x": -17.3, "y": -17.3 },
+					{ "time": 1.2, "x": -1, "y": -1 },
+					{ "time": 1.3333, "x": 3.4, "y": 3.4 }
+				]
+			},
+			"Zombie_balloon_outerleg_FOOT": {
+				"translate": [
+					{ "x": 1.63, "y": -25.4 },
+					{ "time": 0.1333, "x": 0.23, "y": -25 },
+					{ "time": 0.2667, "x": -6.47, "y": -25 },
+					{ "time": 0.4, "x": -12.37, "y": -25.2 },
+					{ "time": 0.5333, "x": -17.87, "y": -25.9 },
+					{ "time": 0.6667, "x": -8.77, "y": -25.5 },
+					{ "time": 0.8, "x": -4.77, "y": -25.4 },
+					{ "time": 0.9333, "x": 1.03, "y": -25.3 },
+					{ "time": 1.0667, "x": 2.43, "y": -25 },
+					{ "time": 1.2, "x": 4.23, "y": -26.9 },
+					{ "time": 1.3333, "x": 1.63, "y": -25.4 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.4, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.988, "y": 0.988 },
+					{ "time": 1.2, "x": 0.975, "y": 0.975 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -40.2, "y": -40.2 },
+					{ "time": 0.1333, "x": -36.2, "y": -36.2 },
+					{ "time": 0.2667, "x": -22.8, "y": -22.8 },
+					{ "time": 0.4, "x": -19.2, "y": -19.2 },
+					{ "time": 0.5333, "x": -13.6, "y": -13.6 },
+					{ "time": 0.6667, "x": -38.6, "y": -38.6 },
+					{ "time": 0.8, "x": -30.5, "y": -30.5 },
+					{ "time": 0.9333, "x": -29, "y": -29 },
+					{ "time": 1.0667, "x": -24.2, "y": -24.2 },
+					{ "time": 1.2, "x": -4.4, "y": -4.4 },
+					{ "time": 1.3333, "x": -40.2, "y": -40.2 }
+				]
+			},
+			"Zombie_balloon_innerarm_upper": {
+				"translate": [
+					{ "x": 5.8, "y": -6.6 },
+					{ "time": 0.1333, "x": 8.6, "y": -0.7 },
+					{ "time": 0.2667, "x": 11, "y": 2.3 },
+					{ "time": 0.4, "x": 12.6, "y": 4.1 },
+					{ "time": 0.5333, "x": 14.2, "y": 8 },
+					{ "time": 0.6667, "x": 8.9, "y": -5.7 },
+					{ "time": 0.8, "x": 15.8, "y": 4.8 },
+					{ "time": 0.9333, "x": 13, "y": 0.9 },
+					{ "time": 1.0667, "x": 16.1, "y": 4.6 },
+					{ "time": 1.2, "x": 13, "y": -4.4 },
+					{ "time": 1.3333, "x": 5.8, "y": -6.6 }
+				],
+				"scale": [
+					{ "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 1.3333, "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "x": -46.8, "y": -46.8 },
+					{ "time": 0.1333, "x": -55.1, "y": -55.1 },
+					{ "time": 0.2667, "x": -53.3, "y": -53.3 },
+					{ "time": 0.4, "x": -63.7, "y": -63.7 },
+					{ "time": 0.5333, "x": -83.1, "y": -83.3 },
+					{ "time": 0.6667, "x": -47.7, "y": -47.9 },
+					{ "time": 0.8, "x": -44.2, "y": -44.4 },
+					{ "time": 0.9333, "x": -29.1, "y": -29.3 },
+					{ "time": 1.0667, "x": -23.3, "y": -23.5 },
+					{ "time": 1.2, "x": -42.4, "y": -42.6 },
+					{ "time": 1.3333, "x": -46.8, "y": -46.8 }
+				]
+			},
+			"Zombie_balloon_top": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				]
+			},
+			"Zombie_balloon_body2": {
+				"translate": [
+					{ "x": 7.1, "y": -26.2 },
+					{ "time": 0.1333, "x": 9.2, "y": -23.3 },
+					{ "time": 0.2667, "x": 13.9, "y": -21.5 },
+					{ "time": 0.4, "x": 15, "y": -20.3 },
+					{ "time": 0.5333, "x": 16.5, "y": -19.8 },
+					{ "time": 0.6667, "x": 13.3, "y": -24.8 },
+					{ "time": 0.8, "x": 14, "y": -23 },
+					{ "time": 0.9333, "x": 14.5, "y": -23.8 },
+					{ "time": 1.0667, "x": 15.5, "y": -22.4 },
+					{ "time": 1.2, "x": 13.3, "y": -24.8 },
+					{ "time": 1.3333, "x": 7.1, "y": -26.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -17.9, "y": -17.9 },
+					{ "time": 0.1333, "x": -25.1, "y": -20.9 },
+					{ "time": 0.2667, "x": -38, "y": -33.7 },
+					{ "time": 0.4, "x": -40.5, "y": -36.3 },
+					{ "time": 0.5333, "x": -43.8, "y": -39.5 },
+					{ "time": 0.6667, "x": -36.7, "y": -32.5 },
+					{ "time": 0.8, "x": -43, "y": -38.8 },
+					{ "time": 0.9333, "x": -45.3, "y": -41.1 },
+					{ "time": 1.0667, "x": -46.8, "y": -42.6 },
+					{ "time": 1.2, "x": -36.7, "y": -32.5 },
+					{ "time": 1.3333, "x": -17.9, "y": -17.9 }
+				]
+			},
+			"Zombie_balloon_outerleg_upper": {
+				"translate": [
+					{ "x": 4, "y": -27.6 },
+					{ "time": 0.1333, "x": 4.1, "y": -27.4 },
+					{ "time": 0.2667, "x": 5.6, "y": -26.4 },
+					{ "time": 0.4, "x": 4.9, "y": -26.3 },
+					{ "time": 0.5333, "x": 5.5, "y": -26.1 },
+					{ "time": 0.6667, "x": 5.5, "y": -30.6 },
+					{ "time": 0.8, "x": 2.3, "y": -29.3 },
+					{ "time": 0.9333, "x": 2.1, "y": -28.9 },
+					{ "time": 1.0667, "x": 3.1, "y": -26.7 },
+					{ "time": 1.2, "x": 3.5, "y": -29.6 },
+					{ "time": 1.3333, "x": 4, "y": -27.6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667 },
+					{ "time": 1.2, "x": 0.988, "y": 0.988 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -14.9, "y": -14.9 },
+					{ "time": 0.1333, "x": -21.6, "y": -21.6 },
+					{ "time": 0.2667, "x": -27.7, "y": -27.7 },
+					{ "time": 0.4, "x": -31, "y": -31 },
+					{ "time": 0.5333, "x": -34.8, "y": -34.8 },
+					{ "time": 0.6667, "x": -43, "y": -43 },
+					{ "time": 0.8, "x": -26.7, "y": -26.7 },
+					{ "time": 0.9333, "x": -18.9, "y": -18.9 },
+					{ "time": 1.0667, "x": -16.2, "y": -16.2 },
+					{ "time": 1.2, "x": -8.6, "y": -8.6 },
+					{ "time": 1.3333, "x": -14.9, "y": -14.9 }
+				]
+			},
+			"Zombie_balloon_innerarm_lower": {
+				"translate": [
+					{ "x": 2.4, "y": -0.4 },
+					{ "time": 0.1333, "x": 4.7, "y": 5.7 },
+					{ "time": 0.2667, "x": 6.8, "y": 9 },
+					{ "time": 0.4, "x": 4, "y": 14 },
+					{ "time": 0.5333, "x": 1.1, "y": 23.7 },
+					{ "time": 0.6667, "y": 0.7 },
+					{ "time": 0.8, "x": 8.3, "y": 10.4 },
+					{ "time": 0.9333, "x": 9.3, "y": 4.4 },
+					{ "time": 1.0667, "x": 14.8, "y": 8.3 },
+					{ "time": 1.2, "x": 7.7, "y": 1.1 },
+					{ "time": 1.3333, "x": 2.4, "y": -0.4 }
+				],
+				"scale": [
+					{ "x": 0.943, "y": 0.886, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.943, "y": 0.886 },
+					{ "time": 0.2667, "x": 0.943, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.943, "y": 0.871 },
+					{ "time": 0.5333, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.929, "y": 0.871, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.929, "y": 0.871 },
+					{ "time": 1.3333, "x": 0.943, "y": 0.886 }
+				],
+				"shear": [
+					{ "x": -106.4, "y": -108.2 },
+					{ "time": 0.1333, "x": -125.3, "y": -127.1 },
+					{ "time": 0.2667, "x": -119, "y": -120.7 },
+					{ "time": 0.4, "x": -103.8, "y": -105.6 },
+					{ "time": 0.5333, "x": -93.9, "y": -95.8 },
+					{ "time": 0.6667, "x": -74.3, "y": -76.2 },
+					{ "time": 0.8, "x": -75.1, "y": -77 },
+					{ "time": 0.9333, "x": -63.2, "y": -65.1 },
+					{ "time": 1.0667, "x": -68.3, "y": -70.2 },
+					{ "time": 1.2, "x": -88.3, "y": -90.2 },
+					{ "time": 1.3333, "x": -106.4, "y": -108.2 }
+				]
+			},
+			"Zombie_balloon_head2": {
+				"translate": [
+					{ "x": 8.1, "y": -3.7 },
+					{ "time": 0.0667, "x": 7.3, "y": -3.8 },
+					{ "time": 0.1333, "x": 10, "y": 1.2 },
+					{ "time": 0.2667, "x": 10.7, "y": 5.4 },
+					{ "time": 0.4, "x": 11.8, "y": 9.4 },
+					{ "time": 0.5333, "x": 13.2, "y": 13.7 },
+					{ "time": 0.6, "x": 13, "y": 12.4 },
+					{ "time": 0.6667, "x": 7.6, "y": -4.1 },
+					{ "time": 0.7333, "x": 8.6, "y": -3.8 },
+					{ "time": 0.8, "x": 9.4, "y": 5.6 },
+					{ "time": 0.9333, "x": 10.6, "y": 8 },
+					{ "time": 1.0667, "x": 11.3, "y": 10.4 },
+					{ "time": 1.1333, "x": 14.1, "y": 14 },
+					{ "time": 1.2, "x": 7.5, "y": -3 },
+					{ "time": 1.2667, "x": 7.3, "y": -5.5 },
+					{ "time": 1.3333, "x": 8.1, "y": -3.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5333, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7333, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9333, "y": 0.988 },
+					{ "time": 1.0667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.1333, "x": 0.988, "y": 0.988 },
+					{ "time": 1.2, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.2667, "y": 0.988 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -7.6, "y": -7.6 },
+					{ "time": 0.0667, "x": -3.5, "y": -3.5 },
+					{ "time": 0.1333, "x": -11.1, "y": -11.1 },
+					{ "time": 0.2667, "x": -17.9, "y": -17.9 },
+					{ "time": 0.4, "x": -21.8, "y": -21.8 },
+					{ "time": 0.5333, "x": -24.1, "y": -24.1 },
+					{ "time": 0.6, "x": -24.8, "y": -24.6 },
+					{ "time": 0.6667, "x": -6.6, "y": -6.5 },
+					{ "time": 0.7333, "x": -3.2, "y": -3.2 },
+					{ "time": 0.8, "x": -13.9, "y": -13.8 },
+					{ "time": 0.9333, "x": -16.7, "y": -16.6 },
+					{ "time": 1.0667, "x": -13.5, "y": -13.4 },
+					{ "time": 1.1333, "x": -27.1, "y": -27.1 },
+					{ "time": 1.2, "x": -7, "y": -7 },
+					{ "time": 1.2667, "x": -2.7, "y": -2.7 },
+					{ "time": 1.3333, "x": -7.6, "y": -7.6 }
+				]
+			},
+			"Zombie_balloon_string": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.3333 }
+				]
+			},
+			"Zombie_balloon_pop1": {
+				"translate": [
+					{ "x": 14.5, "y": -6.1, "curve": "stepped" },
+					{ "time": 1.3333, "x": 14.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "x": 0.846, "y": 0.764, "curve": "stepped" },
+					{ "time": 1.3333, "x": 0.846, "y": 0.764 }
+				],
+				"shear": [
+					{ "x": -6.9, "y": -6.9, "curve": "stepped" },
+					{ "time": 1.3333, "x": -6.9, "y": -6.9 }
+				]
+			},
+			"Zombie_balloon_allhead": {
+				"translate": [
+					{ "x": 14.1, "y": -2 },
+					{ "time": 0.0667, "x": 13.1, "y": -0.1 },
+					{ "time": 0.1333, "x": 18.3, "y": 4.2 },
+					{ "time": 0.2667, "x": 23.6, "y": 8.3 },
+					{ "time": 0.4, "x": 27.1, "y": 11.8 },
+					{ "time": 0.5333, "x": 36.6, "y": 16 },
+					{ "time": 0.6, "x": 33.1, "y": 11.4 },
+					{ "time": 0.6667, "x": 15.3, "y": -0.8 },
+					{ "time": 0.7333, "x": 17.9, "y": 1.5 },
+					{ "time": 0.8, "x": 25.8, "y": 9.9 },
+					{ "time": 0.9333, "x": 29, "y": 11.9 },
+					{ "time": 1.0667, "x": 27.4, "y": 14.4 },
+					{ "time": 1.1333, "x": 33, "y": 12.9 },
+					{ "time": 1.2, "x": 15.6, "y": 0.4 },
+					{ "time": 1.2667, "x": 11.4, "y": -2 },
+					{ "time": 1.3333, "x": 14.1, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5333, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7333, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9333, "y": 0.988 },
+					{ "time": 1.0667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.1333, "x": 0.988, "y": 0.988 },
+					{ "time": 1.2, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.2667, "y": 0.988 },
+					{ "time": 1.3333 }
+				],
+				"shear": [
+					{ "x": -10.1, "y": -10.1 },
+					{ "time": 0.0667, "x": -9.3, "y": -9.3 },
+					{ "time": 0.1333, "x": -13.7, "y": -13.7 },
+					{ "time": 0.2667, "x": -20.5, "y": -20.5 },
+					{ "time": 0.4, "x": -24.3, "y": -24.3 },
+					{ "time": 0.5333, "x": -34, "y": -33.9 },
+					{ "time": 0.6, "x": -32.4, "y": -32.4 },
+					{ "time": 0.6667, "x": -11.9, "y": -11.8 },
+					{ "time": 0.7333, "x": -13, "y": -13 },
+					{ "time": 0.8, "x": -23.7, "y": -23.7 },
+					{ "time": 0.9333, "x": -26.6, "y": -26.5 },
+					{ "time": 1.0667, "x": -23.3, "y": -23.3 },
+					{ "time": 1.1333, "x": -30.3, "y": -30.3 },
+					{ "time": 1.2, "x": -12.3, "y": -12.3 },
+					{ "time": 1.2667, "x": -6.5, "y": -6.5 },
+					{ "time": 1.3333, "x": -10.1, "y": -10.1 }
+				]
+			},
+			"Zombie_balloon_outerarm_upper": {
+				"translate": [
+					{ "x": 7.4, "y": -13.1 },
+					{ "time": 0.1333, "x": 8.4, "y": -7.2 },
+					{ "time": 0.2667, "x": 12, "y": -3 },
+					{ "time": 0.4, "x": 13.5, "y": 1.4 },
+					{ "time": 0.5333, "x": 15.5, "y": 2.5 },
+					{ "time": 0.6667, "x": 8.6, "y": -9.3 },
+					{ "time": 0.7333, "x": 12, "y": -6.1 },
+					{ "time": 0.8, "x": 13.7, "y": -3.2 },
+					{ "time": 0.9333, "x": 15.4, "y": -1.4 },
+					{ "time": 1.0667, "x": 17.6, "y": 3.4 },
+					{ "time": 1.2, "x": 10.9, "y": -11.2 },
+					{ "time": 1.2667, "x": 8.5, "y": -10.7 },
+					{ "time": 1.3333, "x": 7.4, "y": -13.1 }
+				],
+				"scale": [
+					{ "y": 0.833, "curve": "stepped" },
+					{ "time": 0.1333, "y": 0.833 },
+					{ "time": 0.2667, "x": 1.017, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.4, "x": 1.017, "y": 0.833 },
+					{ "time": 0.5333, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.6667, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.7333, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.833, "curve": "stepped" },
+					{ "time": 0.9333, "y": 0.833, "curve": "stepped" },
+					{ "time": 1.0667, "y": 0.833, "curve": "stepped" },
+					{ "time": 1.2, "y": 0.833, "curve": "stepped" },
+					{ "time": 1.2667, "y": 0.833, "curve": "stepped" },
+					{ "time": 1.3333, "y": 0.833 }
+				],
+				"shear": [
+					{ "x": -48.5, "y": -48.5 },
+					{ "time": 0.1333, "x": -45, "y": -45 },
+					{ "time": 0.2667, "x": -50.3, "y": -38.7 },
+					{ "time": 0.4, "x": -35.9, "y": -22.2 },
+					{ "time": 0.5333, "x": -23.8, "y": -17 },
+					{ "time": 0.6667, "x": -19.4, "y": -12.7 },
+					{ "time": 0.7333, "x": -33.1, "y": -26.3 },
+					{ "time": 0.8, "x": -44.1, "y": -37.4 },
+					{ "time": 0.9333, "x": -52.4, "y": -45.7 },
+					{ "time": 1.0667, "x": -66.5, "y": -59.7 },
+					{ "time": 1.2, "x": -82.1, "y": -75.3 },
+					{ "time": 1.2667, "x": -63.1, "y": -59.6 },
+					{ "time": 1.3333, "x": -48.5, "y": -48.5 }
+				]
+			},
+			"Zombie_balloon_outerarm_lower": {
+				"translate": [
+					{ "x": -6.5, "y": -6.1 },
+					{ "time": 0.1333, "x": -4.6, "y": -0.3 },
+					{ "time": 0.2667, "x": -0.5, "y": 1.2 },
+					{ "time": 0.4, "x": 7.9, "y": 3.7 },
+					{ "time": 0.5333, "x": 13, "y": 5.4 },
+					{ "time": 0.6667, "x": 7.8, "y": -6.6 },
+					{ "time": 0.7333, "x": 6, "y": -2.8 },
+					{ "time": 0.8, "x": 4.5, "y": 1.2 },
+					{ "time": 0.9333, "x": 3, "y": 4.8 },
+					{ "time": 1.0667, "x": 0.6, "y": 12.7 },
+					{ "time": 1.2, "x": -11.3, "y": 3.7 },
+					{ "time": 1.2667, "x": -10, "y": -1.3 },
+					{ "time": 1.3333, "x": -6.5, "y": -6.1 }
+				],
+				"scale": [
+					{ "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.917, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.917, "y": 0.8 },
+					{ "time": 0.4, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.917, "y": 0.783, "curve": "stepped" },
+					{ "time": 1.2667, "x": 0.917, "y": 0.783 },
+					{ "time": 1.3333, "x": 0.917, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -81.6, "y": -81.6 },
+					{ "time": 0.1333, "x": -79.3, "y": -86.4 },
+					{ "time": 0.2667, "x": -70.2, "y": -77.3 },
+					{ "time": 0.4, "x": -68, "y": -75 },
+					{ "time": 0.5333, "x": -79.3, "y": -86.4 },
+					{ "time": 0.6667, "x": -69.9, "y": -76.9 },
+					{ "time": 0.7333, "x": -79.9, "y": -87 },
+					{ "time": 0.8, "x": -94.6, "y": -101.6 },
+					{ "time": 0.9333, "x": -94.5, "y": -101.6 },
+					{ "time": 1.0667, "x": -96.8, "y": -103.9 },
+					{ "time": 1.2, "x": -84.8, "y": -91.9 },
+					{ "time": 1.2667, "x": -78.6, "y": -85.6 },
+					{ "time": 1.3333, "x": -81.6, "y": -81.6 }
+				]
+			},
+			"Zombie_balloon_innerleg_upper": {
+				"translate": [
+					{ "x": 6.6, "y": -23.1 },
+					{ "time": 0.1333, "x": 7, "y": -23 },
+					{ "time": 0.2667, "x": 5.4, "y": -24.8 },
+					{ "time": 0.4, "x": 7.6, "y": -23.3 },
+					{ "time": 0.5333, "x": 9.5, "y": -23 },
+					{ "time": 0.6667, "x": 6.1, "y": -29.1 },
+					{ "time": 0.8, "x": 4, "y": -24.3 },
+					{ "time": 0.9333, "x": 4.6, "y": -21.7 },
+					{ "time": 1.0667, "x": 6.7, "y": -17.4 },
+					{ "time": 1.2, "x": 8.8, "y": -22 },
+					{ "time": 1.3333, "x": 6.6, "y": -23.1 }
+				],
+				"scale": [
+					{ "y": 1.175, "curve": "stepped" },
+					{ "time": 0.1333, "y": 1.175 },
+					{ "time": 0.2667, "y": 1.063 },
+					{ "time": 0.4, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.5333, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.6667, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.8, "y": 1.175, "curve": "stepped" },
+					{ "time": 0.9333, "y": 1.175, "curve": "stepped" },
+					{ "time": 1.0667, "y": 1.175 },
+					{ "time": 1.2, "x": 0.988, "y": 1.262 },
+					{ "time": 1.3333, "y": 1.175 }
+				],
+				"shear": [
+					{ "x": -26.2, "y": -26.2 },
+					{ "time": 0.1333, "x": -17.2, "y": -17.2 },
+					{ "time": 0.2667, "x": 4.2, "y": 4.2 },
+					{ "time": 0.4, "x": 8.3, "y": 8.3 },
+					{ "time": 0.5333, "x": 10.6, "y": 10.6 },
+					{ "time": 0.6667, "x": 15.4, "y": 15.4 },
+					{ "time": 0.8, "x": 6.1, "y": 6.1 },
+					{ "time": 0.9333, "x": -9.2, "y": -9.1 },
+					{ "time": 1.0667, "x": -18, "y": -18 },
+					{ "time": 1.2, "x": -25.3, "y": -25.3 },
+					{ "time": 1.3333, "x": -26.2, "y": -26.2 }
+				]
+			},
+			"Zombie_balloon_innerleg_lower": {
+				"translate": [
+					{ "x": -3.2, "y": -24.5 },
+					{ "time": 0.1333, "x": -0.5, "y": -25.9 },
+					{ "time": 0.2667, "x": 6.6, "y": -25.6 },
+					{ "time": 0.4, "x": 12, "y": -24.9 },
+					{ "time": 0.5333, "x": 12.7, "y": -26 },
+					{ "time": 0.6667, "x": 8.4, "y": -33.2 },
+					{ "time": 0.8, "x": 4.9, "y": -25 },
+					{ "time": 0.9333, "x": -1.6, "y": -24.1 },
+					{ "time": 1.0667, "x": 0.5, "y": -19.1 },
+					{ "time": 1.2, "x": -0.6, "y": -24.7 },
+					{ "time": 1.3333, "x": -3.2, "y": -24.5 }
+				],
+				"scale": [
+					{ "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.95, "y": 1.15, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.95, "y": 1.15 },
+					{ "time": 0.6667, "x": 0.95, "y": 1.287, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.95, "y": 1.287 },
+					{ "time": 0.9333, "x": 0.938, "y": 1.287, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.938, "y": 1.287, "curve": "stepped" },
+					{ "time": 1.2, "x": 0.938, "y": 1.287 },
+					{ "time": 1.3333, "x": 0.95, "y": 1.15 }
+				],
+				"shear": [
+					{ "x": -5.8, "y": -5.8 },
+					{ "time": 0.1333, "x": 6.2, "y": 6.2 },
+					{ "time": 0.2667, "x": -0.1, "y": -0.1 },
+					{ "time": 0.4, "x": -3.5, "y": -3.5 },
+					{ "time": 0.5333, "x": 11.1, "y": 11.1 },
+					{ "time": 0.6667, "x": 39.1, "y": 39.1 },
+					{ "time": 0.8, "x": 23.2, "y": 24.2 },
+					{ "time": 0.9333, "x": 20.2, "y": 21.2 },
+					{ "time": 1.0667, "x": -4.9, "y": -3.9 },
+					{ "time": 1.2, "x": -8.8, "y": -7.8 },
+					{ "time": 1.3333, "x": -5.8, "y": -5.8 }
+				]
+			},
+			"Zombie_outerarm_hand": {
+				"translate": [
+					{ "x": -14.2, "y": 13.3 },
+					{ "time": 0.1333, "x": -13, "y": 18.8 },
+					{ "time": 0.2667, "x": -10.7, "y": 17.8 },
+					{ "time": 0.4, "x": -3.5, "y": 19.3 },
+					{ "time": 0.5333, "x": 1.8, "y": 23.7 },
+					{ "time": 0.6667, "x": -4.5, "y": 8.5 },
+					{ "time": 0.7333, "x": -6.9, "y": 14.8 },
+					{ "time": 0.8, "x": -5.5, "y": 23.3 },
+					{ "time": 0.9333, "x": -3.5, "y": 27.1 },
+					{ "time": 1.0667, "x": -5.8, "y": 35.7 },
+					{ "time": 1.2, "x": -17.3, "y": 23.5 },
+					{ "time": 1.2667, "x": -19.5, "y": 17.6 },
+					{ "time": 1.3333, "x": -14.2, "y": 13.3 }
+				],
+				"scale": [
+					{ "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.2667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.5333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 0.9333, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 1.0667, "x": 0.986, "y": 0.986 },
+					{ "time": 1.2, "x": 0.971, "y": 0.971 },
+					{ "time": 1.2667, "x": 0.986, "y": 0.986, "curve": "stepped" },
+					{ "time": 1.3333, "x": 0.986, "y": 0.986 }
+				],
+				"shear": [
+					{ "x": -70.5, "y": -70.5 },
+					{ "time": 0.1333, "x": -65.2, "y": -65.2 },
+					{ "time": 0.2667, "x": -54.3, "y": -54.3 },
+					{ "time": 0.4, "x": -39.6, "y": -37.6 },
+					{ "time": 0.5333, "x": -46.1, "y": -46.1 },
+					{ "time": 0.6667, "x": -30.9, "y": -30.9 },
+					{ "time": 0.7333, "x": -38.6, "y": -38.6 },
+					{ "time": 0.8, "x": -62.1, "y": -62.1 },
+					{ "time": 0.9333, "x": -86.3, "y": -86.3 },
+					{ "time": 1.0667, "x": -88.6, "y": -88.6 },
+					{ "time": 1.2, "x": -83.9, "y": -83.9 },
+					{ "time": 1.2667, "x": -65.6, "y": -65.6 },
+					{ "time": 1.3333, "x": -70.5, "y": -70.5 }
+				]
+			}
+		},
+		"drawOrder": [
+			{ "time": 0.2667 }
+		]
+	}
+}
+}

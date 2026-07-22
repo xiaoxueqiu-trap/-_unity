@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932cc1ed994286f4c8b8c3eb0ac70fbe, type: 3}
+  m_Name: zombie_normal_prefab_use
+  m_EditorClassIdentifier: 
+  obj_boss8fuhuopartical: {fileID: 817227431178067539, guid: 378f72c1bd4279749b0b7871ef390f89, type: 3}
+  zombie_death: {fileID: 8531824179207274218, guid: 6a078e092b22be149a9dda88bd19dc26, type: 3}
+  obj_zombieboom: {fileID: 7487865750917233998, guid: 9ccb1411c0856ce48b76b7229fc7ab49, type: 3}
+  obj_ice_break: {fileID: 3825517278355632276, guid: 1e33b1c0d21ef2843ab135364bc7468f, type: 3}
+  gameover_screen: {fileID: 1226621580493000838, guid: a03d3525fab393e41ac18845ee138041, type: 3}
+  obj_stuff_throw: {fileID: 2816256780156402796, guid: c223776472bd2ae4280269840a35d194, type: 3}
+  la_sound:
+  - {fileID: 8300000, guid: 77e30df9a5e92934f9b8fe9593821f3e, type: 3}
+  - {fileID: 8300000, guid: 383d5b9a684572747823261ef2e17d05, type: 3}
+  inwater_sound: {fileID: 8300000, guid: be4fd223f4c165f43b5b45e583dc45fe, type: 3}

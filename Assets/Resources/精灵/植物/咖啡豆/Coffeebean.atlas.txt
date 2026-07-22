@@ -1,0 +1,43 @@
+Coffeebean.png
+	size: 1927, 61
+	filter: Linear, Linear
+	pma: true
+Coffeebean_head1
+	bounds: 2, 2, 57, 156
+	rotate: 90
+Coffeebean_head10
+	bounds: 160, 2, 57, 156
+	rotate: 90
+Coffeebean_head11
+	bounds: 318, 2, 57, 156
+	rotate: 90
+Coffeebean_head12
+	bounds: 476, 2, 57, 156
+	rotate: 90
+Coffeebean_head2
+	bounds: 634, 2, 57, 156
+	rotate: 90
+Coffeebean_head3
+	bounds: 792, 2, 57, 156
+	rotate: 90
+Coffeebean_head4
+	bounds: 950, 2, 57, 156
+	rotate: 90
+Coffeebean_head5
+	bounds: 1108, 2, 57, 156
+	rotate: 90
+Coffeebean_head6
+	bounds: 1266, 2, 57, 156
+	rotate: 90
+Coffeebean_head7
+	bounds: 1424, 2, 57, 156
+	rotate: 90
+Coffeebean_head8
+	bounds: 1582, 2, 57, 156
+	rotate: 90
+Coffeebean_head9
+	bounds: 1740, 2, 57, 156
+	rotate: 90
+Coffeebean_leaf
+	bounds: 1898, 27, 32, 27
+	rotate: 90

@@ -1,0 +1,41 @@
+Magnetshroom.png
+	size: 582, 115
+	filter: Linear, Linear
+	pma: true
+Magnetshroom_dot
+	bounds: 554, 70, 17, 17
+Magnetshroom_eye1
+	bounds: 560, 99, 9, 14
+Magnetshroom_eye3
+	bounds: 571, 99, 9, 14
+Magnetshroom_eyebrow
+	bounds: 560, 89, 8, 11
+	rotate: 90
+Magnetshroom_head1
+	bounds: 2, 2, 114, 111
+Magnetshroom_head2
+	bounds: 118, 2, 114, 111
+Magnetshroom_head3
+	bounds: 234, 2, 114, 111
+Magnetshroom_head4
+	bounds: 350, 2, 114, 111
+Magnetshroom_idle_electric1
+	bounds: 516, 33, 31, 24
+	rotate: 90
+Magnetshroom_idle_electric2
+	bounds: 527, 89, 31, 24
+Magnetshroom_idle_electric3
+	bounds: 516, 7, 31, 24
+Magnetshroom_shock1
+	bounds: 499, 66, 25, 20
+Magnetshroom_shock2
+	bounds: 527, 67, 25, 20
+Magnetshroom_shock3
+	bounds: 542, 45, 25, 20
+Magnetshroom_stem
+	bounds: 499, 88, 26, 25
+Magnetshroom_stemcap
+	bounds: 466, 65, 48, 31
+	rotate: 90
+Magnetshroom_stemcap_overlay
+	bounds: 466, 32, 48, 31

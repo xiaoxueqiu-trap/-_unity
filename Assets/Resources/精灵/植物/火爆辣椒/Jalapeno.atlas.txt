@@ -1,0 +1,23 @@
+Jalapeno.png
+	size: 141, 61
+	filter: Linear, Linear
+	pma: true
+Jalapeno_body
+	bounds: 2, 2, 57, 86
+	rotate: 90
+Jalapeno_cheek
+	bounds: 90, 4, 13, 12
+	rotate: 90
+Jalapeno_eye1
+	bounds: 90, 19, 23, 23
+Jalapeno_eye2
+	bounds: 115, 21, 10, 11
+Jalapeno_eyebrow1
+	bounds: 104, 6, 19, 11
+Jalapeno_eyebrow2
+	bounds: 127, 22, 11, 10
+Jalapeno_mouth
+	bounds: 119, 34, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 90, 44, 27, 15

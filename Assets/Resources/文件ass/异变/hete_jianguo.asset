@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2858c770412b22540b7ef3685ea5a070, type: 3}
+  m_Name: hete_jianguo
+  m_EditorClassIdentifier: 
+  "\u5F02\u53D8\u540D\u79F0": "\u575A\u679C\u5934"
+  "\u5F02\u53D8\u5B9E\u4F8B": {fileID: 6701570353192218634, guid: 321836950be1f4a46b41719e1d70533a, type: 3}
+  "\u51FA\u73B0\u65D7\u5E1C": 1
+  "\u76AE\u80A4": jianguo
+  "\u52A8\u753B": jianguo_idle
+  "\u52A8\u753B\u901F\u5EA6": 0.5
+  is_fight: 0
+  "\u63D2\u69FD\u56FE": 
+  "\u4F4D\u7F6E": {x: 0, y: 0}

@@ -1,0 +1,37 @@
+1.png
+	size: 213, 78
+	filter: Linear, Linear
+	pma: true
+Marigold_eyebrow1
+	bounds: 161, 32, 11, 9
+	rotate: 90
+Marigold_eyebrow2
+	bounds: 172, 32, 11, 6
+	rotate: 90
+Marigold_head
+	bounds: 120, 32, 44, 39
+	rotate: 90
+Marigold_mouth
+	bounds: 178, 46, 30, 9
+	rotate: 90
+Marigold_petals
+	bounds: 2, 2, 74, 74
+PeaShooter_backleaf
+	bounds: 139, 8, 44, 22
+PeaShooter_backleaf_lefttip
+	bounds: 180, 32, 15, 12
+PeaShooter_backleaf_righttip
+	bounds: 197, 33, 12, 10
+	rotate: 90
+PeaShooter_frontleaf
+	bounds: 78, 9, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 189, 47, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 161, 45, 15, 31
+PeaShooter_stalk_bottom
+	bounds: 185, 11, 15, 19
+PeaShooter_stalk_top
+	bounds: 120, 4, 26, 17
+	rotate: 90

@@ -1,0 +1,534 @@
+{
+"skeleton": {
+	"hash": "CuAlxgYvvRI",
+	"spine": "4.2.43",
+	"x": -32,
+	"y": -10.84,
+	"width": 64.3,
+	"height": 60.04,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -40, "y": 67 },
+	{ "name": "body", "parent": "root" },
+	{ "name": "PeaShooter_backleaf", "parent": "body", "x": 27.7, "y": -52.9, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "PeaShooter_backleaf_lefttip", "parent": "body", "x": 25, "y": -53.9, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "PeaShooter_backleaf_righttip", "parent": "body", "x": 47, "y": -52.9, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "PeaShooter_stalk_top", "parent": "body", "x": 31, "y": -45.3, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "head", "parent": "root", "x": 40, "y": -67 },
+	{ "name": "anim_stem", "parent": "head", "x": -2.4, "y": 18.3 },
+	{ "name": "PeaShooter_blink", "parent": "anim_stem", "x": 0.8, "y": 27.1, "scaleX": 0.56, "scaleY": 0.52 },
+	{ "name": "PeaShooter_frontleaf", "parent": "body", "x": 22.8, "y": -54.4, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "PeaShooter_frontleaf_lefttip", "parent": "body", "x": 19.4, "y": -61.6, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "PeaShooter_frontleaf_righttip", "parent": "body", "x": 56.3, "y": -56, "scaleX": 0.56, "scaleY": 0.56 },
+	{ "name": "PeaShooter_Head", "parent": "anim_stem", "x": -18.1, "y": 30.9, "scaleX": 0.56, "scaleY": 0.5 },
+	{ "name": "PeaShooter_mouth", "parent": "anim_stem", "x": 15.1, "y": 30.9, "scaleX": 0.56, "scaleY": 0.5 },
+	{
+		"name": "PeaShooter_sprout",
+		"parent": "anim_stem",
+		"x": -29.6,
+		"y": 21,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"shearX": 14.8,
+		"shearY": 14.8
+	},
+	{ "name": "PeaShooter_stalk_bottom", "parent": "body", "x": 36.1, "y": -52.6, "scaleX": 0.56, "scaleY": 0.56 }
+],
+"slots": [
+	{ "name": "PeaShooter_backleaf", "bone": "PeaShooter_backleaf", "attachment": "PeaShooter_backleaf" },
+	{ "name": "PeaShooter_backleaf_lefttip", "bone": "PeaShooter_backleaf_lefttip", "attachment": "PeaShooter_backleaf_lefttip" },
+	{ "name": "PeaShooter_backleaf_righttip", "bone": "PeaShooter_backleaf_righttip", "attachment": "PeaShooter_backleaf_righttip" },
+	{ "name": "PeaShooter_stalk_bottom", "bone": "PeaShooter_stalk_bottom", "attachment": "PeaShooter_stalk_bottom" },
+	{ "name": "PeaShooter_stalk_top", "bone": "PeaShooter_stalk_top", "attachment": "PeaShooter_stalk_top" },
+	{ "name": "PeaShooter_frontleaf", "bone": "PeaShooter_frontleaf", "attachment": "PeaShooter_frontleaf" },
+	{ "name": "PeaShooter_frontleaf_righttip", "bone": "PeaShooter_frontleaf_righttip", "attachment": "PeaShooter_frontleaf_righttip" },
+	{ "name": "PeaShooter_frontleaf_lefttip", "bone": "PeaShooter_frontleaf_lefttip", "attachment": "PeaShooter_frontleaf_lefttip" },
+	{ "name": "PeaShooter_sprout", "bone": "PeaShooter_sprout", "attachment": "PeaShooter_sprout" },
+	{ "name": "PeaShooter_Head", "bone": "PeaShooter_Head", "attachment": "PeaShooter_Head" },
+	{ "name": "PeaShooter_mouth", "bone": "PeaShooter_mouth", "attachment": "PeaShooter_mouth" },
+	{ "name": "PeaShooter_blink", "bone": "PeaShooter_blink" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"PeaShooter_backleaf": {
+				"PeaShooter_backleaf": { "x": 22, "y": -11, "width": 44, "height": 22 }
+			},
+			"PeaShooter_backleaf_lefttip": {
+				"PeaShooter_backleaf_lefttip": { "x": 7.5, "y": -6, "width": 15, "height": 12 }
+			},
+			"PeaShooter_backleaf_righttip": {
+				"PeaShooter_backleaf_righttip": { "x": 6, "y": -5, "width": 12, "height": 10 }
+			},
+			"PeaShooter_blink": {
+				"PeaShooter_blink1": { "x": 14, "y": -11.5, "width": 28, "height": 23 },
+				"PeaShooter_blink2": { "x": 14, "y": -11.5, "width": 28, "height": 23 }
+			},
+			"PeaShooter_frontleaf": {
+				"PeaShooter_frontleaf": { "x": 33.5, "y": -20, "width": 67, "height": 40 }
+			},
+			"PeaShooter_frontleaf_lefttip": {
+				"PeaShooter_frontleaf_lefttip": { "x": 11, "y": -14.5, "width": 22, "height": 29 }
+			},
+			"PeaShooter_frontleaf_righttip": {
+				"PeaShooter_frontleaf_righttip": { "x": 7.5, "y": -15.5, "width": 15, "height": 31 }
+			},
+			"PeaShooter_Head": {
+				"PeaShooter_Head": { "x": 35, "y": -32.5, "width": 70, "height": 65 }
+			},
+			"PeaShooter_mouth": {
+				"PeaShooter_mouth": { "x": 17.5, "y": -24.5, "width": 35, "height": 49 }
+			},
+			"PeaShooter_sprout": {
+				"PeaShooter_sprout": { "x": 9, "y": -7, "width": 18, "height": 14 }
+			},
+			"PeaShooter_stalk_bottom": {
+				"PeaShooter_stalk_bottom": { "x": 7.5, "y": -9.5, "width": 15, "height": 19 }
+			},
+			"PeaShooter_stalk_top": {
+				"PeaShooter_stalk_top": { "x": 13, "y": -8.5, "width": 26, "height": 17 }
+			}
+		}
+	}
+],
+"events": {
+	"fignt": {}
+},
+"animations": {
+	"anim_head_idle": {
+		"bones": {
+			"PeaShooter_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "x": 0.3, "y": 1.5 },
+					{ "time": 0.1, "x": -0.1, "y": 4.7 },
+					{ "time": 0.2, "x": -0.2, "y": 5.6 },
+					{ "time": 0.3, "y": 3.9 },
+					{ "time": 0.4, "x": -0.1, "y": 0.6 },
+					{ "time": 0.4333, "x": -0.1, "y": 2 },
+					{ "time": 0.5, "x": -0.3, "y": 3.9 },
+					{ "time": 0.6, "x": -0.2, "y": 5.8 },
+					{ "time": 0.7, "x": -0.1, "y": 4.9 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "y": 1.04 },
+					{ "time": 0.1, "y": 1.14 },
+					{ "time": 0.2, "y": 1.16, "curve": "stepped" },
+					{ "time": 0.3, "y": 1.16 },
+					{ "time": 0.4, "x": 0.982 },
+					{ "time": 0.4333, "y": 1.04 },
+					{ "time": 0.5, "y": 1.12 },
+					{ "time": 0.6, "y": 1.16 },
+					{ "time": 0.7, "y": 1.14 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -9.9 },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 5.7 },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "x": -9.1 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_Head": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.1, "y": 4.7 },
+					{ "time": 0.2, "x": -0.3, "y": 5.3 },
+					{ "time": 0.3, "x": -0.1, "y": 4 },
+					{ "time": 0.4, "x": -0.2, "y": 0.6 },
+					{ "time": 0.5, "x": -0.4, "y": 3.9 },
+					{ "time": 0.6, "x": -0.2, "y": 5.8 },
+					{ "time": 0.7, "x": -0.1, "y": 4.8 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "y": 1.14, "curve": "stepped" },
+					{ "time": 0.2, "y": 1.14 },
+					{ "time": 0.3, "y": 1.12 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "y": 1.12 },
+					{ "time": 0.6, "y": 1.16 },
+					{ "time": 0.7, "y": 1.14 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_sprout": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "y": -1.8 },
+					{ "time": 0.1, "x": -0.2, "y": 2.2 },
+					{ "time": 0.2, "x": -0.4, "y": 3.4 },
+					{ "time": 0.3, "x": 0.5, "y": 6.2 },
+					{ "time": 0.4, "x": -0.5, "y": 1.8 },
+					{ "time": 0.4333, "x": -1.2, "y": -0.2 },
+					{ "time": 0.5, "x": -0.7, "y": 2.5 },
+					{ "time": 0.6, "y": 2.3 },
+					{ "time": 0.7, "x": -0.2, "y": 2.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "x": 1.012 },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "x": 0.925 },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": 8.7 },
+					{ "time": 0.1, "x": -1.6, "y": -1.6 },
+					{ "time": 0.2, "x": -6.4, "y": -6.4 },
+					{ "time": 0.3, "x": -16.3, "y": -16.3 },
+					{ "time": 0.4, "x": -5.9, "y": -5.9 },
+					{ "time": 0.4333, "x": 4.1, "y": 4.1 },
+					{ "time": 0.5, "x": -3.9, "y": -3.9 },
+					{ "time": 0.6, "x": 1.8, "y": 1.8 },
+					{ "time": 0.7, "x": -1.6, "y": -1.6 },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	},
+	"anim_idle": {
+		"bones": {
+			"anim_stem": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 1, "y": 4.9 },
+					{ "time": 0.2, "x": 2.4, "y": 5.9 },
+					{ "time": 0.3, "x": 5.6, "y": 4.9 },
+					{ "time": 0.4, "x": 9.8, "y": 2.4 },
+					{ "time": 0.5, "x": 5.6, "y": 4.9 },
+					{ "time": 0.6, "x": 2.4, "y": 5.9 },
+					{ "time": 0.7, "x": 1, "y": 4.9 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf_lefttip": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.2, "y": 1.2 },
+					{ "time": 0.4, "x": -1.2, "y": -0.9 },
+					{ "time": 0.6, "x": 0.2, "y": 1.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.125, "y": 0.982 },
+					{ "time": 0.4, "x": 1.036, "y": 1.036 },
+					{ "time": 0.6, "x": 1.125, "y": 0.982 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -8.3, "y": -8.3 },
+					{ "time": 0.4, "x": 5.7, "y": 5.9 },
+					{ "time": 0.6, "x": -8.3, "y": -8.3 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf_righttip": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -0.6 },
+					{ "time": 0.4, "x": 1.6, "y": -1.1 },
+					{ "time": 0.6, "x": -0.8, "y": -0.6 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.304, "y": 0.982 },
+					{ "time": 0.4, "x": 1.071, "y": 0.964 },
+					{ "time": 0.6, "x": 1.304, "y": 0.982 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 9.2, "y": 9.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 9.2, "y": 9.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": -1.1, "y": -2.1 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 1.071, "y": 0.875 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_stalk_top": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 1.5, "y": 6.8 },
+					{ "time": 0.2, "x": 3.3, "y": 8.7 },
+					{ "time": 0.3, "x": 7, "y": 8.2 },
+					{ "time": 0.4, "x": 13, "y": 6.3 },
+					{ "time": 0.5, "x": 7, "y": 8.2 },
+					{ "time": 0.6, "x": 3.3, "y": 8.7 },
+					{ "time": 0.7, "x": 1.5, "y": 6.8 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "y": 1.411 },
+					{ "time": 0.2, "x": 1.018, "y": 1.536 },
+					{ "time": 0.3, "y": 1.446 },
+					{ "time": 0.4, "x": 0.946, "y": 1.411 },
+					{ "time": 0.5, "y": 1.446 },
+					{ "time": 0.6, "x": 1.018, "y": 1.536 },
+					{ "time": 0.7, "y": 1.411 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -5.7, "y": -3.5 },
+					{ "time": 0.2, "x": -11, "y": -6.5 },
+					{ "time": 0.3, "x": -17.8, "y": -13.3 },
+					{ "time": 0.4, "x": -23.5, "y": -30.8 },
+					{ "time": 0.5, "x": -17.8, "y": -13.3 },
+					{ "time": 0.6, "x": -11, "y": -6.5 },
+					{ "time": 0.7, "x": -5.7, "y": -3.5 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_stalk_bottom": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 2.2, "y": 3.6 },
+					{ "time": 0.4, "x": 6.3, "y": 2.2 },
+					{ "time": 0.6, "x": 2.2, "y": 3.6 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "y": 1.357 },
+					{ "time": 0.4, "x": 1.018, "y": 1.125 },
+					{ "time": 0.6, "y": 1.357 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -12.7, "y": -8.3 },
+					{ "time": 0.4, "x": -37.5, "y": -24.1 },
+					{ "time": 0.6, "x": -12.7, "y": -8.3 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_backleaf_righttip": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 0.7, "y": -1.2 },
+					{ "time": 0.3333, "x": 1.8, "y": -2.8 },
+					{ "time": 0.5667, "x": 0.7, "y": -1.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.196, "y": 0.929 },
+					{ "time": 0.3333, "x": 1.125, "y": 0.857 },
+					{ "time": 0.5667, "x": 1.196, "y": 0.929 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -1.5, "y": -1.5 },
+					{ "time": 0.3333, "x": -8.8, "y": -8.8 },
+					{ "time": 0.5667, "x": -1.5, "y": -1.5 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_backleaf_lefttip": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": -0.8 },
+					{ "time": 0.3333, "x": -1.1, "y": -3.6 },
+					{ "time": 0.5667, "y": -0.8 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.071, "y": 0.929 },
+					{ "time": 0.3333, "x": 1.196, "y": 0.929 },
+					{ "time": 0.5667, "x": 1.071, "y": 0.929 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -2.7, "y": -2.7 },
+					{ "time": 0.3333, "x": 8.5, "y": 8.5 },
+					{ "time": 0.5667, "x": -2.7, "y": -2.7 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_backleaf": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": -0.3, "y": -3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.089, "y": 0.768 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	},
+	"anim_shooting": {
+		"slots": {
+			"PeaShooter_blink": {
+				"attachment": [
+					{ "time": 0.2333, "name": "PeaShooter_blink1" }
+				]
+			}
+		},
+		"bones": {
+			"PeaShooter_sprout": {
+				"translate": [
+					{ "x": 2.4, "y": 4.1 },
+					{ "time": 0.1, "x": 6.2, "y": 7.1 },
+					{ "time": 0.2, "x": -0.6, "y": 1 },
+					{ "time": 0.2506, "x": -2.84, "y": -1.43 }
+				],
+				"scale": [
+					{ "x": 0.838, "y": 1.237 },
+					{ "time": 0.1, "x": 0.688, "y": 1.388 },
+					{ "time": 0.2 },
+					{ "time": 0.2506, "x": 1.119, "y": 0.869 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -2.4 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2506 }
+				]
+			},
+			"PeaShooter_Head": {
+				"translate": [
+					{ "x": 1.3, "y": 6.3 },
+					{ "time": 0.1, "x": 3.7, "y": 10.8 },
+					{ "time": 0.2, "y": 4 },
+					{ "time": 0.2506, "x": -1.14, "y": 0.33 }
+				],
+				"scale": [
+					{ "x": 0.929, "y": 1.18 },
+					{ "time": 0.1, "x": 0.804, "y": 1.34 },
+					{ "time": 0.2, "y": 1.12 },
+					{ "time": 0.2506, "x": 1.053, "y": 0.981 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2506 }
+				]
+			},
+			"PeaShooter_mouth": {
+				"translate": [
+					{ "x": -0.8, "y": 6.4 },
+					{ "time": 0.1, "x": -3.6, "y": 10.6 },
+					{ "time": 0.2, "y": 4.1 },
+					{ "time": 0.2506, "x": 1.08, "y": 0.28 }
+				],
+				"scale": [
+					{ "x": 0.946, "y": 1.2 },
+					{ "time": 0.1, "x": 0.732, "y": 1.38 },
+					{ "time": 0.2, "y": 1.12 },
+					{ "time": 0.2506, "x": 1.031, "y": 0.967 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2506 }
+				]
+			},
+			"PeaShooter_blink": {
+				"translate": [
+					{ "time": 0.2333 },
+					{ "time": 0.2506, "x": 0.1, "y": -0.72 }
+				],
+				"scale": [
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2506 }
+				],
+				"shear": [
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2506 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.2, "name": "fignt", "string": "fight" }
+		]
+	}
+}
+}

@@ -1,0 +1,21 @@
+Torchwood.png
+	size: 281, 78
+	filter: Linear, Linear
+	pma: true
+Torchwood_body
+	bounds: 164, 5, 96, 71
+Torchwood_fire1a
+	bounds: 2, 2, 74, 52
+	rotate: 90
+Torchwood_fire1b
+	bounds: 56, 2, 74, 52
+	rotate: 90
+Torchwood_fire1c
+	bounds: 110, 2, 74, 52
+	rotate: 90
+Torchwood_mouth
+	bounds: 262, 28, 48, 17
+	rotate: 90
+Torchwood_spark
+	bounds: 262, 21, 5, 6
+	rotate: 90

@@ -1,0 +1,322 @@
+{
+"skeleton": {
+	"hash": "hO+s8X+MB0w",
+	"spine": "4.2.43",
+	"x": -19.27,
+	"y": -8.78,
+	"width": 45.6,
+	"height": 76.7,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -36.37, "y": 70.42 },
+	{ "name": "Jalapeno_body", "parent": "root", "x": 17.1, "y": -10.4, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Jalapeno_cheek", "parent": "root", "x": 42, "y": -29.1, "scaleX": 0.63, "scaleY": 0.8 },
+	{ "name": "Jalapeno_eye1", "parent": "root", "x": 21.3, "y": -19.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Jalapeno_eye2", "parent": "root", "x": 41, "y": -25, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Jalapeno_eyebrow1", "parent": "root", "x": 22.3, "y": -15.8, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Jalapeno_eyebrow2", "parent": "root", "x": 39.9, "y": -21.3, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Jalapeno_mouth", "parent": "root", "x": 27.2, "y": -34.1, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Jalapeno_stem", "parent": "root", "x": 33, "y": -2.5, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "Jalapeno_stem", "bone": "Jalapeno_stem", "attachment": "Jalapeno_stem" },
+	{ "name": "Jalapeno_body", "bone": "Jalapeno_body", "attachment": "Jalapeno_body" },
+	{ "name": "Jalapeno_mouth", "bone": "Jalapeno_mouth", "attachment": "Jalapeno_mouth" },
+	{ "name": "Jalapeno_eye1", "bone": "Jalapeno_eye1", "attachment": "Jalapeno_eye1" },
+	{ "name": "Jalapeno_eye2", "bone": "Jalapeno_eye2", "attachment": "Jalapeno_eye2" },
+	{ "name": "Jalapeno_cheek", "bone": "Jalapeno_cheek", "attachment": "Jalapeno_cheek" },
+	{ "name": "Jalapeno_eyebrow1", "bone": "Jalapeno_eyebrow1", "attachment": "Jalapeno_eyebrow1" },
+	{ "name": "Jalapeno_eyebrow2", "bone": "Jalapeno_eyebrow2", "attachment": "Jalapeno_eyebrow2" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Jalapeno_body": {
+				"Jalapeno_body": { "x": 28.5, "y": -43, "width": 57, "height": 86 }
+			},
+			"Jalapeno_cheek": {
+				"Jalapeno_cheek": { "x": 6.5, "y": -6, "width": 13, "height": 12 }
+			},
+			"Jalapeno_eye1": {
+				"Jalapeno_eye1": { "x": 11.5, "y": -11.5, "width": 23, "height": 23 }
+			},
+			"Jalapeno_eye2": {
+				"Jalapeno_eye2": { "x": 5, "y": -5.5, "width": 10, "height": 11 }
+			},
+			"Jalapeno_eyebrow1": {
+				"Jalapeno_eyebrow1": { "x": 9.5, "y": -5.5, "width": 19, "height": 11 }
+			},
+			"Jalapeno_eyebrow2": {
+				"Jalapeno_eyebrow2": { "x": 5.5, "y": -5, "width": 11, "height": 10 }
+			},
+			"Jalapeno_mouth": {
+				"Jalapeno_mouth": { "x": 12.5, "y": -10, "width": 25, "height": 20 }
+			},
+			"Jalapeno_stem": {
+				"Jalapeno_stem": { "x": 13.5, "y": -7.5, "width": 27, "height": 15 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_explode": {
+		"bones": {
+			"Jalapeno_eyebrow2": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": 3.1, "y": 13.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 1.95, "y": 1.988 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.6333, "x": -9, "y": -3.2 }
+				]
+			},
+			"Jalapeno_eyebrow1": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": -12.1, "y": 18.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 2.325, "y": 2.05 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.6333, "x": -16.5, "y": -7.3 }
+				]
+			},
+			"Jalapeno_cheek": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": 2.3, "y": 11.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 2.143, "y": 1.425 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.6333, "x": -2.1, "y": -21.6 }
+				]
+			},
+			"Jalapeno_eye2": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": 2.3, "y": 15.1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 2.025, "y": 1.912 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.6333 }
+				]
+			},
+			"Jalapeno_eye1": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": -14.2, "y": 17.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 1.762, "y": 1.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.6333 }
+				]
+			},
+			"Jalapeno_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": -13.5, "y": 3.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 1.963, "y": 1.475 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.6333, "x": 3.1, "y": -3.6 }
+				]
+			},
+			"Jalapeno_body": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": -11.8, "y": 14.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 1.575, "y": 1.262 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.6333 }
+				]
+			},
+			"Jalapeno_stem": {
+				"translate": [
+					{},
+					{ "time": 0.6333, "x": 1.5, "y": 15.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.6333, "x": 1.063, "y": 1.188 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.6333, "x": -19.2, "y": -24.9 }
+				]
+			}
+		}
+	},
+	"anim_idle": {
+		"bones": {
+			"Jalapeno_eyebrow2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.1, "y": -1.8 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.15, "y": 0.9 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_eyebrow1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 2.7, "y": -0.1 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.138, "y": 0.975 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -15, "y": -15 },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_cheek": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.8, "y": 0.7 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.317, "y": 0.838 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_eye2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": -1.7 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "y": 0.613 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_eye1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": -1.6 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "y": 0.825 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -3.6, "y": -0.4 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.25, "y": 0.825 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_body": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.6, "y": -1.8 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.05, "y": 0.95 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Jalapeno_stem": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 3.4, "y": -1.3 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 0.913, "y": 0.988 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -18.1, "y": -15.6 },
+					{ "time": 0.2 }
+				]
+			}
+		}
+	}
+}
+}

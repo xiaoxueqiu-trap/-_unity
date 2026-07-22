@@ -1,0 +1,473 @@
+{
+"skeleton": {
+	"hash": "9Pqxvsypyn4",
+	"spine": "4.2.43",
+	"x": -40.5,
+	"y": 11,
+	"width": 76.5,
+	"height": 59,
+	"images": "../../图集/双子向日葵/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -40, "y": 70 },
+	{ "name": "PeaShooter_backleaf", "parent": "root" },
+	{ "name": "TwinSunflower_stem2", "parent": "root" },
+	{ "name": "TwinSunflower_stem1", "parent": "root" },
+	{ "name": "TwinSunflower_leaf3", "parent": "root" },
+	{ "name": "TwinSunflower_leaf2", "parent": "root" },
+	{ "name": "TwinSunflower_leaf", "parent": "root" },
+	{ "name": "SunFlower_head2", "parent": "root" },
+	{ "name": "SunFlower_head", "parent": "root" },
+	{ "name": "SunFlower_double_petals2", "parent": "root" },
+	{ "name": "SunFlower_double_petals", "parent": "root" },
+	{ "name": "PeaShooter_frontleaf_righttip", "parent": "root" },
+	{ "name": "PeaShooter_frontleaf_lefttip", "parent": "root" },
+	{ "name": "PeaShooter_frontleaf", "parent": "root" },
+	{ "name": "PeaShooter_backleaf_righttip", "parent": "root" },
+	{ "name": "PeaShooter_backleaf_lefttip", "parent": "root" }
+],
+"slots": [
+	{ "name": "PeaShooter_backleaf", "bone": "PeaShooter_backleaf", "attachment": "PeaShooter_backleaf" },
+	{ "name": "PeaShooter_backleaf_lefttip", "bone": "PeaShooter_backleaf_lefttip", "attachment": "PeaShooter_backleaf_lefttip" },
+	{ "name": "PeaShooter_backleaf_righttip", "bone": "PeaShooter_backleaf_righttip", "attachment": "PeaShooter_backleaf_righttip" },
+	{ "name": "TwinSunflower_stem1", "bone": "TwinSunflower_stem1", "attachment": "TwinSunflower_stem1" },
+	{ "name": "TwinSunflower_leaf3", "bone": "TwinSunflower_leaf3", "attachment": "TwinSunflower_leaf" },
+	{ "name": "TwinSunflower_stem2", "bone": "TwinSunflower_stem2", "attachment": "TwinSunflower_stem2" },
+	{ "name": "TwinSunflower_leaf2", "bone": "TwinSunflower_leaf2", "attachment": "TwinSunflower_leaf" },
+	{ "name": "TwinSunflower_leaf", "bone": "TwinSunflower_leaf", "attachment": "TwinSunflower_leaf" },
+	{ "name": "PeaShooter_frontleaf", "bone": "PeaShooter_frontleaf", "attachment": "PeaShooter_frontleaf" },
+	{ "name": "PeaShooter_frontleaf_righttip", "bone": "PeaShooter_frontleaf_righttip", "attachment": "PeaShooter_frontleaf_righttip" },
+	{ "name": "PeaShooter_frontleaf_lefttip", "bone": "PeaShooter_frontleaf_lefttip", "attachment": "PeaShooter_frontleaf_lefttip" },
+	{ "name": "SunFlower_double_petals2", "bone": "SunFlower_double_petals2", "attachment": "SunFlower_double_petals" },
+	{ "name": "SunFlower_head2", "bone": "SunFlower_head2", "attachment": "SunFlower_head" },
+	{ "name": "SunFlower_double_petals", "bone": "SunFlower_double_petals", "attachment": "SunFlower_double_petals" },
+	{ "name": "SunFlower_head", "bone": "SunFlower_head", "attachment": "SunFlower_head" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"PeaShooter_backleaf": {
+				"PeaShooter_backleaf": { "x": 22, "y": -11, "width": 44, "height": 22 }
+			},
+			"PeaShooter_backleaf_lefttip": {
+				"PeaShooter_backleaf_lefttip": { "x": 7.5, "y": -6, "width": 15, "height": 12 }
+			},
+			"PeaShooter_backleaf_righttip": {
+				"PeaShooter_backleaf_righttip": { "x": 6, "y": -5, "width": 12, "height": 10 }
+			},
+			"PeaShooter_frontleaf": {
+				"PeaShooter_frontleaf": { "x": 33.5, "y": -20, "width": 67, "height": 40 }
+			},
+			"PeaShooter_frontleaf_lefttip": {
+				"PeaShooter_frontleaf_lefttip": { "x": 11, "y": -14.5, "width": 22, "height": 29 }
+			},
+			"PeaShooter_frontleaf_righttip": {
+				"PeaShooter_frontleaf_righttip": { "x": 7.5, "y": -15.5, "width": 15, "height": 31 }
+			},
+			"SunFlower_double_petals": {
+				"SunFlower_double_petals": { "x": 38, "y": -29.5, "width": 76, "height": 59 }
+			},
+			"SunFlower_double_petals2": {
+				"SunFlower_double_petals": { "x": 38, "y": -29.5, "width": 76, "height": 59 }
+			},
+			"SunFlower_head": {
+				"SunFlower_head": { "x": 28.5, "y": -21.5, "width": 57, "height": 43 }
+			},
+			"SunFlower_head2": {
+				"SunFlower_head": { "x": 28, "y": -21.5, "width": 57, "height": 43 }
+			},
+			"TwinSunflower_leaf": {
+				"TwinSunflower_leaf": { "x": 12.5, "y": -9.5, "width": 25, "height": 19 }
+			},
+			"TwinSunflower_leaf2": {
+				"TwinSunflower_leaf": { "x": 12.5, "y": -9.5, "width": 25, "height": 19 }
+			},
+			"TwinSunflower_leaf3": {
+				"TwinSunflower_leaf": { "x": 12.5, "y": -9.5, "width": 25, "height": 19 }
+			},
+			"TwinSunflower_stem1": {
+				"TwinSunflower_stem1": { "x": 14, "y": -16.5, "width": 28, "height": 33 }
+			},
+			"TwinSunflower_stem2": {
+				"TwinSunflower_stem2": { "x": 13, "y": -25, "width": 26, "height": 50 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"bones": {
+			"SunFlower_head": {
+				"translate": [
+					{ "x": 2.5, "y": -19.4 },
+					{ "time": 0.2, "x": 9.1, "y": -14 },
+					{ "time": 0.4, "x": 14.1, "y": -19.7 },
+					{ "time": 0.6, "x": 9.1, "y": -14 },
+					{ "time": 0.8, "x": 2.5, "y": -19.4 }
+				],
+				"scale": [
+					{ "x": 0.6, "y": 0.53 }
+				],
+				"shear": [
+					{}
+				]
+			},
+			"SunFlower_double_petals": {
+				"translate": [
+					{ "x": -3.9, "y": -14.1 },
+					{ "time": 0.0667, "x": -0.3, "y": -12.3 },
+					{ "time": 0.2, "x": 2.6, "y": -8.7 },
+					{ "time": 0.2667, "x": 4.3, "y": -9.4 },
+					{ "time": 0.4, "x": 7.6, "y": -14.4 },
+					{ "time": 0.4667, "x": 6, "y": -13.5 },
+					{ "time": 0.6, "x": 2.6, "y": -8.7 },
+					{ "time": 0.6667, "x": 0.4, "y": -9.5 },
+					{ "time": 0.8, "x": -3.9, "y": -14.1 }
+				],
+				"scale": [
+					{ "x": 0.6, "y": 0.6 },
+					{ "time": 0.0667, "x": 0.57, "y": 0.62 },
+					{ "time": 0.2, "x": 0.6, "y": 0.6 },
+					{ "time": 0.2667, "x": 0.6, "y": 0.59 },
+					{ "time": 0.4, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4667, "x": 0.6, "y": 0.59 },
+					{ "time": 0.6, "x": 0.6, "y": 0.6, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.6, "y": 0.6 }
+				],
+				"shear": [
+					{}
+				]
+			},
+			"SunFlower_head2": {
+				"translate": [
+					{ "x": 43.4, "y": -1.9 },
+					{ "time": 0.0667, "x": 41.7, "y": -0.3 },
+					{ "time": 0.2, "x": 38.4, "y": 1.2 },
+					{ "time": 0.4, "x": 32, "y": -2.5 },
+					{ "time": 0.6, "x": 38.4, "y": 1.6 },
+					{ "time": 0.8, "x": 43.4, "y": -1.9 }
+				],
+				"scale": [
+					{ "x": 0.6, "y": 0.53 }
+				]
+			},
+			"SunFlower_double_petals2": {
+				"translate": [
+					{ "x": 36.9, "y": 3.3 },
+					{ "time": 0.0667, "x": 36, "y": 4.9 },
+					{ "time": 0.2, "x": 31.9, "y": 6.6 },
+					{ "time": 0.2667, "x": 29.8, "y": 6.6 },
+					{ "time": 0.4, "x": 25.5, "y": 2.7 },
+					{ "time": 0.4667, "x": 27.7, "y": 4.1 },
+					{ "time": 0.6, "x": 31.9, "y": 7 },
+					{ "time": 0.6667, "x": 33.5, "y": 6.4 },
+					{ "time": 0.8, "x": 36.9, "y": 3.3 }
+				],
+				"scale": [
+					{ "x": 0.6, "y": 0.6 },
+					{ "time": 0.0667, "x": 0.58, "y": 0.62 },
+					{ "time": 0.2, "x": 0.6, "y": 0.6 },
+					{ "time": 0.2667, "x": 0.6, "y": 0.59 },
+					{ "time": 0.4, "x": 0.6, "y": 0.6 },
+					{ "time": 0.4667, "x": 0.6, "y": 0.59 },
+					{ "time": 0.6, "x": 0.6, "y": 0.6 },
+					{ "time": 0.6667, "x": 0.6, "y": 0.59 },
+					{ "time": 0.8, "x": 0.6, "y": 0.6 }
+				]
+			},
+			"PeaShooter_frontleaf_lefttip": {
+				"translate": [
+					{ "x": 19.4, "y": -61.6 },
+					{ "time": 0.2, "x": 19.5, "y": -58.5 },
+					{ "time": 0.4, "x": 18.2, "y": -62.5 },
+					{ "time": 0.6, "x": 19.5, "y": -58.5 },
+					{ "time": 0.8, "x": 19.4, "y": -61.6 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.66, "y": 0.65 },
+					{ "time": 0.4, "x": 0.58, "y": 0.58 },
+					{ "time": 0.6, "x": 0.66, "y": 0.65 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -8.3, "y": -8.3 },
+					{ "time": 0.4, "x": 5.7, "y": 5.9 },
+					{ "time": 0.6, "x": -8.3, "y": -8.3 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf_righttip": {
+				"translate": [
+					{ "x": 56.3, "y": -56 },
+					{ "time": 0.2, "x": 55.1, "y": -54 },
+					{ "time": 0.4, "x": 57.9, "y": -57.1 },
+					{ "time": 0.6, "x": 55.1, "y": -54 },
+					{ "time": 0.8, "x": 56.3, "y": -56 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.73, "y": 0.65 },
+					{ "time": 0.4, "x": 0.6, "y": 0.54 },
+					{ "time": 0.6, "x": 0.73, "y": 0.65 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 9.2, "y": 9.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 9.2, "y": 9.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf": {
+				"translate": [
+					{ "x": 22.8, "y": -54.4 },
+					{ "time": 0.2, "x": 22.3, "y": -52 },
+					{ "time": 0.4, "x": 21.7, "y": -56.5 },
+					{ "time": 0.6, "x": 22.3, "y": -52 },
+					{ "time": 0.8, "x": 22.8, "y": -54.4 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.57, "y": 0.64 },
+					{ "time": 0.4, "x": 0.6, "y": 0.49 },
+					{ "time": 0.6, "x": 0.57, "y": 0.64 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{}
+				]
+			},
+			"TwinSunflower_leaf": {
+				"translate": [
+					{ "x": 51.2, "y": -40.9 },
+					{ "time": 0.1, "x": 49.7, "y": -40.6 },
+					{ "time": 0.2, "x": 48.4, "y": -40 },
+					{ "time": 0.3, "x": 46.2, "y": -40.6 },
+					{ "time": 0.4, "x": 44, "y": -42.1 },
+					{ "time": 0.5, "x": 45.6, "y": -41.5 },
+					{ "time": 0.6, "x": 48.1, "y": -40 },
+					{ "time": 0.7, "x": 49.4, "y": -40.9 },
+					{ "time": 0.8, "x": 51.2, "y": -40.9 }
+				],
+				"scale": [
+					{ "x": 0.59, "y": 0.59 },
+					{ "time": 0.1, "x": 0.6, "y": 0.59 },
+					{ "time": 0.2, "x": 0.61, "y": 0.6 },
+					{ "time": 0.3, "x": 0.65, "y": 0.58 },
+					{ "time": 0.4, "x": 0.65, "y": 0.54 },
+					{ "time": 0.5, "x": 0.62, "y": 0.56 },
+					{ "time": 0.6, "x": 0.61, "y": 0.6 },
+					{ "time": 0.7, "x": 0.64, "y": 0.58 },
+					{ "time": 0.8, "x": 0.59, "y": 0.59 }
+				],
+				"shear": [
+					{ "x": 164.2, "y": -15.7 },
+					{ "time": 0.1, "x": 172.6, "y": -12.1 },
+					{ "time": 0.2, "x": 170.5, "y": -8.7 },
+					{ "time": 0.3, "x": 158.9, "y": -3.5 },
+					{ "time": 0.4, "x": 162.1, "y": 1.6 },
+					{ "time": 0.5, "x": 172.2, "y": -2.3 },
+					{ "time": 0.6, "x": 170.5, "y": -8.2 },
+					{ "time": 0.7, "x": 153, "y": -11.8 },
+					{ "time": 0.8, "x": 164.2, "y": -15.7 }
+				]
+			},
+			"TwinSunflower_leaf2": {
+				"translate": [
+					{ "x": 55.1, "y": -33.1 },
+					{ "time": 0.1, "x": 53.2, "y": -32.7 },
+					{ "time": 0.2, "x": 51.3, "y": -32 },
+					{ "time": 0.3, "x": 48.4, "y": -32.9 },
+					{ "time": 0.4, "x": 45.5, "y": -34.6 },
+					{ "time": 0.5, "x": 47.7, "y": -33.6 },
+					{ "time": 0.6, "x": 51, "y": -32 },
+					{ "time": 0.7, "x": 53, "y": -32.9 },
+					{ "time": 0.8, "x": 55.1, "y": -33.1 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8 },
+					{ "time": 0.1, "x": 0.83, "y": 0.8 },
+					{ "time": 0.2, "x": 0.84, "y": 0.8 },
+					{ "time": 0.3, "x": 0.83, "y": 0.77 },
+					{ "time": 0.4, "x": 0.85, "y": 0.72 },
+					{ "time": 0.5, "x": 0.85, "y": 0.75 },
+					{ "time": 0.6, "x": 0.84, "y": 0.8 },
+					{ "time": 0.7, "x": 0.82, "y": 0.78 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -17.6, "y": -17.6 },
+					{ "time": 0.1, "x": -24.6, "y": -14.1 },
+					{ "time": 0.2, "x": -20.4, "y": -10.6 },
+					{ "time": 0.3, "x": -6.7, "y": -5.5 },
+					{ "time": 0.4, "x": -8.2, "y": -0.4 },
+					{ "time": 0.5, "x": -17.3, "y": -4.3 },
+					{ "time": 0.6, "x": -20.3, "y": -10.1 },
+					{ "time": 0.7, "x": -6.8, "y": -8.3 },
+					{ "time": 0.8, "x": -17.6, "y": -17.6 }
+				]
+			},
+			"TwinSunflower_stem2": {
+				"translate": [
+					{ "x": 42.3, "y": -21.1 },
+					{ "time": 0.1, "x": 39.5, "y": -20.6 },
+					{ "time": 0.2, "x": 36.9, "y": -19.6 },
+					{ "time": 0.3, "x": 33, "y": -20.8 },
+					{ "time": 0.4, "x": 28.9, "y": -23.4 },
+					{ "time": 0.5, "x": 32, "y": -22 },
+					{ "time": 0.6, "x": 36.5, "y": -19.6 },
+					{ "time": 0.7, "x": 38.9, "y": -20.4 },
+					{ "time": 0.8, "x": 42.3, "y": -21.1 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.87 },
+					{ "time": 0.1, "x": 0.8, "y": 0.88 },
+					{ "time": 0.2, "x": 0.8, "y": 0.9 },
+					{ "time": 0.3, "x": 0.8, "y": 0.89 },
+					{ "time": 0.4, "x": 0.8, "y": 0.86 },
+					{ "time": 0.5, "x": 0.8, "y": 0.87 },
+					{ "time": 0.6, "x": 0.8, "y": 0.9 },
+					{ "time": 0.7, "x": 0.8, "y": 0.89 },
+					{ "time": 0.8, "x": 0.8, "y": 0.87 }
+				],
+				"shear": [
+					{ "y": -1.9 },
+					{ "time": 0.1, "y": 1.6 },
+					{ "time": 0.2, "y": 4.9 },
+					{ "time": 0.3, "y": 10.2 },
+					{ "time": 0.4, "y": 16.3 },
+					{ "time": 0.5, "y": 11.9 },
+					{ "time": 0.6, "y": 5.4 },
+					{ "time": 0.7, "y": 3.1 },
+					{ "time": 0.8, "y": -1.9 }
+				]
+			},
+			"TwinSunflower_leaf3": {
+				"translate": [
+					{ "x": 23.8, "y": -46.9 },
+					{ "time": 0.1, "x": 25.7, "y": -45.3 },
+					{ "time": 0.2, "x": 28, "y": -44.5 },
+					{ "time": 0.3, "x": 30.3, "y": -45.1 },
+					{ "time": 0.4, "x": 32.3, "y": -46 },
+					{ "time": 0.5, "x": 30.5, "y": -45.2 },
+					{ "time": 0.6, "x": 28, "y": -44.5 },
+					{ "time": 0.7, "x": 25.9, "y": -45.8 },
+					{ "time": 0.8, "x": 23.8, "y": -46.9 }
+				],
+				"scale": [
+					{ "x": 0.59, "y": 0.59 },
+					{ "time": 0.1, "x": 0.61, "y": 0.58 },
+					{ "time": 0.2, "x": 0.59, "y": 0.57 },
+					{ "time": 0.3, "x": 0.59, "y": 0.58 },
+					{ "time": 0.4, "x": 0.59, "y": 0.59 },
+					{ "time": 0.5, "x": 0.6, "y": 0.58 },
+					{ "time": 0.6, "x": 0.59, "y": 0.57 },
+					{ "time": 0.8, "x": 0.59, "y": 0.59 }
+				],
+				"shear": [
+					{ "x": -151.9, "y": 28 },
+					{ "time": 0.1, "x": -140.2, "y": 25 },
+					{ "time": 0.2, "x": -146.2, "y": 22 },
+					{ "time": 0.3, "x": -171.7, "y": 12.5 },
+					{ "time": 0.4, "x": -176.7, "y": 3.2 },
+					{ "time": 0.5, "x": -155.6, "y": 12.5 },
+					{ "time": 0.6, "x": -146.2, "y": 22 },
+					{ "time": 0.7, "x": -159.9, "y": 25 },
+					{ "time": 0.8, "x": -151.9, "y": 28 }
+				]
+			},
+			"TwinSunflower_stem1": {
+				"translate": [
+					{ "x": 16.8, "y": -38.4 },
+					{ "time": 0.1, "x": 20.8, "y": -36.5 },
+					{ "time": 0.2, "x": 24.7, "y": -34.6 },
+					{ "time": 0.4, "x": 29.4, "y": -36 },
+					{ "time": 0.6, "x": 24.7, "y": -34.6 },
+					{ "time": 0.8, "x": 16.8, "y": -38.4 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.91 },
+					{ "time": 0.1, "x": 0.77, "y": 0.96 },
+					{ "time": 0.2, "x": 0.74 },
+					{ "time": 0.4, "x": 0.8, "y": 0.9 },
+					{ "time": 0.6, "x": 0.74 },
+					{ "time": 0.8, "x": 0.8, "y": 0.91 }
+				],
+				"shear": [
+					{ "y": 9.2 },
+					{ "time": 0.1, "y": 2.4 },
+					{ "time": 0.2, "y": -3.9 },
+					{ "time": 0.4, "x": -15.8, "y": -16.4 },
+					{ "time": 0.6, "y": -3.9 },
+					{ "time": 0.8, "y": 9.2 }
+				]
+			},
+			"PeaShooter_backleaf_righttip": {
+				"translate": [
+					{ "x": 47, "y": -52.9 },
+					{ "time": 0.1667, "x": 47.7, "y": -55.6 },
+					{ "time": 0.3667, "x": 48.8, "y": -53.6 },
+					{ "time": 0.6, "x": 47.7, "y": -55.6 },
+					{ "time": 0.8, "x": 47, "y": -52.9 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.1667, "x": 0.67, "y": 0.44 },
+					{ "time": 0.3667, "x": 0.64, "y": 0.58 },
+					{ "time": 0.6, "x": 0.67, "y": 0.44 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{ "time": 0.1667, "x": -1.3, "y": -1.8 },
+					{ "time": 0.3667, "x": -10.8, "y": -7.2 },
+					{ "time": 0.6, "x": -1.3, "y": -1.8 }
+				]
+			},
+			"PeaShooter_backleaf_lefttip": {
+				"translate": [
+					{ "x": 25, "y": -53.9 },
+					{ "time": 0.1667, "x": 25, "y": -56.1 },
+					{ "time": 0.3667, "x": 23.9, "y": -55.9 },
+					{ "time": 0.6, "x": 25, "y": -56 },
+					{ "time": 0.8, "x": 25, "y": -53.9 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.1667, "x": 0.6, "y": 0.44 },
+					{ "time": 0.3667, "x": 0.67, "y": 0.63 },
+					{ "time": 0.6, "x": 0.6, "y": 0.44 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -2.4, "y": -3.2 },
+					{ "time": 0.3667, "x": 10.4, "y": 6.9 },
+					{ "time": 0.6, "x": -2.4, "y": -3.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_backleaf": {
+				"translate": [
+					{ "x": 27.7, "y": -52.9 },
+					{ "time": 0.1667, "x": 27.5, "y": -55.8 },
+					{ "time": 0.3333, "x": 27.4, "y": -53.8 },
+					{ "time": 0.6, "x": 27.5, "y": -55.8 },
+					{ "time": 0.8, "x": 27.7, "y": -52.9 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.1667, "x": 0.58, "y": 0.42 },
+					{ "time": 0.3333, "x": 0.61, "y": 0.53 },
+					{ "time": 0.6, "x": 0.58, "y": 0.42 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				]
+			}
+		}
+	}
+}
+}

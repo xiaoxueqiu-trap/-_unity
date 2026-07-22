@@ -1,0 +1,13 @@
+Squash.png
+	size: 98, 110
+	filter: Linear, Linear
+	pma: true
+Squash_body
+	bounds: 2, 2, 86, 94
+	rotate: 90
+Squash_eyebrows
+	bounds: 57, 90, 37, 18
+Squash_eyes
+	bounds: 2, 105, 21, 3
+Squash_stem
+	bounds: 25, 91, 30, 17

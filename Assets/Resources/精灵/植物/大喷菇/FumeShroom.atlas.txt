@@ -1,0 +1,15 @@
+FumeShroom.png
+	size: 176, 78
+	filter: Linear, Linear
+	pma: true
+FumeShroom_blink2
+	bounds: 96, 6, 31, 18
+FumeShroom_body
+	bounds: 96, 26, 78, 50
+FumeShroom_head
+	bounds: 2, 5, 92, 71
+FumeShroom_spout
+	bounds: 157, 2, 11, 22
+FumeShroom_tip
+	bounds: 129, 10, 14, 26
+	rotate: 90

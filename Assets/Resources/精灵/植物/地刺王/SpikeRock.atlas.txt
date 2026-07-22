@@ -1,0 +1,22 @@
+SpikeRock.png
+	size: 210, 44
+	filter: Linear, Linear
+	pma: true
+SpikeRock_body
+	bounds: 2, 8, 102, 34
+SpikeRock_eyebrow
+	bounds: 141, 4, 24, 16
+SpikeRock_mouth
+	bounds: 141, 22, 29, 20
+SpikeRock_spike
+	bounds: 106, 2, 16, 23
+	rotate: 90
+Spikerock_bigspike1
+	bounds: 172, 3, 18, 36
+	rotate: 90
+Spikerock_bigspike2
+	bounds: 172, 23, 19, 36
+	rotate: 90
+Spikerock_bigspike3
+	bounds: 106, 20, 22, 33
+	rotate: 90

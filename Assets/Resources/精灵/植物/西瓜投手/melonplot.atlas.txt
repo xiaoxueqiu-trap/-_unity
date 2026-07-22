@@ -1,0 +1,31 @@
+melonplot.png
+	size: 142, 141
+	filter: Linear, Linear
+	pma: true
+Cabbagepult_basket
+	bounds: 68, 99, 63, 40
+Cabbagepult_basket_overlay
+	bounds: 44, 31, 63, 40
+	rotate: 90
+Melonpult_blink1
+	bounds: 86, 23, 33, 17
+Melonpult_blink2
+	bounds: 76, 4, 33, 17
+Melonpult_body
+	bounds: 2, 96, 64, 43
+Melonpult_eyebrow
+	bounds: 133, 126, 13, 7
+	rotate: 90
+Melonpult_melon
+	bounds: 86, 42, 55, 48
+	rotate: 90
+Melonpult_stalk
+	bounds: 2, 2, 41, 23
+PeaShooter_frontleaf
+	bounds: 2, 27, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 45, 7, 22, 29
+	rotate: 90
+PeaShooter_frontleaf_righttip
+	bounds: 121, 9, 15, 31

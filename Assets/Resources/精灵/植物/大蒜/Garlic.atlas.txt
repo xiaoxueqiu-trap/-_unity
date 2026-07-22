@@ -1,0 +1,28 @@
+Garlic.png
+	size: 65, 283
+	filter: Linear, Linear
+	pma: true
+Garlic_body1
+	bounds: 2, 124, 61, 59
+Garlic_body2
+	bounds: 2, 63, 61, 59
+Garlic_body3
+	bounds: 2, 2, 61, 59
+Garlic_stem1
+	bounds: 16, 272, 11, 9
+Garlic_stem2
+	bounds: 2, 275, 12, 6
+Garlic_stem3
+	bounds: 29, 269, 13, 12
+Garlic_stink1
+	bounds: 2, 248, 19, 60
+	rotate: 90
+Garlic_stink2
+	bounds: 2, 227, 19, 60
+	rotate: 90
+Garlic_stink3
+	bounds: 2, 206, 19, 60
+	rotate: 90
+Garlic_stink4
+	bounds: 2, 185, 19, 60
+	rotate: 90

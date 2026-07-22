@@ -1,0 +1,17 @@
+PuffShroom.png
+	size: 151, 57
+	filter: Linear, Linear
+	pma: true
+PuffShroom_blink1
+	bounds: 136, 42, 13, 13
+PuffShroom_blink2
+	bounds: 111, 2, 13, 13
+PuffShroom_body
+	bounds: 85, 17, 49, 38
+PuffShroom_head
+	bounds: 2, 2, 81, 53
+PuffShroom_stem
+	bounds: 136, 26, 7, 14
+PuffShroom_tip
+	bounds: 85, 2, 13, 24
+	rotate: 90

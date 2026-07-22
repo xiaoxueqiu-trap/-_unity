@@ -1,0 +1,794 @@
+{
+"skeleton": {
+	"hash": "uUk+cHnDHyM",
+	"spine": "4.2.43",
+	"x": -22.4,
+	"y": -20.2,
+	"width": 45.5,
+	"height": 49.3,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -40, "y": 50 },
+	{ "name": "SeaShroom_tentacles", "parent": "root", "x": 17.6, "y": -52, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "SeaShroom_body", "parent": "root", "x": 24, "y": -34, "scaleX": 0.74, "scaleY": 0.7 },
+	{ "name": "SeaShroom_blink1", "parent": "root", "x": 43, "y": -37.3, "scaleX": 0.82, "scaleY": 0.7 },
+	{ "name": "SeaShroom_foam", "parent": "root", "x": 29.5, "y": -51, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "SeaShroom_head", "parent": "root", "x": 21, "y": -20.9, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "SeaShroom_mouth", "parent": "root", "x": 52, "y": -42.3, "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "SeaShroom_lips", "parent": "root", "x": 55.8, "y": -40.3, "scaleX": 0.7, "scaleY": 0.7 }
+],
+"slots": [
+	{ "name": "SeaShroom_tentacles", "bone": "SeaShroom_tentacles", "attachment": "SeaShroom_tentacles" },
+	{ "name": "SeaShroom_body", "bone": "SeaShroom_body", "attachment": "SeaShroom_body" },
+	{ "name": "SeaShroom_blink1", "bone": "SeaShroom_blink1" },
+	{ "name": "SeaShroom_foam", "bone": "SeaShroom_foam", "attachment": "SeaShroom_foam" },
+	{ "name": "SeaShroom_head", "bone": "SeaShroom_head", "attachment": "SeaShroom_head" },
+	{ "name": "SeaShroom_mouth", "bone": "SeaShroom_mouth", "attachment": "SeaShroom_mouth" },
+	{ "name": "SeaShroom_lips", "bone": "SeaShroom_lips", "attachment": "SeaShroom_lips" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"SeaShroom_blink1": {
+				"SeaShroom_blink1": { "x": 10, "y": -6, "width": 20, "height": 12 },
+				"SeaShroom_blink2": { "x": 10, "y": -6, "width": 20, "height": 12 },
+				"SeaShroom_tentacles_zengarden": { "x": 36, "y": -9, "width": 72, "height": 18 }
+			},
+			"SeaShroom_body": {
+				"SeaShroom_body": { "x": 22, "y": -13.5, "width": 44, "height": 27 }
+			},
+			"SeaShroom_foam": {
+				"SeaShroom_foam": { "x": 16.5, "y": -3, "width": 33, "height": 6 }
+			},
+			"SeaShroom_head": {
+				"SeaShroom_head": { "x": 27.5, "y": -18.5, "width": 55, "height": 37 }
+			},
+			"SeaShroom_lips": {
+				"SeaShroom_lips": { "x": 4, "y": -8.5, "width": 8, "height": 17 }
+			},
+			"SeaShroom_mouth": {
+				"SeaShroom_mouth": { "x": 3.5, "y": -5, "width": 7, "height": 10 }
+			},
+			"SeaShroom_tentacles": {
+				"SeaShroom_tentacles": { "x": 32.5, "y": -13, "width": 65, "height": 26 }
+			}
+		}
+	}
+],
+"events": {
+	"fight": {}
+},
+"animations": {
+	"anim_idle": {
+		"bones": {
+			"SeaShroom_lips": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.7, "y": -1.2 },
+					{ "time": 0.2667, "x": 1.5, "y": -0.9 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.2, "y": 2 },
+					{ "time": 0.6667, "x": 0.5, "y": 2.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -12.2, "y": -5 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": 1, "y": 1 },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_tentacles": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -1.6, "y": -0.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 4.2, "y": -0.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.071, "y": 0.757 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.814, "y": 1.343 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -1.6 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.8, "y": 1.7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.054, "y": 0.914 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.946, "y": 1.071 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_blink1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_foam": {
+				"translate": [
+					{},
+					{ "time": 0.2, "y": -0.27 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "y": 0.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.011 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.983 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -2.5 },
+					{ "time": 0.2667, "x": -1.8, "y": -3.8 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 1, "y": 1.2 },
+					{ "time": 0.6667, "x": 1.3, "y": 2.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.043, "y": 0.943 },
+					{ "time": 0.2667, "x": 1.086, "y": 0.886 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.957 },
+					{ "time": 0.6667, "x": 0.943, "y": 1.086 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.5, "y": -0.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -0.5, "y": 1.5 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.014 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -7.7 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 4.7 },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	},
+	"anim_idle_aquarium": {
+		"slots": {
+			"SeaShroom_blink1": {
+				"attachment": [
+					{ "name": "SeaShroom_tentacles_zengarden" }
+				]
+			},
+			"SeaShroom_foam": {
+				"attachment": [
+					{}
+				]
+			},
+			"SeaShroom_tentacles": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"SeaShroom_blink1": {
+				"translate": [
+					{ "x": -25.01, "y": -9.96 },
+					{ "time": 0.2, "x": -26.2, "y": -10.62 },
+					{ "time": 0.4, "x": -25.01, "y": -9.96 },
+					{ "time": 0.6, "x": -23.83, "y": -9.16 },
+					{ "time": 0.8, "x": -25.01, "y": -9.96 }
+				],
+				"scale": [
+					{ "x": 0.854 },
+					{ "time": 0.2, "x": 0.894, "y": 0.884 },
+					{ "time": 0.4, "x": 0.854 },
+					{ "time": 0.6, "x": 0.805, "y": 1.067 },
+					{ "time": 0.8, "x": 0.854 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_tentacles": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_foam": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_lips": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.7, "y": -1.2 },
+					{ "time": 0.2667, "x": 1.5, "y": -0.9 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.2, "y": 2 },
+					{ "time": 0.6667, "x": 0.5, "y": 2.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -12.2, "y": -5 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": 1, "y": 1 },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.5, "y": -0.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -0.5, "y": 1.5 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.014 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -7.7 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -2.5 },
+					{ "time": 0.2667, "x": -1.8, "y": -3.8 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 1, "y": 1.2 },
+					{ "time": 0.6667, "x": 1.3, "y": 2.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.043, "y": 0.943 },
+					{ "time": 0.2667, "x": 1.086, "y": 0.886 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.957 },
+					{ "time": 0.6667, "x": 0.943, "y": 1.086 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -1.6 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.8, "y": 1.7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.054, "y": 0.914 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.946, "y": 1.071 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	},
+	"anim_shooting": {
+		"slots": {
+			"SeaShroom_blink1": {
+				"attachment": [
+					{ "time": 0.2333, "name": "SeaShroom_blink1" },
+					{ "time": 0.2667, "name": "SeaShroom_blink2" },
+					{ "time": 0.3, "name": "SeaShroom_blink1" },
+					{ "time": 0.3333 }
+				]
+			}
+		},
+		"bones": {
+			"SeaShroom_tentacles": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -4.5, "y": -0.3 },
+					{ "time": 0.2667, "x": 8.8, "y": 0.5 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.157, "y": 0.743 },
+					{ "time": 0.2667, "x": 0.729, "y": 1.557 },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "y": 20.4 },
+					{ "time": 0.2667, "y": -29.4 },
+					{ "time": 0.4333 }
+				]
+			},
+			"SeaShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -2.3, "y": 7.3 },
+					{ "time": 0.2667, "x": -2.9, "y": -3.8 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.203, "y": 1.429 },
+					{ "time": 0.2667, "x": 1.203, "y": 0.8 },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": 0.2, "y": -3.4 },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			},
+			"SeaShroom_blink1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333 },
+					{ "time": 0.2667, "x": 1.1, "y": -2 },
+					{ "time": 0.3, "x": -0.8, "y": -1.7, "curve": "stepped" },
+					{ "time": 0.3333, "x": -0.8, "y": -1.7 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333 },
+					{ "time": 0.2667, "x": 0.951 },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			},
+			"SeaShroom_foam": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -0.81, "y": -0.94 },
+					{ "time": 0.2667, "x": -0.13, "y": -0.81 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.075 },
+					{ "time": 0.2667, "x": 1.086 },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			},
+			"SeaShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -1.2, "y": 6.7 },
+					{ "time": 0.2667, "x": -0.2, "y": -5.9 },
+					{ "time": 0.3333, "x": 0.3, "y": -5.8 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.071, "y": 1.186 },
+					{ "time": 0.2667, "x": 1.086, "y": 0.829 },
+					{ "time": 0.3333, "x": 1.029, "y": 0.8 },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": 0.8, "y": 0.8 },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			},
+			"SeaShroom_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 2.7, "y": 1.7 },
+					{ "time": 0.2667, "x": 1.6, "y": -0.8 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 0.543 },
+					{ "time": 0.2667, "x": 2.486 },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			},
+			"SeaShroom_lips": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 1.2, "y": 3.3 },
+					{ "time": 0.2667, "x": 8.5, "y": -2.5 },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1667, "y": 1.286 },
+					{ "time": 0.2667, "y": 0.8 },
+					{ "time": 0.4333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.2667, "name": "fight" }
+		]
+	},
+	"anim_sleep": {
+		"slots": {
+			"SeaShroom_blink1": {
+				"attachment": [
+					{ "name": "SeaShroom_blink2" },
+					{ "time": 0.8, "name": "SeaShroom_blink2" }
+				]
+			}
+		},
+		"bones": {
+			"SeaShroom_lips": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.7, "y": -1.2 },
+					{ "time": 0.2667, "x": 1.5, "y": -0.9 },
+					{ "time": 0.4, "x": 0.7 },
+					{ "time": 0.6, "x": 0.2, "y": 2 },
+					{ "time": 0.6667, "x": 0.5, "y": 2.2 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -12.2, "y": -5 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": 1, "y": 1 },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_mouth": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.5, "y": -0.2 },
+					{ "time": 0.4, "x": -0.2 },
+					{ "time": 0.6, "x": -0.5, "y": 1.5 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.014 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -7.7 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_head": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -2.5 },
+					{ "time": 0.2667, "x": -1.8, "y": -3.8 },
+					{ "time": 0.4, "y": -0.3 },
+					{ "time": 0.6, "x": 1, "y": 1.2 },
+					{ "time": 0.6667, "x": 1.3, "y": 2.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.043, "y": 0.943 },
+					{ "time": 0.2667, "x": 1.086, "y": 0.886 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.957 },
+					{ "time": 0.6667, "x": 0.943, "y": 1.086 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_foam": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": 0.13 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.67 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.019 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.963 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_blink1": {
+				"translate": [
+					{ "x": -2.4, "y": -0.2 },
+					{ "time": 0.2, "x": -2, "y": -1.2 },
+					{ "time": 0.2667, "x": -2.2, "y": -1.5 },
+					{ "time": 0.4, "x": -2.4, "y": -0.2 },
+					{ "time": 0.6, "x": -1.9, "y": 1.5 },
+					{ "time": 0.8, "x": -2.4, "y": -0.2 }
+				],
+				"scale": [
+					{ "x": 0.89, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.89 },
+					{ "time": 0.2667, "x": 0.927, "y": 0.943 },
+					{ "time": 0.4, "x": 0.89 },
+					{ "time": 0.6, "x": 0.829, "y": 1.171 },
+					{ "time": 0.8, "x": 0.89 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_body": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -0.8, "y": -1.6 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.8, "y": 1.7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.054, "y": 0.914 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.946, "y": 1.071 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"SeaShroom_tentacles": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -1.6, "y": -0.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 4.2, "y": -0.3 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "x": 1.071, "y": 0.757 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 0.814, "y": 1.343 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	}
+}
+}

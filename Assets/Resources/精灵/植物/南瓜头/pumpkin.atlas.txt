@@ -1,0 +1,12 @@
+pumpkin.png
+	size: 490, 84
+	filter: Linear, Linear
+	pma: true
+Pumpkin_back
+	bounds: 2, 2, 120, 80
+Pumpkin_damage3
+	bounds: 124, 2, 120, 80
+Pumpkin_front
+	bounds: 246, 2, 120, 80
+pumpkin_damage1
+	bounds: 368, 2, 120, 80

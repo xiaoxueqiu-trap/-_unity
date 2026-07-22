@@ -1,0 +1,60 @@
+Zombie_Jackson.png
+	size: 361, 78
+	filter: Linear, Linear
+	pma: true
+Zombie_Jackson_body1
+	bounds: 2, 12, 64, 59
+	rotate: 90
+Zombie_Jackson_body2
+	bounds: 233, 4, 30, 26
+	rotate: 90
+Zombie_Jackson_colar
+	bounds: 162, 23, 26, 53
+Zombie_Jackson_hair
+	bounds: 63, 6, 70, 47
+	rotate: 90
+Zombie_Jackson_innerarm_hand
+	bounds: 289, 13, 19, 23
+Zombie_Jackson_innerarm_hand2
+	bounds: 267, 55, 21, 31
+	rotate: 90
+Zombie_Jackson_innerarm_lower
+	bounds: 286, 38, 15, 23
+	rotate: 90
+Zombie_Jackson_innerarm_upper
+	bounds: 311, 35, 15, 22
+Zombie_Jackson_innerleg_foot
+	bounds: 218, 36, 32, 16
+Zombie_Jackson_innerleg_lower
+	bounds: 191, 6, 26, 40
+	rotate: 90
+Zombie_Jackson_innerleg_toe
+	bounds: 328, 36, 18, 15
+Zombie_Jackson_innerleg_upper
+	bounds: 218, 54, 22, 47
+	rotate: 90
+Zombie_Jackson_outerarm_hand
+	bounds: 261, 8, 27, 26
+	rotate: 90
+Zombie_Jackson_outerarm_lower
+	bounds: 300, 59, 17, 27
+	rotate: 90
+Zombie_Jackson_outerarm_upper
+	bounds: 329, 53, 23, 30
+	rotate: 90
+Zombie_Jackson_outerarm_upper2
+	bounds: 310, 3, 23, 30
+Zombie_Jackson_outerleg_foot
+	bounds: 152, 2, 37, 19
+Zombie_Jackson_outerleg_lower
+	bounds: 190, 34, 26, 42
+Zombie_Jackson_outerleg_toe
+	bounds: 335, 16, 20, 18
+Zombie_Jackson_outerleg_upper
+	bounds: 112, 2, 19, 38
+	rotate: 90
+Zombie_jackson_head
+	bounds: 112, 23, 53, 48
+	rotate: 90
+Zombie_jaw
+	bounds: 252, 37, 32, 15

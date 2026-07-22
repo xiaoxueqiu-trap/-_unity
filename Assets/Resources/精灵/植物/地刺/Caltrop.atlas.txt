@@ -1,0 +1,18 @@
+Caltrop.png
+	size: 106, 61
+	filter: Linear, Linear
+	pma: true
+Caltrop_body
+	bounds: 2, 2, 100, 37
+Caltrop_horn1
+	bounds: 2, 43, 16, 26
+	rotate: 90
+Caltrop_horn2
+	bounds: 54, 41, 18, 24
+	rotate: 90
+Caltrop_horn3
+	bounds: 30, 43, 16, 22
+	rotate: 90
+Caltrop_horn4
+	bounds: 80, 41, 18, 24
+	rotate: 90

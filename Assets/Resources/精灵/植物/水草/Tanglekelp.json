@@ -1,0 +1,620 @@
+{
+"skeleton": {
+	"hash": "8ODGfHtx8vo",
+	"spine": "4.2.43",
+	"x": -45.19,
+	"y": -19.53,
+	"width": 87.4,
+	"height": 72.2,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -39.19, "y": 57.87 },
+	{ "name": "Tanglekelp_arm1", "parent": "root", "x": -6, "y": -24.8, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm2", "parent": "root", "x": 12.8, "y": -21.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm3", "parent": "root", "x": 14.6, "y": -11, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm4", "parent": "root", "x": 16, "y": -5.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm5", "parent": "root", "x": 41.4, "y": -5.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm6", "parent": "root", "x": 51.2, "y": -14, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm7", "parent": "root", "x": 63.8, "y": -21.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_arm 8", "parent": "root", "x": 66.1, "y": -28.8, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_body", "parent": "root", "x": 2.4, "y": -11.8, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "Tanglekelp_whitewater1", "parent": "root", "x": 3.3, "y": -52.9, "scaleX": 0.8, "scaleY": 0.8 }
+],
+"slots": [
+	{ "name": "Tanglekelp_body", "bone": "Tanglekelp_body", "attachment": "Tanglekelp_body_zengarden" },
+	{ "name": "Tanglekelp_whitewater1", "bone": "Tanglekelp_whitewater1" },
+	{ "name": "Tanglekelp_arm1", "bone": "Tanglekelp_arm1", "attachment": "Tanglekelp_arm1" },
+	{ "name": "Tanglekelp_arm2", "bone": "Tanglekelp_arm2", "attachment": "Tanglekelp_arm2" },
+	{ "name": "Tanglekelp_arm3", "bone": "Tanglekelp_arm3", "attachment": "Tanglekelp_arm3" },
+	{ "name": "Tanglekelp_arm4", "bone": "Tanglekelp_arm4", "attachment": "Tanglekelp_arm4" },
+	{ "name": "Tanglekelp_arm5", "bone": "Tanglekelp_arm5", "attachment": "Tanglekelp_arm5" },
+	{ "name": "Tanglekelp_arm6", "bone": "Tanglekelp_arm6", "attachment": "Tanglekelp_arm6" },
+	{ "name": "Tanglekelp_arm7", "bone": "Tanglekelp_arm7", "attachment": "Tanglekelp_arm7" },
+	{ "name": "Tanglekelp_arm 8", "bone": "Tanglekelp_arm 8", "attachment": "Tanglekelp_arm 8" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Tanglekelp_arm1": {
+				"Tanglekelp_arm1": { "x": 14, "y": -10, "width": 28, "height": 20 }
+			},
+			"Tanglekelp_arm2": {
+				"Tanglekelp_arm2": { "x": 11, "y": -6.5, "width": 22, "height": 13 }
+			},
+			"Tanglekelp_arm3": {
+				"Tanglekelp_arm3": { "x": 10.5, "y": -7.5, "width": 21, "height": 15 }
+			},
+			"Tanglekelp_arm4": {
+				"Tanglekelp_arm4": { "x": 18, "y": -9.5, "width": 36, "height": 19 }
+			},
+			"Tanglekelp_arm5": {
+				"Tanglekelp_arm5": { "x": 15.5, "y": -7.5, "width": 31, "height": 15 }
+			},
+			"Tanglekelp_arm6": {
+				"Tanglekelp_arm6": { "x": 8.5, "y": -8.5, "width": 17, "height": 17 }
+			},
+			"Tanglekelp_arm7": {
+				"Tanglekelp_arm7": { "x": 11, "y": -6.5, "width": 22, "height": 13 }
+			},
+			"Tanglekelp_arm 8": {
+				"Tanglekelp_arm 8": { "x": 8.5, "y": -6.5, "width": 17, "height": 13 }
+			},
+			"Tanglekelp_body": {
+				"Tanglekelp_body": { "x": 49, "y": -41, "width": 98, "height": 82 },
+				"Tanglekelp_body_zengarden": { "x": 49, "y": -41, "width": 98, "height": 82 }
+			},
+			"Tanglekelp_whitewater1": {
+				"Tanglekelp_whitewater1": { "x": 49, "y": -11, "width": 98, "height": 22 },
+				"Tanglekelp_whitewater2": { "x": 49, "y": -11, "width": 98, "height": 22 },
+				"Tanglekelp_whitewater3": { "x": 49, "y": -11, "width": 98, "height": 22 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"slots": {
+			"Tanglekelp_body": {
+				"attachment": [
+					{ "name": "Tanglekelp_body" }
+				]
+			},
+			"Tanglekelp_whitewater1": {
+				"attachment": [
+					{ "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.0333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.0667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.1, "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.1333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.1667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.2, "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.2333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.2667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.3, "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.3333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.3667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.4, "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.4333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.4667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.5, "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.5333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.5667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.6, "name": "Tanglekelp_whitewater2" },
+					{ "time": 0.6333, "name": "Tanglekelp_whitewater1" },
+					{ "time": 0.6667, "name": "Tanglekelp_whitewater3" },
+					{ "time": 0.7, "name": "Tanglekelp_whitewater2" }
+				]
+			}
+		},
+		"bones": {
+			"Tanglekelp_arm 8": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": 0.1, "y": -1.2 },
+					{ "time": 0.3333, "y": -2.5 },
+					{ "time": 0.4667, "y": -2 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.012 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4667, "x": 1.012, "y": 0.962 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "x": 9.5 },
+					{ "time": 0.3333, "x": -8.3 },
+					{ "time": 0.4667, "x": -10.5 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm7": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.3, "y": 2.1 },
+					{ "time": 0.3333, "x": -0.2, "y": -5.1 },
+					{ "time": 0.4667, "y": -5.1 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.012 },
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.4667, "y": 0.887 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "x": -10.3 },
+					{ "time": 0.3333 },
+					{ "time": 0.4667, "x": -2.1, "y": -1.2 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm6": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.1, "y": -1.6 },
+					{ "time": 0.2667, "x": 1, "y": -3.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": 1, "y": -3.1 },
+					{ "time": 0.4333, "x": 0.8, "y": -2.8 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.012 },
+					{ "time": 0.2667, "x": 1.012, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4333, "x": 1.025, "y": 0.875 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.3 },
+					{ "time": 0.2667, "x": -15.4, "y": -8.2, "curve": "stepped" },
+					{ "time": 0.3333, "x": -15.4, "y": -8.2 },
+					{ "time": 0.4333, "x": -19, "y": -5.8 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm5": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -1.1, "y": -1.7 },
+					{ "time": 0.2667, "x": 0.9, "y": -2.9, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.9, "y": -2.9 },
+					{ "time": 0.4333, "x": 0.6, "y": -2 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2667, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.4333, "x": 1.012, "y": 0.887 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.8, "y": 4.7 },
+					{ "time": 0.2667, "x": -13.6, "y": -7.3, "curve": "stepped" },
+					{ "time": 0.3333, "x": -13.6, "y": -7.3 },
+					{ "time": 0.4333, "x": -15.2, "y": -5 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm4": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 1.1, "y": 1.4 },
+					{ "time": 0.3333, "y": -8 },
+					{ "time": 0.4, "y": -8.7 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4, "x": 1.012, "y": 0.85 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -8, "y": -4.3 },
+					{ "time": 0.3333, "x": 10.8, "y": 3.7 },
+					{ "time": 0.4, "x": 11.3, "y": 2.9 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm3": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": 1.2 },
+					{ "time": 0.3333, "x": 0.2, "y": -7.2 },
+					{ "time": 0.4, "x": 0.1, "y": -7.7 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.012 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4, "x": 1.025, "y": 0.875 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -8.5 },
+					{ "time": 0.3333, "x": 10.7 },
+					{ "time": 0.4, "x": 12.5 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": -0.2 },
+					{ "time": 0.2667, "x": -0.8, "y": -4.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": -0.8, "y": -4.1 },
+					{ "time": 0.4333, "x": -0.5, "y": -4 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2667, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.4333, "y": 0.962 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -5.2 },
+					{ "time": 0.2667, "x": 5.1, "y": 9.3, "curve": "stepped" },
+					{ "time": 0.3333, "x": 5.1, "y": 9.3 },
+					{ "time": 0.4333, "x": 11.4, "y": 9.7 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.3, "y": 1.1 },
+					{ "time": 0.2667, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.3333, "y": -5.8 },
+					{ "time": 0.4333, "y": -6.5 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2667, "x": 1.012, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.4333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -5.6 },
+					{ "time": 0.2667, "x": 7.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": 7.1 },
+					{ "time": 0.4333, "x": 10.4 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_whitewater1": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.0667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.1 },
+					{ "time": 0.1333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.1667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.2 },
+					{ "time": 0.2333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.2667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.3 },
+					{ "time": 0.3333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.3667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.4667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.5 },
+					{ "time": 0.5333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.5667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.6 },
+					{ "time": 0.6333, "x": -0.4, "y": -2.1 },
+					{ "time": 0.6667, "x": -0.5, "y": -0.6 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_body": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": -0.1, "y": -3.3 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.7 }
+				]
+			}
+		}
+	},
+	"anim_idle_aquarium": {
+		"bones": {
+			"Tanglekelp_arm2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": -0.2 },
+					{ "time": 0.2667, "x": -0.8, "y": -4.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": -0.8, "y": -4.1 },
+					{ "time": 0.4333, "x": -0.5, "y": -4 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2667, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.4333, "y": 0.962 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -5.2 },
+					{ "time": 0.2667, "x": 5.1, "y": 9.3, "curve": "stepped" },
+					{ "time": 0.3333, "x": 5.1, "y": 9.3 },
+					{ "time": 0.4333, "x": 11.4, "y": 9.7 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm7": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -0.3, "y": 2.1 },
+					{ "time": 0.3333, "x": -0.2, "y": -5.1 },
+					{ "time": 0.4667, "y": -5.1 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.012 },
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.4667, "y": 0.887 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "x": -10.3 },
+					{ "time": 0.3333 },
+					{ "time": 0.4667, "x": -2.1, "y": -1.2 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm6": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -0.1, "y": -1.6 },
+					{ "time": 0.2667, "x": 1, "y": -3.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": 1, "y": -3.1 },
+					{ "time": 0.4333, "x": 0.8, "y": -2.8 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1, "x": 1.012 },
+					{ "time": 0.2667, "x": 1.012, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4333, "x": 1.025, "y": 0.875 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.3 },
+					{ "time": 0.2667, "x": -15.4, "y": -8.2, "curve": "stepped" },
+					{ "time": 0.3333, "x": -15.4, "y": -8.2 },
+					{ "time": 0.4333, "x": -19, "y": -5.8 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 0.3, "y": 1.1 },
+					{ "time": 0.2667, "y": -5.8, "curve": "stepped" },
+					{ "time": 0.3333, "y": -5.8 },
+					{ "time": 0.4333, "y": -6.5 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2667, "x": 1.012, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.4333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -5.6 },
+					{ "time": 0.2667, "x": 7.1, "curve": "stepped" },
+					{ "time": 0.3333, "x": 7.1 },
+					{ "time": 0.4333, "x": 10.4 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_body": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": -0.1, "y": -3.3 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm3": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": 1.2 },
+					{ "time": 0.3333, "x": 0.2, "y": -7.2 },
+					{ "time": 0.4, "x": 0.1, "y": -7.7 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.012 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4, "x": 1.025, "y": 0.875 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -8.5 },
+					{ "time": 0.3333, "x": 10.7 },
+					{ "time": 0.4, "x": 12.5 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm 8": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": 0.1, "y": -1.2 },
+					{ "time": 0.3333, "y": -2.5 },
+					{ "time": 0.4667, "y": -2 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.012 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4667, "x": 1.012, "y": 0.962 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "x": 9.5 },
+					{ "time": 0.3333, "x": -8.3 },
+					{ "time": 0.4667, "x": -10.5 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm4": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 1.1, "y": 1.4 },
+					{ "time": 0.3333, "y": -8 },
+					{ "time": 0.4, "y": -8.7 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.3333, "x": 1.012, "y": 0.938 },
+					{ "time": 0.4, "x": 1.012, "y": 0.85 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -8, "y": -4.3 },
+					{ "time": 0.3333, "x": 10.8, "y": 3.7 },
+					{ "time": 0.4, "x": 11.3, "y": 2.9 },
+					{ "time": 0.7 }
+				]
+			},
+			"Tanglekelp_arm5": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": -1.1, "y": -1.7 },
+					{ "time": 0.2667, "x": 0.9, "y": -2.9, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.9, "y": -2.9 },
+					{ "time": 0.4333, "x": 0.6, "y": -2 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2667, "y": 0.938, "curve": "stepped" },
+					{ "time": 0.3333, "y": 0.938 },
+					{ "time": 0.4333, "x": 1.012, "y": 0.887 },
+					{ "time": 0.7 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": 8.8, "y": 4.7 },
+					{ "time": 0.2667, "x": -13.6, "y": -7.3, "curve": "stepped" },
+					{ "time": 0.3333, "x": -13.6, "y": -7.3 },
+					{ "time": 0.4333, "x": -15.2, "y": -5 },
+					{ "time": 0.7 }
+				]
+			}
+		}
+	}
+}
+}

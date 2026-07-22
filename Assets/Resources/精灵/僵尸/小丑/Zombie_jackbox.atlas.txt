@@ -1,0 +1,55 @@
+Zombie_jackbox.png
+	size: 371, 142
+	filter: Linear, Linear
+	pma: true
+Zombie_jackbox_body1
+	bounds: 2, 57, 61, 83
+Zombie_jackbox_body2
+	bounds: 243, 91, 47, 49
+Zombie_jackbox_box
+	bounds: 194, 20, 58, 57
+	rotate: 90
+Zombie_jackbox_box2
+	bounds: 93, 3, 66, 43
+	rotate: 90
+Zombie_jackbox_clownhead
+	bounds: 2, 5, 50, 57
+	rotate: 90
+Zombie_jackbox_clownneck
+	bounds: 346, 84, 20, 20
+Zombie_jackbox_handle
+	bounds: 194, 2, 23, 16
+Zombie_jackbox_head
+	bounds: 138, 9, 60, 54
+	rotate: 90
+Zombie_jackbox_head2
+	bounds: 187, 80, 60, 54
+	rotate: 90
+Zombie_jackbox_innerarm_lower
+	bounds: 301, 47, 44, 43
+	rotate: 90
+Zombie_jackbox_innerarm_upper
+	bounds: 328, 4, 41, 41
+Zombie_jackbox_innerleg_foot
+	bounds: 61, 5, 50, 30
+	rotate: 90
+Zombie_jackbox_innerleg_lower
+	bounds: 280, 4, 46, 35
+Zombie_jackbox_innerleg_upper
+	bounds: 343, 106, 25, 34
+Zombie_jackbox_jaw
+	bounds: 219, 4, 31, 14
+Zombie_jackbox_outerarm_lower
+	bounds: 65, 71, 59, 69
+Zombie_jackbox_outerarm_lower2
+	bounds: 126, 71, 59, 69
+Zombie_jackbox_outerarm_upper
+	bounds: 318, 99, 23, 41
+Zombie_jackbox_outerleg_foot
+	bounds: 292, 93, 47, 24
+	rotate: 90
+Zombie_jackbox_outerleg_lower
+	bounds: 253, 41, 48, 46
+	rotate: 90
+Zombie_jackbox_outerleg_upper
+	bounds: 253, 2, 25, 37

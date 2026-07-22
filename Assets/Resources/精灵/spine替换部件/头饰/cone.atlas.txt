@@ -1,0 +1,51 @@
+cone.png
+	size: 136, 515
+	filter: Linear, Linear
+	pma: true
+Zombie_bucket1
+	bounds: 2, 149, 62, 67
+	rotate: 90
+Zombie_bucket2
+	bounds: 71, 144, 62, 67
+Zombie_bucket3
+	bounds: 2, 85, 62, 67
+	rotate: 90
+Zombie_cone1
+	bounds: 77, 335, 59, 57
+	rotate: 90
+Zombie_cone2
+	bounds: 77, 274, 59, 57
+	rotate: 90
+Zombie_cone3
+	bounds: 77, 213, 59, 57
+	rotate: 90
+Zombie_digger_hardhat
+	bounds: 2, 466, 77, 47
+Zombie_digger_hardhat2
+	bounds: 81, 436, 77, 47
+	rotate: 90
+Zombie_digger_hardhat3
+	bounds: 2, 417, 77, 47
+Zombie_football_helmet
+	bounds: 2, 349, 66, 73
+	rotate: 90
+Zombie_football_helmet2
+	bounds: 2, 281, 66, 73
+	rotate: 90
+Zombie_football_helmet3
+	bounds: 2, 213, 66, 73
+	rotate: 90
+Zombie_pogo_stick
+	bounds: 71, 108, 57, 34
+Zombie_pogo_stick2
+	bounds: 81, 396, 45, 38
+Zombie_pogo_stick2damage1
+	bounds: 2, 2, 45, 38
+	rotate: 90
+Zombie_pogo_stick2damage2
+	bounds: 42, 2, 45, 38
+	rotate: 90
+Zombie_pogo_stickdamage1
+	bounds: 71, 72, 57, 34
+Zombie_pogo_stickdamage2
+	bounds: 2, 49, 57, 34

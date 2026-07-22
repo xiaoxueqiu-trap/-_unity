@@ -1,0 +1,51 @@
+Zombie_backup.png
+	size: 81, 451
+	filter: Linear, Linear
+	pma: true
+Zombie_backup_chops
+	bounds: 57, 283, 19, 23
+Zombie_backup_collar_overlay
+	bounds: 57, 308, 20, 21
+	rotate: 90
+Zombie_backup_innerarm_lower
+	bounds: 51, 92, 25, 31
+Zombie_backup_innerarm_upper
+	bounds: 57, 330, 22, 37
+Zombie_backup_innerfoot
+	bounds: 2, 164, 48, 39
+Zombie_backup_innerhand
+	bounds: 52, 200, 25, 35
+Zombie_backup_innerhand_point
+	bounds: 52, 163, 25, 35
+Zombie_backup_innerleg_lower
+	bounds: 2, 120, 47, 42
+Zombie_backup_innerleg_upper
+	bounds: 2, 95, 23, 44
+	rotate: 90
+Zombie_backup_lowerbody
+	bounds: 2, 56, 42, 37
+Zombie_backup_outerarm_lower
+	bounds: 51, 125, 28, 36
+Zombie_backup_outerarm_upper
+	bounds: 46, 2, 24, 34
+Zombie_backup_outerarm_upper_bone
+	bounds: 2, 30, 24, 42
+	rotate: 90
+Zombie_backup_outerfoot_lower
+	bounds: 2, 287, 53, 30
+Zombie_backup_outerfoot_upper
+	bounds: 2, 252, 51, 33
+Zombie_backup_outerhand
+	bounds: 46, 55, 33, 35
+Zombie_backup_outerleg_lower
+	bounds: 2, 205, 48, 45
+Zombie_backup_outerleg_upper
+	bounds: 55, 237, 24, 44
+Zombie_backup_stash
+	bounds: 2, 13, 39, 15
+Zombie_backup_upperbody
+	bounds: 2, 369, 67, 80
+Zombie_head
+	bounds: 2, 319, 53, 48
+Zombie_jaw
+	bounds: 46, 38, 32, 15

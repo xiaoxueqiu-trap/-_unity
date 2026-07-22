@@ -1,0 +1,57 @@
+Zombie_dancer.png
+	size: 343, 78
+	filter: Linear, Linear
+	pma: true
+Zombie_dancer_belt
+	bounds: 287, 10, 29, 16
+	rotate: 90
+Zombie_dancer_body1
+	bounds: 54, 12, 64, 59
+	rotate: 90
+Zombie_dancer_body2
+	bounds: 217, 2, 30, 26
+	rotate: 90
+Zombie_dancer_colar
+	bounds: 165, 23, 26, 53
+Zombie_dancer_earing
+	bounds: 330, 9, 11, 18
+Zombie_dancer_hair
+	bounds: 2, 6, 70, 50
+	rotate: 90
+Zombie_dancer_head
+	bounds: 115, 23, 53, 48
+	rotate: 90
+Zombie_dancer_innerarm_hand
+	bounds: 194, 2, 21, 25
+Zombie_dancer_innerarm_lower
+	bounds: 305, 3, 15, 23
+	rotate: 90
+Zombie_dancer_innerarm_upper
+	bounds: 324, 29, 15, 22
+Zombie_dancer_innerleg_foot
+	bounds: 273, 41, 35, 19
+	rotate: 90
+Zombie_dancer_innerleg_lower
+	bounds: 245, 36, 26, 40
+Zombie_dancer_innerleg_upper
+	bounds: 193, 29, 22, 47
+Zombie_dancer_outerarm_hand
+	bounds: 294, 49, 27, 26
+	rotate: 90
+Zombie_dancer_outerarm_lower
+	bounds: 305, 20, 17, 27
+Zombie_dancer_outerarm_upper
+	bounds: 262, 4, 23, 30
+Zombie_dancer_outerleg_foot
+	bounds: 155, 2, 37, 19
+Zombie_dancer_outerleg_lower
+	bounds: 217, 34, 26, 42
+Zombie_dancer_outerleg_toe
+	bounds: 322, 53, 23, 19
+	rotate: 90
+Zombie_dancer_outerleg_upper
+	bounds: 115, 2, 19, 38
+	rotate: 90
+Zombie_jaw
+	bounds: 245, 2, 32, 15
+	rotate: 90

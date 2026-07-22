@@ -1,0 +1,59 @@
+Cornpult.png
+	size: 311, 62
+	filter: Linear, Linear
+	pma: true
+Cabbagepult_basket
+	bounds: 123, 20, 63, 40
+Cabbagepult_basket_overlay
+	bounds: 188, 20, 63, 40
+Cornpult_blink1
+	bounds: 174, 2, 16, 11
+	rotate: 90
+Cornpult_blink2
+	bounds: 187, 2, 16, 11
+	rotate: 90
+Cornpult_body
+	bounds: 2, 7, 53, 68
+	rotate: 90
+Cornpult_butter
+	bounds: 72, 10, 49, 50
+Cornpult_eyebrow
+	bounds: 266, 4, 17, 8
+	rotate: 90
+Cornpult_husk1
+	bounds: 253, 23, 37, 17
+	rotate: 90
+Cornpult_husk2
+	bounds: 123, 2, 29, 16
+Cornpult_husk3
+	bounds: 284, 34, 26, 11
+	rotate: 90
+Cornpult_husk4
+	bounds: 272, 29, 31, 10
+	rotate: 90
+Cornpult_husk5
+	bounds: 276, 4, 23, 10
+	rotate: 90
+Cornpult_husk6
+	bounds: 231, 3, 15, 9
+	rotate: 90
+Cornpult_husktip1
+	bounds: 200, 2, 16, 10
+	rotate: 90
+Cornpult_husktip2
+	bounds: 242, 6, 10, 12
+Cornpult_husktip3
+	bounds: 297, 48, 12, 10
+	rotate: 90
+Cornpult_kernal
+	bounds: 288, 10, 21, 22
+Cornpult_stalk1
+	bounds: 212, 3, 15, 17
+	rotate: 90
+Cornpult_stalk2
+	bounds: 154, 2, 18, 16
+Cornpult_stalk3
+	bounds: 254, 4, 17, 10
+	rotate: 90
+Cornpult_stalk4
+	bounds: 297, 34, 9, 12

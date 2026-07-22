@@ -1,0 +1,42 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Event_boss8qiehoupai : MonoBehaviour
+{
+    [Header("预制体引用")]
+    
+
+    public float angle = 0;
+    private Rigidbody2D rb;
+
+    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
+    // Start is called before the first frame update
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        var angle2 = angle * Mathf.Deg2Rad;
+        //rigid2d.velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 3.6f;
+        rb.velocity = new Vector2(Mathf.Cos(angle2), Mathf.Sin(angle2)) * 3.6f;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (rb.velocity != Vector2.zero)
+        {
+            float angle = Mathf.Atan2(rb.velocity.y, rb.velocity.x) * Mathf.Rad2Deg;
+            transform.GetChild(0).rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        }
+
+        var pos = grass_script.scr_grass_setup(transform.position.x, transform.position.y);
+        if (boss_script.plant_kill(pos, pos))
+        {
+            var part = global.instance_create(global.obj_partical, pos, Quaternion.Euler(new Vector3(0, 0, 90)), "layer_partical", 0).GetComponent<Event_partical>();
+            part.anim_name = "魔理沙星星";
+            Destroy(gameObject);
+        }
+
+        global.out_view_to_destroy(gameObject);
+    }
+}

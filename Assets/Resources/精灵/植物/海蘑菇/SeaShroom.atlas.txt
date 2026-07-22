@@ -1,0 +1,28 @@
+SeaShroom.png
+	size: 118, 78
+	filter: Linear, Linear
+	pma: true
+SeaShroom_blink1
+	bounds: 79, 7, 20, 12
+SeaShroom_blink2
+	bounds: 101, 10, 20, 12
+	rotate: 90
+SeaShroom_body
+	bounds: 89, 32, 44, 27
+	rotate: 90
+SeaShroom_foam
+	bounds: 34, 3, 33, 6
+SeaShroom_head
+	bounds: 50, 21, 55, 37
+	rotate: 90
+SeaShroom_lips
+	bounds: 69, 2, 8, 17
+SeaShroom_mouth
+	bounds: 22, 2, 7, 10
+	rotate: 90
+SeaShroom_tentacles
+	bounds: 22, 11, 65, 26
+	rotate: 90
+SeaShroom_tentacles_zengarden
+	bounds: 2, 4, 72, 18
+	rotate: 90

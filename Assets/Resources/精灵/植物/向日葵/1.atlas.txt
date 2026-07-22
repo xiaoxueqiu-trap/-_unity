@@ -1,0 +1,75 @@
+1.png
+	size: 234, 62
+	filter: Linear, Linear
+	pma: true
+PeaShooter_backleaf
+	bounds: 47, 16, 44, 22
+	rotate: 90
+PeaShooter_backleaf_lefttip
+	bounds: 47, 2, 15, 12
+PeaShooter_backleaf_righttip
+	bounds: 206, 33, 12, 10
+	rotate: 90
+PeaShooter_frontleaf
+	bounds: 71, 20, 67, 40
+PeaShooter_frontleaf_lefttip
+	bounds: 140, 31, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 92, 3, 15, 31
+	rotate: 90
+PeaShooter_stalk_bottom
+	bounds: 125, 3, 15, 19
+	rotate: 90
+PeaShooter_stalk_top
+	bounds: 146, 3, 26, 17
+	rotate: 90
+SunFlower_bottompetals
+	bounds: 164, 41, 19, 15
+	rotate: 90
+SunFlower_head
+	bounds: 2, 3, 57, 43
+	rotate: 90
+SunFlower_leftpetal1
+	bounds: 194, 31, 10, 13
+SunFlower_leftpetal2
+	bounds: 197, 47, 10, 13
+SunFlower_leftpetal3
+	bounds: 165, 24, 15, 14
+	rotate: 90
+SunFlower_leftpetal4
+	bounds: 165, 7, 15, 14
+	rotate: 90
+SunFlower_leftpetal5
+	bounds: 181, 30, 14, 11
+	rotate: 90
+SunFlower_leftpetal6
+	bounds: 181, 46, 14, 14
+SunFlower_leftpetal7
+	bounds: 181, 15, 12, 13
+SunFlower_leftpetal8
+	bounds: 64, 2, 12, 14
+	rotate: 90
+SunFlower_rightpetal1
+	bounds: 209, 48, 10, 12
+SunFlower_rightpetal2
+	bounds: 195, 17, 11, 12
+SunFlower_rightpetal3
+	bounds: 220, 23, 10, 10
+SunFlower_rightpetal4
+	bounds: 196, 3, 12, 11
+	rotate: 90
+SunFlower_rightpetal5
+	bounds: 208, 19, 12, 10
+	rotate: 90
+SunFlower_rightpetal6
+	bounds: 209, 6, 11, 10
+	rotate: 90
+SunFlower_rightpetal7
+	bounds: 181, 2, 13, 11
+SunFlower_rightpetal8
+	bounds: 218, 35, 11, 11
+SunFlower_rightpetal9
+	bounds: 221, 49, 11, 11
+SunFlower_toppetals
+	bounds: 80, 2, 16, 10
+	rotate: 90

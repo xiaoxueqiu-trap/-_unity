@@ -1,0 +1,144 @@
+zombie.png
+	size: 253, 523
+	filter: Linear, Linear
+	pma: true
+Zombie_body
+	bounds: 70, 250, 53, 63
+	rotate: 90
+Zombie_bucket1
+	bounds: 180, 229, 62, 67
+	rotate: 90
+Zombie_cone1
+	bounds: 63, 2, 59, 57
+	rotate: 90
+Zombie_duckytube
+	bounds: 2, 52, 97, 59
+	rotate: 90
+Zombie_duckytube_inwater
+	bounds: 2, 151, 97, 87
+	rotate: 90
+Zombie_duckytube_whole
+	bounds: 103, 360, 97, 59
+Zombie_flaghand
+	bounds: 202, 3, 19, 25
+	rotate: 90
+Zombie_hair
+	bounds: 70, 309, 64, 31
+	rotate: 90
+Zombie_head
+	bounds: 2, 2, 53, 48
+Zombie_head_grossout
+	bounds: 103, 305, 53, 76
+	rotate: 90
+Zombie_innerarm_hand
+	bounds: 177, 2, 20, 23
+	rotate: 90
+Zombie_innerarm_lower
+	bounds: 210, 125, 19, 24
+Zombie_innerarm_screendoor
+	bounds: 122, 14, 45, 26
+	rotate: 90
+Zombie_innerarm_screendoor_hand
+	bounds: 213, 47, 11, 21
+Zombie_innerarm_upper
+	bounds: 161, 152, 15, 25
+Zombie_innerleg_foot
+	bounds: 185, 106, 27, 17
+Zombie_innerleg_lower
+	bounds: 205, 421, 32, 36
+	rotate: 90
+Zombie_innerleg_upper
+	bounds: 157, 105, 15, 26
+	rotate: 90
+Zombie_jaw
+	bounds: 178, 151, 32, 15
+Zombie_neck
+	bounds: 198, 24, 20, 21
+	rotate: 90
+Zombie_outerarm_hand
+	bounds: 91, 151, 25, 27
+	rotate: 90
+Zombie_outerarm_hand2
+	bounds: 178, 125, 24, 30
+	rotate: 90
+Zombie_outerarm_lower
+	bounds: 157, 122, 19, 28
+Zombie_outerarm_screendoor
+	bounds: 135, 253, 43, 50
+Zombie_outerarm_upper
+	bounds: 150, 24, 17, 35
+Zombie_outerarm_upper2
+	bounds: 179, 168, 17, 35
+	rotate: 90
+Zombie_outerleg_foot
+	bounds: 202, 361, 42, 21
+Zombie_outerleg_lower
+	bounds: 162, 73, 24, 30
+Zombie_outerleg_upper
+	bounds: 120, 155, 21, 39
+	rotate: 90
+Zombie_screendoor1
+	bounds: 2, 250, 66, 123
+Zombie_tie
+	bounds: 169, 41, 17, 30
+Zombie_tongue
+	bounds: 122, 2, 10, 17
+	rotate: 90
+Zombie_whitewater1
+	bounds: 158, 179, 72, 19
+	rotate: 90
+Zombie_whitewater2
+	bounds: 179, 208, 72, 19
+Zombie_whitewater3
+	bounds: 179, 187, 72, 19
+坚果/Wallnut_body
+	bounds: 103, 421, 100, 100
+寒冰/SnowPea_blink1
+	bounds: 188, 76, 28, 23
+	rotate: 90
+寒冰/SnowPea_blink2
+	bounds: 188, 46, 28, 23
+	rotate: 90
+寒冰/SnowPea_crystals1
+	bounds: 205, 455, 40, 66
+寒冰/SnowPea_crystals2
+	bounds: 216, 152, 35, 33
+寒冰/SnowPea_crystals3
+	bounds: 122, 61, 38, 41
+寒冰/SnowPea_head
+	bounds: 181, 293, 70, 65
+寒冰/SnowPea_mouth
+	bounds: 122, 104, 33, 49
+火爆辣椒/Jalapeno_body
+	bounds: 63, 63, 57, 86
+火爆辣椒/Jalapeno_cheek
+	bounds: 231, 125, 13, 12
+火爆辣椒/Jalapeno_eye1
+	bounds: 214, 100, 23, 23
+火爆辣椒/Jalapeno_eye2
+	bounds: 241, 27, 10, 11
+火爆辣椒/Jalapeno_eyebrow1
+	bounds: 231, 139, 19, 11
+火爆辣椒/Jalapeno_eyebrow2
+	bounds: 241, 14, 11, 10
+	rotate: 90
+火爆辣椒/Jalapeno_mouth
+	bounds: 150, 2, 25, 20
+火爆辣椒/Jalapeno_stem
+	bounds: 169, 24, 27, 15
+豌豆射手/PeaShooter_Head
+	bounds: 91, 178, 70, 65
+	rotate: 90
+豌豆射手/PeaShooter_blink1
+	bounds: 213, 70, 28, 23
+	rotate: 90
+豌豆射手/PeaShooter_blink2
+	bounds: 226, 40, 28, 23
+	rotate: 90
+豌豆射手/PeaShooter_mouth
+	bounds: 202, 384, 35, 49
+	rotate: 90
+豌豆射手/PeaShooter_sprout
+	bounds: 221, 24, 18, 14
+高坚果/Tallnut_body
+	bounds: 2, 375, 99, 146

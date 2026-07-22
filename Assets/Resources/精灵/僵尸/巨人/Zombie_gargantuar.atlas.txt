@@ -1,0 +1,104 @@
+Zombie_gargantuar.png
+	size: 938, 142
+	filter: Linear, Linear
+	pma: true
+Zombie_gargantuar_body1
+	bounds: 2, 13, 127, 103
+	rotate: 90
+Zombie_gargantuar_body2
+	bounds: 632, 57, 83, 33
+	rotate: 90
+Zombie_gargantuar_duckxing
+	bounds: 107, 56, 173, 84
+Zombie_gargantuar_foot
+	bounds: 791, 6, 64, 31
+	rotate: 90
+Zombie_gargantuar_head
+	bounds: 666, 2, 53, 68
+	rotate: 90
+Zombie_gargantuar_head2
+	bounds: 735, 72, 53, 68
+Zombie_gargantuar_head2_redeye
+	bounds: 736, 2, 53, 68
+Zombie_gargantuar_head_redeye
+	bounds: 790, 72, 53, 68
+Zombie_gargantuar_innerarm_hand
+	bounds: 580, 9, 45, 41
+	rotate: 90
+Zombie_gargantuar_innerarm_lower
+	bounds: 534, 9, 45, 44
+	rotate: 90
+Zombie_gargantuar_innerarm_thumb
+	bounds: 623, 9, 45, 41
+	rotate: 90
+Zombie_gargantuar_innerarm_upper
+	bounds: 336, 4, 50, 56
+	rotate: 90
+Zombie_gargantuar_innerleg_lower
+	bounds: 824, 14, 56, 40
+	rotate: 90
+Zombie_gargantuar_innerleg_upper
+	bounds: 293, 3, 51, 41
+	rotate: 90
+Zombie_gargantuar_jaw
+	bounds: 905, 63, 36, 23
+	rotate: 90
+Zombie_gargantuar_outerarm_hand
+	bounds: 491, 8, 46, 41
+	rotate: 90
+Zombie_gargantuar_outerarm_lower
+	bounds: 107, 2, 52, 62
+	rotate: 90
+Zombie_gargantuar_outerarm_lower2
+	bounds: 171, 2, 52, 62
+	rotate: 90
+Zombie_gargantuar_outerarm_upper
+	bounds: 235, 3, 56, 51
+Zombie_gargantuar_outerleg_lower
+	bounds: 845, 84, 56, 38
+	rotate: 90
+Zombie_gargantuar_outerleg_upper
+	bounds: 452, 5, 49, 37
+	rotate: 90
+Zombie_gargantuar_rope
+	bounds: 667, 67, 73, 66
+	rotate: 90
+Zombie_gargantuar_telephonepole
+	bounds: 282, 56, 173, 84
+Zombie_gargantuar_trashcan1
+	bounds: 394, 4, 41, 50
+Zombie_gargantuar_trashcan2
+	bounds: 866, 16, 35, 20
+Zombie_gargantuar_whiterope
+	bounds: 437, 4, 50, 13
+	rotate: 90
+Zombie_gargantuar_zombie
+	bounds: 457, 56, 173, 84
+Zombie_imp_arm1
+	bounds: 824, 2, 15, 10
+Zombie_imp_arm2
+	bounds: 902, 3, 17, 11
+Zombie_imp_body1
+	bounds: 866, 38, 44, 37
+	rotate: 90
+Zombie_imp_body2
+	bounds: 903, 18, 31, 18
+Zombie_imp_head
+	bounds: 885, 101, 36, 39
+Zombie_imp_innerleg_foot
+	bounds: 858, 2, 12, 10
+Zombie_imp_innerleg_lower
+	bounds: 845, 72, 11, 10
+Zombie_imp_innerleg_upper
+	bounds: 841, 2, 10, 15
+	rotate: 90
+Zombie_imp_jaw
+	bounds: 905, 43, 27, 18
+Zombie_imp_outerleg_foot
+	bounds: 872, 2, 15, 12
+Zombie_imp_outerleg_lower
+	bounds: 889, 2, 12, 11
+	rotate: 90
+Zombie_imp_outerleg_upper
+	bounds: 921, 2, 14, 15
+	rotate: 90

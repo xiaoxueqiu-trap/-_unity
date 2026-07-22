@@ -1,0 +1,1492 @@
+{
+"skeleton": {
+	"hash": "LnUUmex+1sk",
+	"spine": "4.2.43",
+	"x": -38.96,
+	"y": -6.46,
+	"width": 68.4,
+	"height": 79.24,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -40.86, "y": 67.08 },
+	{ "name": "Magnetshroom_shock1", "parent": "root", "x": 29.2, "y": -12.5, "scaleX": 0.65, "scaleY": 0.6 },
+	{ "name": "Magnetshroom_dot", "parent": "root", "x": 64.1, "y": -25.6, "scaleX": 0.6, "scaleY": 0.6 },
+	{
+		"name": "Magnetshroom_eyebrow",
+		"parent": "root",
+		"x": 48,
+		"y": -28.5,
+		"scaleX": 0.62,
+		"scaleY": 0.6,
+		"shearX": -102.7,
+		"shearY": 76.4
+	},
+	{
+		"name": "Magnetshroom_eyebrow2",
+		"parent": "root",
+		"x": 40.6,
+		"y": -31.8,
+		"scaleX": 0.62,
+		"scaleY": 0.6,
+		"shearX": -68.3,
+		"shearY": -67
+	},
+	{ "name": "Magnetshroom_eye11", "parent": "root", "x": 49.6, "y": -31.5, "scaleX": 0.57, "scaleY": 0.59 },
+	{ "name": "Magnetshroom_eye12", "parent": "root", "x": 34.9, "y": -36.3, "scaleX": 0.6, "scaleY": 0.62 },
+	{ "name": "Magnetshroom_stemcap_overlay", "parent": "root", "x": 27.8, "y": -44.7, "scaleX": 0.6, "scaleY": 0.62 },
+	{ "name": "Magnetshroom_head1", "parent": "root", "x": 1.9, "y": 5.7, "scaleX": 0.6, "scaleY": 0.62 },
+	{ "name": "Magnetshroom_stem", "parent": "root", "x": 35.9, "y": -58.1, "scaleX": 0.6, "scaleY": 0.62 },
+	{ "name": "Magnetshroom_stemcap", "parent": "root", "x": 27.8, "y": -44.5, "scaleX": 0.6, "scaleY": 0.62 }
+],
+"slots": [
+	{ "name": "Magnetshroom_stem", "bone": "Magnetshroom_stem", "attachment": "Magnetshroom_stem" },
+	{ "name": "Magnetshroom_stemcap", "bone": "Magnetshroom_stemcap", "attachment": "Magnetshroom_stemcap" },
+	{ "name": "Magnetshroom_head1", "bone": "Magnetshroom_head1", "attachment": "Magnetshroom_head1" },
+	{ "name": "Magnetshroom_stemcap_overlay", "bone": "Magnetshroom_stemcap_overlay", "attachment": "Magnetshroom_stemcap_overlay" },
+	{ "name": "Magnetshroom_eye12", "bone": "Magnetshroom_eye12", "attachment": "Magnetshroom_eye1" },
+	{ "name": "Magnetshroom_eye11", "bone": "Magnetshroom_eye11", "attachment": "Magnetshroom_eye1" },
+	{ "name": "Magnetshroom_eyebrow2", "bone": "Magnetshroom_eyebrow2", "attachment": "Magnetshroom_eyebrow" },
+	{ "name": "Magnetshroom_eyebrow", "bone": "Magnetshroom_eyebrow", "attachment": "Magnetshroom_eyebrow" },
+	{ "name": "Magnetshroom_dot", "bone": "Magnetshroom_dot" },
+	{ "name": "Magnetshroom_shock1", "bone": "Magnetshroom_shock1" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Magnetshroom_dot": {
+				"Magnetshroom_dot": { "x": 8.5, "y": -8.5, "width": 17, "height": 17 }
+			},
+			"Magnetshroom_eye11": {
+				"Magnetshroom_eye1": { "x": 4.5, "y": -7, "width": 9, "height": 14 },
+				"Magnetshroom_eye3": { "x": 4.5, "y": -7, "width": 9, "height": 14 }
+			},
+			"Magnetshroom_eye12": {
+				"Magnetshroom_eye1": { "x": 4.5, "y": -7, "width": 9, "height": 14 },
+				"Magnetshroom_eye3": { "x": 4.5, "y": -7, "width": 9, "height": 14 }
+			},
+			"Magnetshroom_eyebrow": {
+				"Magnetshroom_eyebrow": { "x": 4, "y": -5.5, "width": 8, "height": 11 }
+			},
+			"Magnetshroom_eyebrow2": {
+				"Magnetshroom_eyebrow": { "x": 4, "y": -5.5, "width": 8, "height": 11 }
+			},
+			"Magnetshroom_head1": {
+				"Magnetshroom_head1": { "x": 57, "y": -55.5, "width": 114, "height": 111 },
+				"Magnetshroom_head2": { "x": 57, "y": -55.5, "width": 114, "height": 111 },
+				"Magnetshroom_head3": { "x": 57, "y": -55.5, "width": 114, "height": 111 },
+				"Magnetshroom_head4": { "x": 57, "y": -55.5, "width": 114, "height": 111 }
+			},
+			"Magnetshroom_shock1": {
+				"Magnetshroom_idle_electric1": { "x": 15.5, "y": -12, "width": 31, "height": 24 },
+				"Magnetshroom_idle_electric2": { "x": 15.5, "y": -12, "width": 31, "height": 24 },
+				"Magnetshroom_idle_electric3": { "x": 15.5, "y": -12, "width": 31, "height": 24 },
+				"Magnetshroom_shock1": { "x": 12.5, "y": -10, "width": 25, "height": 20 },
+				"Magnetshroom_shock2": { "x": 12.5, "y": -10, "width": 25, "height": 20 },
+				"Magnetshroom_shock3": { "x": 12.5, "y": -10, "width": 25, "height": 20 }
+			},
+			"Magnetshroom_stem": {
+				"Magnetshroom_stem": { "x": 13, "y": -12.4, "width": 26, "height": 25 }
+			},
+			"Magnetshroom_stemcap": {
+				"Magnetshroom_stemcap": { "x": 24, "y": -15.5, "width": 48, "height": 31 }
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"Magnetshroom_stemcap_overlay": { "x": 24, "y": -15.5, "width": 48, "height": 31 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"slots": {
+			"Magnetshroom_head1": {
+				"attachment": [
+					{ "name": "Magnetshroom_head1" },
+					{ "time": 0.4667, "name": "Magnetshroom_head1" },
+					{ "time": 0.9333, "name": "Magnetshroom_head1" }
+				]
+			},
+			"Magnetshroom_shock1": {
+				"attachment": [
+					{ "time": 0.0667, "name": "Magnetshroom_idle_electric1" },
+					{ "time": 0.1, "name": "Magnetshroom_idle_electric2" },
+					{ "time": 0.1333, "name": "Magnetshroom_idle_electric3" },
+					{ "time": 0.1667 },
+					{ "time": 0.3333, "name": "Magnetshroom_idle_electric1" },
+					{ "time": 0.3667, "name": "Magnetshroom_idle_electric2" },
+					{ "time": 0.4, "name": "Magnetshroom_idle_electric3" },
+					{ "time": 0.4333 },
+					{ "time": 0.6, "name": "Magnetshroom_idle_electric1" },
+					{ "time": 0.6333, "name": "Magnetshroom_idle_electric2" },
+					{ "time": 0.6667, "name": "Magnetshroom_idle_electric3" },
+					{ "time": 0.7 },
+					{ "time": 0.8333, "name": "Magnetshroom_idle_electric1" },
+					{ "time": 0.8667, "name": "Magnetshroom_idle_electric2" },
+					{ "time": 0.9, "name": "Magnetshroom_idle_electric3" },
+					{ "time": 0.9333 }
+				]
+			}
+		},
+		"bones": {
+			"Magnetshroom_eyebrow2": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 4.7, "y": -6.6 },
+					{ "time": 0.3, "x": 4.1, "y": -5.1 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -5.6, "y": -7.7 },
+					{ "time": 0.7667, "x": -4.8, "y": -5.1 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 0.935 },
+					{ "time": 0.3, "x": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 0.935, "y": 0.983 },
+					{ "time": 0.7667, "x": 0.952, "y": 0.983 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -9.9, "y": -11.9 },
+					{ "time": 0.3, "x": -11.8, "y": -13.3 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 11.6, "y": 8.5 },
+					{ "time": 0.7667, "x": 10.7, "y": 8.5 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_head1": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 12.3, "y": -0.4 },
+					{ "time": 0.3, "x": 13.1, "y": 2.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -11.7, "y": -16 },
+					{ "time": 0.7667, "x": -10.6, "y": -12.8 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -10.5, "y": -11.2 },
+					{ "time": 0.3, "x": -12.3, "y": -12.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 10.3, "y": 11.1 },
+					{ "time": 0.7667, "x": 9.8, "y": 10.3 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eye11": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 4.7, "y": -6.1 },
+					{ "time": 0.3, "x": 4.2, "y": -5.6 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -6, "y": -4.3 },
+					{ "time": 0.7667, "x": -5.2, "y": -2.2 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.932 },
+					{ "time": 0.3, "y": 0.949 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.932 },
+					{ "time": 0.7667, "y": 0.949 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -10.5, "y": -11.2 },
+					{ "time": 0.3, "x": -12.3, "y": -12.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 9.6, "y": 10.3 },
+					{ "time": 0.7667, "x": 9.6, "y": 9.8 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_dot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.4, "y": -1.5 },
+					{ "time": 0.3, "x": 2.7, "y": -1.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -4.2, "y": -5.9 },
+					{ "time": 0.7667, "x": -2.6, "y": -3.9 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 1.033, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -8.4, "y": -8.3 },
+					{ "time": 0.3, "x": -5.8, "y": -6 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 7.9, "y": 8.5 },
+					{ "time": 0.7667, "x": 5.5, "y": 5.9 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eye12": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 4, "y": -3.1 },
+					{ "time": 0.3, "x": 3.5, "y": -2.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -5, "y": -6.4 },
+					{ "time": 0.7667, "x": -4.3, "y": -4.3 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -10.5, "y": -11.2 },
+					{ "time": 0.3, "x": -12.3, "y": -12.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 9.6, "y": 10.3 },
+					{ "time": 0.7667, "x": 9.3, "y": 9.8 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_shock1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "x": 2.6, "y": 2 },
+					{ "time": 0.1333, "x": 2.5, "y": 2.1 },
+					{ "time": 0.3333, "x": 4, "y": -2.4 },
+					{ "time": 0.3667, "x": 3.8, "y": 1.7 },
+					{ "time": 0.4, "x": 1.4, "y": 3.5 },
+					{ "time": 0.6, "x": -7.2, "y": -7.5 },
+					{ "time": 0.6333, "x": -7.7, "y": -4.1 },
+					{ "time": 0.6667, "x": -10.8, "y": -3.7 },
+					{ "time": 0.8333, "x": -6.8, "y": -5.6 },
+					{ "time": 0.8667, "x": -4.2, "y": 0.4 },
+					{ "time": 0.9, "x": -5, "y": 2.3 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "x": 0.923, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.923 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "x": 0.923, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.923 },
+					{ "time": 0.6 },
+					{ "time": 0.6333, "x": 0.923, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.923 },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8333 },
+					{ "time": 0.8667, "x": 0.923, "curve": "stepped" },
+					{ "time": 0.9, "x": 0.923 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1, "x": -8.6, "y": -8.6 },
+					{ "time": 0.1333, "x": -4.3, "y": -4.3 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "x": -8.6, "y": -8.6 },
+					{ "time": 0.4, "x": -4.3, "y": -4.3 },
+					{ "time": 0.6, "x": 16.4, "y": 16.4 },
+					{ "time": 0.6333, "x": 4.5, "y": 4.5 },
+					{ "time": 0.6667, "x": 5.7, "y": 5.7 },
+					{ "time": 0.7 },
+					{ "time": 0.8333, "x": 13.7, "y": 13.7 },
+					{ "time": 0.8667, "x": -1.8, "y": -1.8 },
+					{ "time": 0.9, "x": 4.4, "y": 4.4 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_stemcap": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.6, "y": -1.5 },
+					{ "time": 0.3, "x": 2.6, "y": -1.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -4.2, "y": -6.4 },
+					{ "time": 0.7667, "x": -2.7, "y": -4 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 1.033, "y": 0.903 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -8.4, "y": -8.3 },
+					{ "time": 0.3, "x": -5.8, "y": -6 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 7.9, "y": 8.5 },
+					{ "time": 0.7667, "x": 5.5, "y": 5.9 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_stem": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 2.5, "y": -1 },
+					{ "time": 0.3, "x": 1.7, "y": -0.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -2.3, "y": -1.2 },
+					{ "time": 0.7667, "x": -1.6, "y": -0.9 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.952 },
+					{ "time": 0.3, "y": 0.968 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "y": -9.8 },
+					{ "time": 0.3, "y": -7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 9.7 },
+					{ "time": 0.7667, "y": 6.9 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eyebrow": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 5.1, "y": -8.1 },
+					{ "time": 0.3, "x": 4.6, "y": -6.8 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -6.2, "y": -6.6 },
+					{ "time": 0.7667, "x": -5.5, "y": -4 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 0.935 },
+					{ "time": 0.3, "x": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 0.935 },
+					{ "time": 0.7667, "x": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -11.9, "y": -9.8 },
+					{ "time": 0.3, "x": -13.2, "y": -11.8 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 9.6, "y": 10.6 },
+					{ "time": 0.7667, "x": 9.3, "y": 10 },
+					{ "time": 0.9333 }
+				]
+			}
+		}
+	},
+	"anim_nonactive_idle": {
+		"slots": {
+			"Magnetshroom_head1": {
+				"attachment": [
+					{ "name": "Magnetshroom_head2" },
+					{ "time": 0.4667, "name": "Magnetshroom_head2" },
+					{ "time": 0.9333, "name": "Magnetshroom_head2" }
+				]
+			}
+		},
+		"bones": {
+			"Magnetshroom_shock1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_dot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eyebrow": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 5.1, "y": -8.1 },
+					{ "time": 0.3, "x": 4.6, "y": -6.8 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -6.2, "y": -6.6 },
+					{ "time": 0.7667, "x": -5.5, "y": -4 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 0.935 },
+					{ "time": 0.3, "x": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 0.935 },
+					{ "time": 0.7667, "x": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -11.9, "y": -9.8 },
+					{ "time": 0.3, "x": -13.2, "y": -11.8 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 9.6, "y": 10.6 },
+					{ "time": 0.7667, "x": 9.3, "y": 10 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eyebrow2": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 4.7, "y": -6.6 },
+					{ "time": 0.3, "x": 4.1, "y": -5.1 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -5.6, "y": -7.7 },
+					{ "time": 0.7667, "x": -4.8, "y": -5.1 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 0.935 },
+					{ "time": 0.3, "x": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 0.935, "y": 0.983 },
+					{ "time": 0.7667, "x": 0.952, "y": 0.983 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -9.9, "y": -11.9 },
+					{ "time": 0.3, "x": -11.8, "y": -13.3 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 11.6, "y": 8.5 },
+					{ "time": 0.7667, "x": 10.7, "y": 8.5 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eye11": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 4.7, "y": -6.1 },
+					{ "time": 0.3, "x": 4.2, "y": -5.6 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -6, "y": -4.3 },
+					{ "time": 0.7667, "x": -5.2, "y": -2.2 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.932 },
+					{ "time": 0.3, "y": 0.949 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.932 },
+					{ "time": 0.7667, "y": 0.949 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -10.5, "y": -11.2 },
+					{ "time": 0.3, "x": -12.3, "y": -12.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 9.6, "y": 10.3 },
+					{ "time": 0.7667, "x": 9.6, "y": 9.8 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_eye12": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 4, "y": -3.1 },
+					{ "time": 0.3, "x": 3.5, "y": -2.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -5, "y": -6.4 },
+					{ "time": 0.7667, "x": -4.3, "y": -4.3 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -10.5, "y": -11.2 },
+					{ "time": 0.3, "x": -12.3, "y": -12.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 9.6, "y": 10.3 },
+					{ "time": 0.7667, "x": 9.3, "y": 9.8 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.4, "y": -1.5 },
+					{ "time": 0.3, "x": 2.7, "y": -1.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -4.2, "y": -5.9 },
+					{ "time": 0.7667, "x": -2.6, "y": -3.9 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 1.033, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -8.4, "y": -8.3 },
+					{ "time": 0.3, "x": -5.8, "y": -6 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 7.9, "y": 8.5 },
+					{ "time": 0.7667, "x": 5.5, "y": 5.9 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_head1": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 12.3, "y": -0.4 },
+					{ "time": 0.3, "x": 13.1, "y": 2.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -11.7, "y": -16 },
+					{ "time": 0.7667, "x": -10.6, "y": -12.8 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -10.5, "y": -11.2 },
+					{ "time": 0.3, "x": -12.3, "y": -12.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 10.3, "y": 11.1 },
+					{ "time": 0.7667, "x": 9.8, "y": 10.3 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_stemcap": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 3.6, "y": -1.5 },
+					{ "time": 0.3, "x": 2.6, "y": -1.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -4.2, "y": -6.4 },
+					{ "time": 0.7667, "x": -2.7, "y": -4 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.935 },
+					{ "time": 0.3, "y": 0.952 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 1.033, "y": 0.903 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": -8.4, "y": -8.3 },
+					{ "time": 0.3, "x": -5.8, "y": -6 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": 7.9, "y": 8.5 },
+					{ "time": 0.7667, "x": 5.5, "y": 5.9 },
+					{ "time": 0.9333 }
+				]
+			},
+			"Magnetshroom_stem": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": 2.5, "y": -1 },
+					{ "time": 0.3, "x": 1.7, "y": -0.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "x": -2.3, "y": -1.2 },
+					{ "time": 0.7667, "x": -1.6, "y": -0.9 },
+					{ "time": 0.9333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2333, "y": 0.952 },
+					{ "time": 0.3, "y": 0.968 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 0.935 },
+					{ "time": 0.7667, "y": 0.952 },
+					{ "time": 0.9333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "y": -9.8 },
+					{ "time": 0.3, "y": -7 },
+					{ "time": 0.4667 },
+					{ "time": 0.7, "y": 9.7 },
+					{ "time": 0.7667, "y": 6.9 },
+					{ "time": 0.9333 }
+				]
+			}
+		}
+	},
+	"anim_nonactive_idle2": {
+		"slots": {
+			"Magnetshroom_dot": {
+				"attachment": [
+					{}
+				]
+			},
+			"Magnetshroom_head1": {
+				"attachment": [
+					{ "name": "Magnetshroom_head2" }
+				]
+			},
+			"Magnetshroom_shock1": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Magnetshroom_eyebrow2": {
+				"translate": [
+					{ "x": 15.9, "y": -7.2 },
+					{ "time": 0.0667, "x": 14.9, "y": -6.8 },
+					{ "time": 0.1333, "x": 15.9, "y": -7.2 }
+				],
+				"scale": [
+					{ "x": 0.984, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.984, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.984 }
+				],
+				"shear": [
+					{ "x": -22.5, "y": -22.5 },
+					{ "time": 0.0667, "x": -21.2, "y": -18.2 },
+					{ "time": 0.1333, "x": -22.5, "y": -22.5 }
+				]
+			},
+			"Magnetshroom_stem": {
+				"translate": [
+					{ "x": 6, "y": -0.2 },
+					{ "time": 0.0667, "x": 5, "y": -0.2 },
+					{ "time": 0.1333, "x": 6, "y": -0.2 }
+				],
+				"scale": [
+					{ "y": 1.065 },
+					{ "time": 0.0667, "y": 1.048 },
+					{ "time": 0.1333, "y": 1.065 }
+				],
+				"shear": [
+					{ "y": -20.8 },
+					{ "time": 0.0667, "y": -17.5 },
+					{ "time": 0.1333, "y": -20.8 }
+				]
+			},
+			"Magnetshroom_eye12": {
+				"translate": [
+					{ "x": 15.2, "y": -3.4 },
+					{ "time": 0.0667, "x": 14.4, "y": -3.3 },
+					{ "time": 0.1333, "x": 15.2, "y": -3.4 }
+				],
+				"scale": [
+					{ "x": 0.983, "y": 0.984, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.983, "y": 0.984, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.983, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -23.9, "y": -23.9 },
+					{ "time": 0.0667, "x": -18.8, "y": -18.8 },
+					{ "time": 0.1333, "x": -23.9, "y": -23.9 }
+				]
+			},
+			"Magnetshroom_dot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333 }
+				]
+			},
+			"Magnetshroom_shock1": {
+				"translate": [
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333 }
+				],
+				"scale": [
+					{ "x": 1.077, "curve": "stepped" },
+					{ "time": 0.0667, "x": 1.077, "curve": "stepped" },
+					{ "time": 0.1333, "x": 1.077 }
+				],
+				"shear": [
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333 }
+				]
+			},
+			"Magnetshroom_stemcap": {
+				"translate": [
+					{ "x": 13.2, "y": -0.4 },
+					{ "time": 0.0667, "x": 12.7, "y": -0.1 },
+					{ "time": 0.1333, "x": 13.2, "y": -0.4 }
+				],
+				"scale": [
+					{ "y": 0.984, "curve": "stepped" },
+					{ "time": 0.0667, "y": 0.984, "curve": "stepped" },
+					{ "time": 0.1333, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -15.8, "y": -34.7, "curve": "stepped" },
+					{ "time": 0.0667, "x": -15.8, "y": -34.7, "curve": "stepped" },
+					{ "time": 0.1333, "x": -15.8, "y": -34.7 }
+				]
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"translate": [
+					{ "x": 13.2, "y": -0.2 },
+					{ "time": 0.0667, "x": 11.5, "y": 0.4 },
+					{ "time": 0.1333, "x": 13.2, "y": -0.2 }
+				],
+				"scale": [
+					{ "y": 0.984 },
+					{ "time": 0.0667, "x": 0.983, "y": 0.984 },
+					{ "time": 0.1333, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -15.8, "y": -34.7 },
+					{ "time": 0.0667, "x": -15.3, "y": -24.3 },
+					{ "time": 0.1333, "x": -15.8, "y": -34.7 }
+				]
+			},
+			"Magnetshroom_eye11": {
+				"translate": [
+					{ "x": 15.7, "y": -9.7 },
+					{ "time": 0.0667, "x": 15, "y": -8.3 },
+					{ "time": 0.1333, "x": 15.7, "y": -9.7 }
+				],
+				"scale": [
+					{ "x": 0.982, "y": 0.983, "curve": "stepped" },
+					{ "time": 0.0667, "x": 0.982, "y": 0.983, "curve": "stepped" },
+					{ "time": 0.1333, "x": 0.982, "y": 0.983 }
+				],
+				"shear": [
+					{ "x": -23.9, "y": -23.9 },
+					{ "time": 0.0667, "x": -18.8, "y": -18.8 },
+					{ "time": 0.1333, "x": -23.9, "y": -23.9 }
+				]
+			},
+			"Magnetshroom_eyebrow": {
+				"translate": [
+					{ "x": 16.6, "y": -10.3 },
+					{ "time": 0.0667, "x": 15.6, "y": -9.3 },
+					{ "time": 0.1333, "x": 16.6, "y": -10.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333 }
+				],
+				"shear": [
+					{ "x": -22.5, "y": -22.5 },
+					{ "time": 0.0667, "x": -18.2, "y": -18.2 },
+					{ "time": 0.1333, "x": -22.5, "y": -22.5 }
+				]
+			},
+			"Magnetshroom_head1": {
+				"translate": [
+					{ "x": 46.2, "y": 4.3 },
+					{ "time": 0.0667, "x": 41.7, "y": 4 },
+					{ "time": 0.1333, "x": 46.2, "y": 4.3 }
+				],
+				"scale": [
+					{ "y": 0.984, "curve": "stepped" },
+					{ "time": 0.0667, "y": 0.984, "curve": "stepped" },
+					{ "time": 0.1333, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -32.4, "y": -40.2 },
+					{ "time": 0.0667, "x": -28.1, "y": -35.9 },
+					{ "time": 0.1333, "x": -32.4, "y": -40.2 }
+				]
+			}
+		}
+	},
+	"anim_shooting": {
+		"slots": {
+			"Magnetshroom_dot": {
+				"attachment": [
+					{ "time": 0.0333, "name": "Magnetshroom_dot" },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "name": "Magnetshroom_dot" },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "name": "Magnetshroom_dot" },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "name": "Magnetshroom_dot" },
+					{ "time": 0.5333 },
+					{ "time": 0.5667, "name": "Magnetshroom_dot" },
+					{ "time": 0.6667 },
+					{ "time": 0.7, "name": "Magnetshroom_dot" },
+					{ "time": 0.8 }
+				]
+			},
+			"Magnetshroom_eye11": {
+				"attachment": [
+					{ "name": "Magnetshroom_eye3" }
+				]
+			},
+			"Magnetshroom_eye12": {
+				"attachment": [
+					{ "name": "Magnetshroom_eye3" }
+				]
+			},
+			"Magnetshroom_eyebrow": {
+				"attachment": [
+					{}
+				]
+			},
+			"Magnetshroom_eyebrow2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Magnetshroom_head1": {
+				"attachment": [
+					{ "name": "Magnetshroom_head3" },
+					{ "time": 0.0333, "name": "Magnetshroom_head4" },
+					{ "time": 0.0667, "name": "Magnetshroom_head3" },
+					{ "time": 0.1, "name": "Magnetshroom_head4" },
+					{ "time": 0.1333, "name": "Magnetshroom_head3" },
+					{ "time": 0.1667, "name": "Magnetshroom_head4" },
+					{ "time": 0.2, "name": "Magnetshroom_head3" },
+					{ "time": 0.2333, "name": "Magnetshroom_head4" },
+					{ "time": 0.2667, "name": "Magnetshroom_head3" },
+					{ "time": 0.3, "name": "Magnetshroom_head4" },
+					{ "time": 0.3333, "name": "Magnetshroom_head3" },
+					{ "time": 0.3667, "name": "Magnetshroom_head4" },
+					{ "time": 0.4, "name": "Magnetshroom_head3" },
+					{ "time": 0.4333, "name": "Magnetshroom_head4" },
+					{ "time": 0.4667, "name": "Magnetshroom_head3" },
+					{ "time": 0.5, "name": "Magnetshroom_head4" },
+					{ "time": 0.5333, "name": "Magnetshroom_head3" },
+					{ "time": 0.5667, "name": "Magnetshroom_head4" },
+					{ "time": 0.6, "name": "Magnetshroom_head3" },
+					{ "time": 0.6333, "name": "Magnetshroom_head4" },
+					{ "time": 0.6667, "name": "Magnetshroom_head3" },
+					{ "time": 0.7, "name": "Magnetshroom_head4" },
+					{ "time": 0.7333, "name": "Magnetshroom_head3" },
+					{ "time": 0.7667, "name": "Magnetshroom_head4" },
+					{ "time": 0.8, "name": "Magnetshroom_head3" }
+				]
+			},
+			"Magnetshroom_shock1": {
+				"attachment": [
+					{ "time": 0.0333, "name": "Magnetshroom_shock2" },
+					{ "time": 0.0667, "name": "Magnetshroom_shock1" },
+					{ "time": 0.1, "name": "Magnetshroom_shock3" },
+					{ "time": 0.1333 },
+					{ "time": 0.1667, "name": "Magnetshroom_shock2" },
+					{ "time": 0.2, "name": "Magnetshroom_shock1" },
+					{ "time": 0.2333, "name": "Magnetshroom_shock3" },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "name": "Magnetshroom_shock2" },
+					{ "time": 0.3333, "name": "Magnetshroom_shock1" },
+					{ "time": 0.3667, "name": "Magnetshroom_shock3" },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "name": "Magnetshroom_shock2" },
+					{ "time": 0.4667, "name": "Magnetshroom_shock1" },
+					{ "time": 0.5, "name": "Magnetshroom_shock3" },
+					{ "time": 0.5333 },
+					{ "time": 0.5667, "name": "Magnetshroom_shock2" },
+					{ "time": 0.6, "name": "Magnetshroom_shock1" },
+					{ "time": 0.6333, "name": "Magnetshroom_shock3" },
+					{ "time": 0.6667 },
+					{ "time": 0.7, "name": "Magnetshroom_shock2" },
+					{ "time": 0.7333, "name": "Magnetshroom_shock1" },
+					{ "time": 0.7667, "name": "Magnetshroom_shock3" },
+					{ "time": 0.8 }
+				]
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Magnetshroom_shock1": {
+				"translate": [
+					{ "time": 0.0333, "x": 29.2, "y": -9.1 },
+					{ "time": 0.0667, "x": 30.4, "y": -2.4 },
+					{ "time": 0.1, "x": 30.4, "y": -0.9 },
+					{ "time": 0.1667, "x": 29.2, "y": -9.1 },
+					{ "time": 0.2, "x": 30.4, "y": -2.4 },
+					{ "time": 0.2333, "x": 30.4, "y": -0.9 },
+					{ "time": 0.3, "x": 29.2, "y": -9.1 },
+					{ "time": 0.3333, "x": 30.4, "y": -2.4 },
+					{ "time": 0.3667, "x": 30.4, "y": -0.9 },
+					{ "time": 0.4333, "x": 29.2, "y": -9.1 },
+					{ "time": 0.4667, "x": 30.4, "y": -2.4 },
+					{ "time": 0.5, "x": 30.4, "y": -0.9 },
+					{ "time": 0.5667, "x": 29.2, "y": -9.1 },
+					{ "time": 0.6, "x": 30.4, "y": -2.4 },
+					{ "time": 0.6333, "x": 30.4, "y": -0.9 },
+					{ "time": 0.7, "x": 29.2, "y": -9.1 },
+					{ "time": 0.7333, "x": 30.4, "y": -2.4 },
+					{ "time": 0.7667, "x": 30.4, "y": -0.9 }
+				],
+				"scale": [
+					{ "time": 0.0333, "x": 1.077 },
+					{ "time": 0.0667, "x": 1.231, "y": 1.333 },
+					{ "time": 0.1, "x": 1.046 },
+					{ "time": 0.1667, "x": 1.077 },
+					{ "time": 0.2, "x": 1.231, "y": 1.333 },
+					{ "time": 0.2333, "x": 1.046 },
+					{ "time": 0.3, "x": 1.077 },
+					{ "time": 0.3333, "x": 1.231, "y": 1.333 },
+					{ "time": 0.3667, "x": 1.046 },
+					{ "time": 0.4333, "x": 1.077 },
+					{ "time": 0.4667, "x": 1.231, "y": 1.333 },
+					{ "time": 0.5, "x": 1.046 },
+					{ "time": 0.5667, "x": 1.077 },
+					{ "time": 0.6, "x": 1.231, "y": 1.333 },
+					{ "time": 0.6333, "x": 1.046 },
+					{ "time": 0.7, "x": 1.077 },
+					{ "time": 0.7333, "x": 1.231, "y": 1.333 },
+					{ "time": 0.7667, "x": 1.046 },
+					{ "time": 0.8, "x": 1.077 }
+				],
+				"shear": [
+					{ "time": 0.0333, "x": -27.3, "y": -27.3 },
+					{ "time": 0.0667, "x": -34.4, "y": -34.4 },
+					{ "time": 0.1, "x": -27.2, "y": -27.2 },
+					{ "time": 0.1667, "x": -27.3, "y": -27.3 },
+					{ "time": 0.2, "x": -34.4, "y": -34.4 },
+					{ "time": 0.2333, "x": -27.2, "y": -27.2 },
+					{ "time": 0.3, "x": -27.3, "y": -27.3 },
+					{ "time": 0.3333, "x": -34.4, "y": -34.4 },
+					{ "time": 0.3667, "x": -27.2, "y": -27.2 },
+					{ "time": 0.4333, "x": -27.3, "y": -27.3 },
+					{ "time": 0.4667, "x": -34.4, "y": -34.4 },
+					{ "time": 0.5, "x": -27.2, "y": -27.2 },
+					{ "time": 0.5667, "x": -27.3, "y": -27.3 },
+					{ "time": 0.6, "x": -34.4, "y": -34.4 },
+					{ "time": 0.6333, "x": -27.2, "y": -27.2 },
+					{ "time": 0.7, "x": -27.3, "y": -27.3 },
+					{ "time": 0.7333, "x": -34.4, "y": -34.4 },
+					{ "time": 0.7667, "x": -27.2, "y": -27.2 }
+				]
+			},
+			"Magnetshroom_dot": {
+				"translate": [
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": 0.7, "y": 5.4 },
+					{ "time": 0.1667 },
+					{ "time": 0.2333, "x": 0.7, "y": 5.4 },
+					{ "time": 0.3 },
+					{ "time": 0.3667, "x": 0.7, "y": 5.4 },
+					{ "time": 0.4333 },
+					{ "time": 0.5, "x": 0.7, "y": 5.4 },
+					{ "time": 0.5667 },
+					{ "time": 0.6333, "x": 0.7, "y": 5.4 },
+					{ "time": 0.7 },
+					{ "time": 0.7667, "x": 0.7, "y": 5.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"Magnetshroom_eyebrow": {
+				"translate": [
+					{ "x": 16.6, "y": -10.3 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{ "x": -22.5, "y": -22.5 }
+				]
+			},
+			"Magnetshroom_eyebrow2": {
+				"translate": [
+					{ "x": 15.9, "y": -7.2 }
+				],
+				"scale": [
+					{ "x": 0.984 }
+				],
+				"shear": [
+					{ "x": -22.5, "y": -22.5 }
+				]
+			},
+			"Magnetshroom_eye11": {
+				"translate": [
+					{ "x": 16.9, "y": -9.5 }
+				],
+				"scale": [
+					{ "x": 1.053, "y": 1.017 }
+				],
+				"shear": [
+					{ "x": -26.3, "y": -26.3 }
+				]
+			},
+			"Magnetshroom_eye12": {
+				"translate": [
+					{ "x": 16.2, "y": -3.5 }
+				],
+				"scale": [
+					{ "y": 0.968 }
+				],
+				"shear": [
+					{ "x": -26.3, "y": -26.3 }
+				]
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"translate": [
+					{ "x": 13.2, "y": -0.2, "curve": "stepped" },
+					{ "time": 0.8, "x": 13.2, "y": -0.2 }
+				],
+				"scale": [
+					{ "y": 0.984, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -15.8, "y": -34.7, "curve": "stepped" },
+					{ "time": 0.8, "x": -15.8, "y": -34.7 }
+				]
+			},
+			"Magnetshroom_head1": {
+				"translate": [
+					{ "x": 46.2, "y": 4.3, "curve": "stepped" },
+					{ "time": 0.8, "x": 46.2, "y": 4.3 }
+				],
+				"scale": [
+					{ "y": 0.984, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -32.4, "y": -40.2, "curve": "stepped" },
+					{ "time": 0.8, "x": -32.4, "y": -40.2 }
+				]
+			},
+			"Magnetshroom_stemcap": {
+				"translate": [
+					{ "x": 13.2, "y": -0.4, "curve": "stepped" },
+					{ "time": 0.8, "x": 13.2, "y": -0.4 }
+				],
+				"scale": [
+					{ "y": 0.984, "curve": "stepped" },
+					{ "time": 0.8, "y": 0.984 }
+				],
+				"shear": [
+					{ "x": -15.8, "y": -34.7, "curve": "stepped" },
+					{ "time": 0.8, "x": -15.8, "y": -34.7 }
+				]
+			},
+			"Magnetshroom_stem": {
+				"translate": [
+					{ "x": 6, "y": -0.2, "curve": "stepped" },
+					{ "time": 0.8, "x": 6, "y": -0.2 }
+				],
+				"scale": [
+					{ "y": 1.065, "curve": "stepped" },
+					{ "time": 0.8, "y": 1.065 }
+				],
+				"shear": [
+					{ "y": -20.8, "curve": "stepped" },
+					{ "time": 0.8, "y": -20.8 }
+				]
+			}
+		}
+	},
+	"anim_sleep": {
+		"slots": {
+			"Magnetshroom_head1": {
+				"attachment": [
+					{ "name": "Magnetshroom_head2" },
+					{ "time": 0.5667, "name": "Magnetshroom_head2" }
+				]
+			}
+		},
+		"bones": {
+			"Magnetshroom_shock1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_dot": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_eyebrow": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.1, "y": 2.6 },
+					{ "time": 0.2667, "x": 0.3, "y": -3.9 },
+					{ "time": 0.3333, "x": 0.6, "y": -4.9 },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.032, "y": 0.983 },
+					{ "time": 0.2667, "x": 0.952, "y": 1.017 },
+					{ "time": 0.3333, "x": 0.952, "y": 1.05 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 0.7, "y": -0.8 },
+					{ "time": 0.2667, "x": -0.9, "y": 0.9 },
+					{ "time": 0.3333, "x": -1.3, "y": 1.2 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_eyebrow2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.1, "y": 2.5 },
+					{ "time": 0.2667, "x": 0.2, "y": -3.7 },
+					{ "time": 0.3333, "x": 0.3, "y": -4.7 },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.016, "y": 0.983 },
+					{ "time": 0.2667, "x": 0.952, "y": 1.017 },
+					{ "time": 0.3333, "x": 0.952, "y": 1.033 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -1.1, "y": 1.2 },
+					{ "time": 0.2667, "x": 1.4, "y": -1.4 },
+					{ "time": 0.3333, "x": 2, "y": -2 },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_eye11": {
+				"translate": [
+					{ "y": -0.3 },
+					{ "time": 0.0667, "x": -0.3, "y": 1.3 },
+					{ "time": 0.2667, "x": 0.3, "y": -2.8 },
+					{ "time": 0.3333, "x": 0.7, "y": -3.8 },
+					{ "time": 0.5667, "y": -0.3 }
+				],
+				"scale": [
+					{ "x": 0.912, "y": 0.881 },
+					{ "time": 0.0667, "x": 0.895, "y": 0.915 },
+					{ "time": 0.2667, "x": 0.947, "y": 0.847 },
+					{ "time": 0.3333, "x": 0.965, "y": 0.847 },
+					{ "time": 0.5667, "x": 0.912, "y": 0.881 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_eye12": {
+				"translate": [
+					{ "x": -0.1, "y": 0.2 },
+					{ "time": 0.0667, "y": 1.7 },
+					{ "time": 0.2667, "x": -0.1, "y": -2.2 },
+					{ "time": 0.3333, "x": -0.1, "y": -3.2 },
+					{ "time": 0.5667, "x": -0.1, "y": 0.2 }
+				],
+				"scale": [
+					{ "y": 0.968 },
+					{ "time": 0.0667, "x": 0.967 },
+					{ "time": 0.2667, "x": 1.017, "y": 0.919 },
+					{ "time": 0.3333, "x": 1.05, "y": 0.919 },
+					{ "time": 0.5667, "y": 0.968 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_stemcap_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": 1.2 },
+					{ "time": 0.2667, "x": -0.2, "y": -2 },
+					{ "time": 0.3333, "x": -0.8, "y": -2.8 },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 0.967, "y": 1.032 },
+					{ "time": 0.2667, "x": 1.017, "y": 0.952 },
+					{ "time": 0.3333, "x": 1.067, "y": 0.919 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_head1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.9, "y": 2.8 },
+					{ "time": 0.2667, "x": -0.9, "y": -4.3 },
+					{ "time": 0.3333, "x": -1.7, "y": -5.4 },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 0.967, "y": 1.032 },
+					{ "time": 0.2667, "x": 1.017, "y": 0.952 },
+					{ "time": 0.3333, "x": 1.05, "y": 0.952 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_stemcap": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": 1 },
+					{ "time": 0.2667, "x": -0.3, "y": -2 },
+					{ "time": 0.3333, "x": -0.8, "y": -2.9 },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 0.967, "y": 1.032 },
+					{ "time": 0.2667, "x": 1.017, "y": 0.952 },
+					{ "time": 0.3333, "x": 1.067, "y": 0.919 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			},
+			"Magnetshroom_stem": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -0.3, "y": 0.5 },
+					{ "time": 0.2667, "x": -0.9, "y": -1.4 },
+					{ "time": 0.3333, "x": -0.8, "y": -1.2 },
+					{ "time": 0.5667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.033, "y": 1.032 },
+					{ "time": 0.2667, "x": 1.117, "y": 0.903 },
+					{ "time": 0.3333, "x": 1.083, "y": 0.919 },
+					{ "time": 0.5667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5667 }
+				]
+			}
+		}
+	}
+}
+}

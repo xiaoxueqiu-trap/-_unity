@@ -1,0 +1,14 @@
+DoomShroom.png
+	size: 264, 140
+	filter: Linear, Linear
+	pma: true
+DoomShroom_body
+	bounds: 2, 88, 54, 50
+DoomShroom_head1
+	bounds: 58, 83, 101, 55
+DoomShroom_head2
+	bounds: 2, 15, 117, 66
+DoomShroom_head3
+	bounds: 121, 2, 127, 79
+DoomShroom_sleepinghead
+	bounds: 161, 83, 101, 55

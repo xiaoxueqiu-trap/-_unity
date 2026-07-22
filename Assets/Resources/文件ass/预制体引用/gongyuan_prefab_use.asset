@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3c750cd28f0a2a479e3520aa9350e8b, type: 3}
+  m_Name: gongyuan_prefab_use
+  m_EditorClassIdentifier: 
+  meihuo_sound:
+  - {fileID: 8300000, guid: d3c4d03a585af094ea1fd33a7f1f0c15, type: 3}
+  - {fileID: 8300000, guid: abf7b69d4ab72064f8bfb567c2bbf2ff, type: 3}
+  meihuopart: {fileID: 2966085868709653182, guid: ca3cd246130a4e54fa8df7a64d6bd24c, type: 3}
+  eat_sound:
+  - {fileID: 8300000, guid: 5d4bfbbb1befd1c4f8b76ddd062c0c25, type: 3}
+  - {fileID: 8300000, guid: f36e9b37cb50aae44b9827a7e2489899, type: 3}
+  eat_over_sound: {fileID: 8300000, guid: d1911be094600e444824f045e2f15d3e, type: 3}

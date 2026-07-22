@@ -1,0 +1,102 @@
+{
+"skeleton": {
+	"hash": "0f2e5/pAtnk",
+	"spine": "4.2.43",
+	"x": -42,
+	"y": -32,
+	"width": 100,
+	"height": 100,
+	"images": "../../图集/坚果/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root", "x": -42, "y": 68 },
+	{ "name": "Wallnut_body", "parent": "root" }
+],
+"slots": [
+	{ "name": "Wallnut_body", "bone": "Wallnut_body", "attachment": "Wallnut_body" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Wallnut_body": {
+				"Wallnut_body": { "x": 50, "y": -50, "width": 100, "height": 100 },
+				"Wallnut_cracked1": { "x": 50, "y": -50, "width": 100, "height": 100 },
+				"Wallnut_cracked2": { "x": 50, "y": -50, "width": 100, "height": 100 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_face": {
+		"bones": {
+			"Wallnut_body": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4 }
+				],
+				"translate": [
+					{ "x": 7.3, "y": -3.5 },
+					{ "time": 0.0333, "x": 32.37, "y": 8.81 },
+					{ "time": 0.0667, "x": 62.77, "y": 6.36 },
+					{ "time": 0.1, "x": 82.5, "y": -10.1 },
+					{ "time": 0.1333, "x": 95.62, "y": -32.3 },
+					{ "time": 0.1667, "x": 97.09, "y": -54.5 },
+					{ "time": 0.2, "x": 81.1, "y": -76.7 },
+					{ "time": 0.2333, "x": 55.97, "y": -89.87 },
+					{ "time": 0.2667, "x": 30.83, "y": -91.79 },
+					{ "time": 0.3, "x": 5.7, "y": -81.7 },
+					{ "time": 0.3333, "x": 0.28, "y": -54.63 },
+					{ "time": 0.3667, "x": -1.75, "y": -27.57 },
+					{ "time": 0.4, "x": 6.9, "y": -3.5 }
+				],
+				"scale": [
+					{ "x": 0.7, "y": 0.72, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.7, "y": 0.72, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.7, "y": 0.72, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.7, "y": 0.72, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.7, "y": 0.72 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -90, "y": -90 },
+					{ "time": 0.2, "x": -180, "y": -180 },
+					{ "time": 0.3, "x": -270.01, "y": -270.01 },
+					{ "time": 0.4, "x": -360.01, "y": -360.16 }
+				]
+			}
+		}
+	},
+	"anim_idle": {
+		"bones": {
+			"Wallnut_body": {
+				"translate": [
+					{ "x": 6.9, "y": -3.5 },
+					{ "time": 0.1333, "x": 3.5, "y": -8.8 },
+					{ "time": 0.2667, "x": 7, "y": -3.5 },
+					{ "time": 0.4, "x": 10.5, "y": -4.8 },
+					{ "time": 0.5333, "x": 7, "y": -3.5 }
+				],
+				"scale": [
+					{ "x": 0.7, "y": 0.72 },
+					{ "time": 0.1333, "x": 0.7, "y": 0.69 },
+					{ "time": 0.2667, "x": 0.7, "y": 0.72 },
+					{ "time": 0.4, "x": 0.7, "y": 0.69 },
+					{ "time": 0.5333, "x": 0.7, "y": 0.72 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "x": 2.9, "y": 2.9 },
+					{ "time": 0.2667 },
+					{ "time": 0.4, "x": -3, "y": -3 },
+					{ "time": 0.5333 }
+				]
+			}
+		}
+	}
+}
+}

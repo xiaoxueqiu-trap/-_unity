@@ -1,0 +1,96 @@
+Zombie_catapult.png
+	size: 538, 272
+	filter: Linear, Linear
+	pma: true
+LawnMower_wheel2
+	bounds: 468, 173, 26, 26
+LawnMower_wheelpiece
+	bounds: 342, 81, 27, 26
+Zombie_catapult_basket
+	bounds: 223, 42, 62, 37
+Zombie_catapult_basket_overlay
+	bounds: 287, 44, 62, 35
+Zombie_catapult_basketball
+	bounds: 435, 176, 31, 31
+Zombie_catapult_body
+	bounds: 342, 109, 161, 91
+	rotate: 90
+Zombie_catapult_body_overlay1
+	bounds: 248, 7, 68, 33
+Zombie_catapult_body_overlay2
+	bounds: 506, 64, 49, 28
+	rotate: 90
+Zombie_catapult_crank
+	bounds: 65, 4, 25, 20
+Zombie_catapult_crankarm
+	bounds: 92, 4, 25, 20
+Zombie_catapult_driver_body
+	bounds: 410, 3, 94, 104
+Zombie_catapult_driver_hankie
+	bounds: 2, 3, 13, 31
+	rotate: 90
+Zombie_catapult_driver_head
+	bounds: 2, 18, 61, 61
+Zombie_catapult_driver_innerarm_hand
+	bounds: 371, 81, 26, 27
+	rotate: 90
+Zombie_catapult_driver_innerarm_lower
+	bounds: 506, 20, 30, 42
+Zombie_catapult_driver_innerarm_upper
+	bounds: 177, 3, 25, 36
+	rotate: 90
+Zombie_catapult_driver_innerleg_foot
+	bounds: 435, 242, 42, 28
+Zombie_catapult_driver_innerleg_lower
+	bounds: 475, 201, 39, 27
+	rotate: 90
+Zombie_catapult_driver_innerleg_upper
+	bounds: 435, 209, 38, 31
+Zombie_catapult_driver_mouth
+	bounds: 119, 3, 22, 21
+	rotate: 90
+Zombie_catapult_driver_outerarm_hand
+	bounds: 215, 4, 31, 24
+Zombie_catapult_driver_outerarm_lower
+	bounds: 485, 115, 41, 38
+	rotate: 90
+Zombie_catapult_driver_outerarm_upper
+	bounds: 119, 27, 51, 52
+Zombie_catapult_driver_outerleg_foot
+	bounds: 506, 158, 53, 28
+	rotate: 90
+Zombie_catapult_driver_outerleg_lower
+	bounds: 367, 6, 42, 38
+	rotate: 90
+Zombie_catapult_driver_outerleg_upper
+	bounds: 435, 110, 46, 48
+	rotate: 90
+Zombie_catapult_engine
+	bounds: 318, 3, 39, 47
+	rotate: 90
+Zombie_catapult_manhole
+	bounds: 65, 26, 53, 52
+	rotate: 90
+Zombie_catapult_manhole_overlay
+	bounds: 172, 30, 49, 49
+Zombie_catapult_pole
+	bounds: 2, 81, 189, 83
+	rotate: 90
+Zombie_catapult_pole_damage
+	bounds: 87, 81, 189, 83
+	rotate: 90
+Zombie_catapult_pole_damage_withball
+	bounds: 172, 81, 189, 83
+	rotate: 90
+Zombie_catapult_pole_withball
+	bounds: 257, 81, 189, 83
+	rotate: 90
+Zombie_catapult_siding
+	bounds: 351, 50, 29, 57
+	rotate: 90
+Zombie_catapult_siding_damage
+	bounds: 506, 213, 29, 57
+Zombie_catapult_spring
+	bounds: 142, 2, 15, 23
+Zombie_catapult_tape
+	bounds: 159, 4, 16, 21

@@ -1,0 +1,34 @@
+CobCannon.png
+	size: 326, 266
+	filter: Linear, Linear
+	pma: true
+CobCannon_blink1
+	bounds: 114, 241, 37, 23
+CobCannon_blink2
+	bounds: 114, 216, 37, 23
+CobCannon_cob
+	bounds: 153, 186, 162, 78
+CobCannon_fuse
+	bounds: 291, 153, 31, 33
+	rotate: 90
+CobCannon_husk1
+	bounds: 2, 2, 149, 82
+CobCannon_husk2
+	bounds: 153, 9, 151, 76
+CobCannon_husk3
+	bounds: 113, 87, 97, 66
+	rotate: 90
+CobCannon_husk3.2
+	bounds: 45, 87, 97, 66
+	rotate: 90
+CobCannon_husk4
+	bounds: 236, 91, 93, 53
+	rotate: 90
+CobCannon_husk4.2
+	bounds: 181, 91, 93, 53
+	rotate: 90
+CobCannon_log
+	bounds: 2, 86, 178, 41
+	rotate: 90
+CobCannon_wheel
+	bounds: 45, 192, 67, 72

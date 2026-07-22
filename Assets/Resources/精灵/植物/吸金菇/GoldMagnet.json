@@ -1,0 +1,1181 @@
+{
+"skeleton": {
+	"hash": "FQ9JDAXj8Ew",
+	"spine": "4.2.43",
+	"x": -51.1,
+	"y": -1.4,
+	"width": 88.55,
+	"height": 86.9,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -43, "y": 73 },
+	{ "name": "GoldMagnet_stem", "parent": "root", "x": 39.5, "y": -54, "scaleX": 0.55, "scaleY": 0.55 },
+	{
+		"name": "GoldMagnet_leaf5",
+		"parent": "root",
+		"x": 48.5,
+		"y": -58.1,
+		"scaleX": 0.55,
+		"scaleY": 0.55,
+		"shearX": -15,
+		"shearY": -15
+	},
+	{
+		"name": "GoldMagnet_leaf5.2",
+		"parent": "root",
+		"x": 46.5,
+		"y": -63.6,
+		"scaleX": 0.37,
+		"scaleY": 0.38,
+		"shearX": 164.9,
+		"shearY": -23.8
+	},
+	{ "name": "GoldMagnet_leaf1", "parent": "root", "x": 20.1, "y": -48.2, "scaleX": 0.55, "scaleY": 0.55 },
+	{ "name": "GoldMagnet_leaf4", "parent": "root", "x": 51.8, "y": -41.1, "scaleX": 0.55, "scaleY": 0.55 },
+	{ "name": "GoldMagnet_head1", "parent": "root", "x": -8.1, "y": 12.5, "scaleX": 0.55, "scaleY": 0.55 },
+	{ "name": "GoldMagnet_eyebrow1", "parent": "root", "x": 29.9, "y": -39, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "GoldMagnet_eyebrow", "parent": "root", "x": 48.6, "y": -35.6, "scaleX": 0.8, "scaleY": 0.8 },
+	{
+		"name": "GoldMagnet_leaf2",
+		"parent": "root",
+		"x": 27.8,
+		"y": -51.5,
+		"scaleX": 0.55,
+		"scaleY": 0.55,
+		"shearX": -4.8,
+		"shearY": -4.8
+	},
+	{ "name": "GoldMagnet_leaf3", "parent": "root", "x": 45, "y": -46, "scaleX": 0.55, "scaleY": 0.55 },
+	{ "name": "GoldMagnet_sparks", "parent": "root", "x": 17.5, "y": -6.1, "scaleX": 0.48, "scaleY": 0.55 }
+],
+"slots": [
+	{ "name": "GoldMagnet_stem", "bone": "GoldMagnet_stem", "attachment": "GoldMagnet_stem" },
+	{ "name": "GoldMagnet_leaf5", "bone": "GoldMagnet_leaf5", "attachment": "GoldMagnet_leaf5" },
+	{ "name": "GoldMagnet_leaf5.2", "bone": "GoldMagnet_leaf5.2", "attachment": "GoldMagnet_leaf5" },
+	{ "name": "GoldMagnet_leaf1", "bone": "GoldMagnet_leaf1", "attachment": "GoldMagnet_leaf1" },
+	{ "name": "GoldMagnet_leaf4", "bone": "GoldMagnet_leaf4", "attachment": "GoldMagnet_leaf4" },
+	{ "name": "GoldMagnet_head1", "bone": "GoldMagnet_head1", "attachment": "GoldMagnet_head1" },
+	{ "name": "GoldMagnet_eyebrow1", "bone": "GoldMagnet_eyebrow1", "attachment": "GoldMagnet_eyebrow" },
+	{ "name": "GoldMagnet_eyebrow", "bone": "GoldMagnet_eyebrow", "attachment": "GoldMagnet_eyebrow" },
+	{ "name": "GoldMagnet_leaf2", "bone": "GoldMagnet_leaf2", "attachment": "GoldMagnet_leaf2" },
+	{ "name": "GoldMagnet_leaf3", "bone": "GoldMagnet_leaf3", "attachment": "GoldMagnet_leaf3" },
+	{ "name": "GoldMagnet_sparks", "bone": "GoldMagnet_sparks" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"GoldMagnet_eyebrow": {
+				"GoldMagnet_eyebrow": { "x": 5, "y": -4, "width": 10, "height": 8 }
+			},
+			"GoldMagnet_eyebrow1": {
+				"GoldMagnet_eyebrow": { "x": 5, "y": -4, "width": 10, "height": 8 }
+			},
+			"GoldMagnet_head1": {
+				"GoldMagnet_head1": { "x": 80.5, "y": -79, "width": 161, "height": 158 },
+				"GoldMagnet_head2": { "x": 80.5, "y": -79, "width": 161, "height": 158 }
+			},
+			"GoldMagnet_leaf1": {
+				"GoldMagnet_leaf1": { "x": 14.5, "y": -16, "width": 29, "height": 32 }
+			},
+			"GoldMagnet_leaf2": {
+				"GoldMagnet_leaf2": { "x": 13.5, "y": -15, "width": 27, "height": 30 }
+			},
+			"GoldMagnet_leaf3": {
+				"GoldMagnet_leaf3": { "x": 19.5, "y": -12, "width": 39, "height": 24 }
+			},
+			"GoldMagnet_leaf4": {
+				"GoldMagnet_leaf4": { "x": 15.5, "y": -8, "width": 31, "height": 16 }
+			},
+			"GoldMagnet_leaf5": {
+				"GoldMagnet_leaf5": { "x": 9, "y": -9, "width": 18, "height": 18 }
+			},
+			"GoldMagnet_leaf5.2": {
+				"GoldMagnet_leaf5": { "x": 9, "y": -9, "width": 18, "height": 18 }
+			},
+			"GoldMagnet_sparks": {
+				"GoldMagnet_bigspark1": { "x": 30, "y": -20, "width": 60, "height": 40 },
+				"GoldMagnet_bigspark2": { "x": 30, "y": -20, "width": 60, "height": 40 },
+				"GoldMagnet_bigspark3": { "x": 30, "y": -20, "width": 60, "height": 40 },
+				"GoldMagnet_smallspark1": { "x": 28.5, "y": -11.5, "width": 57, "height": 23 },
+				"GoldMagnet_smallspark2": { "x": 28.5, "y": -11.5, "width": 57, "height": 23 },
+				"GoldMagnet_smallspark3": { "x": 28.5, "y": -11.5, "width": 57, "height": 23 }
+			},
+			"GoldMagnet_stem": {
+				"GoldMagnet_stem": { "x": 10, "y": -18.5, "width": 20, "height": 37 }
+			}
+		}
+	}
+],
+"events": {
+	"fight": {}
+},
+"animations": {
+	"anim_attract": {
+		"slots": {
+			"GoldMagnet_eyebrow": {
+				"attachment": [
+					{ "time": 0.4333 },
+					{ "time": 0.8333, "name": "GoldMagnet_eyebrow" }
+				]
+			},
+			"GoldMagnet_eyebrow1": {
+				"attachment": [
+					{ "time": 0.4333 },
+					{ "time": 0.8333, "name": "GoldMagnet_eyebrow" }
+				]
+			},
+			"GoldMagnet_head1": {
+				"attachment": [
+					{ "time": 0.4333, "name": "GoldMagnet_head2" },
+					{ "time": 0.8333, "name": "GoldMagnet_head1" }
+				]
+			},
+			"GoldMagnet_sparks": {
+				"attachment": [
+					{},
+					{ "time": 0.4667, "name": "GoldMagnet_bigspark1" },
+					{ "time": 0.5, "name": "GoldMagnet_bigspark2" },
+					{ "time": 0.5333, "name": "GoldMagnet_bigspark3" },
+					{ "time": 0.5667 },
+					{ "time": 0.6, "name": "GoldMagnet_bigspark1" },
+					{ "time": 0.6333, "name": "GoldMagnet_bigspark2" },
+					{ "time": 0.6667, "name": "GoldMagnet_bigspark3" },
+					{ "time": 0.7 },
+					{ "time": 0.7333, "name": "GoldMagnet_bigspark1" },
+					{ "time": 0.7667, "name": "GoldMagnet_bigspark2" },
+					{ "time": 0.8, "name": "GoldMagnet_bigspark3" },
+					{ "time": 0.8333 }
+				]
+			}
+		},
+		"bones": {
+			"GoldMagnet_sparks": {
+				"translate": [
+					{ "x": 32.3, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.4667, "x": 32.3, "y": 0.8 },
+					{ "time": 0.5, "x": 34.9, "y": 3.1 },
+					{ "time": 0.5333, "x": 35, "y": 3.5, "curve": "stepped" },
+					{ "time": 0.5667, "x": 35, "y": 3.5 },
+					{ "time": 0.6, "x": 32.3, "y": 0.8 },
+					{ "time": 0.6333, "x": 34.9, "y": 3.1 },
+					{ "time": 0.6667, "x": 35, "y": 3.5, "curve": "stepped" },
+					{ "time": 0.7, "x": 35, "y": 3.5 },
+					{ "time": 0.7333, "x": 32.3, "y": 0.8 },
+					{ "time": 0.7667, "x": 34.9, "y": 3.1 },
+					{ "time": 0.8, "x": 35, "y": 3.5, "curve": "stepped" },
+					{ "time": 0.8333, "x": 35, "y": 3.5 }
+				],
+				"scale": [
+					{ "x": 1.229, "curve": "stepped" },
+					{ "time": 0.4667, "x": 1.229 },
+					{ "time": 0.5, "x": 1.146, "curve": "stepped" },
+					{ "time": 0.5333, "x": 1.146, "curve": "stepped" },
+					{ "time": 0.5667, "x": 1.146 },
+					{ "time": 0.6, "x": 1.229 },
+					{ "time": 0.6333, "x": 1.146, "curve": "stepped" },
+					{ "time": 0.6667, "x": 1.146, "curve": "stepped" },
+					{ "time": 0.7, "x": 1.146 },
+					{ "time": 0.7333, "x": 1.229 },
+					{ "time": 0.7667, "x": 1.146, "curve": "stepped" },
+					{ "time": 0.8, "x": 1.146, "curve": "stepped" },
+					{ "time": 0.8333, "x": 1.146 }
+				],
+				"shear": [
+					{ "x": -8.1, "curve": "stepped" },
+					{ "time": 0.4667, "x": -8.1 },
+					{ "time": 0.5, "x": -9.3, "y": -9.3 },
+					{ "time": 0.5333, "x": -5.4, "curve": "stepped" },
+					{ "time": 0.5667, "x": -5.4 },
+					{ "time": 0.6, "x": -8.1 },
+					{ "time": 0.6333, "x": -9.3, "y": -9.3 },
+					{ "time": 0.6667, "x": -5.4, "curve": "stepped" },
+					{ "time": 0.7, "x": -5.4 },
+					{ "time": 0.7333, "x": -8.1 },
+					{ "time": 0.7667, "x": -9.3, "y": -9.3 },
+					{ "time": 0.8, "x": -5.4, "curve": "stepped" },
+					{ "time": 0.8333, "x": -5.4 }
+				]
+			},
+			"GoldMagnet_leaf3": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -6.7, "y": 0.4 },
+					{ "time": 0.3333, "x": 6.4, "y": -1.1 },
+					{ "time": 0.4, "x": 15.9, "y": -2.8, "curve": "stepped" },
+					{ "time": 0.5, "x": 15.9, "y": -2.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 15.9, "y": -2.8, "curve": "stepped" },
+					{ "time": 0.7333, "x": 15.9, "y": -2.8, "curve": "stepped" },
+					{ "time": 0.8333, "x": 15.9, "y": -2.8 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 0.982, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.982, "y": 1.036 },
+					{ "time": 0.4, "x": 0.982, "y": 1.055 },
+					{ "time": 0.5, "y": 1.055 },
+					{ "time": 0.6, "x": 0.982, "y": 1.055 },
+					{ "time": 0.7333, "y": 1.055 },
+					{ "time": 0.8333, "x": 0.982, "y": 1.055 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 6.2, "y": 13.8 },
+					{ "time": 0.3333, "x": -7, "y": -11 },
+					{ "time": 0.4, "x": -20.5, "y": -36.1 },
+					{ "time": 0.5, "x": -17.6, "y": -36.1 },
+					{ "time": 0.6, "x": -20.5, "y": -36.1 },
+					{ "time": 0.7333, "x": -17.6, "y": -36.1 },
+					{ "time": 0.8333, "x": -20.5, "y": -36.1 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_leaf2": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -5.6 },
+					{ "time": 0.3333, "x": 5, "y": -0.6 },
+					{ "time": 0.4, "x": 11.9, "y": -0.5 },
+					{ "time": 0.5, "x": 12, "y": -0.6 },
+					{ "time": 0.6, "x": 11.9, "y": -0.5 },
+					{ "time": 0.7333, "x": 12, "y": -0.6 },
+					{ "time": 0.8333, "x": 11.9, "y": -0.5 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 1.018, "y": 1.018 },
+					{ "time": 0.3333, "y": 1.018 },
+					{ "time": 0.4, "x": 0.964, "y": 1.036 },
+					{ "time": 0.5, "x": 0.964, "y": 1.055 },
+					{ "time": 0.6, "x": 0.964, "y": 1.036 },
+					{ "time": 0.7333, "x": 0.964, "y": 1.055 },
+					{ "time": 0.8333, "x": 0.964, "y": 1.036 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 0.1, "y": 13.8 },
+					{ "time": 0.3333, "x": -4.2, "y": -2 },
+					{ "time": 0.4, "x": -8.9, "y": -18 },
+					{ "time": 0.5, "x": -8.8, "y": -23 },
+					{ "time": 0.6, "x": -8.9, "y": -18 },
+					{ "time": 0.7333, "x": -8.8, "y": -23 },
+					{ "time": 0.8333, "x": -8.9, "y": -18 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_eyebrow": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -12.5, "y": 4.4 },
+					{ "time": 0.4, "x": 17.7, "y": -7.5, "curve": "stepped" },
+					{ "time": 0.8333, "x": 17.7, "y": -7.5 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 12.5, "y": 12.5 },
+					{ "time": 0.4, "x": 6.5, "y": 6.5, "curve": "stepped" },
+					{ "time": 0.8333, "x": 6.5, "y": 6.5 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_eyebrow1": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -11.3, "y": 0.4 },
+					{ "time": 0.4, "x": 19.2, "y": -3.1, "curve": "stepped" },
+					{ "time": 0.8333, "x": 19.2, "y": -3.1 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 12.5, "y": 12.5 },
+					{ "time": 0.4, "x": -41.1, "y": -41.1, "curve": "stepped" },
+					{ "time": 0.8333, "x": -41.1, "y": -41.1 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_head1": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -28.4, "y": -6.6 },
+					{ "time": 0.3333, "x": 8.7, "y": 0.7 },
+					{ "time": 0.4, "x": 41.5, "y": -2.6 },
+					{ "time": 0.4333, "x": 41.4, "y": -2.7, "curve": "stepped" },
+					{ "time": 0.8, "x": 41.4, "y": -2.7 },
+					{ "time": 0.8333, "x": 41.5, "y": -2.6 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "y": 1.036 },
+					{ "time": 0.3333, "x": 1.036, "y": 1.018 },
+					{ "time": 0.4, "x": 1.055, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.4333, "x": 1.055, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.8, "x": 1.055, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.8333, "x": 1.055, "y": 1.018 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 6.2, "y": 20.1 },
+					{ "time": 0.3333, "x": -0.3, "y": -4.8 },
+					{ "time": 0.4, "x": -7.1, "y": -29.7 },
+					{ "time": 0.4333, "x": -7, "y": -29.6, "curve": "stepped" },
+					{ "time": 0.8, "x": -7, "y": -29.6 },
+					{ "time": 0.8333, "x": -7.1, "y": -29.7 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_leaf4": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -7.8, "y": -0.3 },
+					{ "time": 0.3333, "x": 7.2, "y": 0.5 },
+					{ "time": 0.4, "x": 19.6, "y": -3.3, "curve": "stepped" },
+					{ "time": 0.5, "x": 19.6, "y": -3.3, "curve": "stepped" },
+					{ "time": 0.6, "x": 19.6, "y": -3.3, "curve": "stepped" },
+					{ "time": 0.7333, "x": 19.6, "y": -3.3, "curve": "stepped" },
+					{ "time": 0.8333, "x": 19.6, "y": -3.3 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 0.982, "y": 1.036 },
+					{ "time": 0.3333, "x": 0.964, "y": 1.036 },
+					{ "time": 0.4, "x": 0.964, "y": 1.055 },
+					{ "time": 0.5, "x": 0.982, "y": 1.055 },
+					{ "time": 0.6, "x": 0.964, "y": 1.055 },
+					{ "time": 0.7333, "x": 0.982, "y": 1.055 },
+					{ "time": 0.8333, "x": 0.964, "y": 1.055 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 9.5, "y": 13.8 },
+					{ "time": 0.3333, "x": -16.8, "y": -20.8 },
+					{ "time": 0.4, "x": -43.1, "y": -55.5 },
+					{ "time": 0.5, "x": -40.7, "y": -55.4 },
+					{ "time": 0.6, "x": -43.1, "y": -55.5 },
+					{ "time": 0.7333, "x": -40.7, "y": -55.4 },
+					{ "time": 0.8333, "x": -43.1, "y": -55.5 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_leaf1": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -6.5 },
+					{ "time": 0.3333, "x": 5.2, "y": -0.1 },
+					{ "time": 0.4, "x": 13.2, "y": 0.4 },
+					{ "time": 0.5, "x": 13.1, "y": 0.3 },
+					{ "time": 0.6, "x": 13.2, "y": 0.4 },
+					{ "time": 0.7333, "x": 13.1, "y": 0.3 },
+					{ "time": 0.8333, "x": 13.2, "y": 0.4 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "y": 1.036 },
+					{ "time": 0.3333, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.4, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.5, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.6, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.7333, "y": 1.018, "curve": "stepped" },
+					{ "time": 0.8333, "y": 1.018 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "y": 13.8 },
+					{ "time": 0.3333, "x": -7.3, "y": -4.6 },
+					{ "time": 0.4, "x": -14.8, "y": -23.4 },
+					{ "time": 0.5, "x": -14.8, "y": -28.7 },
+					{ "time": 0.6, "x": -14.8, "y": -23.4 },
+					{ "time": 0.7333, "x": -14.8, "y": -28.7 },
+					{ "time": 0.8333, "x": -14.8, "y": -23.4 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_leaf5.2": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -3.8, "y": 1.6 },
+					{ "time": 0.3333, "x": 2.4, "y": 1.2 },
+					{ "time": 0.4, "x": 7.5, "y": -0.6 },
+					{ "time": 0.5, "x": 7.4, "y": -0.6 },
+					{ "time": 0.6, "x": 7.5, "y": -0.6 },
+					{ "time": 0.7333, "x": 7.4, "y": -0.6 },
+					{ "time": 0.8333, "x": 7.5, "y": -0.6 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 0.919, "y": 1.132 },
+					{ "time": 0.4, "x": 0.865, "y": 1.211, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.865, "y": 1.211, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.865, "y": 1.211, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.865, "y": 1.211, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.865, "y": 1.211 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 36.82, "y": 35.5 },
+					{ "time": 0.3333, "x": 17.05, "y": 7 },
+					{ "time": 0.4, "x": -17.2, "y": -28.5 },
+					{ "time": 0.5, "x": -17.1, "y": -28.6 },
+					{ "time": 0.6, "x": -17.2, "y": -28.5 },
+					{ "time": 0.7333, "x": -17.1, "y": -28.6 },
+					{ "time": 0.8333, "x": -17.2, "y": -28.5 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_leaf5": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -4, "y": -0.2 },
+					{ "time": 0.3333, "x": 2.9, "y": -0.5 },
+					{ "time": 0.4, "x": 10.6, "y": -3.5 },
+					{ "time": 0.5, "x": 10.7, "y": -3.5 },
+					{ "time": 0.6, "x": 10.6, "y": -3.5 },
+					{ "time": 0.7333, "x": 10.7, "y": -3.5 },
+					{ "time": 0.8333, "x": 10.6, "y": -3.5 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "x": 1.036, "y": 0.964 },
+					{ "time": 0.3333, "x": 0.982, "y": 1.018 },
+					{ "time": 0.4, "x": 0.927, "y": 1.091, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.927, "y": 1.091, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.927, "y": 1.091, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.927, "y": 1.091, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.927, "y": 1.091 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "x": 12.7, "y": 13.8 },
+					{ "time": 0.3333, "x": -22.3, "y": -17.8 },
+					{ "time": 0.4, "x": -57.5, "y": -49.4, "curve": "stepped" },
+					{ "time": 0.5, "x": -57.5, "y": -49.4, "curve": "stepped" },
+					{ "time": 0.6, "x": -57.5, "y": -49.4, "curve": "stepped" },
+					{ "time": 0.7333, "x": -57.5, "y": -49.4, "curve": "stepped" },
+					{ "time": 0.8333, "x": -57.5, "y": -49.4 },
+					{ "time": 1 }
+				]
+			},
+			"GoldMagnet_stem": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "x": -5.1 },
+					{ "time": 0.3333, "x": 3.1 },
+					{ "time": 0.4, "x": 11.1, "y": -1.3, "curve": "stepped" },
+					{ "time": 0.5, "x": 11.1, "y": -1.3, "curve": "stepped" },
+					{ "time": 0.6, "x": 11.1, "y": -1.3, "curve": "stepped" },
+					{ "time": 0.7333, "x": 11.1, "y": -1.3, "curve": "stepped" },
+					{ "time": 0.8333, "x": 11.1, "y": -1.3 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2667, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.3333, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.4, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.5, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.6, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.7333, "y": 1.036, "curve": "stepped" },
+					{ "time": 0.8333, "y": 1.036 },
+					{ "time": 1 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2667, "y": 13.8 },
+					{ "time": 0.3333, "y": -5.8 },
+					{ "time": 0.4, "y": -25.7 },
+					{ "time": 0.5, "y": -25.6 },
+					{ "time": 0.6, "y": -25.7 },
+					{ "time": 0.7333, "y": -25.6 },
+					{ "time": 0.8333, "y": -25.7 },
+					{ "time": 1 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.4333, "name": "fight" }
+		]
+	},
+	"anim_idle": {
+		"slots": {
+			"GoldMagnet_sparks": {
+				"attachment": [
+					{ "time": 0.1667, "name": "GoldMagnet_smallspark1" },
+					{ "time": 0.2, "name": "GoldMagnet_smallspark2" },
+					{ "time": 0.2333, "name": "GoldMagnet_smallspark3" },
+					{ "time": 0.2667 },
+					{ "time": 0.5333, "name": "GoldMagnet_smallspark1" },
+					{ "time": 0.5667, "name": "GoldMagnet_smallspark3" },
+					{ "time": 0.6333 },
+					{ "time": 0.9, "name": "GoldMagnet_smallspark1" },
+					{ "time": 0.9333, "name": "GoldMagnet_smallspark2" },
+					{ "time": 0.9667, "name": "GoldMagnet_smallspark3" },
+					{ "time": 1 },
+					{ "time": 1.3, "name": "GoldMagnet_smallspark1" },
+					{ "time": 1.3333, "name": "GoldMagnet_smallspark2" },
+					{ "time": 1.3667, "name": "GoldMagnet_smallspark3" },
+					{ "time": 1.4 }
+				]
+			}
+		},
+		"bones": {
+			"GoldMagnet_sparks": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "x": -1.8, "y": 2.7 },
+					{ "time": 0.2333, "x": -3.1, "y": 5.9, "curve": "stepped" },
+					{ "time": 0.2667, "x": -3.1, "y": 5.9 },
+					{ "time": 0.5333, "x": -3.6, "y": -0.9 },
+					{ "time": 0.5667, "x": -2.8, "y": 1.6 },
+					{ "time": 0.6, "x": -1.6, "y": 6.1, "curve": "stepped" },
+					{ "time": 0.6333, "x": -1.6, "y": 6.1 },
+					{ "time": 0.9, "x": 10.1, "y": -1.2 },
+					{ "time": 0.9333, "x": 10.7, "y": 0.9 },
+					{ "time": 0.9667, "x": 11.4, "y": 5.3, "curve": "stepped" },
+					{ "time": 1, "x": 11.4, "y": 5.3 },
+					{ "time": 1.3, "x": 16, "y": -1.5 },
+					{ "time": 1.3333, "x": 14.7, "y": 0.9 },
+					{ "time": 1.3667, "x": 12.9, "y": 5.3, "curve": "stepped" },
+					{ "time": 1.4, "x": 12.9, "y": 5.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "x": 1.021 },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333 },
+					{ "time": 0.5667, "x": 1.021 },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.9 },
+					{ "time": 0.9333, "x": 1.021 },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.3 },
+					{ "time": 1.3333, "x": 1.021 },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6333, "curve": "stepped" },
+					{ "time": 0.9, "curve": "stepped" },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.3, "curve": "stepped" },
+					{ "time": 1.3333, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4 }
+				]
+			},
+			"GoldMagnet_leaf3": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -3.2, "y": 0.5 },
+					{ "time": 0.2, "x": -8.1, "y": 1.5 },
+					{ "time": 0.2667, "x": -11.6, "y": -0.3 },
+					{ "time": 0.4, "x": -16.6, "y": -3.3 },
+					{ "time": 0.4667, "x": -13.1, "y": -0.4 },
+					{ "time": 0.6, "x": -8.1, "y": 1.5 },
+					{ "time": 0.6667, "x": -4.9, "y": 0.4 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1.3 },
+					{ "time": 1, "x": 5.1, "y": 1.6 },
+					{ "time": 1.0667, "x": 7.9, "y": -0.1 },
+					{ "time": 1.2, "x": 13.6, "y": -2.1 },
+					{ "time": 1.2667, "x": 10.2, "y": -0.6 },
+					{ "time": 1.3667, "x": 5.1, "y": 1.6 },
+					{ "time": 1.4333, "x": 2.8, "y": 1.5 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -6.1, "y": 0.2 },
+					{ "time": 0.2, "y": 1 },
+					{ "time": 0.2667, "x": 11.4, "y": 4.7 },
+					{ "time": 0.4, "x": 12.9, "y": 8.2 },
+					{ "time": 0.4667, "x": -2.4, "y": 2.9 },
+					{ "time": 0.6, "y": 1 },
+					{ "time": 0.6667, "x": 5.1, "y": 0.4 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": -7.3 },
+					{ "time": 1 },
+					{ "time": 1.0667, "x": 6 },
+					{ "time": 1.2, "x": 3.9 },
+					{ "time": 1.2667, "x": -4.1 },
+					{ "time": 1.3667 },
+					{ "time": 1.4333, "x": 1.6 },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_leaf2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -3.5, "y": -0.8 },
+					{ "time": 0.2, "x": -8.3, "y": 1 },
+					{ "time": 0.2667, "x": -10.8, "y": 1.2 },
+					{ "time": 0.4, "x": -14.7, "y": -0.5 },
+					{ "time": 0.4667, "x": -12.3, "y": -1.2 },
+					{ "time": 0.6, "x": -8.3, "y": 1 },
+					{ "time": 0.6667, "x": -3.3, "y": 2.1 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1.3, "y": -0.3 },
+					{ "time": 1, "x": 5.1, "y": 1.6 },
+					{ "time": 1.0667, "x": 8, "y": 0.7 },
+					{ "time": 1.2, "x": 14, "y": -1.4 },
+					{ "time": 1.2667, "x": 10.2, "y": -1.3 },
+					{ "time": 1.3667, "x": 5.1, "y": 1.6 },
+					{ "time": 1.4333, "x": 2.9, "y": 1.9 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 1.018 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1 },
+					{ "time": 1.0667, "y": 1.018, "curve": "stepped" },
+					{ "time": 1.2, "y": 1.018, "curve": "stepped" },
+					{ "time": 1.2667, "y": 1.018 },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 4.5, "y": 4.4 },
+					{ "time": 0.2, "x": 5.8, "y": 7.9 },
+					{ "time": 0.2667, "x": -0.5, "y": -10.1 },
+					{ "time": 0.4, "x": -12.2, "y": -14.9 },
+					{ "time": 0.4667, "x": 0.8, "y": -4.2 },
+					{ "time": 0.6, "x": 5.8, "y": 7.9 },
+					{ "time": 0.6667, "x": -7.4, "y": -12.6 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1 },
+					{ "time": 1.0667, "x": -1, "y": -9.8 },
+					{ "time": 1.2, "x": -2.7, "y": -10.8 },
+					{ "time": 1.2667, "x": 2.6, "y": -6.5 },
+					{ "time": 1.3667 },
+					{ "time": 1.4333, "x": -3.3, "y": -4.3 },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_eyebrow": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -2.7, "y": -1 },
+					{ "time": 0.2, "x": -7.5, "y": 2.6 },
+					{ "time": 0.2667, "x": -10.8, "y": 2.6 },
+					{ "time": 0.4, "x": -16.1, "y": -1 },
+					{ "time": 0.4667, "x": -12, "y": -1.9 },
+					{ "time": 0.6, "x": -7.2, "y": 3.1 },
+					{ "time": 0.6667, "x": -3.9, "y": 2.6 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 2.4, "y": -1.4 },
+					{ "time": 1, "x": 7.2, "y": 2.8 },
+					{ "time": 1.0667, "x": 9.4, "y": 2.6 },
+					{ "time": 1.2, "x": 14.4, "y": -1.7 },
+					{ "time": 1.2667, "x": 12, "y": -2.4 },
+					{ "time": 1.3667, "x": 7.2, "y": 2.8 },
+					{ "time": 1.4333, "x": 4, "y": 3.1 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_eyebrow1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -2.7, "y": -1.1 },
+					{ "time": 0.2, "x": -7.3, "y": 2.5 },
+					{ "time": 0.2667, "x": -10.8, "y": 2.5 },
+					{ "time": 0.4, "x": -16.1, "y": -1.1 },
+					{ "time": 0.4667, "x": -12, "y": -2 },
+					{ "time": 0.6, "x": -7.2, "y": 3.1 },
+					{ "time": 0.6667, "x": -3.9, "y": 2.5 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 2.4, "y": -1.4 },
+					{ "time": 1, "x": 7.1, "y": 2.8 },
+					{ "time": 1.0667, "x": 9.4, "y": 2.5 },
+					{ "time": 1.2, "x": 14.4, "y": -1.7 },
+					{ "time": 1.2667, "x": 12, "y": -2.5 },
+					{ "time": 1.3667, "x": 7.1, "y": 2.8 },
+					{ "time": 1.4333, "x": 4, "y": 3.1 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_head1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -3.8, "y": -0.9 },
+					{ "time": 0.2, "x": -7.5, "y": 3 },
+					{ "time": 0.2667, "x": -9.4, "y": 2.8 },
+					{ "time": 0.4, "x": -15.9, "y": -1 },
+					{ "time": 0.4667, "x": -14, "y": -2 },
+					{ "time": 0.6, "x": -7.5, "y": 3 },
+					{ "time": 0.6667, "x": -4.5, "y": 1.7 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1.1, "y": -0.7 },
+					{ "time": 1, "x": 7.1, "y": 2.9 },
+					{ "time": 1.0667, "x": 9.7, "y": 2.8 },
+					{ "time": 1.2, "x": 13.6, "y": -1.5 },
+					{ "time": 1.2667, "x": 9.6, "y": -1.5 },
+					{ "time": 1.3667, "x": 7.1, "y": 2.9 },
+					{ "time": 1.4333, "x": 5.4, "y": 3.6 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.018, "y": 0.982 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 0.964, "y": 1.018 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 1.036, "y": 0.964 },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1.018, "y": 0.982 },
+					{ "time": 1 },
+					{ "time": 1.0667, "y": 1.018 },
+					{ "time": 1.2, "x": 1.018 },
+					{ "time": 1.2667, "x": 1.036, "y": 0.982 },
+					{ "time": 1.3667 },
+					{ "time": 1.4333, "x": 0.982, "y": 1.018 },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_leaf4": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -2.7, "y": 2.1 },
+					{ "time": 0.2, "x": -7.5, "y": 2.1 },
+					{ "time": 0.2667, "x": -11.6, "y": -0.9 },
+					{ "time": 0.4, "x": -16.8, "y": -3.9 },
+					{ "time": 0.4667, "x": -12.2, "y": -0.2 },
+					{ "time": 0.6, "x": -7.5, "y": 2.1 },
+					{ "time": 0.6667, "x": -4.8, "y": 0.3 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 4, "y": -0.8 },
+					{ "time": 1, "x": 5.1, "y": 1.6 },
+					{ "time": 1.0667, "x": 8, "y": -0.3 },
+					{ "time": 1.2, "x": 13.6, "y": -2.2 },
+					{ "time": 1.2667, "x": 10.6, "y": -0.4 },
+					{ "time": 1.3667, "x": 5.1, "y": 1.6 },
+					{ "time": 1.4333, "x": 2.7, "y": 0.9 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1 },
+					{ "time": 1.0667, "x": 1.018 },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -11.9, "y": -6.3 },
+					{ "time": 0.2, "x": -4, "y": -7.3 },
+					{ "time": 0.2667, "x": 14.4, "y": 8.2 },
+					{ "time": 0.4, "x": 13.7, "y": 13.7 },
+					{ "time": 0.4667, "x": -5, "y": -6.3 },
+					{ "time": 0.6, "x": -4, "y": -7.3 },
+					{ "time": 0.6667, "x": 6.6, "y": -0.2 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": -12, "y": -12 },
+					{ "time": 1 },
+					{ "time": 1.0667, "x": 7 },
+					{ "time": 1.2, "x": 4.2 },
+					{ "time": 1.2667, "x": -5.7, "y": -4 },
+					{ "time": 1.3667 },
+					{ "time": 1.4333, "x": 3.7 },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_leaf1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -3.3, "y": -1.9 },
+					{ "time": 0.2, "x": -8.2, "y": 1.1 },
+					{ "time": 0.2667, "x": -9.1, "y": 1.3 },
+					{ "time": 0.4, "x": -14.7, "y": -0.1 },
+					{ "time": 0.4667, "x": -12.5, "y": -0.3 },
+					{ "time": 0.6, "x": -8.2, "y": 1.1 },
+					{ "time": 0.6667, "x": -3.3, "y": 1.8 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 0.7, "y": -1.1 },
+					{ "time": 1, "x": 5.1, "y": 1.6 },
+					{ "time": 1.0667, "x": 9.4, "y": 2.5 },
+					{ "time": 1.2, "x": 14.5, "y": -0.9 },
+					{ "time": 1.2667, "x": 10.3, "y": -1.9 },
+					{ "time": 1.3667, "x": 5.1, "y": 1.6 },
+					{ "time": 1.4333, "x": 3.6, "y": 3.4 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1 },
+					{ "time": 1.0667, "y": 1.018, "curve": "stepped" },
+					{ "time": 1.2, "y": 1.018 },
+					{ "time": 1.2667, "x": 1.018 },
+					{ "time": 1.3667 },
+					{ "time": 1.4333, "x": 0.982, "y": 1.018 },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 15, "y": 9 },
+					{ "time": 0.2, "x": 2.7, "y": 8.3 },
+					{ "time": 0.2667, "x": -7.7, "y": -13.3 },
+					{ "time": 0.4, "x": -14.3, "y": -19.8 },
+					{ "time": 0.4667, "x": -2.9, "y": -4.3 },
+					{ "time": 0.6, "x": 2.7, "y": 8.3 },
+					{ "time": 0.6667, "x": -4, "y": -6.7 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 4.5, "y": 4.5 },
+					{ "time": 1 },
+					{ "time": 1.0667, "x": -9.7, "y": -15.3 },
+					{ "time": 1.2, "x": -6, "y": -13.9 },
+					{ "time": 1.2667, "x": 5.8, "y": -4.5 },
+					{ "time": 1.3667 },
+					{ "time": 1.4333, "x": -6.4, "y": -11.8 },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_leaf5.2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -1.3, "y": -0.3 },
+					{ "time": 0.2, "x": -3.5, "y": -0.6 },
+					{ "time": 0.2667, "x": -4.9, "y": -0.3 },
+					{ "time": 0.4, "x": -7.5, "y": -0.3 },
+					{ "time": 0.4667, "x": -6.8, "y": 0.2 },
+					{ "time": 0.6, "x": -3.5, "y": -0.6 },
+					{ "time": 0.6667, "x": -2, "y": -0.3 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1, "y": 1.2 },
+					{ "time": 1, "x": 4.1, "y": 1 },
+					{ "time": 1.0667, "x": 4.7, "y": 1 },
+					{ "time": 1.2, "x": 7.6, "y": 0.6 },
+					{ "time": 1.2667, "x": 5.6, "y": 1.3 },
+					{ "time": 1.3667, "x": 4.1, "y": 1 },
+					{ "time": 1.4333, "x": 2, "y": 0.6 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 1.027 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1.081 },
+					{ "time": 1, "x": 1.054, "curve": "stepped" },
+					{ "time": 1.0667, "x": 1.054, "curve": "stepped" },
+					{ "time": 1.2, "x": 1.054 },
+					{ "time": 1.2667, "x": 1.054, "y": 0.974 },
+					{ "time": 1.3667, "x": 1.054 },
+					{ "time": 1.4333, "x": 1.027 },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 5.3 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": 10.2, "y": 10 },
+					{ "time": 0.4, "x": 25.11, "y": 25 },
+					{ "time": 0.4667, "x": 29.85, "y": 30.7 },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": 0.2 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 25.36, "y": 10.3 },
+					{ "time": 1, "x": 2.5, "y": -9.5 },
+					{ "time": 1.0667, "x": 12.2 },
+					{ "time": 1.2, "x": 12 },
+					{ "time": 1.2667, "x": 24.64, "y": 12.3 },
+					{ "time": 1.3667, "x": 2.5, "y": -9.5 },
+					{ "time": 1.4333, "x": 7.2 },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_leaf5": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -1.5, "y": 0.7 },
+					{ "time": 0.2, "x": -3.7, "y": 1.7 },
+					{ "time": 0.2667, "x": -7, "y": 1.1 },
+					{ "time": 0.4, "x": -11.5, "y": -0.4 },
+					{ "time": 0.4667, "x": -8.5, "y": 0.6 },
+					{ "time": 0.6, "x": -3.7, "y": 1.7 },
+					{ "time": 0.6667, "x": -2.2, "y": 1.1 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": 1.2, "y": -0.4 },
+					{ "time": 1, "x": 4.1, "y": 1.1 },
+					{ "time": 1.0667, "x": 6.2, "y": 0.6 },
+					{ "time": 1.2, "x": 8.5, "y": -2.9 },
+					{ "time": 1.2667, "x": 7.8, "y": -1.2 },
+					{ "time": 1.3667, "x": 4.1, "y": 1.1 },
+					{ "time": 1.4333, "x": 2.4, "y": 0.6 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.8667, "curve": "stepped" },
+					{ "time": 1, "curve": "stepped" },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.2, "curve": "stepped" },
+					{ "time": 1.2667, "curve": "stepped" },
+					{ "time": 1.3667, "curve": "stepped" },
+					{ "time": 1.4333, "curve": "stepped" },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -9.7, "y": -5 },
+					{ "time": 0.2, "x": -12.6, "y": -12.6 },
+					{ "time": 0.2667, "x": -0.3, "y": -0.3 },
+					{ "time": 0.4, "x": 17.7, "y": 17.7 },
+					{ "time": 0.4667, "x": 5.7, "y": 5.7 },
+					{ "time": 0.6, "x": -12.6, "y": -12.6 },
+					{ "time": 0.6667, "x": -7.5, "y": -7.5 },
+					{ "time": 0.8 },
+					{ "time": 0.8667, "x": -7.3, "y": -7.3 },
+					{ "time": 1, "x": -8.3, "y": -7.3, "curve": "stepped" },
+					{ "time": 1.0667, "x": -8.3, "y": -7.3 },
+					{ "time": 1.2, "x": -15.9, "y": -15.9 },
+					{ "time": 1.2667, "x": -22.6, "y": -22.6 },
+					{ "time": 1.3667, "x": -8.3, "y": -7.3 },
+					{ "time": 1.4333, "x": -4.8, "y": -4.8 },
+					{ "time": 1.5333 }
+				]
+			},
+			"GoldMagnet_stem": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -7.7, "y": 1 },
+					{ "time": 0.4, "x": -16.7, "y": -1.8 },
+					{ "time": 0.6, "x": -7.7, "y": 1 },
+					{ "time": 0.8 },
+					{ "time": 1, "x": 7, "y": 1.4 },
+					{ "time": 1.2, "x": 14.3, "y": -2.4 },
+					{ "time": 1.3667, "x": 7, "y": 1.4 },
+					{ "time": 1.5333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.2, "y": 1.109 },
+					{ "time": 0.4, "y": 1.236 },
+					{ "time": 0.6, "y": 1.109 },
+					{ "time": 0.8 },
+					{ "time": 1, "y": 1.127, "curve": "stepped" },
+					{ "time": 1.2, "y": 1.127, "curve": "stepped" },
+					{ "time": 1.3667, "y": 1.127 },
+					{ "time": 1.5333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "y": 19.5 },
+					{ "time": 0.4, "y": 41.8 },
+					{ "time": 0.6, "y": 19.5 },
+					{ "time": 0.8 },
+					{ "time": 1, "y": -17.9 },
+					{ "time": 1.2, "y": -38.7 },
+					{ "time": 1.3667, "y": -17.9 },
+					{ "time": 1.5333 }
+				]
+			}
+		}
+	}
+}
+}

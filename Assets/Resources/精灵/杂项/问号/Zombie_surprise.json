@@ -1,0 +1,76 @@
+{
+"skeleton": {
+	"hash": "ENCET/CUloc",
+	"spine": "4.2.43",
+	"x": -0.83,
+	"y": -1.24,
+	"width": 2.4,
+	"height": 4.2,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -46.23, "y": -7.94 },
+	{ "name": "Zombie_questionmark", "parent": "root", "x": 45.4, "y": 10.9, "scaleX": 0.1, "scaleY": 0.1 }
+],
+"slots": [
+	{ "name": "Zombie_questionmark", "bone": "Zombie_questionmark", "attachment": "Zombie_questionmark" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Zombie_questionmark": {
+				"Zombie_questionmark": { "x": 12, "y": -21, "width": 24, "height": 42 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"slots": {
+			"Zombie_questionmark": {
+				"rgba": [
+					{ "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.4, "color": "ffffffff" },
+					{ "time": 0.4333, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"Zombie_questionmark": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "x": -3.5, "y": 7.6 },
+					{ "time": 0.1333, "x": -9.5, "y": 21.2 },
+					{ "time": 0.2, "x": -8.4, "y": 19.5 },
+					{ "time": 0.3, "x": -9.4, "y": 21.2 },
+					{ "time": 0.3667, "x": -5.3, "y": 11.5 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "x": 4.5, "y": 4.5 },
+					{ "time": 0.1333, "x": 10.8, "y": 10.8 },
+					{ "time": 0.2, "x": 10, "y": 10 },
+					{ "time": 0.3, "x": 10.8, "y": 10.8 },
+					{ "time": 0.3667, "x": 6.3, "y": 6.3 },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "x": 0, "y": 0 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4333 }
+				]
+			}
+		}
+	}
+}
+}

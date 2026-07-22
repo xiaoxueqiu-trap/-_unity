@@ -1,0 +1,22 @@
+Umbrellaleaf.png
+	size: 127, 183
+	filter: Linear, Linear
+	pma: true
+Umbrellaleaf_body
+	bounds: 68, 43, 35, 57
+	rotate: 90
+Umbrellaleaf_leaf1
+	bounds: 2, 88, 50, 66
+	rotate: 90
+Umbrellaleaf_leaf2
+	bounds: 70, 80, 55, 55
+Umbrellaleaf_leaf3
+	bounds: 2, 140, 72, 41
+Umbrellaleaf_leaf4
+	bounds: 68, 2, 51, 39
+Umbrellaleaf_leaf5
+	bounds: 76, 137, 47, 44
+Umbrellaleaf_leaf6
+	bounds: 2, 5, 64, 39
+Umbrellaleaf_leaf7
+	bounds: 2, 46, 64, 40

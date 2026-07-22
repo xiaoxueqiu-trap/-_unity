@@ -1,0 +1,25 @@
+Pot.png
+	size: 219, 110
+	filter: Linear, Linear
+	pma: true
+Pot_bottom
+	bounds: 36, 2, 67, 21
+Pot_bottom2
+	bounds: 105, 9, 67, 21
+Pot_leaf1
+	bounds: 174, 18, 12, 9
+	rotate: 90
+Pot_leaf2
+	bounds: 174, 4, 12, 8
+	rotate: 90
+Pot_stem
+	bounds: 184, 5, 11, 7
+	rotate: 90
+Pot_top
+	bounds: 36, 25, 83, 64
+	rotate: 90
+Pot_water_base
+	bounds: 2, 3, 105, 32
+	rotate: 90
+Pot_water_top
+	bounds: 102, 32, 115, 76

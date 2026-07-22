@@ -1,0 +1,14 @@
+HypnoShroom.png
+	size: 120, 75
+	filter: Linear, Linear
+	pma: true
+HypnoShroom_body
+	bounds: 73, 20, 45, 53
+HypnoShroom_eye1
+	bounds: 73, 2, 15, 16
+HypnoShroom_eye2
+	bounds: 107, 7, 11, 11
+HypnoShroom_head
+	bounds: 2, 3, 69, 70
+HypnoShroom_sleepeye
+	bounds: 90, 2, 15, 16

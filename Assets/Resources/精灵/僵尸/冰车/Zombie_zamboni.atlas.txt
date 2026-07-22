@@ -1,0 +1,61 @@
+Zombie_zamboni.png
+	size: 788, 268
+	filter: Linear, Linear
+	pma: true
+Zombie_head
+	bounds: 732, 31, 53, 48
+	rotate: 90
+Zombie_jaw
+	bounds: 543, 3, 32, 15
+	rotate: 90
+Zombie_zamboni_1
+	bounds: 575, 83, 183, 115
+	rotate: 90
+Zombie_zamboni_1_damage1
+	bounds: 2, 5, 183, 115
+Zombie_zamboni_1_damage2
+	bounds: 187, 5, 183, 115
+Zombie_zamboni_2
+	bounds: 2, 122, 189, 144
+Zombie_zamboni_2_damage1
+	bounds: 193, 122, 189, 144
+Zombie_zamboni_2_damage2
+	bounds: 384, 122, 189, 144
+Zombie_zamboni_3
+	bounds: 572, 8, 73, 87
+	rotate: 90
+Zombie_zamboni_4
+	bounds: 661, 13, 69, 68
+Zombie_zamboni_brush
+	bounds: 509, 8, 32, 27
+Zombie_zamboni_seat
+	bounds: 480, 37, 77, 83
+Zombie_zamboni_wheel
+	bounds: 692, 140, 52, 56
+Zombie_zamboni_wheel_flat
+	bounds: 692, 86, 52, 56
+	rotate: 90
+Zombie_zamboni_wires
+	bounds: 559, 63, 11, 23
+Zombie_zambonidriver_beanie
+	bounds: 372, 2, 65, 35
+Zombie_zambonidriver_body
+	bounds: 692, 198, 66, 68
+Zombie_zambonidriver_innerarm_hand
+	bounds: 475, 5, 30, 32
+	rotate: 90
+Zombie_zambonidriver_legs
+	bounds: 372, 39, 106, 81
+Zombie_zambonidriver_lowerarm_outer
+	bounds: 559, 88, 32, 12
+	rotate: 90
+Zombie_zambonidriver_mullet2
+	bounds: 746, 156, 40, 40
+Zombie_zambonidriver_outerarm_hand
+	bounds: 439, 10, 27, 34
+	rotate: 90
+Zombie_zambonidriver_shoulder
+	bounds: 760, 237, 29, 22
+	rotate: 90
+Zombie_zambonidriver_upperarm
+	bounds: 559, 38, 11, 23

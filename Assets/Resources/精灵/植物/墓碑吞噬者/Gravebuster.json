@@ -1,0 +1,910 @@
+{
+"skeleton": {
+	"hash": "loCSnB9PpQA",
+	"spine": "4.2.43",
+	"x": -51.49,
+	"y": -24,
+	"width": 100.19,
+	"height": 76.03,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -40, "y": 50 },
+	{ "name": "Gravebuster_eyebrows", "parent": "root", "x": 12.1, "y": -16.2, "scaleY": 0.84 },
+	{ "name": "Gravebuster_head", "parent": "root", "x": 3, "y": -13.5 },
+	{ "name": "Gravebuster_leaf1", "parent": "root", "x": -9.2, "y": -12.6, "shearX": -8.8, "shearY": -8.8 },
+	{
+		"name": "Gravebuster_leaf2",
+		"parent": "root",
+		"x": 84.4,
+		"y": -18.1,
+		"scaleX": 0.94,
+		"scaleY": 1.03,
+		"shearX": -62.8,
+		"shearY": -65.6
+	},
+	{
+		"name": "Gravebuster_leaf3",
+		"parent": "root",
+		"x": 62.8,
+		"y": -4,
+		"scaleX": 1.02,
+		"scaleY": 0.95,
+		"shearX": -9.4,
+		"shearY": -13.3
+	},
+	{
+		"name": "Gravebuster_leaf4",
+		"parent": "root",
+		"x": 29.6,
+		"y": -0.2,
+		"scaleX": 0.99,
+		"scaleY": 0.91,
+		"shearX": 13,
+		"shearY": 21.8
+	},
+	{
+		"name": "Gravebuster_leaf5",
+		"parent": "root",
+		"x": 6.8,
+		"y": -13.3,
+		"scaleX": 0.94,
+		"scaleY": 1.03,
+		"shearX": 90.2,
+		"shearY": 90.2
+	},
+	{ "name": "Gravebuster_tooth1", "parent": "root", "x": 7.3, "y": -49 },
+	{ "name": "Gravebuster_tooth2", "parent": "root", "x": 12, "y": -45 },
+	{ "name": "Gravebuster_tooth3", "parent": "root", "x": 26.6, "y": -45.6 },
+	{ "name": "Gravebuster_tooth4", "parent": "root", "x": 37.9, "y": -44.5 },
+	{ "name": "Gravebuster_tooth5", "parent": "root", "x": 49, "y": -44.2 },
+	{ "name": "Gravebuster_tooth6", "parent": "root", "x": 59, "y": -48.3 },
+	{ "name": "Gravebuster_vines", "parent": "root", "x": -1.9, "y": -5.5 }
+],
+"slots": [
+	{ "name": "Gravebuster_tooth1", "bone": "Gravebuster_tooth1", "attachment": "Gravebuster_tooth1" },
+	{ "name": "Gravebuster_tooth2", "bone": "Gravebuster_tooth2", "attachment": "Gravebuster_tooth2" },
+	{ "name": "Gravebuster_tooth3", "bone": "Gravebuster_tooth3", "attachment": "Gravebuster_tooth3" },
+	{ "name": "Gravebuster_tooth6", "bone": "Gravebuster_tooth6", "attachment": "Gravebuster_tooth6" },
+	{ "name": "Gravebuster_tooth5", "bone": "Gravebuster_tooth5", "attachment": "Gravebuster_tooth5" },
+	{ "name": "Gravebuster_tooth4", "bone": "Gravebuster_tooth4", "attachment": "Gravebuster_tooth4" },
+	{ "name": "Gravebuster_vines", "bone": "Gravebuster_vines", "attachment": "Gravebuster_vines" },
+	{ "name": "Gravebuster_head", "bone": "Gravebuster_head", "attachment": "Gravebuster_head" },
+	{ "name": "Gravebuster_eyebrows", "bone": "Gravebuster_eyebrows", "attachment": "Gravebuster_eyebrows" },
+	{ "name": "Gravebuster_leaf1", "bone": "Gravebuster_leaf1", "attachment": "Gravebuster_leaf1" },
+	{ "name": "Gravebuster_leaf2", "bone": "Gravebuster_leaf2", "attachment": "Gravebuster_leaf2" },
+	{ "name": "Gravebuster_leaf3", "bone": "Gravebuster_leaf3", "attachment": "Gravebuster_leaf2" },
+	{ "name": "Gravebuster_leaf4", "bone": "Gravebuster_leaf4", "attachment": "Gravebuster_leaf2" },
+	{ "name": "Gravebuster_leaf5", "bone": "Gravebuster_leaf5", "attachment": "Gravebuster_leaf2" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Gravebuster_eyebrows": {
+				"Gravebuster_eyebrows": { "x": 25.5, "y": -5.5, "width": 51, "height": 11 }
+			},
+			"Gravebuster_head": {
+				"Gravebuster_head": { "x": 36, "y": -22.5, "width": 72, "height": 45 }
+			},
+			"Gravebuster_leaf1": {
+				"Gravebuster_leaf1": { "x": 7, "y": -7.5, "width": 14, "height": 15 }
+			},
+			"Gravebuster_leaf2": {
+				"Gravebuster_leaf2": { "x": 5, "y": -5.5, "width": 10, "height": 11 }
+			},
+			"Gravebuster_leaf3": {
+				"Gravebuster_leaf2": { "x": 5, "y": -5.5, "width": 10, "height": 11 }
+			},
+			"Gravebuster_leaf4": {
+				"Gravebuster_leaf2": { "x": 5, "y": -5.5, "width": 10, "height": 11 }
+			},
+			"Gravebuster_leaf5": {
+				"Gravebuster_leaf2": { "x": 5, "y": -5.5, "width": 10, "height": 11 }
+			},
+			"Gravebuster_tooth1": {
+				"Gravebuster_tooth1": { "x": 6.5, "y": -12.5, "width": 13, "height": 25 }
+			},
+			"Gravebuster_tooth2": {
+				"Gravebuster_tooth2": { "x": 8.5, "y": -12.5, "width": 17, "height": 25 }
+			},
+			"Gravebuster_tooth3": {
+				"Gravebuster_tooth3": { "x": 7.5, "y": -12, "width": 15, "height": 24 }
+			},
+			"Gravebuster_tooth4": {
+				"Gravebuster_tooth4": { "x": 8.5, "y": -13, "width": 17, "height": 26 }
+			},
+			"Gravebuster_tooth5": {
+				"Gravebuster_tooth5": { "x": 8.5, "y": -13, "width": 17, "height": 26 }
+			},
+			"Gravebuster_tooth6": {
+				"Gravebuster_tooth6": { "x": 6.5, "y": -12, "width": 13, "height": 24 }
+			},
+			"Gravebuster_vines": {
+				"Gravebuster_vines": { "x": 40.5, "y": -17.5, "width": 81, "height": 35 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"bones": {
+			"Gravebuster_tooth1": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": 1.9 },
+					{ "time": 0.2, "y": 5.2 },
+					{ "time": 0.3, "x": -1.3, "y": 1.3 },
+					{ "time": 0.4, "y": 5.2 },
+					{ "time": 0.5, "y": 1.9 },
+					{ "time": 0.6, "y": 5.2 },
+					{ "time": 0.7, "x": -1.3, "y": 1.3 },
+					{ "time": 0.8, "y": 5.2 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.97 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_leaf5": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -0.5, "y": 0.8 },
+					{ "time": 0.3, "x": -1.3, "y": 0.7 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": -0.5, "y": 0.8 },
+					{ "time": 0.6, "x": 1, "y": -1.8 },
+					{ "time": 0.7, "x": -0.5 },
+					{ "time": 0.8, "x": 0.5, "y": -0.6 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.968 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 0.968 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -7.5, "y": -7.5 },
+					{ "time": 0.3, "x": -21.7, "y": -20.4 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": -7.5, "y": -7.5 },
+					{ "time": 0.6, "x": 13.8, "y": 13.8 },
+					{ "time": 0.7, "x": -14.4, "y": -13.6 },
+					{ "time": 0.8, "x": 3.3, "y": 3.3 },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_leaf4": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": 1, "y": 1 },
+					{ "time": 0.3, "x": -0.1, "y": -2.7 },
+					{ "time": 0.4, "x": 2.3, "y": 1.7 },
+					{ "time": 0.5, "x": -0.5, "y": -0.8 },
+					{ "time": 0.6, "x": 3, "y": 1.4 },
+					{ "time": 0.7, "x": 1, "y": -2 },
+					{ "time": 0.8, "x": 5.4, "y": 1.7 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 0.978 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 0.978 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -12.7, "y": -12.8 },
+					{ "time": 0.3, "x": 3.6, "y": 4.8 },
+					{ "time": 0.4, "x": -18.7, "y": -18.8 },
+					{ "time": 0.5, "x": 6.8, "y": 6.8 },
+					{ "time": 0.6, "x": -21.8, "y": -21.8 },
+					{ "time": 0.7, "x": -5.4, "y": -4.8 },
+					{ "time": 0.8, "x": -35.8, "y": -35.9 },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_leaf3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": 3, "y": -0.6 },
+					{ "time": 0.3, "x": 0.4, "y": -3.1 },
+					{ "time": 0.4, "x": 2.3, "y": -0.5 },
+					{ "time": 0.5, "x": 3, "y": -0.6 },
+					{ "time": 0.6, "x": 6, "y": -2.8 },
+					{ "time": 0.7, "x": 2.3, "y": -3.7 },
+					{ "time": 0.8, "x": 0.7, "y": -2.8 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.99, "y": 0.968 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 0.99, "y": 0.979 },
+					{ "time": 0.8, "x": 0.99 },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -26.6, "y": -26.6 },
+					{ "time": 0.3, "x": -3.6, "y": -4.6 },
+					{ "time": 0.4, "x": -20, "y": -20 },
+					{ "time": 0.5, "x": -26.6, "y": -26.6 },
+					{ "time": 0.6, "x": -50.9, "y": -50.9 },
+					{ "time": 0.7, "x": -18.9, "y": -20.4 },
+					{ "time": 0.8, "x": -5.3, "y": -5.3 },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_leaf2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -1.1, "y": 0.5 },
+					{ "time": 0.3, "x": -2.9, "y": -0.1 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": -1.1, "y": 0.5 },
+					{ "time": 0.6, "x": -4.1, "y": 1.8 },
+					{ "time": 0.7, "x": -5.4, "y": 1 },
+					{ "time": 0.8, "x": -3.4, "y": 2.3 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 0.989, "y": 0.981 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 0.971 },
+					{ "time": 0.8, "y": 0.99 },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": 8.8, "y": 8.8 },
+					{ "time": 0.3, "x": 25.1, "y": 23.1 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": 8.8, "y": 8.8 },
+					{ "time": 0.6, "x": 25.6, "y": 25.6 },
+					{ "time": 0.7, "x": 36.5, "y": 35.2 },
+					{ "time": 0.8, "x": 19.8, "y": 19.9 },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_leaf1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -1.4, "y": -1.5 },
+					{ "time": 0.3, "x": -1.4, "y": -1.6 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": -1.4, "y": -1.5 },
+					{ "time": 0.6, "x": -3.5, "y": -6.5 },
+					{ "time": 0.7, "x": -1.6, "y": -3.4 },
+					{ "time": 0.8, "x": 0.1, "y": -0.6 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.02, "y": 0.96 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": 9.5, "y": 9.5 },
+					{ "time": 0.3, "x": -1, "y": 9.5 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": 9.5, "y": 9.5 },
+					{ "time": 0.6, "x": 32.5, "y": 32.5 },
+					{ "time": 0.7, "x": 13.6, "y": 13.8 },
+					{ "time": 0.8, "x": 2.5, "y": 2.5 },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_eyebrows": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "x": -0.1, "y": -2.5 },
+					{ "time": 0.3, "x": -0.4, "y": -2 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "x": -0.1, "y": -2.2 },
+					{ "time": 0.7, "y": -1.8 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "y": 0.786 },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5 },
+					{ "time": 0.6, "y": 0.786 },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_head": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -1.4, "y": -2.9 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -1.4, "y": -2.6 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.94 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.95 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_vines": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -1.7, "y": -3.4 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -1.7, "y": -3.1 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.94 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.95 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_tooth4": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": 3.9 },
+					{ "time": 0.2, "y": -0.3 },
+					{ "time": 0.3, "y": 3 },
+					{ "time": 0.4, "y": -0.3 },
+					{ "time": 0.5, "y": 3.9 },
+					{ "time": 0.6, "y": -0.3 },
+					{ "time": 0.7, "y": 3 },
+					{ "time": 0.8, "y": -0.3 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.97 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_tooth5": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "y": 4.5 },
+					{ "time": 0.3, "x": 0.5, "y": -0.7 },
+					{ "time": 0.4, "y": 4.5 },
+					{ "time": 0.5 },
+					{ "time": 0.6, "y": 4.5 },
+					{ "time": 0.7, "x": 0.5, "y": -0.7 },
+					{ "time": 0.8, "y": 4.5 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.97 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_tooth6": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": 4.2 },
+					{ "time": 0.2, "y": 1.2 },
+					{ "time": 0.3, "x": 0.8, "y": 3.5 },
+					{ "time": 0.4, "y": 1.2 },
+					{ "time": 0.5, "y": 4.2 },
+					{ "time": 0.6, "y": 1.2 },
+					{ "time": 0.7, "x": 0.8, "y": 3.5 },
+					{ "time": 0.8, "y": 1.2 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.97 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_tooth3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1 },
+					{ "time": 0.2, "y": 4.1 },
+					{ "time": 0.3, "x": -0.6, "y": -0.7 },
+					{ "time": 0.4, "y": 4.1 },
+					{ "time": 0.5 },
+					{ "time": 0.6, "y": 4.1 },
+					{ "time": 0.7, "x": -0.6, "y": -0.7 },
+					{ "time": 0.8, "y": 4.1 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.97 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			},
+			"Gravebuster_tooth2": {
+				"translate": [
+					{},
+					{ "time": 0.1, "y": 3.9 },
+					{ "time": 0.2, "y": -0.6 },
+					{ "time": 0.3, "x": -1.2, "y": 3.1 },
+					{ "time": 0.4, "y": -0.6 },
+					{ "time": 0.5, "y": 3.9 },
+					{ "time": 0.6, "y": -0.6 },
+					{ "time": 0.7, "x": -1.2, "y": 3.1 },
+					{ "time": 0.8, "y": -0.6 },
+					{ "time": 0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.04, "y": 0.97 },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.04, "y": 0.97 },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.8, "curve": "stepped" },
+					{ "time": 0.9 }
+				]
+			}
+		}
+	},
+	"anim_land": {
+		"bones": {
+			"Gravebuster_leaf5": {
+				"translate": [
+					{ "x": 1.2, "y": -0.6 },
+					{ "time": 0.1333, "x": 0.6, "y": 2.9 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{ "x": 1.064, "y": 0.971 },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "x": -0.2, "y": -0.2 },
+					{ "time": 0.1333, "x": 6.1, "y": 6.1 },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_leaf4": {
+				"translate": [
+					{ "x": -0.3, "y": -1.3 },
+					{ "time": 0.1333, "x": -0.6, "y": 1.8 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{ "x": 1.01, "y": 1.099 },
+					{ "time": 0.1333, "x": 1.01 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "x": 17, "y": 8.2 },
+					{ "time": 0.1333, "x": 12.8, "y": 12.8 },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_leaf3": {
+				"translate": [
+					{ "x": 1.9, "y": 1.4 },
+					{ "time": 0.1333, "x": 4, "y": 4.5 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{ "x": 0.98, "y": 1.053 },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "x": -12.9, "y": -9 },
+					{ "time": 0.1333, "x": -22.3, "y": -22.3 },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_leaf2": {
+				"translate": [
+					{ "x": 0.3, "y": -1.6 },
+					{ "time": 0.1333, "x": 2.4, "y": 2.3 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{ "x": 1.064, "y": 0.971 },
+					{ "time": 0.1333, "x": 1.011 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "x": -12.2, "y": -9.4 },
+					{ "time": 0.1333, "x": -16.8, "y": -16.8 },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_leaf1": {
+				"translate": [
+					{ "x": -0.5, "y": -1.2 },
+					{ "time": 0.1333, "x": -2.1, "y": 2.5 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "x": 8.8, "y": 8.8, "curve": "stepped" },
+					{ "time": 0.1333, "x": 8.8, "y": 8.8 },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_eyebrows": {
+				"translate": [
+					{ "y": 4.5 },
+					{ "time": 0.1333, "x": -1, "y": 10.8 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{ "y": 1.19 },
+					{ "time": 0.1333, "x": 1.03, "y": 1.119 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_head": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -1.2, "y": 4.5 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_vines": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": -1.4, "y": 4 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_tooth4": {
+				"translate": [
+					{ "y": 3.9 },
+					{ "time": 0.1333, "y": 10.2 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_tooth5": {
+				"translate": [
+					{ "y": 4 },
+					{ "time": 0.1333, "x": 0.4, "y": 12.6 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_tooth6": {
+				"translate": [
+					{ "y": 4.2 },
+					{ "time": 0.1333, "x": 0.7, "y": 11.2 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_tooth3": {
+				"translate": [
+					{ "y": 4.1 },
+					{ "time": 0.1333, "x": -0.5, "y": 12.2 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_tooth2": {
+				"translate": [
+					{ "y": 3.9 },
+					{ "time": 0.1333, "x": -1, "y": 10.5 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			},
+			"Gravebuster_tooth1": {
+				"translate": [
+					{ "y": 5 },
+					{ "time": 0.1333, "x": -1.1, "y": 14.5 },
+					{ "time": 0.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.03, "y": 0.94 },
+					{ "time": 0.2 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2 }
+				]
+			}
+		}
+	}
+}
+}

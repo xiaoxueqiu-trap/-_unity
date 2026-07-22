@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/r_world.unity"
+    guid: 03e6533fe131a3e40a7a5247f15d8262
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E00\u671F.unity"
+    guid: dc3104705f044fa43b7669850d6001c7
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/r_roof.unity"
+    guid: 18cc4faba2d743242a963f5d09d44593
+  - enabled: 0
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u56DB\u671F.unity"
+    guid: 52e0f6070062ffa4892a05a3e1a206fe
+  - enabled: 0
+    path: "Assets/Resources/\u6D4B\u8BD5/\u6D4B\u8BD5.unity"
+    guid: 52c5852702858eb4f812a840d36c37ab
+  - enabled: 0
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E00\u671F\u5C01\u9762.unity"
+    guid: 19989d27ba1d11541b359929bc4b96c0
+  m_configObjects: {}

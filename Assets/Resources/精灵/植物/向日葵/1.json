@@ -1,0 +1,1163 @@
+{
+"skeleton": {
+	"hash": "rBrw0h4PXfM",
+	"spine": "4.2.43",
+	"x": -40,
+	"y": 26.5,
+	"width": 67,
+	"height": 43.5,
+	"images": "../../图集/向日葵/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root", "x": -40, "y": 69.5 },
+	{ "name": "PeaShooter_backleaf", "parent": "root" },
+	{ "name": "SunFlower_toppetals", "parent": "root" },
+	{ "name": "SunFlower_rightpetal9", "parent": "root" },
+	{ "name": "SunFlower_rightpetal8", "parent": "root" },
+	{ "name": "SunFlower_rightpetal7", "parent": "root" },
+	{ "name": "SunFlower_rightpetal6", "parent": "root" },
+	{ "name": "SunFlower_rightpetal5", "parent": "root" },
+	{ "name": "SunFlower_rightpetal4", "parent": "root" },
+	{ "name": "SunFlower_rightpetal3", "parent": "root" },
+	{ "name": "SunFlower_rightpetal2", "parent": "root" },
+	{ "name": "SunFlower_rightpetal1", "parent": "root" },
+	{ "name": "SunFlower_leftpetal8", "parent": "root" },
+	{ "name": "SunFlower_leftpetal7", "parent": "root" },
+	{ "name": "SunFlower_leftpetal6", "parent": "root" },
+	{ "name": "SunFlower_leftpetal5", "parent": "root" },
+	{ "name": "SunFlower_leftpetal4", "parent": "root" },
+	{ "name": "SunFlower_leftpetal3", "parent": "root" },
+	{ "name": "SunFlower_leftpetal2", "parent": "root" },
+	{ "name": "SunFlower_leftpetal1", "parent": "root" },
+	{ "name": "SunFlower_head", "parent": "root" },
+	{ "name": "SunFlower_bottompetals", "parent": "root" },
+	{ "name": "PeaShooter_stalk_top", "parent": "root" },
+	{ "name": "PeaShooter_stalk_bottom", "parent": "root" },
+	{ "name": "PeaShooter_frontleaf_righttip", "parent": "root" },
+	{ "name": "PeaShooter_frontleaf_lefttip", "parent": "root" },
+	{ "name": "PeaShooter_frontleaf", "parent": "root" },
+	{ "name": "PeaShooter_backleaf_righttip", "parent": "root" },
+	{ "name": "PeaShooter_backleaf_lefttip", "parent": "root" }
+],
+"slots": [
+	{ "name": "PeaShooter_backleaf", "bone": "PeaShooter_backleaf", "attachment": "PeaShooter_backleaf" },
+	{ "name": "PeaShooter_backleaf_lefttip", "bone": "PeaShooter_backleaf_lefttip", "attachment": "PeaShooter_backleaf_lefttip" },
+	{ "name": "PeaShooter_backleaf_righttip", "bone": "PeaShooter_backleaf_righttip", "attachment": "PeaShooter_backleaf_righttip" },
+	{ "name": "PeaShooter_stalk_bottom", "bone": "PeaShooter_stalk_bottom", "attachment": "PeaShooter_stalk_bottom" },
+	{ "name": "PeaShooter_stalk_top", "bone": "PeaShooter_stalk_top", "attachment": "PeaShooter_stalk_top" },
+	{ "name": "PeaShooter_frontleaf", "bone": "PeaShooter_frontleaf", "attachment": "PeaShooter_frontleaf" },
+	{ "name": "PeaShooter_frontleaf_righttip", "bone": "PeaShooter_frontleaf_righttip", "attachment": "PeaShooter_frontleaf_righttip" },
+	{ "name": "PeaShooter_frontleaf_lefttip", "bone": "PeaShooter_frontleaf_lefttip", "attachment": "PeaShooter_frontleaf_lefttip" },
+	{ "name": "SunFlower_leftpetal8", "bone": "SunFlower_leftpetal8", "attachment": "SunFlower_leftpetal8" },
+	{ "name": "SunFlower_leftpetal7", "bone": "SunFlower_leftpetal7", "attachment": "SunFlower_leftpetal7" },
+	{ "name": "SunFlower_leftpetal6", "bone": "SunFlower_leftpetal6", "attachment": "SunFlower_leftpetal6" },
+	{ "name": "SunFlower_leftpetal5", "bone": "SunFlower_leftpetal5", "attachment": "SunFlower_leftpetal5" },
+	{ "name": "SunFlower_leftpetal4", "bone": "SunFlower_leftpetal4", "attachment": "SunFlower_leftpetal4" },
+	{ "name": "SunFlower_leftpetal3", "bone": "SunFlower_leftpetal3", "attachment": "SunFlower_leftpetal3" },
+	{ "name": "SunFlower_leftpetal2", "bone": "SunFlower_leftpetal2", "attachment": "SunFlower_leftpetal2" },
+	{ "name": "SunFlower_leftpetal1", "bone": "SunFlower_leftpetal1", "attachment": "SunFlower_leftpetal1" },
+	{ "name": "SunFlower_bottompetals", "bone": "SunFlower_bottompetals", "attachment": "SunFlower_bottompetals" },
+	{ "name": "SunFlower_rightpetal9", "bone": "SunFlower_rightpetal9", "attachment": "SunFlower_rightpetal9" },
+	{ "name": "SunFlower_rightpetal8", "bone": "SunFlower_rightpetal8", "attachment": "SunFlower_rightpetal8" },
+	{ "name": "SunFlower_rightpetal7", "bone": "SunFlower_rightpetal7", "attachment": "SunFlower_rightpetal7" },
+	{ "name": "SunFlower_rightpetal6", "bone": "SunFlower_rightpetal6", "attachment": "SunFlower_rightpetal6" },
+	{ "name": "SunFlower_rightpetal5", "bone": "SunFlower_rightpetal5", "attachment": "SunFlower_rightpetal5" },
+	{ "name": "SunFlower_rightpetal4", "bone": "SunFlower_rightpetal4", "attachment": "SunFlower_rightpetal4" },
+	{ "name": "SunFlower_rightpetal3", "bone": "SunFlower_rightpetal3", "attachment": "SunFlower_rightpetal3" },
+	{ "name": "SunFlower_rightpetal2", "bone": "SunFlower_rightpetal2", "attachment": "SunFlower_rightpetal2" },
+	{ "name": "SunFlower_rightpetal1", "bone": "SunFlower_rightpetal1", "attachment": "SunFlower_rightpetal1" },
+	{ "name": "SunFlower_toppetals", "bone": "SunFlower_toppetals", "attachment": "SunFlower_toppetals" },
+	{ "name": "SunFlower_head", "bone": "SunFlower_head", "attachment": "SunFlower_head" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"PeaShooter_backleaf": {
+				"PeaShooter_backleaf": { "x": 22, "y": -11, "width": 44, "height": 22 }
+			},
+			"PeaShooter_backleaf_lefttip": {
+				"PeaShooter_backleaf_lefttip": { "x": 7.5, "y": -6, "width": 15, "height": 12 }
+			},
+			"PeaShooter_backleaf_righttip": {
+				"PeaShooter_backleaf_righttip": { "x": 6, "y": -5, "width": 12, "height": 10 }
+			},
+			"PeaShooter_frontleaf": {
+				"PeaShooter_frontleaf": { "x": 33.5, "y": -20, "width": 67, "height": 40 }
+			},
+			"PeaShooter_frontleaf_lefttip": {
+				"PeaShooter_frontleaf_lefttip": { "x": 11, "y": -14, "width": 22, "height": 29 }
+			},
+			"PeaShooter_frontleaf_righttip": {
+				"PeaShooter_frontleaf_righttip": { "x": 7.5, "y": -15.5, "width": 15, "height": 31 }
+			},
+			"PeaShooter_stalk_bottom": {
+				"PeaShooter_stalk_bottom": { "x": 7.5, "y": -9.5, "width": 15, "height": 19 }
+			},
+			"PeaShooter_stalk_top": {
+				"PeaShooter_stalk_top": { "x": 13, "y": -8.5, "width": 26, "height": 17 }
+			},
+			"SunFlower_bottompetals": {
+				"SunFlower_bottompetals": { "x": 9.5, "y": -7.5, "width": 19, "height": 15 }
+			},
+			"SunFlower_head": {
+				"SunFlower_head": { "x": 28.5, "y": -21.5, "width": 57, "height": 43 }
+			},
+			"SunFlower_leftpetal1": {
+				"SunFlower_leftpetal1": { "x": 5, "y": -6.5, "width": 10, "height": 13 }
+			},
+			"SunFlower_leftpetal2": {
+				"SunFlower_leftpetal2": { "x": 5, "y": -6.5, "width": 10, "height": 13 }
+			},
+			"SunFlower_leftpetal3": {
+				"SunFlower_leftpetal3": { "x": 7.5, "y": -7, "width": 15, "height": 14 }
+			},
+			"SunFlower_leftpetal4": {
+				"SunFlower_leftpetal4": { "x": 7.5, "y": -7, "width": 15, "height": 14 }
+			},
+			"SunFlower_leftpetal5": {
+				"SunFlower_leftpetal5": { "x": 7, "y": -5.5, "width": 14, "height": 11 }
+			},
+			"SunFlower_leftpetal6": {
+				"SunFlower_leftpetal6": { "x": 7, "y": -7, "width": 14, "height": 14 }
+			},
+			"SunFlower_leftpetal7": {
+				"SunFlower_leftpetal7": { "x": 6, "y": -6.5, "width": 12, "height": 13 }
+			},
+			"SunFlower_leftpetal8": {
+				"SunFlower_leftpetal8": { "x": 6, "y": -7, "width": 12, "height": 14 }
+			},
+			"SunFlower_rightpetal1": {
+				"SunFlower_rightpetal1": { "x": 5, "y": -6, "width": 10, "height": 12 }
+			},
+			"SunFlower_rightpetal2": {
+				"SunFlower_rightpetal2": { "x": 5.5, "y": -6, "width": 11, "height": 12 }
+			},
+			"SunFlower_rightpetal3": {
+				"SunFlower_rightpetal3": { "x": 5, "y": -5, "width": 10, "height": 10 }
+			},
+			"SunFlower_rightpetal4": {
+				"SunFlower_rightpetal4": { "x": 6, "y": -5.5, "width": 12, "height": 11 }
+			},
+			"SunFlower_rightpetal5": {
+				"SunFlower_rightpetal5": { "x": 6, "y": -5, "width": 12, "height": 10 }
+			},
+			"SunFlower_rightpetal6": {
+				"SunFlower_rightpetal6": { "x": 5.5, "y": -5, "width": 11, "height": 10 }
+			},
+			"SunFlower_rightpetal7": {
+				"SunFlower_rightpetal7": { "x": 6.5, "y": -5.5, "width": 13, "height": 11 }
+			},
+			"SunFlower_rightpetal8": {
+				"SunFlower_rightpetal8": { "x": 5.5, "y": -5.5, "width": 11, "height": 11 }
+			},
+			"SunFlower_rightpetal9": {
+				"SunFlower_rightpetal9": { "x": 5.5, "y": -5.5, "width": 11, "height": 11 }
+			},
+			"SunFlower_toppetals": {
+				"SunFlower_toppetals": { "x": 8, "y": -5, "width": 16, "height": 10 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_idle": {
+		"bones": {
+			"SunFlower_head": {
+				"translate": [
+					{ "x": 14.3, "y": -20.4 },
+					{ "time": 0.0333, "x": 15.4, "y": -18 },
+					{ "time": 0.1, "x": 17.6, "y": -13 },
+					{ "time": 0.2, "x": 19.3, "y": -12.3 },
+					{ "time": 0.3, "x": 22.4, "y": -12 },
+					{ "time": 0.4, "x": 25.9, "y": -20.2 },
+					{ "time": 0.4333, "x": 25.1, "y": -19 },
+					{ "time": 0.5, "x": 22.1, "y": -13.7 },
+					{ "time": 0.6, "x": 19.1, "y": -11.2 },
+					{ "time": 0.7, "x": 17.6, "y": -13 },
+					{ "time": 0.8, "x": 14.3, "y": -20.4 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.71 },
+					{ "time": 0.0333, "x": 0.8, "y": 0.74 },
+					{ "time": 0.1, "x": 0.8, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.81 },
+					{ "time": 0.3, "x": 0.8, "y": 0.85 },
+					{ "time": 0.4, "x": 0.8, "y": 0.71 },
+					{ "time": 0.4333, "x": 0.8, "y": 0.74 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8 },
+					{ "time": 0.6, "x": 0.8, "y": 0.85 },
+					{ "time": 0.7, "x": 0.8, "y": 0.8 },
+					{ "time": 0.8, "x": 0.8, "y": 0.71 }
+				]
+			},
+			"SunFlower_toppetals": {
+				"translate": [
+					{ "x": 31.9, "y": -14.7 },
+					{ "time": 0.0333, "x": 32.4, "y": -12 },
+					{ "time": 0.1, "x": 34.5, "y": -6.7 },
+					{ "time": 0.2, "x": 36.9, "y": -5.8 },
+					{ "time": 0.3, "x": 39.9, "y": -4.7 },
+					{ "time": 0.4, "x": 43.4, "y": -13.5 },
+					{ "time": 0.4333, "x": 42.6, "y": -14.2 },
+					{ "time": 0.5, "x": 39.6, "y": -7.4 },
+					{ "time": 0.6, "x": 36.9, "y": -5 },
+					{ "time": 0.7, "x": 35.1, "y": -5.4 },
+					{ "time": 0.8, "x": 31.9, "y": -14.7 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.0333, "x": 0.8, "y": 0.8 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.91 },
+					{ "time": 0.3, "x": 0.8, "y": 1.15 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82, "curve": "stepped" },
+					{ "time": 0.4333, "x": 0.8, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 1.1 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{ "time": 0.0333 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -1.5 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -0.8 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"SunFlower_rightpetal1": {
+				"translate": [
+					{ "x": 42.5, "y": -15.2 },
+					{ "time": 0.0333, "x": 43.4, "y": -13.1 },
+					{ "time": 0.1, "x": 45.3, "y": -7.3 },
+					{ "time": 0.2, "x": 47.5, "y": -7.1 },
+					{ "time": 0.3, "x": 50.5, "y": -7 },
+					{ "time": 0.4, "x": 54, "y": -14.3 },
+					{ "time": 0.4333, "x": 53.3, "y": -15.1 },
+					{ "time": 0.5, "x": 50.3, "y": -8.4 },
+					{ "time": 0.6, "x": 47.5, "y": -6.5 },
+					{ "time": 0.7, "x": 45.7, "y": -6.6 },
+					{ "time": 0.8, "x": 42.5, "y": -15.2 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8 },
+					{ "time": 0.0333, "x": 0.8, "y": 0.74 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.93 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82, "curve": "stepped" },
+					{ "time": 0.4333, "x": 0.8, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 1.01 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -0.3 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -1.5 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -0.8 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"SunFlower_rightpetal2": {
+				"translate": [
+					{ "x": 47.7, "y": -17.5 },
+					{ "time": 0.0333, "x": 48.6, "y": -15.5 },
+					{ "time": 0.1, "x": 50.6, "y": -10.2 },
+					{ "time": 0.2, "x": 52.5, "y": -9.8 },
+					{ "time": 0.3, "x": 55.8, "y": -10.3 },
+					{ "time": 0.4, "x": 59.3, "y": -16.7 },
+					{ "time": 0.4333, "x": 58.5, "y": -17.4 },
+					{ "time": 0.5, "x": 55.5, "y": -11.2 },
+					{ "time": 0.6, "x": 52.7, "y": -9.2 },
+					{ "time": 0.7, "x": 51, "y": -9.6 },
+					{ "time": 0.8, "x": 47.7, "y": -17.5 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8 },
+					{ "time": 0.0333, "x": 0.81, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.81, "y": 0.82 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.87 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -4.4 },
+					{ "time": 0.0333, "x": -9.2 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": 6.1 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -6.5 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8, "x": -4.4 }
+				]
+			},
+			"SunFlower_rightpetal3": {
+				"translate": [
+					{ "x": 51.7, "y": -20.7 },
+					{ "time": 0.0333, "x": 52.9, "y": -19.6 },
+					{ "time": 0.1, "x": 55.2, "y": -14.6 },
+					{ "time": 0.2, "x": 57, "y": -14.1 },
+					{ "time": 0.3, "x": 59.8, "y": -15.6 },
+					{ "time": 0.4, "x": 63.5, "y": -20.6 },
+					{ "time": 0.4333, "x": 62.9, "y": -20.8 },
+					{ "time": 0.5, "x": 60, "y": -15.4 },
+					{ "time": 0.6, "x": 57.2, "y": -13.9 },
+					{ "time": 0.7, "x": 55.5, "y": -13.1 },
+					{ "time": 0.8, "x": 51.7, "y": -20.7 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "x": 1.02, "curve": "stepped" },
+					{ "time": 0.1, "x": 1.02 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.02, "y": 0.98 },
+					{ "time": 0.4, "y": 1.03 },
+					{ "time": 0.4333, "x": 1.01, "y": 1.02 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.01, "y": 1.23 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -4.4 },
+					{ "time": 0.0333, "x": -9.5 },
+					{ "time": 0.1, "x": -2.4 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": 11.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -6.5 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 7.8 },
+					{ "time": 0.8, "x": -4.4 }
+				]
+			},
+			"SunFlower_rightpetal4": {
+				"translate": [
+					{ "x": 55.1, "y": -23.6 },
+					{ "time": 0.0333, "x": 56.6, "y": -22.6 },
+					{ "time": 0.1, "x": 59.5, "y": -18.1 },
+					{ "time": 0.2, "x": 60.9, "y": -18 },
+					{ "time": 0.3, "x": 63.5, "y": -19.4 },
+					{ "time": 0.4, "x": 68, "y": -23.9 },
+					{ "time": 0.4333, "x": 67.2, "y": -24.7 },
+					{ "time": 0.5, "x": 64.2, "y": -19.2 },
+					{ "time": 0.6, "x": 61.4, "y": -18.2 },
+					{ "time": 0.7, "x": 59.1, "y": -17.2 },
+					{ "time": 0.8, "x": 55.1, "y": -23.6 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "x": 1.02, "curve": "stepped" },
+					{ "time": 0.1, "x": 1.02 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": 1.02, "y": 0.94 },
+					{ "time": 0.4, "y": 1.03 },
+					{ "time": 0.4333, "x": 1.01, "y": 1.02 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.01, "y": 1.11 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "x": -4.4 },
+					{ "time": 0.0333, "x": -11.2 },
+					{ "time": 0.1, "x": -6.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": 11 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -6.5, "curve": "stepped" },
+					{ "time": 0.6, "x": -6.5 },
+					{ "time": 0.7, "x": 9 },
+					{ "time": 0.8, "x": -4.4 }
+				]
+			},
+			"SunFlower_rightpetal5": {
+				"translate": [
+					{ "x": 58.2, "y": -31.4 },
+					{ "time": 0.0333, "x": 59.3, "y": -30.7 },
+					{ "time": 0.1, "x": 61.3, "y": -26 },
+					{ "time": 0.2, "x": 63.2, "y": -26.6 },
+					{ "time": 0.3, "x": 66.3, "y": -27.2 },
+					{ "time": 0.4, "x": 69.8, "y": -32.8 },
+					{ "time": 0.4333, "x": 69, "y": -33.6 },
+					{ "time": 0.5, "x": 66, "y": -27.8 },
+					{ "time": 0.6, "x": 63.2, "y": -26.8 },
+					{ "time": 0.7, "x": 61.5, "y": -26 },
+					{ "time": 0.8, "x": 58.2, "y": -31.4 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8 },
+					{ "time": 0.0333, "x": 0.84, "y": 0.8 },
+					{ "time": 0.1, "x": 0.85, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.81, "y": 0.82 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.81, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -4.4 },
+					{ "time": 0.0333, "x": -14.6 },
+					{ "time": 0.1, "x": -17.7 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": 9.9 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -6.5 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 8.4 },
+					{ "time": 0.8, "x": -4.4 }
+				]
+			},
+			"SunFlower_rightpetal6": {
+				"translate": [
+					{ "x": 56.4, "y": -37.4 },
+					{ "time": 0.0333, "x": 57.5, "y": -36.7 },
+					{ "time": 0.1, "x": 59.7, "y": -32.5 },
+					{ "time": 0.2, "x": 61.6, "y": -32.7 },
+					{ "time": 0.3, "x": 64.7, "y": -34.1 },
+					{ "time": 0.4, "x": 67.7, "y": -37.8 },
+					{ "time": 0.4333, "x": 66.8, "y": -38.4 },
+					{ "time": 0.5, "x": 64.5, "y": -33.9 },
+					{ "time": 0.6, "x": 61.6, "y": -33 },
+					{ "time": 0.7, "x": 59.9, "y": -31.7 },
+					{ "time": 0.8, "x": 56.4, "y": -37.4 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8 },
+					{ "time": 0.0333, "x": 0.83, "y": 0.74 },
+					{ "time": 0.1, "x": 0.84, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.82, "y": 0.82 },
+					{ "time": 0.4, "x": 0.8, "y": 1.06 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.97 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": -4.4 },
+					{ "time": 0.0333, "x": -13.1 },
+					{ "time": 0.1, "x": -13.5 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": 13.7 },
+					{ "time": 0.4, "x": 5.5 },
+					{ "time": 0.4333, "x": -6.5 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8, "x": -4.4 }
+				]
+			},
+			"SunFlower_rightpetal7": {
+				"translate": [
+					{ "x": 51.6, "y": -42 },
+					{ "time": 0.0333, "x": 52.6, "y": -40.5 },
+					{ "time": 0.1, "x": 54.6, "y": -37.4 },
+					{ "time": 0.2, "x": 56.6, "y": -37.4 },
+					{ "time": 0.3, "x": 59.6, "y": -38 },
+					{ "time": 0.4, "x": 62.6, "y": -41.8 },
+					{ "time": 0.4333, "x": 62, "y": -42 },
+					{ "time": 0.5, "x": 59.4, "y": -38.7 },
+					{ "time": 0.6, "x": 56.6, "y": -37.8 },
+					{ "time": 0.7, "x": 54.9, "y": -36.8 },
+					{ "time": 0.8, "x": 51.6, "y": -42 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.87 },
+					{ "time": 0.0333, "x": 0.82, "y": 0.84 },
+					{ "time": 0.1, "x": 0.82, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4, "x": 0.8, "y": 0.96 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.91 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.87 }
+				],
+				"shear": [
+					{ "x": -4.8 },
+					{ "time": 0.0333, "x": -11.9 },
+					{ "time": 0.1, "x": -8.5 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -6.5 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8, "x": -4.8 }
+				]
+			},
+			"SunFlower_rightpetal8": {
+				"translate": [
+					{ "x": 48, "y": -45.1 },
+					{ "time": 0.0333, "x": 48.9, "y": -43.9 },
+					{ "time": 0.1, "x": 50.9, "y": -41.3 },
+					{ "time": 0.2, "x": 53, "y": -40.4 },
+					{ "time": 0.3, "x": 56, "y": -41.3 },
+					{ "time": 0.4, "x": 59.5, "y": -45.1 },
+					{ "time": 0.4333, "x": 58.7, "y": -44.4 },
+					{ "time": 0.5, "x": 55.8, "y": -41.8 },
+					{ "time": 0.6, "x": 53, "y": -40.9 },
+					{ "time": 0.7, "x": 51.2, "y": -40 },
+					{ "time": 0.8, "x": 48, "y": -45.1 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.87 },
+					{ "time": 0.0333, "x": 0.82, "y": 0.89 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4, "x": 0.8, "y": 0.93 },
+					{ "time": 0.4333, "x": 0.8, "y": 0.96 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8 },
+					{ "time": 0.6, "x": 0.8, "y": 0.85 },
+					{ "time": 0.7, "x": 0.8, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.87 }
+				],
+				"shear": [
+					{ "x": -4.8 },
+					{ "time": 0.0333, "x": -10.2 },
+					{ "time": 0.1, "x": -2.4 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -7 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8, "x": -4.8 }
+				]
+			},
+			"SunFlower_rightpetal9": {
+				"translate": [
+					{ "x": 43.4, "y": -47.9 },
+					{ "time": 0.0333, "x": 44.3, "y": -46.6 },
+					{ "time": 0.1, "x": 46.2, "y": -43.9 },
+					{ "time": 0.2, "x": 48.6, "y": -42.9 },
+					{ "time": 0.3, "x": 51.4, "y": -43.9 },
+					{ "time": 0.4, "x": 54.6, "y": -48.1 },
+					{ "time": 0.4333, "x": 54, "y": -47.8 },
+					{ "time": 0.5, "x": 51.1, "y": -44.4 },
+					{ "time": 0.6, "x": 48.4, "y": -43.5 },
+					{ "time": 0.7, "x": 46.6, "y": -42.9 },
+					{ "time": 0.8, "x": 43.4, "y": -47.9 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.87 },
+					{ "time": 0.0333, "x": 0.8, "y": 0.89 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.82, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.8, "y": 0.87 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8 },
+					{ "time": 0.6, "x": 0.8, "y": 0.85 },
+					{ "time": 0.7, "x": 0.8, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.87 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -0.3 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -0.8 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"SunFlower_bottompetals": {
+				"translate": [
+					{ "x": 30.1, "y": -47.8 },
+					{ "time": 0.0333, "x": 31.8, "y": -46.9 },
+					{ "time": 0.1, "x": 33, "y": -44.5 },
+					{ "time": 0.2, "x": 35.2, "y": -43.5 },
+					{ "time": 0.3, "x": 38.3, "y": -45 },
+					{ "time": 0.4, "x": 41.6, "y": -48 },
+					{ "time": 0.4333, "x": 41.1, "y": -47.8 },
+					{ "time": 0.5, "x": 38, "y": -45.3 },
+					{ "time": 0.6, "x": 35.3, "y": -44.4 },
+					{ "time": 0.7, "x": 33.5, "y": -44.1 },
+					{ "time": 0.8, "x": 30.1, "y": -47.8 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.98 },
+					{ "time": 0.0333, "x": 0.8, "y": 0.97 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.77 },
+					{ "time": 0.4, "x": 0.8, "y": 0.87 },
+					{ "time": 0.4333, "x": 0.8, "y": 0.91 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8 },
+					{ "time": 0.6, "x": 0.8, "y": 0.85 },
+					{ "time": 0.7, "x": 0.8, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.98 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -0.3 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -0.8 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"SunFlower_leftpetal1": {
+				"translate": [
+					{ "x": 25.7, "y": -14.4 },
+					{ "time": 0.0333, "x": 26.6, "y": -12.3 },
+					{ "time": 0.1, "x": 28.2, "y": -6.8 },
+					{ "time": 0.2, "x": 30.7, "y": -6.2 },
+					{ "time": 0.3, "x": 33.7, "y": -5.8 },
+					{ "time": 0.4, "x": 37.2, "y": -13.4 },
+					{ "time": 0.4333, "x": 36.5, "y": -14.1 },
+					{ "time": 0.5, "x": 33.5, "y": -8.1 },
+					{ "time": 0.6, "x": 30.7, "y": -6.2 },
+					{ "time": 0.7, "x": 28.9, "y": -7.3 },
+					{ "time": 0.8, "x": 25.7, "y": -14.4 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.0333, "x": 0.8, "y": 0.8 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 1.08 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82, "curve": "stepped" },
+					{ "time": 0.4333, "x": 0.8, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.86 },
+					{ "time": 0.8, "x": 0.8, "y": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -0.3 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -1.5 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -0.8 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"SunFlower_leftpetal2": {
+				"translate": [
+					{ "x": 19.6, "y": -15.5 },
+					{ "time": 0.0333, "x": 20.3, "y": -14.3 },
+					{ "time": 0.1, "x": 21.8, "y": -8.5 },
+					{ "time": 0.2, "x": 24.4, "y": -7.8 },
+					{ "time": 0.3, "x": 27.2, "y": -7.6 },
+					{ "time": 0.4, "x": 30.9, "y": -14.4 },
+					{ "time": 0.4333, "x": 30.2, "y": -16.5 },
+					{ "time": 0.5, "x": 27.2, "y": -10 },
+					{ "time": 0.6, "x": 24.4, "y": -8 },
+					{ "time": 0.7, "x": 22.6, "y": -9.2 },
+					{ "time": 0.8, "x": 19.6, "y": -15.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0333, "x": 1.01 },
+					{ "time": 0.1, "x": 1.02 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 1.15 },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "x": 1.01, "y": 1.02 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 1.03 },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": 3.5 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -1.5 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": 6 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"SunFlower_leftpetal3": {
+				"translate": [
+					{ "x": 12.5, "y": -21.7 },
+					{ "time": 0.0333, "x": 13.2, "y": -21 },
+					{ "time": 0.1, "x": 14.6, "y": -15.2 },
+					{ "time": 0.2, "x": 17.2, "y": -12.8 },
+					{ "time": 0.3, "x": 20, "y": -12.5 },
+					{ "time": 0.4, "x": 23.8, "y": -18.8 },
+					{ "time": 0.4333, "x": 23, "y": -21 },
+					{ "time": 0.5, "x": 20, "y": -15.1 },
+					{ "time": 0.6, "x": 17.2, "y": -13.6 },
+					{ "time": 0.7, "x": 15.5, "y": -13.7 },
+					{ "time": 0.8, "x": 12.5, "y": -21.7 }
+				],
+				"scale": [
+					{ "x": 0.81, "y": 0.8 },
+					{ "time": 0.0333, "x": 0.82, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.82, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.94 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.79 },
+					{ "time": 0.8, "x": 0.81, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": 6.6 },
+					{ "time": 0.0333, "x": 10.4 },
+					{ "time": 0.1, "x": 7.1 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -4.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": 6 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -6 },
+					{ "time": 0.8, "x": 6.6 }
+				]
+			},
+			"SunFlower_leftpetal4": {
+				"translate": [
+					{ "x": 8, "y": -26.2 },
+					{ "time": 0.0333, "x": 8.7, "y": -26.2 },
+					{ "time": 0.1, "x": 10.3, "y": -21.9 },
+					{ "time": 0.2, "x": 13, "y": -19 },
+					{ "time": 0.3, "x": 15.8, "y": -18.7 },
+					{ "time": 0.4, "x": 19.5, "y": -25.2 },
+					{ "time": 0.4333, "x": 18.8, "y": -27.8 },
+					{ "time": 0.5, "x": 15.8, "y": -21.4 },
+					{ "time": 0.6, "x": 13, "y": -20.4 },
+					{ "time": 0.7, "x": 11.5, "y": -19.5 },
+					{ "time": 0.8, "x": 8, "y": -26.2 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.81 },
+					{ "time": 0.0333, "x": 0.83, "y": 0.8 },
+					{ "time": 0.1, "x": 0.84, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.9 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.79 },
+					{ "time": 0.8, "x": 0.8, "y": 0.81 }
+				],
+				"shear": [
+					{ "x": 6.6 },
+					{ "time": 0.0333, "x": 12.9 },
+					{ "time": 0.1, "x": 14.5 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -1.5 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": 6 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -5.6 },
+					{ "time": 0.8, "x": 6.6 }
+				]
+			},
+			"SunFlower_leftpetal5": {
+				"translate": [
+					{ "x": 5.6, "y": -34.5 },
+					{ "time": 0.0333, "x": 6.3, "y": -34.5 },
+					{ "time": 0.1, "x": 7.8, "y": -30 },
+					{ "time": 0.2, "x": 10.6, "y": -27 },
+					{ "time": 0.3, "x": 13.6, "y": -26.6 },
+					{ "time": 0.4, "x": 17.1, "y": -33.4 },
+					{ "time": 0.4333, "x": 16.4, "y": -36.3 },
+					{ "time": 0.5, "x": 13.4, "y": -29.4 },
+					{ "time": 0.6, "x": 10.6, "y": -28.5 },
+					{ "time": 0.7, "x": 8.8, "y": -27.2 },
+					{ "time": 0.8, "x": 5.6, "y": -34.5 }
+				],
+				"scale": [
+					{ "x": 0.81, "y": 0.8 },
+					{ "time": 0.0333, "x": 0.83, "y": 0.8 },
+					{ "time": 0.1, "x": 0.84, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.84, "y": 0.82 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.81, "y": 0.82 },
+					{ "time": 0.8, "x": 0.81, "y": 0.8 }
+				],
+				"shear": [
+					{ "x": 6.6 },
+					{ "time": 0.0333, "x": 12.7 },
+					{ "time": 0.1, "x": 14.1 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -17 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": 6 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -8.3 },
+					{ "time": 0.8, "x": 6.6 }
+				]
+			},
+			"SunFlower_leftpetal6": {
+				"translate": [
+					{ "x": 8.8, "y": -40.4 },
+					{ "time": 0.0333, "x": 9.9, "y": -39.4 },
+					{ "time": 0.1, "x": 11.1, "y": -34.7 },
+					{ "time": 0.2, "x": 13.8, "y": -33.1 },
+					{ "time": 0.3, "x": 16.8, "y": -32.7 },
+					{ "time": 0.4, "x": 20.3, "y": -39.7 },
+					{ "time": 0.4333, "x": 20.3, "y": -41.1 },
+					{ "time": 0.5, "x": 16.6, "y": -35.5 },
+					{ "time": 0.6, "x": 13.8, "y": -34.5 },
+					{ "time": 0.7, "x": 12, "y": -33.2 },
+					{ "time": 0.8, "x": 8.8, "y": -40.4 }
+				],
+				"scale": [
+					{ "x": 0.81, "y": 0.87 },
+					{ "time": 0.0333, "x": 0.81, "y": 0.84 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.83, "y": 0.84 },
+					{ "time": 0.4, "x": 0.8, "y": 0.82 },
+					{ "time": 0.4333, "x": 0.81, "y": 0.82 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.82, "y": 0.82 },
+					{ "time": 0.8, "x": 0.81, "y": 0.87 }
+				],
+				"shear": [
+					{ "x": 7.2 },
+					{ "time": 0.0333, "x": 9.2 },
+					{ "time": 0.1, "x": 1.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3, "x": -16.6 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": 6 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -12.1 },
+					{ "time": 0.8, "x": 7.2 }
+				]
+			},
+			"SunFlower_leftpetal7": {
+				"translate": [
+					{ "x": 14.1, "y": -44.3 },
+					{ "time": 0.0333, "x": 14.9, "y": -43.5 },
+					{ "time": 0.1, "x": 16.5, "y": -38.8 },
+					{ "time": 0.2, "x": 19.1, "y": -37.5 },
+					{ "time": 0.3, "x": 22.2, "y": -37.8 },
+					{ "time": 0.4, "x": 25.7, "y": -44 },
+					{ "time": 0.4333, "x": 24.9, "y": -45.1 },
+					{ "time": 0.5, "x": 21.9, "y": -39.8 },
+					{ "time": 0.6, "x": 19.1, "y": -38.9 },
+					{ "time": 0.7, "x": 17.4, "y": -38.5 },
+					{ "time": 0.8, "x": 14.1, "y": -44.3 }
+				],
+				"scale": [
+					{ "x": 1.01, "y": 1.08 },
+					{ "time": 0.0333, "x": 1.02, "y": 1.06 },
+					{ "time": 0.1, "x": 1.02 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 1.12 },
+					{ "time": 0.4, "y": 0.95 },
+					{ "time": 0.4333, "x": 1.01, "y": 1.04 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 1.02 },
+					{ "time": 0.8, "x": 1.01, "y": 1.08 }
+				],
+				"shear": [
+					{ "x": 7.2 },
+					{ "time": 0.0333, "x": 9.2 },
+					{ "time": 0.1, "x": 1.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": 6.5 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -3.6 },
+					{ "time": 0.8, "x": 7.2 }
+				]
+			},
+			"SunFlower_leftpetal8": {
+				"translate": [
+					{ "x": 22.3, "y": -47.8 },
+					{ "time": 0.0333, "x": 23.1, "y": -46.4 },
+					{ "time": 0.1, "x": 24.8, "y": -43.4 },
+					{ "time": 0.2, "x": 27.3, "y": -42.5 },
+					{ "time": 0.3, "x": 30.4, "y": -43.4 },
+					{ "time": 0.4, "x": 33.9, "y": -47.2 },
+					{ "time": 0.4333, "x": 33.1, "y": -47 },
+					{ "time": 0.5, "x": 30.1, "y": -44.5 },
+					{ "time": 0.6, "x": 27.3, "y": -43.5 },
+					{ "time": 0.7, "x": 25.6, "y": -43.5 },
+					{ "time": 0.8, "x": 22.3, "y": -47.8 }
+				],
+				"scale": [
+					{ "x": 0.8, "y": 0.87 },
+					{ "time": 0.0333, "x": 0.8, "y": 0.89 },
+					{ "time": 0.1, "x": 0.81, "y": 0.8 },
+					{ "time": 0.2, "x": 0.8, "y": 0.8 },
+					{ "time": 0.3, "x": 0.8, "y": 0.77 },
+					{ "time": 0.4, "x": 0.8, "y": 0.91 },
+					{ "time": 0.4333, "x": 0.8, "y": 0.94 },
+					{ "time": 0.5, "x": 0.8, "y": 0.8, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.8, "y": 0.8 },
+					{ "time": 0.7, "x": 0.8, "y": 0.82 },
+					{ "time": 0.8, "x": 0.8, "y": 0.87 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0333, "x": -0.3 },
+					{ "time": 0.1, "x": -0.9 },
+					{ "time": 0.2, "x": -1.4 },
+					{ "time": 0.3 },
+					{ "time": 0.4, "x": -1.2 },
+					{ "time": 0.4333, "x": -0.8 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": 1.6 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_stalk_bottom": {
+				"translate": [
+					{ "x": 36.1, "y": -52.6 },
+					{ "time": 0.2, "x": 38.3, "y": -49 },
+					{ "time": 0.4, "x": 42.4, "y": -50.4 },
+					{ "time": 0.6, "x": 38, "y": -49.8 },
+					{ "time": 0.8, "x": 36.1, "y": -52.6 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.56, "y": 0.76 },
+					{ "time": 0.4, "x": 0.57, "y": 0.63 },
+					{ "time": 0.6, "x": 0.56, "y": 0.67 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -12.7, "y": -8.3 },
+					{ "time": 0.4, "x": -37.5, "y": -24.1 },
+					{ "time": 0.6, "x": -12.7, "y": -8.3 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_backleaf": {
+				"translate": [
+					{ "x": 27.7, "y": -52.9 },
+					{ "time": 0.1667, "x": 27.5, "y": -55.8 },
+					{ "time": 0.3667, "x": 27.4, "y": -53.8 },
+					{ "time": 0.6, "x": 27.5, "y": -55.8 },
+					{ "time": 0.8, "x": 27.7, "y": -52.9 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.1667, "x": 0.58, "y": 0.42 },
+					{ "time": 0.3667, "x": 0.61, "y": 0.53 },
+					{ "time": 0.6, "x": 0.58, "y": 0.42 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{}
+				]
+			},
+			"PeaShooter_backleaf_lefttip": {
+				"translate": [
+					{ "x": 25, "y": -53.9 },
+					{ "time": 0.1667, "x": 25, "y": -56.1 },
+					{ "time": 0.3667, "x": 23.9, "y": -55.9 },
+					{ "time": 0.6, "x": 25, "y": -56 },
+					{ "time": 0.8, "x": 25, "y": -53.9 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.1667, "x": 0.6, "y": 0.44 },
+					{ "time": 0.3667, "x": 0.67, "y": 0.63 },
+					{ "time": 0.6, "x": 0.6, "y": 0.44 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -2.4, "y": -3.2 },
+					{ "time": 0.3667, "x": 10.4, "y": 6.9 },
+					{ "time": 0.6, "x": -2.4, "y": -3.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_backleaf_righttip": {
+				"translate": [
+					{ "x": 47, "y": -52.9 },
+					{ "time": 0.1667, "x": 47.7, "y": -55.6 },
+					{ "time": 0.3667, "x": 48.8, "y": -53.6 },
+					{ "time": 0.6, "x": 47.7, "y": -55.6 },
+					{ "time": 0.8, "x": 47, "y": -52.9 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.1667, "x": 0.67, "y": 0.44 },
+					{ "time": 0.3667, "x": 0.64, "y": 0.58 },
+					{ "time": 0.6, "x": 0.67, "y": 0.44 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": -1.3, "y": -1.8 },
+					{ "time": 0.3667, "x": -10.8, "y": -7.2 },
+					{ "time": 0.6, "x": -1.3, "y": -1.8 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_stalk_top": {
+				"translate": [
+					{ "x": 31, "y": -45.3 },
+					{ "time": 0.1, "x": 32.5, "y": -38.5 },
+					{ "time": 0.2, "x": 34.3, "y": -36.6 },
+					{ "time": 0.3, "x": 38, "y": -37.1 },
+					{ "time": 0.4, "x": 44, "y": -39 },
+					{ "time": 0.5, "x": 38.4, "y": -36.9 },
+					{ "time": 0.6, "x": 34.3, "y": -36.6 },
+					{ "time": 0.7, "x": 32.5, "y": -38.5 },
+					{ "time": 0.8, "x": 31, "y": -45.3 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56, "curve": "stepped" },
+					{ "time": 0.1, "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.57, "y": 0.86 },
+					{ "time": 0.3, "x": 0.56, "y": 0.81 },
+					{ "time": 0.4, "x": 0.53, "y": 0.79 },
+					{ "time": 0.5, "x": 0.58, "y": 0.81 },
+					{ "time": 0.6, "x": 0.57, "y": 0.86 },
+					{ "time": 0.7, "x": 0.56, "y": 0.79 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "x": -5.7, "y": -3.5 },
+					{ "time": 0.2, "x": -11, "y": -6.5 },
+					{ "time": 0.3, "x": -17.8, "y": -13.3 },
+					{ "time": 0.4, "x": -23.5, "y": -30.8 },
+					{ "time": 0.5, "x": -19.6, "y": -15.1 },
+					{ "time": 0.6, "x": -11, "y": -6.5 },
+					{ "time": 0.7, "x": -5.7, "y": -3.5 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf": {
+				"translate": [
+					{ "x": 22.8, "y": -54.4 },
+					{ "time": 0.2, "x": 22.3, "y": -52 },
+					{ "time": 0.4, "x": 21.7, "y": -56.5 },
+					{ "time": 0.6, "x": 22.3, "y": -52 },
+					{ "time": 0.8, "x": 22.8, "y": -54.4 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.57, "y": 0.64 },
+					{ "time": 0.4, "x": 0.6, "y": 0.49 },
+					{ "time": 0.6, "x": 0.57, "y": 0.64 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{}
+				]
+			},
+			"PeaShooter_frontleaf_righttip": {
+				"translate": [
+					{ "x": 56.3, "y": -56 },
+					{ "time": 0.2, "x": 55.1, "y": -54 },
+					{ "time": 0.4, "x": 57.9, "y": -57.1 },
+					{ "time": 0.6, "x": 55.1, "y": -54 },
+					{ "time": 0.8, "x": 56.3, "y": -56 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.73, "y": 0.65 },
+					{ "time": 0.4, "x": 0.6, "y": 0.54 },
+					{ "time": 0.6, "x": 0.73, "y": 0.65 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 9.2, "y": 9.2 },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": 9.2, "y": 9.2 },
+					{ "time": 0.8 }
+				]
+			},
+			"PeaShooter_frontleaf_lefttip": {
+				"translate": [
+					{ "x": 19.4, "y": -61.6 },
+					{ "time": 0.2, "x": 19.5, "y": -58.5 },
+					{ "time": 0.4, "x": 18.2, "y": -62.5 },
+					{ "time": 0.6, "x": 19.5, "y": -58.5 },
+					{ "time": 0.8, "x": 19.4, "y": -61.6 }
+				],
+				"scale": [
+					{ "x": 0.56, "y": 0.56 },
+					{ "time": 0.2, "x": 0.66, "y": 0.65 },
+					{ "time": 0.4, "x": 0.58, "y": 0.58 },
+					{ "time": 0.6, "x": 0.66, "y": 0.65 },
+					{ "time": 0.8, "x": 0.56, "y": 0.56 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": -8.3, "y": -8.3 },
+					{ "time": 0.4, "x": 5.7, "y": 5.9 },
+					{ "time": 0.6, "x": -8.3, "y": -8.3 },
+					{ "time": 0.8 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,41 @@
+PeaShooterSingle.png
+	size: 217, 77
+	filter: Linear, Linear
+	pma: true
+PeaShooter_Head
+	bounds: 2, 5, 70, 65
+	rotate: 90
+PeaShooter_backleaf
+	bounds: 111, 2, 44, 22
+PeaShooter_backleaf_lefttip
+	bounds: 202, 32, 15, 12
+	rotate: 90
+PeaShooter_backleaf_righttip
+	bounds: 204, 18, 12, 10
+	rotate: 90
+PeaShooter_blink1
+	bounds: 148, 47, 28, 23
+	rotate: 90
+PeaShooter_blink2
+	bounds: 173, 47, 28, 23
+	rotate: 90
+PeaShooter_frontleaf
+	bounds: 69, 8, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 157, 6, 22, 29
+	rotate: 90
+PeaShooter_frontleaf_righttip
+	bounds: 148, 30, 15, 31
+	rotate: 90
+PeaShooter_mouth
+	bounds: 111, 26, 35, 49
+PeaShooter_sprout
+	bounds: 188, 10, 18, 14
+	rotate: 90
+PeaShooter_stalk_bottom
+	bounds: 181, 30, 15, 19
+	rotate: 90
+PeaShooter_stalk_top
+	bounds: 198, 49, 26, 17
+	rotate: 90
