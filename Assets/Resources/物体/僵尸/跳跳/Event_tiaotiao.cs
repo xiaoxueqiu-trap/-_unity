@@ -17,6 +17,7 @@ public class Event_tiaotiao : zombie_normal
     [SerializeField] private AudioClip[] phy_throw_sound;
     [SerializeField] private AudioClip[] phy_down_sound;
     [SerializeField] private AudioClip jump_sound;
+    [SerializeField] private AudioClip jump_hit_sound;
     [SerializeField] private AudioClip unjump_sound;
 
     private Spine.AnimationState spineAnimationState;
@@ -245,6 +246,7 @@ public class Event_tiaotiao : zombie_normal
                         if (main_change_pos_speed[0][3] < -jump_speed)
                         {
                             GameWorld.Instance.sound_play(jump_sound);
+                            Play();
                             eat_plant = scr_pogo_justify(transform.position, jump_data);
                             if (eat_plant)
                             {
@@ -343,16 +345,6 @@ public class Event_tiaotiao : zombie_normal
                                         GameWorld.Instance.sound_play(unjump_sound);
                                         hat_hp = 0;
                                         is_move = false;
-                                    }
-                                }
-                                else
-                                {
-                                    if (uncan_jump[0] is zombieparent z)
-                                    {
-                                        GameWorld.Instance.sound_play(unjump_sound);
-                                        hat_hp = 0;
-                                        is_move = false;
-                                        p_and_z_script.scr_hurt_calculate(pong_atk, z, 0);
                                     }
                                 }
                             }
@@ -518,7 +510,7 @@ public class Event_tiaotiao : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,Ä£·Â»ÒÉ«±¶ÂÊ);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -639,5 +631,16 @@ public class Event_tiaotiao : zombie_normal
             funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu && c.ladder_list.Count == 0 && c.temp_grasspos.x * sign < _pogo_pos.x * sign);
         var a = collision_script.scr_collision_line_justify(pos + new Vector3(eat_data.x, 0) * transform.localScale.x * sign, pos - new Vector3(eat_data.y, 0) * transform.localScale.x * sign, false, _buffer, layer_mask, funcp, funcz,sign, gameObject, null, null, null, null, false)[0];
         return a;
+    }
+    private void Play()
+    {
+        Func<plantparent, bool> funcp = c => false;
+        Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0);
+        var a = collision_script.scr_collision_line_justify(transform.position - new Vector3(global.grass_dx * 0.5f, 0), transform.position + new Vector3(global.grass_dx * 0.5f, 0), false, _buffer, layer_mask, funcp, funcz, -2, gameObject,null, 
+            c => p_and_z_script.scr_hurt_calculate(pong_atk, c,this, 0, 0, 2),null,null,false)[0];
+        if (a)
+        {
+            GameWorld.Instance.sound_play(jump_hit_sound);
+        }
     }
 }

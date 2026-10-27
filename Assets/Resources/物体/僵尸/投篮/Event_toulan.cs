@@ -39,16 +39,16 @@ public class Event_toulan : zombie_normal
     private float shoot_x;
     [Header("移速")]
     public float normal_speed = 1f;
-    [Header("压僵尸每秒伤害")]
+    [Header("篮球伤害")]
     public float atk = 20f;
     [Header("攻击间隔")]
     public float ani_time = 0.8f;
-    
-    
-    private float ani_time_now;
+    [Header("篮球上限")]
+    public int buscket_num = 20;
+    [Header("我方判定大小")]
+    public Vector2 eat_data2 = new Vector2(0.3f, 0.5f);
 
-    [Header("篮球伤害")]
-    public float busket_atk = 50;
+    private float ani_time_now;
 
     private bool is_fight;
 
@@ -133,7 +133,7 @@ public class Event_toulan : zombie_normal
         anim_speed = new float[] { UnityEngine.Random.Range(0.2f, 0.3f), 0.5f, 0.5f };
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
-        animation_script.animation_play(spineAnimationState,0, ani_walk, true, anim_speed[0]);
+        animation_script.animation_play(spineAnimationState,1, ani_walk, true, anim_speed[0]);
 
         //动画变量
         ani_action = 0;
@@ -161,7 +161,7 @@ public class Event_toulan : zombie_normal
     {
         base.Update();
 
-        TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
+        TrackEntry currentEntry = spineAnimationState.GetCurrent(1);
         float animationTime = currentEntry.AnimationTime;
 
         // 计算当前帧（假设动画是30fps）
@@ -228,9 +228,9 @@ public class Event_toulan : zombie_normal
             color_calculate();
 
             //移动
-            if (ani_action == 0 && now_speed > 0)
+            if ((ani_action == 0 || is_plant) && now_speed > 0)
             {
-                float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                float the_speed = anim_speed[0] * now_speed * transform.localScale.x * Mathf.Sign(main.localScale.x);
                 normal_hsp = normal_speed * the_speed;
                 transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
             }
@@ -238,7 +238,10 @@ public class Event_toulan : zombie_normal
                 normal_hsp = 0;
 
             //是否在啃植物
-            eat_plant = scr_justify_zombie_eat(transform.position, eat_data,2);
+            if(is_plant)
+                eat_plant = scr_justify_zombie_eat(transform.position, eat_data2, 2, 0, true);
+            else
+                eat_plant = scr_justify_zombie_eat(transform.position, eat_data,2,0,true);
             if (eat_plant != null)
             {
                 if (eat_plant is plantparent p)
@@ -246,7 +249,7 @@ public class Event_toulan : zombie_normal
                     if (p.is_zache)
                     {
                         GameWorld.Instance.sound_play(zha_sound);
-                        p_and_z_script.scr_hurt_calculate(300, eat_plant, 0);
+                        p_and_z_script.scr_hurt_calculate(300, eat_plant,this, 0);
                         if (boxcollider != null)
                         {
                             Destroy(boxcollider);
@@ -261,17 +264,13 @@ public class Event_toulan : zombie_normal
                             now_speed = cool_speed * global.zombierampage;
                             currentEntry.TimeScale = anim_speed[ani_action] * now_speed;
                             ani_action = 2;
-                            animation_script.animation_play(spineAnimationState, 0, ani_death, false, anim_speed[ani_action]);
+                            animation_script.animation_play(spineAnimationState, 1, ani_death, false, anim_speed[ani_action]);
                             is_die = true;
                             smoke.SetActive(true);
                         }
                         return;
                     }
                     p.scr_squash();
-                }
-                else if (eat_plant is zombieparent)
-                {
-                    p_and_z_script.scr_hurt_calculate_zombie_hit(atk * Time.deltaTime * now_speed, eat_plant, this);
                 }
             }
 
@@ -280,33 +279,61 @@ public class Event_toulan : zombie_normal
                 switch (ani_action)
                 {
                     case 0:
-                        if (self_transform.position.x > shoot_x)
+                        if (self_transform.position.x > shoot_x || buscket_num <= 0)
                             break;
 
                         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
                         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1);
-                        temp_object = collision_script.scr_collision_line_justify(transform.position, new Vector3(float.MinValue, transform.position.y), false, _buffer, layer_mask, funcp, funcz, -(int)Mathf.Sign(main.localScale.x), gameObject);
+                        Vector3 temp_pos;
+                        if (!is_plant)
+                            temp_pos = new Vector3(float.MinValue, transform.position.y);
+                        else
+                            temp_pos = new Vector3(float.MaxValue, transform.position.y);
+                        temp_object = collision_script.scr_collision_line_justify(transform.position, temp_pos, false, _buffer, layer_mask, funcp, funcz, -(int)Mathf.Sign(main.localScale.x), gameObject);
                         if (temp_object[0] != null)
                         {
                             ani_action = 2;
-                            animation_script.animation_play(spineAnimationState, 0, ani_shoot, false, anim_speed[ani_action]);
+                            if (is_plant)
+                            {
+                                animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[0]);
+                            }
+                            animation_script.animation_play(spineAnimationState, 1, ani_shoot, false, anim_speed[ani_action]);
                         }
                         break;
                     case 1:
                         if (ani_time_now <= 0)
                         {
+                            if(buscket_num <= 0)
+                            {
+                                ani_action = 0;
+                                if (is_plant)
+                                {
+                                    skeletonAnimation.state.ClearTrack(0);
+                                }
+                                animation_script.animation_play(spineAnimationState, 1, ani_walk, true, anim_speed[ani_action]);
+                                break;
+                            }
+
                             Func<plantparent, bool> funcp2 = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
                             Func<zombieparent, bool> funcz2 = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1);
-                            temp_object = collision_script.scr_collision_line_justify(transform.position, new Vector3(float.MinValue, transform.position.y), false, _buffer, layer_mask, funcp2, funcz2, -(int)Mathf.Sign(main.localScale.x), gameObject);
+                            if (!is_plant)
+                                temp_pos = new Vector3(float.MinValue, transform.position.y);
+                            else
+                                temp_pos = new Vector3(float.MaxValue, transform.position.y);
+                            temp_object = collision_script.scr_collision_line_justify(transform.position, temp_pos, false, _buffer, layer_mask, funcp2, funcz2, -(int)Mathf.Sign(main.localScale.x), gameObject);
                             if (temp_object[0] != null && self_transform.position.x <= shoot_x)
                             {
                                 ani_action = 2;
-                                animation_script.animation_play(spineAnimationState, 0, ani_shoot, false, anim_speed[ani_action]);
+                                animation_script.animation_play(spineAnimationState, 1, ani_shoot, false, anim_speed[ani_action]);
                             }
                             else
                             {
                                 ani_action = 0;
-                                animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
+                                if (is_plant)
+                                {
+                                    skeletonAnimation.state.ClearTrack(0);
+                                }
+                                animation_script.animation_play(spineAnimationState, 1, ani_walk, true, anim_speed[ani_action]);
                             }
                         }
                         else
@@ -318,7 +345,7 @@ public class Event_toulan : zombie_normal
                         if (currentEntry.IsComplete)
                         {
                             ani_action = 1;
-                            animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
+                            animation_script.animation_play(spineAnimationState, 1, ani_idle, true, anim_speed[ani_action]);
                             ani_time_now = ani_time;
                         }
                         break;
@@ -332,7 +359,10 @@ public class Event_toulan : zombie_normal
             {
                 phy_rank = 0;
                 skeleton.SetAttachment("Zombie_catapult_siding", "Zombie_catapult_siding");
-                skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_withball");
+                if (buscket_num <= 0)
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole2");
+                else
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_withball");
                 skeleton.SetAttachment("Zombie_catapult_pole2", "Zombie_catapult_pole");
             }
 
@@ -340,7 +370,10 @@ public class Event_toulan : zombie_normal
             {
                 phy_rank = 1;
                 skeleton.SetAttachment("Zombie_catapult_siding", "Zombie_catapult_siding_damage");
-                skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_withball");
+                if (buscket_num <= 0)
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole2");
+                else
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_withball");
                 skeleton.SetAttachment("Zombie_catapult_pole2", "Zombie_catapult_pole");
             }
 
@@ -349,7 +382,10 @@ public class Event_toulan : zombie_normal
                 phy_rank = 2;
                 smoke.SetActive(true);
                 skeleton.SetAttachment("Zombie_catapult_siding", "Zombie_catapult_siding_damage");
-                skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage_withball");
+                if (buscket_num <= 0)
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage2");
+                else
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage_withball");
                 skeleton.SetAttachment("Zombie_catapult_pole2", "Zombie_catapult_pole_damage");
             }
             if (phy_hp <= 80)
@@ -421,14 +457,42 @@ public class Event_toulan : zombie_normal
     private void Play()
     {
         GameWorld.Instance.sound_play(basketball_sound);
-        var bullet = global.instance_create(obj_basketball, transform.position + new Vector3(bas_offset.y, 0), Quaternion.identity, "layer_shadow", 0).GetComponent<Event_basketball>();
+        buscket_num -= 1;
+        switch(buscket_num)
+        {
+            case 4:
+                skeleton.FindSlot("Zombie_catapult_basketball2").A = 0;
+                break;
+            case 3:
+                skeleton.FindSlot("Zombie_catapult_basketball3").A = 0;
+                break;
+            case 2:
+                skeleton.FindSlot("Zombie_catapult_basketball4").A = 0;
+                break;
+            case 1:
+                skeleton.FindSlot("Zombie_catapult_basketball").A = 0;
+                break;
+            case 0:
+                if (phy_rank == 2)
+                {
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage2");
+                }
+                else
+                {
+                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole2");
+                }
+                break;
+        }
+        var bullet = global.instance_create(obj_basketball, transform.position + new Vector3(bas_offset.y * Mathf.Sign(main.localScale.x), 0), Quaternion.identity, "layer_shadow", 0).GetComponent<Event_basketball>();
         var bulletchild = bullet.main;
 
         var real_phigh = main.localPosition.y + bas_offset.x;
         var g = bullet.gravity;
 
-        bulletchild.transform.position = transform.position + new Vector3(bas_offset.y, real_phigh);
-        bullet.atk = atk;
+        bulletchild.transform.position = transform.position + new Vector3(bas_offset.y * Mathf.Sign(main.localScale.x), real_phigh);
+        
+        bullet.atk = !is_plant ? atk : atk * 3;
+        bullet.obj_self = this;
         bullet.is_plant = is_plant;
 
         if (temp_object[0] != null)
@@ -448,7 +512,7 @@ public class Event_toulan : zombie_normal
             var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
 
             // 3. 计算初始水平速度
-            var hsp = (temp_zombie.transform.position.x - bas_offset.y - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
+            var hsp = (temp_zombie.transform.position.x - bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
 
             bullet.hsp = hsp;
             bullet.vsp = vspeed;
@@ -466,8 +530,9 @@ public class Event_toulan : zombie_normal
             float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
             var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
 
+            var mubiao = is_plant ? 12 : 0;
             // 3. 计算初始水平速度
-            var hsp = (0 + bas_offset.y - transform.position.x) / t_total;
+            var hsp = (mubiao + bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x) / t_total;
 
             bullet.hsp = hsp;
             bullet.vsp = vspeed;

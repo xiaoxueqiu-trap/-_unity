@@ -201,6 +201,7 @@ public class Event_xiaopengu : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_baozi>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
 }

@@ -447,7 +447,7 @@ public class Event_dubao : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,Ä£·Â»ÒÉ«±¶ÂÊ);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -513,7 +513,6 @@ public class Event_dubao : zombie_normal
             skeleton.FindSlot("Zombie_jaw").A = 0;
             skeleton.FindSlot("Zombie_paper_hairpiece").A = 0;
             skeleton.FindSlot("Zombie_paper_glasses").A = 0;
-            skeleton.FindSlot("Zombie_paper_head_look").A = 0;
             skeleton.FindSlot("Zombie_pupils").A = 0;
 
             Spine.Bone bone = skeleton.FindSlot("Zombie_head").Bone;

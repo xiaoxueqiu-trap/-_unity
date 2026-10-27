@@ -83,7 +83,7 @@ public class Event_portal : MonoBehaviour
             {
                 if (collision_script.collision_all.TryGetValue(col, out var component))
                 {
-                    if (component is not plantparent)
+                    if (component is not plantparent && component is not Event_bengji)
                     {
                         other_portal.lastFrame.Add(col);
                         col.transform.position = other_portal.transform.position;

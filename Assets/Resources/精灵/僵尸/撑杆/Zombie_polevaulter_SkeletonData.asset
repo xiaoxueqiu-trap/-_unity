@@ -26,9 +26,12 @@ MonoBehaviour:
   skeletonDataModifiers: []
   fromAnimation:
   - anim_jump
+  - anim_jump
   toAnimation:
   - anim_walk
+  - anim_eat
   duration:
+  - 0
   - 0
   defaultMix: 0.2
   controller: {fileID: 0}

@@ -124,7 +124,7 @@ MonoBehaviour:
   physicsMovementRelativeTo: {fileID: 0}
   updateTiming: 1
   unscaledTime: 0
-  _animationName: anim_walk
+  _animationName: anim_eat
   loop: 1
   timeScale: 1
 --- !u!1 &7884037824554986303
@@ -345,6 +345,7 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
+  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
   zhanwei_nowid: 0
@@ -389,6 +390,7 @@ MonoBehaviour:
   head_is_throw: 0
   is_die: 0
   change_line_y: 0
+  change_line: 0
   zombiedata: {fileID: 0}
   now_speed: 0
   ciligu_fangju: []

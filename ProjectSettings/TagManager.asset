@@ -185,3 +185,6 @@ TagManager:
   - name: layer_windows
     uniqueID: 1244612379
     locked: 0
+  - name: screen_transition
+    uniqueID: 2376232579
+    locked: 0

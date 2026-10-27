@@ -348,6 +348,9 @@ MonoBehaviour:
   boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0
@@ -402,6 +405,8 @@ MonoBehaviour:
   is_car_death: 0
   tempcolor: {r: 0, g: 0, b: 0, a: 0}
   eat_plant_all: []
+  imitate: 0
+  "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
   is_mask: 1
   hete_data: {fileID: 0}
@@ -409,7 +414,7 @@ MonoBehaviour:
   skeletonAnimation: {fileID: 0}
   squash_sound: {fileID: 8300000, guid: 5cbf314b984775345bd4421d05533113, type: 3}
   die_sound: {fileID: 8300000, guid: be27cb22604ab694fa5bbbf84388fe8f, type: 3}
-  atk: 500
+  atk: 1370
   throw_zombie: {fileID: 11400000, guid: 9c85f1853172e4f46a13fc04ebf9d4a0, type: 2}
   eventeatName: fight
   eventthrowName: throw

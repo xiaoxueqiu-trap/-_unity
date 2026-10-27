@@ -203,6 +203,7 @@ public class Event_yangtao : plantparent
             bulletmask.moveSpeed = 3.6f;
             bulletmask.moveRotation = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle));
             bulletmask.atk = atk;
+            bulletmask.obj_self = this;
         }
     }
 }

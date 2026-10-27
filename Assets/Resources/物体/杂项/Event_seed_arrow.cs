@@ -5,7 +5,7 @@ using UnityEngine;
 public class Event_seed_arrow : MonoBehaviour, GameWorld.IClickable, GameWorld.IHoverable
 {
     public bool is_right = true;
-    public bool is_imitate = true;
+    public int is_imitate = 0;
     public Event_seedchooser_Background seedbac;
     private int page = 0;
     private int all_page;
@@ -23,8 +23,10 @@ public class Event_seed_arrow : MonoBehaviour, GameWorld.IClickable, GameWorld.I
         if (is_use)
         {
             is_use = false;
-            if(is_imitate)
+            if(is_imitate == 1)
                 all_page = seedbac.imitate_all_page;
+            else if (is_imitate == 2)
+                all_page = seedbac.imitate_zombie_all_page;
             else
                 all_page = seedbac.all_page;
             if (!is_right || all_page == 0)
@@ -33,7 +35,11 @@ public class Event_seed_arrow : MonoBehaviour, GameWorld.IClickable, GameWorld.I
 
         if (global.process < 2)
         {
-            if (global.imitate_choose == is_imitate)
+            if (global.imitate_choose && is_imitate != 0)
+            {
+                is_click = true;
+            }
+            else if(!global.imitate_choose && is_imitate == 0)
             {
                 is_click = true;
             }
@@ -54,9 +60,13 @@ public class Event_seed_arrow : MonoBehaviour, GameWorld.IClickable, GameWorld.I
             page--;
         }
         
-        if (is_imitate)
+        if (is_imitate == 1)
         {
             seedbac.imitate_card_page_set(page);
+        }
+        else if (is_imitate == 2)
+        {
+            seedbac.imitate_zombiecard_page_set(page);
         }
         else
         {

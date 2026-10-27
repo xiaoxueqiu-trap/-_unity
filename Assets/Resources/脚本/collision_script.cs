@@ -253,7 +253,10 @@ public class collision_script : MonoBehaviour
                             //0子弹，1啃食或投掷，2灰烬
                             if (plant_judgement_function(p))
                             {
-                                if(component.self_transform.position.x < closestDistSqr[0])
+                                if (actionp != null)
+                                    actionp?.Invoke(p);
+
+                                if (component.self_transform.position.x < closestDistSqr[0])
                                 {
                                     closestDistSqr[0] = component.self_transform.position.x;
                                     temp_object[0] = component;
@@ -272,6 +275,9 @@ public class collision_script : MonoBehaviour
                             //0直线，1投掷，2灰烬
                             if (zombie_judgement_function(z))
                             {
+                                if (actionz != null)
+                                    actionz?.Invoke(z);
+
                                 if (component.self_transform.position.x < closestDistSqr[0])
                                 {
                                     closestDistSqr[0] = component.self_transform.position.x;
@@ -304,6 +310,9 @@ public class collision_script : MonoBehaviour
                             //0子弹，1啃食或投掷，2灰烬
                             if (plant_judgement_function(p))
                             {
+                                if (actionp != null)
+                                    actionp?.Invoke(p);
+
                                 if (component.self_transform.position.x > closestDistSqr[0])
                                 {
                                     closestDistSqr[0] = component.self_transform.position.x;
@@ -323,6 +332,9 @@ public class collision_script : MonoBehaviour
                             //0直线，1投掷，2灰烬
                             if (zombie_judgement_function(z))
                             {
+                                if (actionz != null)
+                                    actionz?.Invoke(z);
+
                                 if (component.self_transform.position.x > closestDistSqr[0])
                                 {
                                     closestDistSqr[0] = component.self_transform.position.x;
@@ -355,6 +367,9 @@ public class collision_script : MonoBehaviour
                             //0子弹，1啃食或投掷，2灰烬
                             if (plant_judgement_function(p))
                             {
+                                if (actionp != null)
+                                    actionp?.Invoke(p);
+
                                 if (component.zhanwei_nowid > closestDistSqr[0])
                                 {
                                     closestDistSqr[0] = component.zhanwei_nowid;
@@ -374,10 +389,14 @@ public class collision_script : MonoBehaviour
                             //0直线，1投掷，2灰烬
                             if (zombie_judgement_function(z))
                             {
+                                if (actionz != null)
+                                    actionz?.Invoke(z);
+
                                 if (component.zhanwei_nowid > closestDistSqr[0])
                                 {
                                     closestDistSqr[0] = component.zhanwei_nowid;
                                     temp_object[0] = component;
+                                    
                                 }
 
                                 if (zombie_judgement_function2 != null)

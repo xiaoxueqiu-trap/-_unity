@@ -80,7 +80,7 @@ public class Event_boss8huabao : MonoBehaviour
                     Func<plantparent, bool> funcp = c => (!c.is_plant && !c.is_delete_this && !c.tuopan_xuwu);
                     Func<zombieparent, bool> funcz = c => (!c.is_plant);
                     collision_script.scr_collision_all_justify(funcp, funcz, -2, gameObject,
-                        c => p_and_z_script.scr_hurt_calculate(now_num * -5f, c, 0, 0, 0, false, false), c =>p_and_z_script.scr_hurt_calculate(now_num * -5f, c, 0, 0, 0, false, false));
+                        c => p_and_z_script.scr_hurt_calculate(now_num * -5f, c, null, 0, 0, 0, false, false), c =>p_and_z_script.scr_hurt_calculate(now_num * -5f, c,null, 0, 0, 0, false, false));
                     cure_time = cure_alltime;
                 }
             }

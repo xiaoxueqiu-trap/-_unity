@@ -186,6 +186,7 @@ public class Event_xigua : plantparent
         var g = bullet.gravity;
 
         bulletchild.transform.position = transform.position + new Vector3(bullet_dx, real_phigh);
+        bullet.obj_self = this;
         bullet.atk = atk;
         bullet.scope_atk = scope_atk;
         bullet.is_plant = is_plant;

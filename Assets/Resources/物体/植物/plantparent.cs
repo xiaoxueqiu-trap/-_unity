@@ -590,7 +590,8 @@ public class plantparent : gongyuan_parent
             _propBlock.SetFloat("_GValue", 0.587f);
             _propBlock.SetFloat("_BValue", 0.114f);
         }
-        else _propBlock.SetFloat("_isGray", 0);
+        else 
+            _propBlock.SetFloat("_isGray", 0);
         //半边绘制
         if (is_mask)
         {
@@ -828,7 +829,7 @@ public class plantparent : gongyuan_parent
                     }
                     else
                     {
-                        p_and_z_script.scr_hurt_calculate(500, obj, 0);
+                        p_and_z_script.scr_hurt_calculate(500, obj,this, 0);
                     }
                 }
             }
@@ -869,7 +870,7 @@ public class plantparent : gongyuan_parent
                 sleeping.gameObject.SetActive(false);
         }
     }
-    protected void delete_this()
+    public void delete_this()
     {
         if (!is_delete_this)
         {

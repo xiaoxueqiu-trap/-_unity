@@ -15,8 +15,9 @@ public class throwbulletparent : bulletparent
     [Header("默认伤害")]
     public float atk = 20;
     [Header("是否为飞行子弹")]
-    public bool is_fly = false;
+    public int is_fly = 0;
 
+    [HideInInspector] public gongyuan_parent obj_self;
     [HideInInspector] public bool is_plant = true;
     protected bool is_tankai = false;
     protected SpriteRenderer main_sprite;

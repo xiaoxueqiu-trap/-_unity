@@ -2,6 +2,7 @@ using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -13,7 +14,7 @@ public class global : MonoBehaviour
     public static float choose_space;
     public static bool ischoose;
     public static int process;
-    public static int is_click;
+    public static int is_click = 0;
     public static bool imitate_choose = false;
 
     public static float grass_startx;
@@ -32,6 +33,7 @@ public class global : MonoBehaviour
 
     public static Fight_data fight_data;
     public static int 总阳光;
+    public static bool 无冷却 = false;
     public static bool 无限阳光;
     public static Event_fog fog;
     public static Event_terrain terrain;
@@ -43,14 +45,17 @@ public class global : MonoBehaviour
     public static Event_controller main_camera;
     public static List<Zombie_data> zombie_data_all = new List<Zombie_data>();
     public static Card_data[] random_card;
+    public static Zombie_data[] random_zombie_card;
     public static int is_win;
     public static int no_win;
     public static int infinity_flag = 0;//1真无限，2正常显示波数
+    
     //游戏进度和自定义数据
     public static bool is_get_card;
     public static Sprite[] tomstone;
     public static Sprite[] dirt;
     public static GameObject imitate_plant;
+    public static GameObject imitate_zombie;
     public static SpineAtlasAsset[] SpineAtlasAssets;
     public static GameObject obj_partical;
     public static int[][] tomstone_num;
@@ -58,8 +63,8 @@ public class global : MonoBehaviour
     //栈位
     public static int[] zhanwei_zheng_id = new int[7];
     public static int[] zhanwei_fu_id = new int[7];
-    public static List<int>[] zhanwei_zheng_id_list = new List<int>[7];
-    public static List<int>[] zhanwei_fu_id_list = new List<int>[7];
+    public static Stack<int>[] zhanwei_zheng_id_stack = new Stack<int>[7];
+    public static Stack<int>[] zhanwei_fu_id_stack = new Stack<int>[7];
     //boss参数
     public static int boss_speedup;
     public static int boss_healthup;
@@ -81,57 +86,36 @@ public class global : MonoBehaviour
         dirt = global_data.dirt;
         zombie_first_dy = global_data.zombie_first_dy;
         imitate_plant = global_data.imitate_plant;
+        imitate_zombie = global_data.imitate_zombie;
         SpineAtlasAssets = global_data.SpineAtlasAssets;
         obj_partical = global_data.obj_partical;
         random_card = global_data.random_card;
+        random_zombie_card = global_data.random_zombie_card;
+        is_click = 0;
 
-        zhanwei_zheng_id_list[0] = new List<int>();
-        zhanwei_zheng_id_list[1] = new List<int>();
-        zhanwei_zheng_id_list[2] = new List<int>();
-        zhanwei_zheng_id_list[3] = new List<int>();
-        zhanwei_zheng_id_list[4] = new List<int>();
-        zhanwei_zheng_id_list[5] = new List<int>();
-        zhanwei_zheng_id_list[6] = new List<int>();
+        zhanwei_zheng_id_stack[0] = new Stack<int>();
+        zhanwei_zheng_id_stack[1] = new Stack<int>();
+        zhanwei_zheng_id_stack[2] = new Stack<int>();
+        zhanwei_zheng_id_stack[3] = new Stack<int>();
+        zhanwei_zheng_id_stack[4] = new Stack<int>();
+        zhanwei_zheng_id_stack[5] = new Stack<int>();
+        zhanwei_zheng_id_stack[6] = new Stack<int>();
 
-        zhanwei_fu_id_list[0] = new List<int>();
-        zhanwei_fu_id_list[1] = new List<int>();
-        zhanwei_fu_id_list[2] = new List<int>();
-        zhanwei_fu_id_list[3] = new List<int>();
-        zhanwei_fu_id_list[4] = new List<int>();
-        zhanwei_fu_id_list[5] = new List<int>();
-        zhanwei_fu_id_list[6] = new List<int>();
+        zhanwei_fu_id_stack[0] = new Stack<int>();
+        zhanwei_fu_id_stack[1] = new Stack<int>();
+        zhanwei_fu_id_stack[2] = new Stack<int>();
+        zhanwei_fu_id_stack[3] = new Stack<int>();
+        zhanwei_fu_id_stack[4] = new Stack<int>();
+        zhanwei_fu_id_stack[5] = new Stack<int>();
+        zhanwei_fu_id_stack[6] = new Stack<int>();
 
-        Load();
-
-        SceneManager.LoadScene("r_roof");
-        //SceneManager.LoadScene("r_roof"); 
+        //SceneManager.LoadScene("r_shenshe2");
+        
+        //SceneManager.LoadScene("标题");
+        //SceneManager.LoadScene("r_roof");
+        SceneManager.LoadScene("测试");
     }
 
-    void Load()
-    {
-        string path = Application.persistentDataPath + "/plant_unlocks.json";
-        if (System.IO.File.Exists(path))
-        {
-            string json = System.IO.File.ReadAllText(path);
-            GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
-            foreach (var plant in data.plants)
-            {
-                if (plantUnlockStates.ContainsKey(plant.plantID))
-                    plantUnlockStates[plant.plantID] = plant.isUnlocked;
-            }
-        }
-        else
-        {
-            //数据加载
-            // 初始化：默认都未解锁，或从存档加载
-            foreach (var plant in global_data.normal_card)
-                plantUnlockStates[plant.植物名字] = plant.植物名字 == "豌豆射手";
-            foreach (var plant in global_data.pink_card)
-                plantUnlockStates[plant.植物名字] = false;
-            foreach (var plant in global_data.white_card)
-                plantUnlockStates[plant.植物名字] = false;
-        }
-    }
     public static GameObject instance_create(GameObject _object, Vector3 position, Quaternion rotation, string layer, int depth, Transform parent = null)
     {
         GameObject obj = Instantiate(_object, position, rotation);
@@ -187,18 +171,19 @@ public class global : MonoBehaviour
         boss1_yaomeng = false;
         imitate_choose = false;
         无限阳光 = false;
+        无冷却 = false;
         是否选择了咖啡豆 = 0;
         plantwillset = null;
 
         Array.Clear(zhanwei_zheng_id, 0, zhanwei_zheng_id.Length);
         Array.Clear(zhanwei_fu_id, 0, zhanwei_fu_id.Length);
-        for (int i = 0; i < zhanwei_zheng_id_list.Length; i++)
+        for (int i = 0; i < zhanwei_zheng_id_stack.Length; i++)
         {
-            zhanwei_zheng_id_list[i].Clear();
+            zhanwei_zheng_id_stack[i].Clear();
         }
-        for (int i = 0; i < zhanwei_fu_id_list.Length; i++)
+        for (int i = 0; i < zhanwei_fu_id_stack.Length; i++)
         {
-            zhanwei_fu_id_list[i].Clear();
+            zhanwei_fu_id_stack[i].Clear();
         }
     }
     public static string scr_layer_change_update(Vector3 pos, string name)
@@ -256,10 +241,9 @@ public class global : MonoBehaviour
         switch (zhanwei_select)
         {
             case >= 0:
-                if (zhanwei_zheng_id_list[zhanwei_select].Count > 0)
+                if (zhanwei_zheng_id_stack[zhanwei_select].Count > 0)
                 {
-                    value = zhanwei_zheng_id_list[zhanwei_select][^1];
-                    zhanwei_zheng_id_list[zhanwei_select].RemoveAt(zhanwei_zheng_id_list[zhanwei_select].Count - 1);
+                    value = zhanwei_zheng_id_stack[zhanwei_select].Pop();
                 }
                 else
                 {
@@ -268,10 +252,9 @@ public class global : MonoBehaviour
                 }
                 break;
             case < 0:
-                if (zhanwei_fu_id_list[-zhanwei_select - 1].Count > 0)
+                if (zhanwei_fu_id_stack[-zhanwei_select - 1].Count > 0)
                 {
-                    value = zhanwei_fu_id_list[-zhanwei_select - 1][^1];
-                    zhanwei_fu_id_list[-zhanwei_select - 1].RemoveAt(zhanwei_fu_id_list[-zhanwei_select - 1].Count - 1);
+                    value = zhanwei_fu_id_stack[-zhanwei_select - 1].Pop();
                 }
                 else
                 {
@@ -280,6 +263,7 @@ public class global : MonoBehaviour
                 }
                 break;
         }
+        Debug.Log("分配了" + value + ",等级" + zhanwei_select);
         return value;
     }
 
@@ -289,10 +273,10 @@ public class global : MonoBehaviour
         switch (zhanwei_select)
         {
             case >= 0:
-                zhanwei_zheng_id_list[zhanwei_select].Add(zhanwei_id);
+                zhanwei_zheng_id_stack[zhanwei_select].Push(zhanwei_id);
                 break;
             case < 0:
-                zhanwei_fu_id_list[-zhanwei_select - 1].Add(zhanwei_id);
+                zhanwei_fu_id_stack[-zhanwei_select - 1].Push(zhanwei_id);
                 break;
         }
     }

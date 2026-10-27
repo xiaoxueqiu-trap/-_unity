@@ -152,7 +152,7 @@ public class Event_hanbingu : plantparent
     {
         GameWorld.Instance.sound_play(fight_sound);
         global.main_camera.light_camera(0.5f, new Color(0,1,1,1));
-        p_and_z_script.scr_hurt_calculate(atk, component, 0);
+        p_and_z_script.scr_hurt_calculate(atk, component,this, 0);
         component.cool = 8 + freeze_time_random;
         component.ice = freeze_time_random;
     }

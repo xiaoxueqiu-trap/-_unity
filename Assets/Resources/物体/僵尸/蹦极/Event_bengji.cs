@@ -18,6 +18,8 @@ public class Event_bengji : zombie_normal
     private Renderer _renderer;
     private MaterialPropertyBlock _propBlock;
     private SkeletonAnimation skeletonAnimation2;
+    private SortingGroup sorting_group2;
+    private SpriteRenderer mubiao_spr;
 
     private string anim_drop;
     private string anim_grab;
@@ -29,26 +31,39 @@ public class Event_bengji : zombie_normal
     private int ani_action;
     private Transform mubiao;
     private bool is_time = false;
+
     [Header("目标掉落速度")]
     public float mubiao_speed = 1;
     [Header("掉落后空降时间")]
     public float down_time = 1;
     [Header("待机时间")]
     public float idle_time = 1;
+    [Header("栈位第二个调用序号")]
+    public int zhanwei_tempselect = 0;
+    private int zhanwei_nowtempid = 0;
+    private int zhanwei_tempid = 0;
+    private string layer_id2;
     // Start is called before the first frame update
     protected override void Awake()
     {
         base.Awake();
+        zhanwei_tempid = global.zhanwei_add(zhanwei_tempselect);
         main = transform.GetChild(0);
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
+        main_child = main.GetChild(0);
+        sorting_group = main_child.GetChild(1).GetComponent<SortingGroup>();
+        sorting_group2 = main_child.GetChild(0).GetComponent<SortingGroup>();
+        _propBlock = new MaterialPropertyBlock();
         _renderer = main_child.GetComponent<MeshRenderer>();
+        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
-        _propBlock = new MaterialPropertyBlock();
+        layer_set_id = "plant";
 
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
+        var main_child2 = main_child.GetChild(1);
+        butter_hat = main_child2.Find("Cornpult_butter_splat");
+        ice_shadow = main_child2.Find("icetrap");
         mubiao = transform.Find("mubiao");
+        mubiao_spr = mubiao.GetComponent<SpriteRenderer>();
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
@@ -56,8 +71,7 @@ public class Event_bengji : zombie_normal
     protected override void Start()
     {
         base.Start();
-        sorting_group.sortingLayerName = "layer_fight_line_plant_" + layer_num.ToString();
-        mubiao.GetComponent<SpriteRenderer>().sortingLayerName = layer_id;
+        mubiao_spr.sortingLayerName = "layer_fight_line_bullet_" + layer_num.ToString();
 
         anim_drop = "anim_drop";
         anim_grab = "anim_grab";
@@ -70,7 +84,7 @@ public class Event_bengji : zombie_normal
         //动画变量
         ani_action = 0;
         animation_script.animation_play(spineAnimationState, 0, anim_drop, true, anim_speed[ani_action]);
-        GetComponent<BoxCollider>().enabled = false;
+        boxcollider.enabled = false;
         mubiao.transform.position = new Vector3(transform.position.x, 0);
         main_pos[0][3] = new Vector3(main_pos[0][3].x, 1-transform.position.y);
         main_reset_rank[0][3] = 2;
@@ -86,14 +100,10 @@ public class Event_bengji : zombie_normal
     protected override void Update()
     {
         base.Update();
-        sorting_group.sortingLayerName = "layer_fight_line_plant_" + layer_num.ToString();
-        mubiao.GetComponent<SpriteRenderer>().sortingLayerName = layer_id;
+        mubiao_spr.sortingLayerName = "layer_fight_line_bullet_" + layer_num.ToString();
 
         TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
         float animationTime = currentEntry.AnimationTime;
-
-        // 计算当前帧（假设动画是30fps）
-        var currentFrame = animationTime * global.FPS;
 
         //被灰烬炸死
         if (byboom)
@@ -155,10 +165,6 @@ public class Event_bengji : zombie_normal
 
         color_calculate();
 
-        if (ani_action == 1)
-        {
-            
-        }
         if (now_speed > 0)
         {
             switch (ani_action)
@@ -166,11 +172,11 @@ public class Event_bengji : zombie_normal
                 case 0:
                     if (!is_time)
                     {
-                        if (mubiao.localPosition.y > 0)
+                        if (mubiao.localPosition.y > terrain.y)
                             mubiao.localPosition -= new Vector3(0, mubiao_speed) * Time.deltaTime;
                         else
                         {
-                            mubiao.localPosition = Vector3.zero;
+                            mubiao.localPosition = terrain;
                             is_time = true;
                         }
                     }
@@ -186,7 +192,7 @@ public class Event_bengji : zombie_normal
                             }
                             if (main_pos[0][3] == main_end_pos[0][3])
                             {
-                                GetComponent<BoxCollider>().enabled = true;
+                                boxcollider.enabled = true;
                                 ani_action = 3;
                                 animation_script.animation_play(spineAnimationState, 0, anim_idle, true, anim_speed[ani_action]);
                             }
@@ -202,21 +208,23 @@ public class Event_bengji : zombie_normal
                     }
                     break;
                 case 1:
-                    if (currentEntry.TrackTime >= currentEntry.AnimationEnd)
+                    if (currentEntry.IsComplete)
                     {
                         ani_action = 2;
                         animation_script.animation_play(spineAnimationState, 0, anim_hold, true, anim_speed[ani_action]);
                         main_end_pos[0][3] = new Vector3(main_end_pos[0][3].x, 1 - transform.position.y);
-                        GetComponent<BoxCollider>().enabled = false;
+                        boxcollider.enabled = false;
 
                         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
                         Func<zombieparent, bool> funcz = _ => false;
                         if (collision_script.scr_collision_point_justify(transform.position, _buffer, layer_mask, funcp, funcz, 0, gameObject) is plantparent p)
                         {
+                            p.delete_this();
+                            p.is_delete_nospeed = true;
+                            global.zhanwei_remove(p.zhanwei_select, p.zhanwei_id);
                             p.transform.SetParent(main);
-                            p.is_delete_this = true;
-                            if (p.GetComponent<BoxCollider>())
-                                Destroy(p.GetComponent<BoxCollider>());
+                            if (p.boxcollider)
+                                Destroy(p.boxcollider);
                         }
                     }
                     break;
@@ -241,5 +249,25 @@ public class Event_bengji : zombie_normal
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+    }
+    protected override void LateUpdate()
+    {
+        zhanwei_nowid = global.zhanwei_calculate(zhanwei_select, zhanwei_id);
+        zhanwei_nowtempid = global.zhanwei_calculate(zhanwei_tempselect, zhanwei_tempid);
+        if (sorting_group)
+        {
+            sorting_group.sortingLayerName = layer_id;
+            sorting_group2.sortingLayerName = layer_id;
+            sorting_group.sortingOrder = zhanwei_nowid;
+            sorting_group2.sortingOrder = zhanwei_nowtempid;
+        }
+
+        terrain = global.terrian_set(self_transform.position);
+        view_pos = transform.position + terrain;
+    }
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        global.zhanwei_remove(zhanwei_tempselect, zhanwei_tempid);
     }
 }

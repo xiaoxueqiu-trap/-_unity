@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &74766198394884221
+--- !u!1 &1013070373623604630
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,10 +8,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2634841419262104893}
-  - component: {fileID: 6892013997096313542}
-  - component: {fileID: 2446209246627882023}
-  - component: {fileID: 1334892888780212870}
+  - component: {fileID: 3930394610762614469}
+  - component: {fileID: 9103050192951439266}
+  - component: {fileID: 5261033212595727774}
+  - component: {fileID: 8538081776283138993}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_polevaulter)
   m_TagString: Untagged
@@ -19,13 +19,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2634841419262104893
+--- !u!4 &3930394610762614469
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74766198394884221}
+  m_GameObject: {fileID: 1013070373623604630}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34,21 +34,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7684609624791945324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6892013997096313542
+--- !u!33 &9103050192951439266
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74766198394884221}
+  m_GameObject: {fileID: 1013070373623604630}
   m_Mesh: {fileID: 0}
---- !u!23 &2446209246627882023
+--- !u!23 &5261033212595727774
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74766198394884221}
+  m_GameObject: {fileID: 1013070373623604630}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -84,13 +84,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1334892888780212870
+--- !u!114 &8538081776283138993
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74766198394884221}
+  m_GameObject: {fileID: 1013070373623604630}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
@@ -124,7 +124,7 @@ MonoBehaviour:
   physicsMovementRelativeTo: {fileID: 0}
   updateTiming: 1
   unscaledTime: 0
-  _animationName: anim_idle
+  _animationName: anim_walk
   loop: 1
   timeScale: 1
 --- !u!1 &7884037824554986303
@@ -241,7 +241,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2634841419262104893}
+  - {fileID: 3930394610762614469}
   - {fileID: 3094744355427582375}
   - {fileID: 8504606777725306419}
   m_Father: {fileID: 6538460683379273874}
@@ -413,6 +413,7 @@ MonoBehaviour:
   pop_sound: {fileID: 8300000, guid: 35a11321ed1da504087d404d2547052b, type: 3}
   jump_sound: {fileID: 8300000, guid: 0dc4e3c469c6cd6428ad6d9deefb4365, type: 3}
   unjump_sound: {fileID: 8300000, guid: 0981d5317cbfc0d4fa941810ce9ba3dd, type: 3}
+  fuhuo_spr: {fileID: 21300000, guid: f7fdd9ddccb1b354fb80500067f0d1e0, type: 3}
   jump_data: {x: -0.05, y: 0.8}
   atk: 100
   gaojianguo_dx: 0.3

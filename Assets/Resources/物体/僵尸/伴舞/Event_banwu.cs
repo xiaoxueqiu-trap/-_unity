@@ -36,8 +36,7 @@ public class Event_banwu : zombie_normal
 
     [Header("伤害")]
     public float atk = 50;
-    
-    private float wuwang_xscale = -1;
+
     public float wuwang_temp_time = 0f;
     [Header("举手间隔")]
     public float arm_raise_alltime = 2f;
@@ -113,11 +112,10 @@ public class Event_banwu : zombie_normal
         ani_fight = "anim_eat";
         ani_death = "anim_death";
                                         //walk,aemraise,eat,death
-        anim_speed = new float[] { 0.5f,0.5f,0.5f,0.5f };
+        anim_speed = new float[] { 0.5f,0.5f,1f,0.8f };
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState,0, ani_walk, true, anim_speed[0]);
-        wuwang_xscale = 1;
         wuwang_temp_time = arm_raise_alltime;
 
         //动画变量
@@ -140,8 +138,6 @@ public class Event_banwu : zombie_normal
     protected override void Update()
     {
         base.Update();
-        
-        main.localScale = new Vector3(wuwang_xscale, 1, 1);
 
         TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
         float animationTime = currentEntry.AnimationTime;
@@ -224,22 +220,22 @@ public class Event_banwu : zombie_normal
                             ani_action = 1;
                             animation_script.animation_play(spineAnimationState, 0, ani_armraise, true, anim_speed[ani_action]);
                             wuwang_temp_time = arm_raise_now_alltime;
-                            wuwang_xscale = -1;
+                            skeleton.ScaleX = -1;
                         }
                         break;
                     case 1:
                         wuwang_temp_time -= Time.deltaTime * now_speed;
-                        if (currentEntry.TrackTime >= currentEntry.AnimationEnd)
+                        if (currentEntry.IsComplete)
                         {
                             currentEntry.TrackTime = 0;
-                            wuwang_xscale *= -1;
+                            skeleton.ScaleX *= -1;
                         }
                         if (wuwang_temp_time <= 0)
                         {
                             ani_action = 0;
                             animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
                             wuwang_temp_time = arm_raise_alltime;
-                            wuwang_xscale = 1;
+                            skeleton.ScaleX = 1;
                         }
                         break;
                 }
@@ -332,7 +328,7 @@ public class Event_banwu : zombie_normal
                     currentEntry.TimeScale = anim_speed[3] * now_speed;
                     ani_action = 3;
                     animation_script.animation_play(spineAnimationState,0,ani_death, false, anim_speed[ani_action]);
-                    wuwang_xscale = 1;
+                    skeleton.ScaleX = 1;
                     is_die = true;
                 }
             }
@@ -372,7 +368,7 @@ public class Event_banwu : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);

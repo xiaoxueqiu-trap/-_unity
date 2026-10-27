@@ -181,13 +181,13 @@ public class obj_dazuihua : plantparent
                 }
                 else
                 {
-                    p_and_z_script.scr_hurt_calculate(atk, component[0], 0);
+                    p_and_z_script.scr_hurt_calculate(atk, component[0],this, 0);
                     return false;
                 }
             }
             else
             {
-                p_and_z_script.scr_hurt_calculate(atk, component[0], 0);
+                p_and_z_script.scr_hurt_calculate(atk, component[0],this, 0);
                 return false;
             }
         }

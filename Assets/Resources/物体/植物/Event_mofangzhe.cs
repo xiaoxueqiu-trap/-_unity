@@ -125,7 +125,7 @@ public class Event_mofangzhe : plantparent
                 {
                     GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
                     var str = "layer_fight_line_bullet_" + layer_num.ToString();
-                    global.instance_create(obj_imitate_part, view_pos + new Vector3(0, 0.2f, 0), Quaternion.identity, str, 1);
+                    global.instance_create(obj_imitate_part, main.position + new Vector3(0, 0.2f, 0), Quaternion.identity, str, 1);
                     var a = Instantiate(plant_self_obj, transform.position, Quaternion.identity).GetComponent<plantparent>();
                     a.plant_self_card = card_data.图案;
                     a.plant_self_obj = card_data.对应实例;

@@ -92,6 +92,7 @@ public class pause_menu : MonoBehaviour
     public void Resume()
     {
         pausemanu_ui.SetActive(false);
+        global.is_click = 0;
         GameWorld.Instance.globalmusic_audiosource.UnPause();
         mainResume();
     }
@@ -108,7 +109,7 @@ public class pause_menu : MonoBehaviour
         GameWorld.Instance.globalmusic_audiosource.Stop();
         GameWorld.Instance.globalmusic = null;
         mainResume();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene("Ö÷²Ëµ¥");
     }
     public void click_setting()
     {

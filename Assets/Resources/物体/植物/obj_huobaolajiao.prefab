@@ -313,8 +313,8 @@ MonoBehaviour:
   eat_change_line: 0
   can_meihuo: 1
   bullet_dy: 0.45
-  bullet_get_pos_offset: {x: 0, y: 0, z: 0}
-  be_throw_setting: {x: 0, y: 0.5}
+  bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  be_throw_setting: {x: -0.2, y: 0.7}
   mask_depth: 0
   zhanwei_select: 0
   allhp: 300

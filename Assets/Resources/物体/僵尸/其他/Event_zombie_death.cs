@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Entities.UniversalDelegates;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Event_zombie_death : MonoBehaviour
@@ -52,7 +53,7 @@ public class Event_zombie_death : MonoBehaviour
         }
     }
 
-    public void draw_event(float r, float g, float b, bool is_mask,float mask_y, bool is_fuhuo)
+    public void draw_event(float r, float g, float b, bool is_mask,float mask_y, bool is_fuhuo,bool is_imitate, Vector2 color_multipal = default)
     {
         var _propBlock = new MaterialPropertyBlock();
         var _renderer = GetComponent<SpriteRenderer>();
@@ -74,6 +75,20 @@ public class Event_zombie_death : MonoBehaviour
 
             if (is_fuhuo)
                 _propBlock.SetFloat("_IsWhite", 1);
+
+            if (is_imitate)
+            {
+                _propBlock.SetFloat("_isGray", 1);
+                _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                _propBlock.SetFloat("_Grayscale", color_multipal.x);
+                _propBlock.SetFloat("GrayIntensity", color_multipal.y);
+                _propBlock.SetFloat("_RValue", 0.7f);
+                _propBlock.SetFloat("_GValue", 0.7f);
+                _propBlock.SetFloat("_BValue", 0.2f);
+            }
+            else
+                _propBlock.SetFloat("_isGray", 0);
+
             _renderer.SetPropertyBlock(_propBlock);
         }
     }

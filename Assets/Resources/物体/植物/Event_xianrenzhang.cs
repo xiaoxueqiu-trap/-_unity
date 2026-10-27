@@ -126,8 +126,8 @@ public class Event_xianrenzhang : plantparent
             case 0:
                 Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.unhit_rank <= 0 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
                 Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.unhit_rank <= 0);
-                Func<plantparent, bool> funcp2 = c => (c.is_fly);
-                Func<zombieparent, bool> funcz2 = c => (c.is_fly);
+                Func<plantparent, bool> funcp2 = c => (c.is_fly > 0);
+                Func<zombieparent, bool> funcz2 = c => (c.is_fly > 0);
                 var b = collision_script.scr_collision_line_justify(transform.position, new Vector3(float.MaxValue, transform.position.y),true, _buffer, layer_mask, funcp, funcz, -2, gameObject,null,null,funcp2,funcz2);
                 if (b[1])
                     is_rise= true;
@@ -239,10 +239,11 @@ public class Event_xianrenzhang : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_jianci_bullet>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         if (is_rise)
         {
             bulletmask.dy = bullet_dy2 + main.localPosition.y;
-            bulletmask.is_fly = true;
+            bulletmask.is_fly = 1;
         }
         else
         {

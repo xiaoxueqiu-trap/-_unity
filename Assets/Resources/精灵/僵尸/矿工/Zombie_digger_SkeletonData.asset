@@ -25,10 +25,13 @@ MonoBehaviour:
     screenMaterials: []
   skeletonDataModifiers: []
   fromAnimation:
+  - anim_drill
   - anim_dig
   toAnimation:
+  - anim_landing
   - anim_drill
   duration:
+  - 0
   - 0
   defaultMix: 0.2
   controller: {fileID: 0}

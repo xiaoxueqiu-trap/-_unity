@@ -45,7 +45,7 @@ Material:
     m_Ints: []
     m_Floats:
     - BlueMult: 1
-    - GrayIntensity: 0.7
+    - GrayIntensity: 0.87
     - GreenMult: 1
     - Intensity: 1
     - PixelSnap: 0
@@ -61,7 +61,7 @@ Material:
     - _EnableExternalAlpha: 0
     - _Feather: 0
     - _GValue: 0.7
-    - _Grayscale: 1
+    - _Grayscale: 0.93
     - _InverseMask: 0
     - _Invert: 0
     - _InvertMask: 0

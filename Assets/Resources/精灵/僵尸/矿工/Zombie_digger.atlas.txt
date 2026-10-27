@@ -1,89 +1,303 @@
 Zombie_digger.png
-	size: 274, 711
+	size: 332, 1032
 	filter: Linear, Linear
 	pma: true
-Zombie_digger_body
-	bounds: 192, 627, 82, 79
+Cabbagepult_basket
+	bounds: 134, 241, 63, 40
+Cabbagepult_basket_overlay
+	bounds: 92, 180, 63, 40
 	rotate: 90
+Cabbagepult_blink1
+	bounds: 212, 60, 18, 12
+Cabbagepult_blink2
+	bounds: 232, 60, 18, 12
+Cabbagepult_cabbage
+	bounds: 303, 597, 30, 27
+	rotate: 90
+Cabbagepult_eyebrow
+	bounds: 290, 287, 10, 8
+Cabbagepult_head
+	bounds: 208, 338, 59, 47
+Cabbagepult_leaf
+	bounds: 278, 43, 19, 19
+Cabbagepult_stalk1
+	bounds: 317, 82, 13, 15
+Cabbagepult_stalk2
+	bounds: 319, 151, 23, 11
+	rotate: 90
+Cabbagepult_stalk3
+	bounds: 317, 99, 16, 13
+	rotate: 90
+Cabbagepult_stalk4
+	bounds: 225, 10, 9, 13
+CherryBomb_leaf1
+	bounds: 227, 38, 20, 20
+CherryBomb_leaf1tip
+	bounds: 306, 64, 9, 17
+CherryBomb_leaf2
+	bounds: 314, 418, 16, 19
+CherryBomb_leaf3
+	bounds: 317, 481, 22, 13
+	rotate: 90
+CherryBomb_left1
+	bounds: 86, 127, 51, 45
+	rotate: 90
+CherryBomb_lefteye11
+	bounds: 317, 56, 13, 10
+CherryBomb_lefteye21
+	bounds: 317, 459, 20, 13
+	rotate: 90
+CherryBomb_leftmouth1
+	bounds: 318, 117, 24, 12
+	rotate: 90
+CherryBomb_leftstem
+	bounds: 315, 305, 15, 33
+CherryBomb_right1
+	bounds: 265, 240, 45, 41
+	rotate: 90
+CherryBomb_righteye11
+	bounds: 249, 466, 11, 11
+CherryBomb_righteye21
+	bounds: 313, 29, 15, 11
+CherryBomb_rightmouth1
+	bounds: 302, 287, 9, 8
+CherryBomb_rightstem
+	bounds: 262, 445, 53, 48
+GatlingPea_barrel
+	bounds: 303, 629, 43, 27
+	rotate: 90
+GatlingPea_blink1
+	bounds: 172, 35, 28, 23
+GatlingPea_blink2
+	bounds: 153, 3, 28, 23
+	rotate: 90
+GatlingPea_head
+	bounds: 264, 918, 70, 65
+	rotate: 90
+GatlingPea_helmet
+	bounds: 133, 466, 82, 87
+	rotate: 90
+GatlingPea_mouth
+	bounds: 193, 284, 52, 60
+	rotate: 90
+GatlingPea_mouth_overlay
+	bounds: 252, 177, 38, 60
+HypnoShroom_body
+	bounds: 269, 340, 45, 53
+HypnoShroom_eye1
+	bounds: 295, 26, 15, 16
+	rotate: 90
+HypnoShroom_eye2
+	bounds: 247, 17, 11, 11
+HypnoShroom_head
+	bounds: 137, 394, 69, 70
+Jalapeno_body
+	bounds: 2, 39, 57, 86
+Jalapeno_cheek
+	bounds: 317, 68, 13, 12
+Jalapeno_eye1
+	bounds: 202, 35, 23, 23
+Jalapeno_eye2
+	bounds: 260, 17, 10, 11
+Jalapeno_eyebrow1
+	bounds: 274, 30, 19, 11
+Jalapeno_eyebrow2
+	bounds: 272, 18, 11, 10
+Jalapeno_mouth
+	bounds: 203, 8, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 303, 580, 27, 15
+Melonpult_blink1
+	bounds: 184, 79, 33, 17
+Melonpult_blink2
+	bounds: 312, 522, 33, 17
+	rotate: 90
+Melonpult_body
+	bounds: 199, 239, 64, 43
+Melonpult_eyebrow
+	bounds: 103, 314, 13, 7
+Melonpult_melon
+	bounds: 262, 495, 55, 48
+	rotate: 90
+Melonpult_stalk
+	bounds: 53, 2, 41, 23
+PeaShooter_Head
+	bounds: 264, 846, 70, 65
+	rotate: 90
+PeaShooter_blink1
+	bounds: 178, 5, 28, 23
+	rotate: 90
+PeaShooter_blink2
+	bounds: 287, 96, 28, 23
+PeaShooter_eyebrow
+	bounds: 287, 83, 22, 11
+PeaShooter_frontleaf
+	bounds: 92, 245, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 96, 2, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 315, 272, 15, 31
+PeaShooter_headleaf_2rdfarthest
+	bounds: 252, 47, 17, 24
+	rotate: 90
+PeaShooter_headleaf_3rdfarthest
+	bounds: 312, 505, 15, 18
+	rotate: 90
+PeaShooter_headleaf_farthest
+	bounds: 317, 439, 18, 13
+	rotate: 90
+PeaShooter_headleaf_nearest
+	bounds: 282, 64, 17, 22
+	rotate: 90
+PeaShooter_headleaf_tip_bottom
+	bounds: 316, 349, 17, 14
+	rotate: 90
+PeaShooter_headleaf_tip_top
+	bounds: 316, 42, 14, 12
+PeaShooter_mouth
+	bounds: 2, 2, 35, 49
+	rotate: 90
+PeaShooter_sprout
+	bounds: 316, 368, 18, 14
+	rotate: 90
+SnowPea_blink1
+	bounds: 222, 74, 28, 23
+SnowPea_blink2
+	bounds: 252, 66, 28, 23
+SnowPea_crystals1
+	bounds: 264, 990, 40, 66
+	rotate: 90
+SnowPea_crystals2
+	bounds: 247, 142, 35, 33
+SnowPea_crystals3
+	bounds: 292, 197, 38, 41
+SnowPea_head
+	bounds: 264, 774, 70, 65
+	rotate: 90
+SnowPea_mouth
+	bounds: 255, 287, 33, 49
+Starfruit_body
+	bounds: 2, 208, 104, 88
+	rotate: 90
+Starfruit_eyes1
+	bounds: 269, 552, 35, 20
+Starfruit_eyes2
+	bounds: 140, 60, 35, 20
+Starfruit_leaf
+	bounds: 236, 11, 12, 9
+	rotate: 90
+Starfruit_mouth
+	bounds: 227, 25, 14, 11
+Starfruit_smile
+	bounds: 316, 388, 28, 14
+	rotate: 90
+Starfruit_stem
+	bounds: 299, 43, 19, 15
+	rotate: 90
+Tallnut_body
+	bounds: 2, 314, 99, 146
+ThreePeater_blink1
+	bounds: 247, 6, 10, 9
+ThreePeater_blink2
+	bounds: 259, 6, 10, 9
+ThreePeater_head
+	bounds: 252, 110, 30, 30
+ThreePeater_mouth
+	bounds: 226, 135, 19, 43
+Wallnut_body
+	bounds: 133, 550, 100, 100
+WinterMelon_basket
+	bounds: 137, 342, 69, 50
+WinterMelon_basket_overlay
+	bounds: 222, 479, 69, 38
+	rotate: 90
+WinterMelon_blink1
+	bounds: 177, 60, 33, 17
+WinterMelon_blink2
+	bounds: 252, 91, 33, 17
+WinterMelon_eyebrow
+	bounds: 308, 241, 12, 6
+WinterMelon_melon
+	bounds: 95, 61, 64, 43
+	rotate: 90
+WinterMelon_projectile
+	bounds: 257, 395, 55, 48
+WinterMelon_stalk
+	bounds: 290, 297, 41, 23
+	rotate: 90
+Zombie_digger_body
+	bounds: 2, 127, 82, 79
 Zombie_digger_dig0
-	bounds: 192, 136, 98, 32
+	bounds: 264, 674, 98, 32
 	rotate: 90
 Zombie_digger_dig1
-	bounds: 226, 128, 98, 32
+	bounds: 298, 674, 98, 32
 	rotate: 90
 Zombie_digger_dig2
-	bounds: 192, 36, 98, 32
+	bounds: 103, 362, 98, 32
 	rotate: 90
 Zombie_digger_dig3
-	bounds: 226, 28, 98, 32
+	bounds: 235, 552, 98, 32
 	rotate: 90
 Zombie_digger_dig4
-	bounds: 2, 22, 98, 32
+	bounds: 61, 27, 98, 32
+	rotate: 90
 Zombie_digger_dig5
-	bounds: 102, 2, 98, 32
+	bounds: 269, 574, 98, 32
+	rotate: 90
 Zombie_digger_dirt
-	bounds: 251, 403, 25, 11
-	rotate: 90
+	bounds: 222, 466, 25, 11
 Zombie_digger_hardhat
-	bounds: 192, 578, 77, 47
-Zombie_digger_head
-	bounds: 192, 519, 57, 57
-Zombie_digger_head2
-	bounds: 192, 460, 57, 57
-Zombie_digger_head_eye
-	bounds: 192, 401, 57, 57
-Zombie_digger_innerarm_hand
-	bounds: 251, 528, 22, 21
+	bounds: 208, 387, 77, 47
 	rotate: 90
+Zombie_digger_head
+	bounds: 134, 283, 57, 57
+Zombie_digger_head2
+	bounds: 134, 182, 57, 57
+Zombie_digger_head_eye
+	bounds: 193, 180, 57, 57
+Zombie_digger_innerarm_hand
+	bounds: 308, 249, 22, 21
 Zombie_digger_innerarm_lower
-	bounds: 242, 326, 28, 34
+	bounds: 222, 99, 28, 34
 Zombie_digger_innerarm_upper
-	bounds: 202, 2, 31, 24
+	bounds: 120, 7, 31, 24
 Zombie_digger_innerleg_foot
-	bounds: 192, 236, 40, 26
+	bounds: 95, 33, 40, 26
 Zombie_digger_innerleg_lower
-	bounds: 237, 255, 31, 33
+	bounds: 284, 143, 31, 33
 	rotate: 90
 Zombie_digger_innerleg_upper
-	bounds: 234, 228, 33, 25
+	bounds: 137, 33, 33, 25
 Zombie_digger_jaw
-	bounds: 251, 430, 23, 15
-	rotate: 90
+	bounds: 249, 30, 23, 15
 Zombie_digger_outerarm_hand
-	bounds: 251, 552, 24, 21
-	rotate: 90
+	bounds: 306, 557, 24, 21
 Zombie_digger_outerarm_lower
-	bounds: 237, 288, 36, 35
-	rotate: 90
+	bounds: 184, 98, 36, 35
 Zombie_digger_outerarm_upper
-	bounds: 192, 308, 42, 43
-	rotate: 90
+	bounds: 140, 82, 42, 43
 Zombie_digger_outerarm_upper2
-	bounds: 192, 264, 42, 43
-	rotate: 90
+	bounds: 182, 135, 42, 43
 Zombie_digger_outerleg_fool
-	bounds: 251, 455, 37, 19
-	rotate: 90
+	bounds: 292, 176, 37, 19
 Zombie_digger_outerleg_lower
-	bounds: 251, 494, 32, 20
-	rotate: 90
+	bounds: 284, 121, 32, 20
 Zombie_digger_outerleg_upper
-	bounds: 242, 362, 37, 29
+	bounds: 103, 323, 37, 29
 	rotate: 90
 Zombie_digger_pickaxe
-	bounds: 192, 352, 48, 47
+	bounds: 133, 127, 48, 47
+	rotate: 90
 Zombie_digger_rise2
-	bounds: 2, 580, 129, 188
-	rotate: 90
+	bounds: 2, 842, 129, 188
 Zombie_digger_rise3
-	bounds: 2, 449, 129, 188
-	rotate: 90
+	bounds: 2, 652, 129, 188
 Zombie_digger_rise4
-	bounds: 2, 318, 129, 188
-	rotate: 90
+	bounds: 133, 842, 129, 188
 Zombie_digger_rise5
-	bounds: 2, 187, 129, 188
-	rotate: 90
+	bounds: 2, 462, 129, 188
 Zombie_digger_rise6
-	bounds: 2, 56, 129, 188
-	rotate: 90
+	bounds: 133, 652, 129, 188

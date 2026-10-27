@@ -194,7 +194,7 @@ public class Event_youyugu : plantparent
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0);
         var a = collision_script.scr_collision_area_justify(transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, layer_mask, funcp, funcz, "",gameObject,
-            c => p_and_z_script.scr_hurt_calculate(atk, c, 0,0,2), c => p_and_z_script.scr_hurt_calculate(atk, c, 0,0,2));
+            c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,0,2), c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,0,2));
         if (a)
         {
             GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);

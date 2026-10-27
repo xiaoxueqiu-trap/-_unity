@@ -315,8 +315,8 @@ MonoBehaviour:
   be_throw_setting: {x: -0.2, y: 0.7}
   mask_depth: 0
   zhanwei_select: 0
-  allhp: 600
-  hp: 600
+  allhp: 500
+  hp: 500
   hit: 0
   white_alpha: 0
   view_pos: {x: 0, y: 0, z: 0}
@@ -345,14 +345,18 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
+  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0
   byboom: 0
   unbeatable: 0
-  temp_phyhp: 600
+  temp_phyhp: 500
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
@@ -362,7 +366,7 @@ MonoBehaviour:
   none_onhit: []
   butter_offset: {x: 0, y: 0.1, z: 0}
   ciligu_sprite: []
-  eat_data: {x: 0, y: 0.3}
+  eat_data: {x: 0, y: 0.15}
   die_sprite:
   - {fileID: 21300000, guid: 7778f61f42f9c6d4799e425d6a29f209, type: 3}
   die_time: 1
@@ -373,12 +377,12 @@ MonoBehaviour:
   water_depth: 0.3
   is_water_animation: 0
   main_dirt_depth: 1
-  shoot_height: 0
+  shoot_height: 0.8
   is_use_ladder: 1
   fly_hp: 0
   defence_hp: 0
   hat_hp: 0
-  phy_hp: 600
+  phy_hp: 500
   fly_allhp: 0
   defence_allhp: 0
   defence_rank: 0
@@ -389,12 +393,15 @@ MonoBehaviour:
   head_is_throw: 0
   is_die: 0
   change_line_y: 0
+  change_line: 0
   zombiedata: {fileID: 0}
   now_speed: 0
   ciligu_fangju: []
   is_car_death: 0
   tempcolor: {r: 0, g: 0, b: 0, a: 0}
   eat_plant_all: []
+  imitate: 0
+  "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
   is_mask: 1
   hete_data: {fileID: 0}

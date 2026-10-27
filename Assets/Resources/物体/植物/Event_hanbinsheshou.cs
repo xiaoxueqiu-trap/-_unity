@@ -180,6 +180,7 @@ public class Event_hanbinsheshou : plantparent
         bulletmask.bullet_rank = -1;
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
 }

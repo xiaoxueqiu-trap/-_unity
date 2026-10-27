@@ -1,0 +1,10 @@
+ready.png
+	size: 908, 137
+	filter: Linear, Linear
+	pma: true
+StartPlant
+	bounds: 2, 2, 300, 133
+StartReady
+	bounds: 304, 2, 300, 133
+StartSet
+	bounds: 606, 2, 300, 133

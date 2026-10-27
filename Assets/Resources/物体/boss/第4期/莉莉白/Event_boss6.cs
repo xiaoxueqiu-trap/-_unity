@@ -101,7 +101,7 @@ public class Event_boss6 : bossparent
                 for (int i = 0;i<list.Count;i++)
                 {
                     if (list[i] != null)
-                        list[i].default_carddata(change_card[UnityEngine.Random.Range(0, change_card.Length)]);
+                        list[i].default_carddata(change_card[UnityEngine.Random.Range(0, change_card.Length)],null);
                 }
                 break;
             case 1:

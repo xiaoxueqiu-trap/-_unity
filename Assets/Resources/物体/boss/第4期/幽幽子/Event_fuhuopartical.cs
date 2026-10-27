@@ -12,6 +12,7 @@ public class Event_boss8fuhuopartical : MonoBehaviour
     public int layer_num = 1;
 
     public Zombie_data zombie_Data;
+    public Sprite fuhuo_spr;
     public Heterotactic_data hete_data;
 
     private SpriteRenderer spriterenderer;
@@ -38,6 +39,7 @@ public class Event_boss8fuhuopartical : MonoBehaviour
     {
         var a=global.instance_create(obj_boss8fuhuo, transform.position, Quaternion.identity, spriterenderer.sortingLayerName, 0).GetComponent<Event_boss8fuhuo>();
         a.zombie_Data = zombie_Data;
+        a.fuhuo_spr = fuhuo_spr;
         a.hete_data = hete_data;
         a.layer_num = layer_num;
     }

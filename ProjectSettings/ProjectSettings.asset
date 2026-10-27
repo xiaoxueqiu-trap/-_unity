@@ -14,7 +14,7 @@ PlayerSettings:
   accelerometerFrequency: 60
   companyName: DefaultCompany
   productName: "\u4E1C\u65B9\u6708\u7075\u68A6"
-  defaultCursor: {fileID: 2800000, guid: c93e9ec87d63b674490f5bc8eedb4bec, type: 3}
+  defaultCursor: {fileID: 0}
   cursorHotspot: {x: 32, y: 32}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
   m_ShowUnitySplashScreen: 1

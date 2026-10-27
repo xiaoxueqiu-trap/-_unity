@@ -28,8 +28,8 @@ public class Event_binche : zombie_normal
 
     [Header("移速")]
     public float normal_speed = 1f;
-    [Header("压僵尸每秒伤害")]
-    public float atk = 20f;
+    [Header("我方判定大小")]
+    public Vector2 eat_data2 = new Vector2(0.4f, 0.8f);
 
     private float phy_hp1;
     private float phy_hp2;
@@ -226,7 +226,10 @@ public class Event_binche : zombie_normal
             if (ani_action == 0 && now_speed > 0)
             {
                 //是否在啃植物
-                eat_plant = scr_justify_zombie_eat(transform.position, eat_data,2);
+                if (is_plant)
+                    eat_plant = scr_justify_zombie_eat(transform.position, eat_data2, 2, 0, true);
+                else
+                    eat_plant = scr_justify_zombie_eat(transform.position, eat_data, 2, 0, true);
                 if (eat_plant != null)
                 {
                     if (eat_plant is plantparent p)
@@ -234,7 +237,7 @@ public class Event_binche : zombie_normal
                         if (p.is_zache)
                         {
                             GameWorld.Instance.sound_play(zha_sound);
-                            p_and_z_script.scr_hurt_calculate(300, eat_plant,0);
+                            p_and_z_script.scr_hurt_calculate(300, eat_plant,this,0);
                             if (boxcollider != null)
                             { 
                                 Destroy(boxcollider);
@@ -264,10 +267,6 @@ public class Event_binche : zombie_normal
                             return;
                         }
                         p.scr_squash();
-                    }
-                    else if (eat_plant is zombieparent)
-                    {
-                        p_and_z_script.scr_hurt_calculate_zombie_atk(atk * Time.deltaTime * now_speed, eat_plant, this);
                     }
                 }
                 float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);

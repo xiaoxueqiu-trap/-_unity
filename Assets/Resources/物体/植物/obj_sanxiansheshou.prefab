@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4533648289050928676
+--- !u!1 &6674556655448570539
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,10 +8,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1799369666104681054}
-  - component: {fileID: 8053168098494108525}
-  - component: {fileID: 1023396744734285024}
-  - component: {fileID: 3556061618948317902}
+  - component: {fileID: 1237571065467391603}
+  - component: {fileID: 7478561085156474783}
+  - component: {fileID: 8896109071537898202}
+  - component: {fileID: 738420631720034361}
   m_Layer: 0
   m_Name: Spine GameObject (ThreePeater)
   m_TagString: Untagged
@@ -19,13 +19,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1799369666104681054
+--- !u!4 &1237571065467391603
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4533648289050928676}
+  m_GameObject: {fileID: 6674556655448570539}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34,21 +34,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7684609624791945324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8053168098494108525
+--- !u!33 &7478561085156474783
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4533648289050928676}
+  m_GameObject: {fileID: 6674556655448570539}
   m_Mesh: {fileID: 0}
---- !u!23 &1023396744734285024
+--- !u!23 &8896109071537898202
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4533648289050928676}
+  m_GameObject: {fileID: 6674556655448570539}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -84,13 +84,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3556061618948317902
+--- !u!114 &738420631720034361
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4533648289050928676}
+  m_GameObject: {fileID: 6674556655448570539}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
@@ -241,7 +241,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1799369666104681054}
+  - {fileID: 1237571065467391603}
   - {fileID: 6111852241503428042}
   - {fileID: 6111415941737006994}
   - {fileID: 5698253467104537279}
@@ -257,7 +257,7 @@ SortingGroup:
   m_GameObject: {fileID: 8486738986331124096}
   m_Enabled: 1
   m_SortingLayerID: -1651641257
-  m_SortingLayer: 39
+  m_SortingLayer: 40
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!1 &8534868803540549385
@@ -342,10 +342,12 @@ MonoBehaviour:
   no_ice: 0
   no_dizzy: 0
   no_rampage: 0
+  is_delete_this: 0
   normal_hsp: 0
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
+  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
   zhanwei_nowid: 0
@@ -371,16 +373,18 @@ MonoBehaviour:
   is_other_stuff: 00000000
   is_ladder: 0
   cafeidou_buff: 0
-  is_beitou: 0
   now_speed: 1
   plant_self_card: {fileID: 0}
   plant_self_obj: {fileID: 0}
   ladder: {fileID: 0}
+  boss_zhenxie_time: 0
   is_fenying: 0
+  is_change_pos: 0
   change_pos_speed: 2
   end_pos: {x: 0, y: 0, z: 0}
   no_move: 0
   temp_grasspos: {x: 0, y: 0, z: 0}
+  huge_no_move: 0
   is_fuhuo: 1
   longqiujun_skill: 0
   is_toumin: 0
@@ -390,6 +394,7 @@ MonoBehaviour:
   "\u79CD\u7C7B": 0
   "\u540D\u79F0": 
   "\u6C34\u751F": 0
+  "\u74E6\u7247": 0
   "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   obj_bean: {fileID: 6006693629752510852, guid: 3fcdcc87836309743915c9326e478273, type: 3}
   fight_sound:

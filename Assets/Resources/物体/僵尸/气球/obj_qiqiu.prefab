@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4822231341849477579
+--- !u!1 &3546884619345259359
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,10 +8,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3598707639914988241}
-  - component: {fileID: 4458064590705937289}
-  - component: {fileID: 2478026756901355043}
-  - component: {fileID: 92203506063448891}
+  - component: {fileID: 5724319673803252100}
+  - component: {fileID: 6346744273463162372}
+  - component: {fileID: 418327206270627292}
+  - component: {fileID: 5195825588774038729}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_balloon)
   m_TagString: Untagged
@@ -19,13 +19,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3598707639914988241
+--- !u!4 &5724319673803252100
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4822231341849477579}
+  m_GameObject: {fileID: 3546884619345259359}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34,21 +34,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7684609624791945324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4458064590705937289
+--- !u!33 &6346744273463162372
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4822231341849477579}
+  m_GameObject: {fileID: 3546884619345259359}
   m_Mesh: {fileID: 0}
---- !u!23 &2478026756901355043
+--- !u!23 &418327206270627292
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4822231341849477579}
+  m_GameObject: {fileID: 3546884619345259359}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -84,13 +84,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &92203506063448891
+--- !u!114 &5195825588774038729
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4822231341849477579}
+  m_GameObject: {fileID: 3546884619345259359}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
@@ -124,8 +124,8 @@ MonoBehaviour:
   physicsMovementRelativeTo: {fileID: 0}
   updateTiming: 1
   unscaledTime: 0
-  _animationName: anim_idle
-  loop: 0
+  _animationName: 
+  loop: 1
   timeScale: 1
 --- !u!1 &7884037824554986303
 GameObject:
@@ -241,7 +241,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3598707639914988241}
+  - {fileID: 5724319673803252100}
   - {fileID: 3094744355427582375}
   - {fileID: 8504606777725306419}
   m_Father: {fileID: 6538460683379273874}
@@ -348,6 +348,7 @@ MonoBehaviour:
   boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0

@@ -30,17 +30,21 @@ public class Fight_data : ScriptableObject
     public bool 是否有瓦片地形;
     public bool 所有卡牌是否可用;
     [Header("选卡音乐")]
-    public string choose_card_music;
+    public AudioClip choose_card_music;
     [Header("选卡音乐音量")]
     public float choose_card_music_volumn = 0.3f;
     [Header("初始战斗音乐")]
-    public string fight_music;
+    public AudioClip fight_music;
     [Header("初始战斗音乐音量")]
     public float fight_music_volumn = 0.3f;
     [Header("结束后音量是否消失")]
     public bool is_end_no_music = false;
+    //草地
     //2.2;0.5;0.8;1
+    //屋顶
     //2.2;0.55;0.8;0.85
+    //后院
+    //2.2;0.65;0.8;0.85
     [Header("行列设置0:startx,1:starty,2:dx,3dy")]
     public Vector4 行列设置 = new Vector4(2.2f,0,0.8f,1f);
     public bool 是否有小推车;

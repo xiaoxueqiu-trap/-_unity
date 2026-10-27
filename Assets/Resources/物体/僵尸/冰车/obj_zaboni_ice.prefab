@@ -214,7 +214,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 2114240357
   m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_SortAtRoot: 0
 --- !u!1 &6526193749720194112
 GameObject:
@@ -276,7 +276,7 @@ MonoBehaviour:
   ice_sr: {fileID: 9029195055889405519}
   right_ice_sr: {fileID: 679559522838795980}
   binche: []
-  org_dx: 0
+  org_dy: 0
   disappear_time: 15
   temp_time: 0
   layer_num: 0

@@ -231,6 +231,7 @@ public class Event_sanxiansheshou : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_bean>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
         bulletmask.move_offset = new Vector3(0, -global.grass_dy, 0);
         bulletmask.move_speed = 2f;
@@ -243,6 +244,7 @@ public class Event_sanxiansheshou : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_bean>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
 
@@ -254,6 +256,7 @@ public class Event_sanxiansheshou : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_bean>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
         bulletmask.move_offset = new Vector3(0, global.grass_dy, 0);
         bulletmask.move_speed = 2f;

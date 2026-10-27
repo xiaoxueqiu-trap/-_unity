@@ -193,6 +193,7 @@ public class Event_maoweicao : plantparent
         bulletmask.target = gongyuan;
         bulletmask.is_fly_bullet = true;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
 }

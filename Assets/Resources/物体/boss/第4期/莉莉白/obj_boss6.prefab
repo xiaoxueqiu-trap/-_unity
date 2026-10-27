@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: e08d427518a170a47855c3194c98ea75, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4f939b326d6dd2c43a16183e6cba5279, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -119,27 +119,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a56877d1c0575d4fb49b19aaf70a4e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  allhp: 0
-  hp: 0
-  is_meihuo_buff: 1
+  prefab_use: {fileID: 0}
+  eat_sound: []
   is_fly: 0
   eat_change_line: 0
-  is_plant: 0
+  can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
+  bullet_dy: 0.45
+  bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
   be_throw_setting: {x: 0, y: 0.93}
-  normal_hsp: 0
-  layer_num: 0
-  layer_id: 
-  flag: 0
-  kill: 0
-  unhit_rank: 0
-  byboom: 0
-  hit_kind: 
-  unbeatable: 0
-  temp_phyhp: 0
+  mask_depth: 0
+  zhanwei_select: 0
+  allhp: 0
+  hp: 0
   hit: 0
   white_alpha: 0
-  is_leimogu_buff: 0
-  is_dazui_buff: 1
+  view_pos: {x: 0, y: 0, z: 0}
+  real_throw_vec: {x: 0, y: 0, z: 0}
+  is_plant: 0
   cool: 0
   green: 0
   butter: 0
@@ -150,6 +148,7 @@ MonoBehaviour:
   yinxing: 0
   is_ice: 0
   is_butter: 0
+  is_meihuo_buff2: 0
   no_cool: 0
   no_green: 0
   no_butter: 0
@@ -157,10 +156,38 @@ MonoBehaviour:
   no_ice: 0
   no_dizzy: 0
   no_rampage: 0
+  is_delete_this: 0
+  is_delete_nospeed: 0
+  normal_hsp: 0
+  layer_num: 0
+  layer_id: 
+  self_transform: {fileID: 0}
+  boxcollider: {fileID: 0}
+  terrain: {x: 0, y: 0, z: 0}
+  main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
+  zhanwei_nowid: 0
+  flag: 0
+  kill: 0
+  byboom: 0
+  unbeatable: 0
+  temp_phyhp: 0
+  unhit_rank: 0
+  is_leimogu_buff: 0
+  is_dazui_buff: 1
+  boss_prefab: {fileID: 0}
   spriteRenderer: {fileID: 0}
+  obj_scene_bac: {fileID: 0}
+  obj_scene_windowbla: {fileID: 0}
+  obj_blood: {fileID: 0}
   skill_time: 2
   is_make_skill: 0
+  last_skill: -1
+  now_speed: 0
   allstage: 1
+  is_in_war: 0
   boss_now_rank: 0
   flag_persistent: -1
   time_persistent: -1

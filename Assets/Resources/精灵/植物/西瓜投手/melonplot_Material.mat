@@ -33,6 +33,7 @@ Material:
     m_Ints: []
     m_Floats:
     - BlueMult: 1
+    - GrayIntensity: 1
     - GreenMult: 1
     - Intensity: 1
     - RedMult: 1

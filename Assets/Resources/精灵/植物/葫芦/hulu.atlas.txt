@@ -1,0 +1,46 @@
+hulu.png
+	size: 1556, 522
+	filter: Linear, Linear
+	pma: true
+1
+	bounds: 1040, 39, 141, 135
+2
+	bounds: 1286, 90, 84, 94
+	rotate: 90
+3
+	bounds: 1476, 67, 24, 11
+4
+	bounds: 1183, 81, 93, 101
+	rotate: 90
+5
+	bounds: 1183, 2, 77, 96
+	rotate: 90
+6
+	bounds: 1494, 80, 94, 60
+	rotate: 90
+7
+	bounds: 1382, 94, 110, 80
+export202608281927189450
+	bounds: 1382, 9, 83, 92
+	rotate: 90
+export202608281927215540
+	bounds: 1286, 5, 83, 92
+	rotate: 90
+转/0
+	bounds: 2, 268, 344, 252
+转/1
+	bounds: 348, 268, 344, 252
+转/2
+	bounds: 694, 268, 344, 252
+转/3
+	bounds: 1040, 176, 344, 252
+	rotate: 90
+转/4
+	bounds: 1294, 176, 344, 252
+	rotate: 90
+转/5
+	bounds: 2, 14, 344, 252
+转/6
+	bounds: 348, 14, 344, 252
+转/7
+	bounds: 694, 14, 344, 252

@@ -357,7 +357,7 @@ public class Event_xiaochou : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,Ä£·Â»ÒÉ«±¶ÂÊ);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -505,7 +505,7 @@ public class Event_xiaochou : zombie_normal
                         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this);
                         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2);
                         collision_script.scr_collision_area_justify(transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, layer_mask, funcp, funcz, "",gameObject,
-                            c => c.kill = true, c => p_and_z_script.scr_hurt_calculate(boom_atk, c, 0,1));
+                            c => c.kill = true, c => p_and_z_script.scr_hurt_calculate(boom_atk, c,this, 0,1));
                         Destroy(gameObject);
                     }
                 }

@@ -267,6 +267,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5804081066584408238, guid: 1780534a5c2b3a343be91ee3e6701807, type: 3}
+      propertyPath: music_title
+      value: 
+      objectReference: {fileID: 8300000, guid: 1e14e91001bfa7c489a82cf21e144335, type: 3}
+    - target: {fileID: 5804081066584408238, guid: 1780534a5c2b3a343be91ee3e6701807, type: 3}
+      propertyPath: music_main_menu
+      value: 
+      objectReference: {fileID: 8300000, guid: dbc448d7cf814d940986a381c5af160d, type: 3}
     - target: {fileID: 5981320399863023332, guid: 1780534a5c2b3a343be91ee3e6701807, type: 3}
       propertyPath: Priority
       value: 256

@@ -112,6 +112,6 @@ public class Event_yintaozhadan : plantparent
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.unhit_rank <= 2);
         collision_script.scr_collision_area_justify(transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, layer_mask, funcp, funcz, "", gameObject,
-        c => c.kill = true, c => p_and_z_script.scr_hurt_calculate(atk, c, 0,1));
+        c => c.kill = true, c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,1));
     }
 }

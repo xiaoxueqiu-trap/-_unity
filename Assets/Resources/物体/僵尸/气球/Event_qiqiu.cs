@@ -28,6 +28,7 @@ public class Event_qiqiu : zombie_normal
 
     private string ani_maozi;
     private string ani_fly;
+    private string ani_fly_eat;
     private string ani_down;
     private string ani_fight;
     private string ani_walk;
@@ -112,12 +113,13 @@ public class Event_qiqiu : zombie_normal
 
         ani_maozi = "anim_maozi";
         ani_fly = "anim_idle";
+        ani_fly_eat = "anim_fly_eat";
         ani_down = "anim_pop";
         ani_walk = "anim_walk";
         ani_fight = "anim_eat";
         ani_death = "anim_death";
-        //                                    maozi,fly,down,walk,eat,die
-        anim_speed = new float[] { 1f,0.5f,1f,UnityEngine.Random.Range(0.5f, 0.6f), 0.7f, 0.8f};
+        //                                    maozi,fly,fly_eat,down,walk,eat,die
+        anim_speed = new float[] { 1f,0.5f,0.7f,1f,UnityEngine.Random.Range(0.5f, 0.6f), 0.7f, 0.8f};
 
         //动画变量
         ani_action = 1;
@@ -141,8 +143,6 @@ public class Event_qiqiu : zombie_normal
     {
         base.Update();
         
-        
-
         TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
         float animationTime = currentEntry.AnimationTime;
 
@@ -205,14 +205,14 @@ public class Event_qiqiu : zombie_normal
         //死亡前才会进行的进程
         if (!is_die)
         {
-            if(ani_action != 2)
+            if(ani_action != 3)
                 currentEntry.TimeScale = anim_speed[ani_action] * now_speed;
             else
             {
                 currentEntry.TimeScale = anim_speed[ani_action];
-                if (currentEntry.TrackTime >= currentEntry.AnimationEnd)
+                if (currentEntry.IsComplete)
                 {
-                    ani_action = 3;
+                    ani_action = 4;
                     animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
                 }
             }
@@ -225,31 +225,57 @@ public class Event_qiqiu : zombie_normal
             switch (ani_action)
             {
                 case 1:
+                case 2:
                     if (fly_hp <= 0)
                     {
                         GameWorld.Instance.sound_play(down_sound);
-                        ani_action = 2;
+                        ani_action = 3;
                         animation_script.animation_play(spineAnimationState, 0, ani_down, false, anim_speed[ani_action]);
                     }
+                    if (phy_hp > head_throw_hp && now_speed > 0)
+                    {
+                        eat_plant = scr_justify_zombie_eat(transform.position, eat_data);
+                        switch (ani_action)
+                        {
+                            case 1:
+                                if (eat_plant)
+                                {
+                                    ani_action = 2;
+                                    animation_script.animation_play(spineAnimationState, 0, ani_fly_eat, true, anim_speed[ani_action]);
+                                }
+                                break;
+                            case 2:
+                                if (!eat_plant)
+                                {
+                                    ani_action = 1;
+                                    animation_script.animation_play(spineAnimationState, 0, ani_fly, true, anim_speed[ani_action]);
+                                }
+                                else
+                                {
+                                    p_and_z_script.scr_hurt_calculate_zombie_atk(atk * now_speed * Time.deltaTime, eat_plant, this);
+                                }
+                                break;
+                        }
+                    }
                     break;
-                case 3:
                 case 4:
+                case 5:
                     if (phy_hp > head_throw_hp && now_speed > 0)
                     {
                         eat_plant = scr_justify_zombie_eat(transform.position,eat_data);
                         switch (ani_action)
                         {
-                            case 3:
+                            case 4:
                                 if (eat_plant)
                                 {
-                                    ani_action = 4;
+                                    ani_action = 5;
                                     animation_script.animation_play(spineAnimationState, 0, ani_fight, true, anim_speed[ani_action]);
                                 }
                                 break;
-                            case 4:
+                            case 5:
                                 if (!eat_plant)
                                 {
-                                    ani_action = 3;
+                                    ani_action = 4;
                                     animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
                                 }
                                 else
@@ -268,10 +294,10 @@ public class Event_qiqiu : zombie_normal
                 switch (ani_action)
                 {
                     case 1:
-                        normal_hsp = fly_speed * currentEntry.TimeScale * transform.localScale.x;
+                        normal_hsp = fly_speed * currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
                         transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
                         break;
-                    case 3:
+                    case 4:
                         for (int i = 0; i < walk_dis_slot.Length - 1; i++)
                         {
                             var max_frame = walk_time_slot[i + 1];
@@ -304,7 +330,8 @@ public class Event_qiqiu : zombie_normal
 
             if (phy_hp <= head_throw_hp && !head_is_throw)
             {
-                throw_head();no_butter = true;
+                throw_head();
+                no_butter = true;
             }
 
             if (head_is_throw)
@@ -324,7 +351,7 @@ public class Event_qiqiu : zombie_normal
                     ice = 0;
                     dizzy = 0;
                     now_speed = cool_speed * global.zombierampage;
-                    ani_action = 5;
+                    ani_action = 6;
                     currentEntry.TimeScale = anim_speed[ani_action] * now_speed;
                     animation_script.animation_play(spineAnimationState,0,ani_death, false, anim_speed[ani_action]);
                     is_die = true;
@@ -366,7 +393,7 @@ public class Event_qiqiu : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);

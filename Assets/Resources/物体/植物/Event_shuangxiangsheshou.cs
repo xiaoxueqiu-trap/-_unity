@@ -205,6 +205,7 @@ public class Event_shuangxiangsheshou : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_bean>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
     private void Play2()
@@ -215,6 +216,7 @@ public class Event_shuangxiangsheshou : plantparent
         bulletmask.moveSpeed = 3.6f;
         bulletmask.moveRotation = new Vector3(-1, 0);
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
 }

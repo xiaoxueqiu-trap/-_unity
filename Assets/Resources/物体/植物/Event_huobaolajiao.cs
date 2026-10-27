@@ -112,6 +112,6 @@ public class Event_huobaolajiao : plantparent
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.unhit_rank <= 2);
         collision_script.scr_collision_line_justify(new Vector3(0f, transform.position.y), new Vector3(11f, transform.position.y),false, _buffer, layer_mask, funcp, funcz, -2,gameObject,
-        c => c.kill = true, c => p_and_z_script.scr_hurt_calculate(atk, c, 0,1),null,null,false);
+        c => c.kill = true, c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,1),null,null,false);
     }
 }

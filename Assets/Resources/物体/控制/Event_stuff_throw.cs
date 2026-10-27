@@ -76,6 +76,19 @@ public class Event_stuff_throw : MonoBehaviour
             }
             else
                 _propBlock.SetFloat("_EnableClip", 0);
+
+            if (main.imitate)
+            {
+                _propBlock.SetFloat("_isGray", 1);
+                _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                _propBlock.SetFloat("_Grayscale", main.模仿灰色倍率.x);
+                _propBlock.SetFloat("GrayIntensity", main.模仿灰色倍率.y);
+                _propBlock.SetFloat("_RValue", 0.7f);
+                _propBlock.SetFloat("_GValue", 0.7f);
+                _propBlock.SetFloat("_BValue", 0.2f);
+            }
+            else
+                _propBlock.SetFloat("_isGray", 0);
             // 应用修改
             SpriteRenderer.SetPropertyBlock(_propBlock);
         }

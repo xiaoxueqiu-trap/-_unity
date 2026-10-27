@@ -22,6 +22,8 @@ public class Event_chengan : zombie_normal
     [SerializeField] private AudioClip pop_sound;
     [SerializeField] private AudioClip jump_sound;
     [SerializeField] private AudioClip unjump_sound;
+    [Header("复活图改")]
+    [SerializeField] private Sprite fuhuo_spr;
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
@@ -405,6 +407,7 @@ public class Event_chengan : zombie_normal
                     {
                         var a = global.instance_create(zombie_prefab_use.obj_boss8fuhuopartical, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_boss8fuhuopartical>();
                         a.zombie_Data = zombiedata;
+                        a.fuhuo_spr = fuhuo_spr;
                         a.hete_data = hete_data;
                         a.layer_num = layer_num;
                     }
@@ -416,7 +419,7 @@ public class Event_chengan : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);

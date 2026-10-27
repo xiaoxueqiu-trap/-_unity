@@ -19,6 +19,7 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
     public Vector3 startpos;
     public Vector3 endpos;
     public Card_data card_data;
+    public Zombie_data zombie_data;
     private Vector3 nowpos;
     private int choose_rank = 0;
     private bool cafeidou_chossover = false;
@@ -32,6 +33,7 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
     private GameObject sqr;
     public Event_card main;
     public Event_imitate_card main2;
+    public Event_imitate_zombie_card main3;
     public bool is_imitate = false;
     private MaterialPropertyBlock _propBlock;
     private string desc;
@@ -51,30 +53,58 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
         var t = transform.GetChild(1).GetComponent<TMP_Text>();
         var tra = transform.GetChild(0);
         var sprre = tra.GetComponent<SpriteRenderer>();
-        sprre.sprite = card_data.图案;
-        tra.localPosition = card_data.卡牌位置 + new Vector3(0.25f, -0.35f, 0);
-        tra.localScale = card_data.卡牌大小;
-        desc = GameWorld.Instance.GetDescription(card_data.植物名字);
-        t.text = card_data.费用.ToString();
-
-        if (is_imitate)
+        if (card_data != null)
         {
-            sprre.GetPropertyBlock(_propBlock);
-            _propBlock.SetFloat("_isGray", 1);
-            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-            _propBlock.SetFloat("_Grayscale", card_data.模仿灰色倍率.x);
-            _propBlock.SetFloat("GrayIntensity", card_data.模仿灰色倍率.y);
-            _propBlock.SetFloat("_RValue", 0.7f);
-            _propBlock.SetFloat("_GValue", 0.7f);
-            _propBlock.SetFloat("_BValue", 0.2f);
-            // 应用修改
-            sprre.SetPropertyBlock(_propBlock);
-        }
-        else
-        {
-            GetComponent<SpriteRenderer>().sprite = card_data.卡底款式;
-        }
+            sprre.sprite = card_data.图案;
+            tra.localPosition = card_data.卡牌位置 + new Vector3(0.25f, -0.35f, 0);
+            tra.localScale = card_data.卡牌大小;
+            desc = GameWorld.Instance.GetDescription(card_data.植物名字);
+            t.text = card_data.费用.ToString();
 
+            if (is_imitate)
+            {
+                sprre.GetPropertyBlock(_propBlock);
+                _propBlock.SetFloat("_isGray", 1);
+                _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                _propBlock.SetFloat("_Grayscale", card_data.模仿灰色倍率.x);
+                _propBlock.SetFloat("GrayIntensity", card_data.模仿灰色倍率.y);
+                _propBlock.SetFloat("_RValue", 0.7f);
+                _propBlock.SetFloat("_GValue", 0.7f);
+                _propBlock.SetFloat("_BValue", 0.2f);
+                // 应用修改
+                sprre.SetPropertyBlock(_propBlock);
+            }
+            else
+            {
+                GetComponent<SpriteRenderer>().sprite = card_data.卡底款式;
+            }
+        }
+        else if(zombie_data != null)
+        {
+            sprre.sprite = zombie_data.僵尸卡图;
+            tra.localPosition = zombie_data.卡牌位置 + new Vector3(0.25f, -0.35f, 0);
+            tra.localScale = zombie_data.卡牌大小;
+            desc = GameWorld.Instance.GetDescription(zombie_data.僵尸名称);
+            t.text = zombie_data.费用.ToString();
+
+            if (is_imitate)
+            {
+                sprre.GetPropertyBlock(_propBlock);
+                _propBlock.SetFloat("_isGray", 1);
+                _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                _propBlock.SetFloat("_Grayscale", zombie_data.模仿灰色倍率.x);
+                _propBlock.SetFloat("GrayIntensity", zombie_data.模仿灰色倍率.y);
+                _propBlock.SetFloat("_RValue", 0.7f);
+                _propBlock.SetFloat("_GValue", 0.7f);
+                _propBlock.SetFloat("_BValue", 0.2f);
+                // 应用修改
+                sprre.SetPropertyBlock(_propBlock);
+            }
+            else
+            {
+                GetComponent<SpriteRenderer>().sprite = zombie_data.卡底款式;
+            }
+        }
         sqr = transform.GetChild(2).gameObject;
         sqr.GetComponent<SpriteRenderer>().color = new Vector4(0, 0, 0, alpha);
     }
@@ -107,7 +137,7 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
                 {
                     case 0:
                         choose_rank = 1;
-                        if (!cafeidou_chossover)
+                        if (!cafeidou_chossover && card_data)
                         {
                             if (card_data.植物名字 == "咖啡豆")
                             {
@@ -129,10 +159,18 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
                             main2.isblack = false;
                             main2.sqr.SetActive(false);
                         }
-                        if (card_data.植物名字 == "咖啡豆")
+                        if (main3 != null)
                         {
-                            global.是否选择了咖啡豆--;
-                            seed_bac.all_black_card_set();
+                            main3.isblack = false;
+                            main3.sqr.SetActive(false);
+                        }
+                        if (card_data)
+                        {
+                            if (card_data.植物名字 == "咖啡豆")
+                            {
+                                global.是否选择了咖啡豆--;
+                                seed_bac.all_black_card_set();
+                            }
                         }
                         Destroy(gameObject);
                         break;
@@ -162,7 +200,10 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
         {
             var c = global.instance_create(obj_cardfight, transform.position, Quaternion.identity, "layer_card", 0, seed_bank).GetComponent<Event_cardfight>();
             c.card_data = card_data;
+            c.zombie_data = zombie_data;
+            c.zombie_data = zombie_data;
             c.is_imitate = is_imitate;
+            c.serial_choose_num = serial_choose_num;
             Destroy(gameObject);
         }
 
@@ -172,9 +213,19 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
             {
                 is_show = false;
                 if (is_imitate)
-                    global.卡牌信息.Show("模仿者——" + card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                {
+                    if (card_data != null)
+                        global.卡牌信息.Show("模仿者——" + card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                    else if (zombie_data != null)
+                        global.卡牌信息.Show("模仿者——" + zombie_data.僵尸名称, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                }
                 else
-                    global.卡牌信息.Show(card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                {
+                    if (card_data != null)
+                        global.卡牌信息.Show(card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                    else if (zombie_data != null)
+                        global.卡牌信息.Show(zombie_data.僵尸名称, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                }
             }
         }
     }
@@ -184,8 +235,10 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
         {
             if(is_imitate)
             {
-                if(seed_bac.now_page != 0)
+                if(card_data != null)
                     seed_bac.card_page_set(0);
+                else if (zombie_data != null)
+                    seed_bac.card_page_set(1);
             }
             else
             {
@@ -217,9 +270,19 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
         if (choose_rank == 1 && global.process < 2)
         {
             if (is_imitate)
-                global.卡牌信息.Show("模仿者——" + card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            {
+                if (card_data != null)
+                    global.卡牌信息.Show("模仿者——" + card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                else if (zombie_data != null)
+                    global.卡牌信息.Show("模仿者——" + zombie_data.僵尸名称, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            }
             else
-                global.卡牌信息.Show(card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            {
+                if (card_data != null)
+                    global.卡牌信息.Show(card_data.植物名字, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+                else if (zombie_data != null)
+                    global.卡牌信息.Show(zombie_data.僵尸名称, desc, null, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            }
         }
         else
             is_show = true;

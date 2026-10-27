@@ -22,12 +22,18 @@ public class p_and_z_script : MonoBehaviour
     //die_style :0默认，1灰烬，2秒杀
     //is_ignore_defence:0默认，1攻击本体，2同时攻击盾和本体
     //is_sound_play 0无声音，1只有盾声，2盾帽子本体都有
-    public static (bool is_def, bool is_no_sound) scr_hurt_calculate(float _atk, gongyuan_parent _hurt_obj, int is_sound_play = 2, int die_style = 0, int is_ignore_defence = 0, bool is_ignore_hat = false, bool is_hit = true, Action<gongyuan_parent> buff_function = null)
+    public static (bool is_def, bool is_no_sound) scr_hurt_calculate(float _atk, gongyuan_parent _hurt_obj,gongyuan_parent self_obj, int is_sound_play = 2, int die_style = 0, int is_ignore_defence = 0, bool is_ignore_hat = false, bool is_hit = true, Action<gongyuan_parent> buff_function = null)
     {
-        var real_atk = _atk;
         bool is_def = false;
         bool is_no_sound = false;
         var no_buff = false;
+        float real_atk = 0;
+        if (self_obj is plantparent)
+            real_atk = _atk * (1 - _hurt_obj.plant_damage_reduction);
+        else if (self_obj is zombieparent)
+            real_atk = _atk * (1 - _hurt_obj.zombie_damage_reduction);
+        else
+            real_atk = _atk;
 
         if (_hurt_obj is zombie_normal zombie_normal_obj)
         {
@@ -202,12 +208,12 @@ public class p_and_z_script : MonoBehaviour
         }
         return (false, true);
     }
-    public static void scr_hurt_calculate_zombie_atk(float _atk, gongyuan_parent _hurt_obj, zombie_normal _self, int is_ignore_defence = 0, bool is_ignore_hat = false)
+    public static void scr_hurt_calculate_zombie_atk(float _atk, gongyuan_parent _hurt_obj, zombie_normal self_obj, int is_ignore_defence = 0, bool is_ignore_hat = false)
     {
-        if (_self.change_line)
+        if (self_obj.change_line)
             return;
 
-        var real_atk = _atk;
+        var real_atk = _atk * (1 - _hurt_obj.zombie_damage_reduction);
         if (_hurt_obj is plantparent hurt_obj)
         {
             if (_hurt_obj.is_meihuo_buff2 == 1)
@@ -277,7 +283,7 @@ public class p_and_z_script : MonoBehaviour
                         if (zombie_normal_obj.defence_hp > zombie_normal_obj.defence_allhp)
                             zombie_normal_obj.defence_hp = zombie_normal_obj.defence_allhp;
                     }
-                    if (is_ignore_defence == 2)
+                    if (is_ignore_defence != 2)
                         return;
                 }
                 else
@@ -344,9 +350,9 @@ public class p_and_z_script : MonoBehaviour
         }
     }
 
-    public static void scr_hurt_calculate_zombie_hit(float _atk, gongyuan_parent _hurt_obj, zombie_normal _self, int is_ignore_defence = 0, bool is_ignore_hat = false)
+    public static void scr_hurt_calculate_zombie_hit(float _atk, gongyuan_parent _hurt_obj, zombie_normal _self_obj, int is_ignore_defence = 0, bool is_ignore_hat = false)
     {
-        var real_atk = _atk;
+        var real_atk = _atk * (1 - _hurt_obj.zombie_damage_reduction);
         _hurt_obj.zombie_eat_sound(false);
         if (_hurt_obj is zombie_normal zombie_normal_obj)
         {
@@ -392,7 +398,7 @@ public class p_and_z_script : MonoBehaviour
                     {
                         zombie_normal_obj.defence_hit = true;
                     }
-                    if (is_ignore_defence == 2)
+                    if (is_ignore_defence != 2)
                         return;
                 }
                 else
@@ -426,8 +432,8 @@ public class p_and_z_script : MonoBehaviour
             {
                 p.is_meihuo_buff2 = -1;
                 p.scr_die(p.is_fuhuo, p.is_toumin);
-                if (_self.can_meihuo)
-                    _self.meihuo_set();
+                if (_self_obj.can_meihuo)
+                    _self_obj.meihuo_set();
 
                 return;
             }
@@ -441,7 +447,7 @@ public class p_and_z_script : MonoBehaviour
                 _hurt_obj.hit = true;
         }
     }
-    public static zombie_normal scr_zombie_create(Zombie_data zombiedata, Heterotactic_data hete_data, float posx,int layer_num)
+    public static zombie_normal scr_zombie_create(Zombie_data zombiedata, Heterotactic_data hete_data, float posx, int layer_num, bool is_meihuo = false,bool is_imitate = false,Vector2 color_multipal = default, int[] zhanwei_set = null)
     {
         var num = grass_script.scr_grass(0,layer_num).y;
         var zombie1 = Instantiate(zombiedata.僵尸实例, new Vector3(posx,num), UnityEngine.Quaternion.identity).GetComponent<zombie_normal>();
@@ -460,6 +466,19 @@ public class p_and_z_script : MonoBehaviour
             var addhp = h.addhp;
             zombie1.allhp += addhp;
             zombie1.phy_hp += addhp;
+        }
+        if (is_meihuo)
+            zombie1.will_meihuo = true;
+        if(is_imitate)
+        {
+            zombie1.imitate = true;
+            zombie1.模仿灰色倍率 = color_multipal;
+        }
+        if(zhanwei_set != null)
+        {
+            zombie1.no_set_zhanwei = true;
+            zombie1.zhanwei_select = zhanwei_set[0];
+            zombie1.zhanwei_id = zhanwei_set[1];
         }
         return zombie1;
     }

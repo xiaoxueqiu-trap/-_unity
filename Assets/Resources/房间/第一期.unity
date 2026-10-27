@@ -2906,8 +2906,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -4506106750355829201, guid: 40680567766625d48ba7565f5f3cfcbd, type: 3}
       propertyPath: music
-      value: diyiqi_2
-      objectReference: {fileID: 0}
+      value: 
+      objectReference: {fileID: 8300000, guid: c6fad0e123a717c4e86177806b4783c8, type: 3}
     - target: {fileID: -4506106750355829201, guid: 40680567766625d48ba7565f5f3cfcbd, type: 3}
       propertyPath: disaappear_time
       value: 2

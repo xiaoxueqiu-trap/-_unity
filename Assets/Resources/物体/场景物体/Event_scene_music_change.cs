@@ -5,7 +5,7 @@ using UnityEngine;
 public class Event_scene_music_change : MonoBehaviour
 {
     [Header("出现的音乐")]
-    public string music;
+    public AudioClip music;
     [Header("音乐主要音量")]
     public float music_main_volumn = 0.3f;
     [Header("音乐初始音量")]

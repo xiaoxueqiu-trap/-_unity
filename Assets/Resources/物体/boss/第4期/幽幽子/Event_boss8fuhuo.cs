@@ -5,6 +5,7 @@ using UnityEngine;
 public class Event_boss8fuhuo : MonoBehaviour
 {
     public Zombie_data zombie_Data;
+    public Sprite fuhuo_spr;
     public Heterotactic_data hete_data;
 
     private SpriteRenderer _renderer;
@@ -26,7 +27,10 @@ public class Event_boss8fuhuo : MonoBehaviour
     {
         _propBlock = new MaterialPropertyBlock();
         _renderer = GetComponent<SpriteRenderer>();
-        _renderer.sprite = zombie_Data.½©Ê¬¿¨Í¼;
+        if(fuhuo_spr != null)
+            _renderer.sprite = fuhuo_spr;
+        else
+            _renderer.sprite = zombie_Data.½©Ê¬¿¨Í¼;
 
         transform.localScale = Vector3.one * 0.8f;
 

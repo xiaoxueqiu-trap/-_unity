@@ -284,9 +284,12 @@ public class Event_kuanggong : zombie_normal
                         }
                         else
                         {
-                            normal_hsp = dig_speed * currentEntry.TimeScale * transform.localScale.x;
+                            normal_hsp = dig_speed * currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
                             transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
-                            if (transform.position.x <= chutu_dx)
+                            bool chutu = transform.position.x <= chutu_dx;
+                            if (is_plant)
+                                chutu = transform.position.x >= global.grass_startx + global.grass_dx * 9;
+                            if (chutu)
                             {
                                 GameWorld.Instance.sound_play(chutu_sound[0]);
                                 GameWorld.Instance.sound_play(chutu_sound[1]);
@@ -546,7 +549,7 @@ public class Event_kuanggong : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,Ä£·Â»ÒÉ«±¶ÂÊ);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);

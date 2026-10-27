@@ -1,0 +1,45 @@
+zombie_hand.png
+	size: 483, 148
+	filter: Linear, Linear
+	pma: true
+Zombie_hand_arm
+	bounds: 2, 21, 84, 125
+Zombie_hand_finger1_1
+	bounds: 249, 8, 74, 51
+	rotate: 90
+Zombie_hand_finger1_2
+	bounds: 302, 32, 52, 61
+Zombie_hand_finger2_1
+	bounds: 167, 4, 80, 64
+Zombie_hand_finger2_2
+	bounds: 88, 4, 38, 77
+	rotate: 90
+Zombie_hand_finger3_1
+	bounds: 237, 84, 62, 61
+	rotate: 90
+Zombie_hand_finger3_2
+	bounds: 358, 3, 40, 67
+	rotate: 90
+Zombie_hand_finger4_1
+	bounds: 427, 6, 38, 49
+	rotate: 90
+Zombie_hand_finger4_2
+	bounds: 426, 95, 51, 55
+	rotate: 90
+Zombie_hand_hand
+	bounds: 88, 44, 102, 75
+	rotate: 90
+Zombie_hand_rock1
+	bounds: 300, 95, 51, 65
+	rotate: 90
+Zombie_hand_rock2
+	bounds: 420, 46, 46, 47
+Zombie_hand_rock3
+	bounds: 356, 45, 62, 48
+Zombie_hand_rock4
+	bounds: 165, 70, 76, 70
+	rotate: 90
+Zombie_hand_rock5
+	bounds: 367, 95, 57, 51
+Zombie_hand_rock6
+	bounds: 302, 2, 54, 28

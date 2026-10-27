@@ -13,6 +13,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
+  - _CLIPBELOW_ON
   - _GRAYSCALE_ON
   - _ISENABLE_ON
   - _USE8NEIGHBOURHOOD_ON
@@ -33,11 +34,15 @@ Material:
     m_Ints: []
     m_Floats:
     - BlueMult: 1
+    - GrayIntensity: 1
     - GreenMult: 1
     - Intensity: 1
     - RedMult: 1
     - _BValue: 0.546
+    - _ClipBelow: 1
+    - _ClipBottomY: 0
     - _Cutoff: 0.1
+    - _EnableClip: 0
     - _Fill: 0
     - _GValue: 0.596
     - _GrayPhase: 1

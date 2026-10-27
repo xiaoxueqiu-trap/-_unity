@@ -228,7 +228,7 @@ public class Event_xiaogui : zombie_normal
                 {
                     case 0:
                         if (!is_stop_move)
-                            transform.position -= new Vector3(throw_speed, 0) * currentEntry.TimeScale * transform.localScale.x * Time.deltaTime;
+                            transform.position -= new Vector3(throw_speed, 0) * currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x) * Time.deltaTime;
                         if (currentEntry.TrackTime >= currentEntry.AnimationEnd)
                         {
                             ani_action = 1;
@@ -361,7 +361,7 @@ public class Event_xiaogui : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,Ä£·Â»ÒÉ«±¶ÂÊ);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);

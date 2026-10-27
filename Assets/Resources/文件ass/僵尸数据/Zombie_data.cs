@@ -8,7 +8,19 @@ public class Zombie_data : ScriptableObject
 {
 	public string 僵尸名称;
 	public Sprite 僵尸卡图;
-	public int 出怪等级;
+    public int 费用;
+    public Sprite 卡底款式;
+    public float 总冷却时间;
+    public float 初始冷却时间;
+    public Vector3 卡牌位置;
+    public Vector3 卡牌大小 = new Vector3(1, 1, 1);
+    public Vector3 放置显示偏移 = Vector3.zero;
+    public Vector3 放置显示大小 = Vector3.one;
+    [Range(0f, 1f)] public float vectorX = 0.8f;
+    [Range(0f, 1f)] public float vectorY = 1f;
+    public Vector2 模仿灰色倍率 => new Vector2(vectorX, vectorY);
+
+    public int 出怪等级;
 	public int 出现旗帜;
 	public float 僵尸入土深度;
 	public GameObject 土特效类型;

@@ -203,7 +203,7 @@ public class Event_yumitoushou : plantparent
             bullet.atk = corn_atk;
         }
         var bulletchild = bullet.main;
-
+        bullet.obj_self = this;
         var real_phigh = main.localPosition.y + phigh;
         var g = bullet.gravity;
 

@@ -60,10 +60,11 @@ public class Event_seedbank : MonoBehaviour
         if (global.无限阳光)
         {
             objtext.text = "无限阳光";
-            global.总阳光 = 999975;
         }
         else
+        {
             objtext.text = global.总阳光.ToString();
+        }
     }
     private void LateUpdate()
     {

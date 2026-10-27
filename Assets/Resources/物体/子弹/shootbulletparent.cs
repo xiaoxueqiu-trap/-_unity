@@ -18,13 +18,14 @@ public class shootbulletparent : bulletparent
 
     protected Transform main;
     protected Transform shadow_transform;
+    [HideInInspector] public gongyuan_parent obj_self;
     [HideInInspector] public float terrian;
     [HideInInspector] public bool is_plant = true;
     protected bool is_left_move = false;
     protected bool is_fu = false;
 
     [Header("是否为飞行子弹")]
-    public bool is_fly = false;
+    public int is_fly = 0;
     //视野范围外消失宽度
     protected float view_disappear_w = 0.2f;
     protected Rect bound;
@@ -195,8 +196,8 @@ public class shootbulletparent : bulletparent
     protected void hurt_cal(float atk,gongyuan_parent component,int is_sound_play, Action<gongyuan_parent> buff_function = null)
     {
         if (is_left_move)
-            (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, component, is_sound_play, 0, 1,false,true,buff_function);
+            (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, component, obj_self, is_sound_play, 0, 1,false,true,buff_function);
         else
-            (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, component, is_sound_play, 0, 0, false, true, buff_function);
+            (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, component, obj_self, is_sound_play, 0, 0, false, true, buff_function);
     }
 }

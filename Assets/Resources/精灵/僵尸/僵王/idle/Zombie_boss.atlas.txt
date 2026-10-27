@@ -1,0 +1,93 @@
+Zombie_boss.png
+	size: 2033, 703
+	filter: Linear, Linear
+	pma: true
+Zombie_boss_antenna
+	bounds: 1750, 19, 47, 47
+Zombie_boss_antenna_lit
+	bounds: 1799, 19, 47, 47
+Zombie_boss_eyeglow
+	bounds: 1224, 114, 197, 89
+Zombie_boss_eyeglow_black
+	bounds: 1224, 23, 197, 89
+Zombie_boss_eyeglow_blue
+	bounds: 1423, 114, 197, 89
+Zombie_boss_eyeglow_red
+	bounds: 1423, 23, 197, 89
+Zombie_boss_flag
+	bounds: 1622, 17, 63, 49
+Zombie_boss_flagpole
+	bounds: 2, 12, 6, 98
+	rotate: 90
+Zombie_boss_foot
+	bounds: 526, 475, 367, 226
+Zombie_boss_foot_damage1
+	bounds: 526, 247, 367, 226
+Zombie_boss_foot_damage2
+	bounds: 895, 475, 367, 226
+Zombie_boss_head
+	bounds: 1230, 205, 274, 226
+Zombie_boss_head2
+	bounds: 1782, 246, 185, 76
+	rotate: 90
+Zombie_boss_head_damage1
+	bounds: 1506, 205, 274, 226
+Zombie_boss_head_damage2
+	bounds: 526, 19, 274, 226
+Zombie_boss_innerjaw
+	bounds: 1622, 68, 142, 135
+Zombie_boss_innerleg_upper
+	bounds: 1845, 493, 160, 208
+Zombie_boss_jaw
+	bounds: 253, 17, 209, 203
+Zombie_boss_jaw_damage1
+	bounds: 802, 18, 209, 203
+Zombie_boss_jaw_damage2
+	bounds: 1013, 18, 209, 203
+Zombie_boss_leg_lower
+	bounds: 1555, 433, 268, 288
+	rotate: 90
+Zombie_boss_legbits
+	bounds: 1903, 83, 134, 117
+	rotate: 90
+Zombie_boss_lowerbody
+	bounds: 895, 223, 333, 250
+Zombie_boss_mouthglow
+	bounds: 1860, 356, 135, 135
+Zombie_boss_mouthglow_blue
+	bounds: 1860, 219, 135, 135
+Zombie_boss_mouthglow_red
+	bounds: 1766, 68, 135, 135
+Zombie_boss_neck
+	bounds: 1264, 433, 268, 289
+	rotate: 90
+Zombie_boss_outerleg_upper
+	bounds: 2, 20, 200, 249
+	rotate: 90
+Zombie_boss_upperbody
+	bounds: 2, 222, 522, 479
+Zombie_bossdriver_body
+	bounds: 464, 147, 42, 73
+Zombie_bossdriver_brain
+	bounds: 1687, 14, 61, 52
+Zombie_bossdriver_face
+	bounds: 464, 96, 49, 41
+	rotate: 90
+Zombie_bossdriver_face2
+	bounds: 1848, 25, 49, 41
+Zombie_bossdriver_innerhand
+	bounds: 464, 51, 33, 43
+Zombie_bossdriver_jaw
+	bounds: 1230, 445, 30, 28
+Zombie_bossdriver_jaw2
+	bounds: 1820, 216, 30, 28
+Zombie_bossdriver_lowerarm
+	bounds: 1782, 205, 39, 36
+	rotate: 90
+Zombie_bossdriver_lowerarm2
+	bounds: 1848, 2, 21, 25
+	rotate: 90
+Zombie_bossdriver_outerhand
+	bounds: 1997, 461, 34, 30
+Zombie_bossdriver_upperarm
+	bounds: 499, 61, 25, 33

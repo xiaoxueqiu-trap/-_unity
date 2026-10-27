@@ -58,7 +58,6 @@ public class Event_sun : MonoBehaviour, GameWorld.IHoverable,GameWorld.IClickabl
         boxcollider = transform.GetComponent<BoxCollider>();
         animator.Play("sun");
         self_transform = transform;
-        sun_count = 25;
 
         zhanwei_id = global.zhanwei_add(0);
         GetComponent<SortingGroup>().sortingOrder = zhanwei_id;

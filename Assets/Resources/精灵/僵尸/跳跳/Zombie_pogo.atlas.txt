@@ -1,63 +1,297 @@
 Zombie_pogo.png
-	size: 110, 270
+	size: 1312, 142
 	filter: Linear, Linear
 	pma: true
-Zombie_innerarm_hand
-	bounds: 82, 84, 20, 23
+Cabbagepult_basket
+	bounds: 775, 77, 63, 40
 	rotate: 90
+Cabbagepult_basket_overlay
+	bounds: 802, 12, 63, 40
+	rotate: 90
+Cabbagepult_blink1
+	bounds: 1090, 34, 18, 12
+Cabbagepult_blink2
+	bounds: 1134, 35, 18, 12
+	rotate: 90
+Cabbagepult_cabbage
+	bounds: 1072, 2, 30, 27
+	rotate: 90
+Cabbagepult_eyebrow
+	bounds: 802, 2, 10, 8
+Cabbagepult_head
+	bounds: 871, 81, 59, 47
+	rotate: 90
+Cabbagepult_leaf
+	bounds: 1267, 71, 19, 19
+Cabbagepult_stalk1
+	bounds: 1294, 104, 13, 15
+Cabbagepult_stalk2
+	bounds: 1263, 92, 23, 11
+	rotate: 90
+Cabbagepult_stalk3
+	bounds: 1270, 3, 16, 13
+Cabbagepult_stalk4
+	bounds: 535, 55, 9, 13
+CherryBomb_leaf1
+	bounds: 1258, 40, 20, 20
+CherryBomb_leaf1tip
+	bounds: 1237, 2, 9, 17
+	rotate: 90
+CherryBomb_leaf2
+	bounds: 1276, 96, 16, 19
+CherryBomb_leaf3
+	bounds: 1110, 35, 22, 13
+CherryBomb_left1
+	bounds: 1017, 34, 51, 45
+	rotate: 90
+CherryBomb_lefteye11
+	bounds: 342, 41, 13, 10
+CherryBomb_lefteye21
+	bounds: 1269, 18, 20, 13
+	rotate: 90
+CherryBomb_leftmouth1
+	bounds: 1064, 34, 24, 12
+CherryBomb_leftstem
+	bounds: 1195, 107, 15, 33
+CherryBomb_right1
+	bounds: 1064, 95, 45, 41
+	rotate: 90
+CherryBomb_righteye11
+	bounds: 1284, 22, 11, 11
+CherryBomb_righteye21
+	bounds: 1296, 125, 15, 11
+	rotate: 90
+CherryBomb_rightmouth1
+	bounds: 814, 2, 9, 8
+CherryBomb_rightstem
+	bounds: 920, 30, 53, 48
+	rotate: 90
+GatlingPea_barrel
+	bounds: 1104, 50, 43, 27
+	rotate: 90
+GatlingPea_blink1
+	bounds: 990, 2, 28, 23
+	rotate: 90
+GatlingPea_blink2
+	bounds: 1015, 2, 28, 23
+	rotate: 90
+GatlingPea_head
+	bounds: 556, 70, 70, 65
+	rotate: 90
+GatlingPea_helmet
+	bounds: 342, 53, 82, 87
+GatlingPea_mouth
+	bounds: 817, 80, 52, 60
+GatlingPea_mouth_overlay
+	bounds: 844, 18, 38, 60
+HypnoShroom_body
+	bounds: 970, 32, 45, 53
+HypnoShroom_eye1
+	bounds: 1288, 78, 15, 16
+HypnoShroom_eye2
+	bounds: 1288, 9, 11, 11
+HypnoShroom_head
+	bounds: 485, 70, 69, 70
+Jalapeno_body
+	bounds: 426, 54, 57, 86
+Jalapeno_cheek
+	bounds: 1284, 35, 13, 12
+	rotate: 90
+Jalapeno_eye1
+	bounds: 1254, 117, 23, 23
+Jalapeno_eye2
+	bounds: 357, 41, 10, 11
+	rotate: 90
+Jalapeno_eyebrow1
+	bounds: 1280, 50, 19, 11
+	rotate: 90
+Jalapeno_eyebrow2
+	bounds: 370, 41, 11, 10
+Jalapeno_mouth
+	bounds: 968, 3, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 1237, 113, 27, 15
+	rotate: 90
+Melonpult_blink1
+	bounds: 1162, 36, 33, 17
+Melonpult_blink2
+	bounds: 1197, 37, 33, 17
+Melonpult_body
+	bounds: 660, 4, 64, 43
+	rotate: 90
+Melonpult_eyebrow
+	bounds: 747, 2, 13, 7
+Melonpult_melon
+	bounds: 418, 3, 55, 48
+Melonpult_stalk
+	bounds: 1151, 99, 41, 23
+	rotate: 90
+PeaShooter_Head
+	bounds: 588, 3, 70, 65
+PeaShooter_blink1
+	bounds: 1168, 6, 28, 23
+	rotate: 90
+PeaShooter_blink2
+	bounds: 1193, 6, 28, 23
+	rotate: 90
+PeaShooter_eyebrow
+	bounds: 1256, 13, 22, 11
+	rotate: 90
+PeaShooter_frontleaf
+	bounds: 705, 2, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 1144, 4, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 1127, 2, 15, 31
+PeaShooter_headleaf_2rdfarthest
+	bounds: 1232, 37, 17, 24
+	rotate: 90
+PeaShooter_headleaf_3rdfarthest
+	bounds: 890, 2, 15, 18
+PeaShooter_headleaf_farthest
+	bounds: 907, 2, 18, 13
+	rotate: 90
+PeaShooter_headleaf_nearest
+	bounds: 1237, 13, 17, 22
+PeaShooter_headleaf_tip_bottom
+	bounds: 844, 2, 17, 14
+PeaShooter_headleaf_tip_top
+	bounds: 863, 2, 14, 12
+	rotate: 90
+PeaShooter_mouth
+	bounds: 156, 3, 35, 49
+	rotate: 90
+PeaShooter_sprout
+	bounds: 515, 54, 18, 14
+SnowPea_blink1
+	bounds: 1198, 77, 28, 23
+	rotate: 90
+SnowPea_blink2
+	bounds: 1212, 112, 28, 23
+	rotate: 90
+SnowPea_crystals1
+	bounds: 546, 2, 40, 66
+SnowPea_crystals2
+	bounds: 207, 4, 35, 33
+	rotate: 90
+SnowPea_crystals3
+	bounds: 1133, 55, 38, 41
+SnowPea_head
+	bounds: 623, 70, 70, 65
+	rotate: 90
+SnowPea_mouth
+	bounds: 383, 2, 33, 49
+Starfruit_body
+	bounds: 2, 36, 104, 88
+	rotate: 90
+Starfruit_eyes1
+	bounds: 242, 4, 35, 20
+	rotate: 90
+Starfruit_eyes2
+	bounds: 264, 4, 35, 20
+	rotate: 90
+Starfruit_leaf
+	bounds: 1256, 2, 12, 9
+Starfruit_mouth
+	bounds: 877, 2, 14, 11
+	rotate: 90
+Starfruit_smile
+	bounds: 485, 54, 28, 14
+Starfruit_stem
+	bounds: 1279, 121, 19, 15
+	rotate: 90
+Tallnut_body
+	bounds: 194, 41, 99, 146
+	rotate: 90
+ThreePeater_blink1
+	bounds: 1297, 23, 10, 9
+	rotate: 90
+ThreePeater_blink2
+	bounds: 1301, 11, 10, 9
+	rotate: 90
+ThreePeater_head
+	bounds: 1040, 2, 30, 30
+ThreePeater_mouth
+	bounds: 1107, 97, 19, 43
+Wallnut_body
+	bounds: 92, 40, 100, 100
+WinterMelon_basket
+	bounds: 475, 2, 69, 50
+WinterMelon_basket_overlay
+	bounds: 690, 71, 69, 38
+	rotate: 90
+WinterMelon_blink1
+	bounds: 1218, 2, 33, 17
+	rotate: 90
+WinterMelon_blink2
+	bounds: 1176, 107, 33, 17
+	rotate: 90
+WinterMelon_eyebrow
+	bounds: 762, 3, 12, 6
+WinterMelon_melon
+	bounds: 730, 76, 64, 43
+	rotate: 90
+WinterMelon_projectile
+	bounds: 920, 85, 55, 48
+	rotate: 90
+WinterMelon_stalk
+	bounds: 1173, 56, 41, 23
+	rotate: 90
+Zombie_innerarm_hand
+	bounds: 1245, 62, 20, 23
 Zombie_outerarm_hand
-	bounds: 59, 22, 25, 27
+	bounds: 939, 3, 25, 27
+	rotate: 90
 Zombie_outerarm_hand2
-	bounds: 61, 51, 24, 30
+	bounds: 1101, 2, 24, 30
 Zombie_paper_glasses
-	bounds: 38, 103, 50, 19
+	bounds: 1020, 90, 50, 19
 	rotate: 90
 Zombie_pogo_body
-	bounds: 2, 205, 53, 63
+	bounds: 747, 11, 53, 63
 Zombie_pogo_hair
-	bounds: 57, 204, 64, 31
-	rotate: 90
+	bounds: 90, 3, 64, 31
 Zombie_pogo_head
-	bounds: 2, 155, 53, 48
-Zombie_pogo_innerarm_lower
-	bounds: 86, 24, 19, 24
-Zombie_pogo_innerarm_upper
-	bounds: 60, 5, 15, 25
+	bounds: 970, 87, 53, 48
 	rotate: 90
+Zombie_pogo_innerarm_lower
+	bounds: 1242, 87, 19, 24
+Zombie_pogo_innerarm_upper
+	bounds: 1228, 56, 15, 25
 Zombie_pogo_innerleg_foot
-	bounds: 90, 204, 27, 17
+	bounds: 1223, 83, 27, 17
 	rotate: 90
 Zombie_pogo_innerleg_lower
-	bounds: 2, 3, 32, 36
+	bounds: 2, 2, 32, 36
 	rotate: 90
 Zombie_pogo_innerleg_upper
-	bounds: 82, 106, 15, 26
-	rotate: 90
+	bounds: 922, 2, 15, 26
 Zombie_pogo_jaw
-	bounds: 87, 50, 32, 20
+	bounds: 68, 2, 32, 20
 	rotate: 90
 Zombie_pogo_outerarm_lower
-	bounds: 61, 83, 19, 28
+	bounds: 1198, 56, 19, 28
+	rotate: 90
 Zombie_pogo_outerarm_upper
-	bounds: 90, 233, 17, 35
+	bounds: 286, 4, 17, 35
 Zombie_pogo_outerarm_upper2
-	bounds: 40, 16, 17, 35
+	bounds: 305, 4, 17, 35
 Zombie_pogo_outerleg_foot
-	bounds: 59, 113, 42, 21
+	bounds: 1128, 98, 42, 21
 	rotate: 90
 Zombie_pogo_outerleg_lower
-	bounds: 82, 123, 26, 32
+	bounds: 40, 2, 26, 32
 Zombie_pogo_outerleg_upper
-	bounds: 38, 53, 21, 48
+	bounds: 1041, 92, 21, 48
 Zombie_pogo_stick
-	bounds: 2, 96, 57, 34
-	rotate: 90
+	bounds: 324, 5, 57, 34
 Zombie_pogo_stick2
-	bounds: 57, 157, 45, 38
+	bounds: 1064, 48, 45, 38
 	rotate: 90
 Zombie_pogo_stick3
-	bounds: 40, 2, 12, 18
-	rotate: 90
+	bounds: 1148, 35, 12, 18
 Zombie_pogo_stickhands
-	bounds: 2, 37, 57, 34
+	bounds: 884, 22, 57, 34
 	rotate: 90

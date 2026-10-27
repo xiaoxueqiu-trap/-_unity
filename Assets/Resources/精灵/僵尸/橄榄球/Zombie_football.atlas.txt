@@ -1,134 +1,295 @@
 Zombie_football.png
-	size: 570, 269
+	size: 411, 523
 	filter: Linear, Linear
 	pma: true
+Cabbagepult_basket
+	bounds: 240, 234, 63, 40
+	rotate: 90
+Cabbagepult_basket_overlay
+	bounds: 244, 169, 63, 40
+	rotate: 90
+Cabbagepult_blink1
+	bounds: 359, 88, 18, 12
+Cabbagepult_blink2
+	bounds: 354, 29, 18, 12
+Cabbagepult_cabbage
+	bounds: 379, 278, 30, 27
+Cabbagepult_eyebrow
+	bounds: 199, 106, 10, 8
+	rotate: 90
+Cabbagepult_head
+	bounds: 214, 299, 59, 47
+Cabbagepult_leaf
+	bounds: 373, 110, 19, 19
+Cabbagepult_stalk1
+	bounds: 394, 142, 13, 15
+	rotate: 90
+Cabbagepult_stalk2
+	bounds: 372, 48, 23, 11
+	rotate: 90
+Cabbagepult_stalk3
+	bounds: 393, 157, 16, 13
+Cabbagepult_stalk4
+	bounds: 378, 73, 9, 13
+CherryBomb_leaf1
+	bounds: 372, 131, 20, 20
+CherryBomb_leaf1tip
+	bounds: 374, 29, 9, 17
+CherryBomb_leaf2
+	bounds: 214, 281, 16, 19
+	rotate: 90
+CherryBomb_leaf3
+	bounds: 340, 73, 22, 13
+CherryBomb_left1
+	bounds: 244, 122, 51, 45
+CherryBomb_lefteye11
+	bounds: 399, 61, 13, 10
+	rotate: 90
+CherryBomb_lefteye21
+	bounds: 88, 353, 20, 13
+	rotate: 90
+CherryBomb_leftmouth1
+	bounds: 359, 102, 24, 12
+	rotate: 90
+CherryBomb_leftstem
+	bounds: 308, 380, 15, 33
+	rotate: 90
+CherryBomb_right1
+	bounds: 209, 20, 45, 41
+CherryBomb_righteye11
+	bounds: 385, 15, 11, 11
+CherryBomb_righteye21
+	bounds: 394, 129, 15, 11
+CherryBomb_rightmouth1
+	bounds: 286, 170, 9, 8
+CherryBomb_rightstem
+	bounds: 159, 6, 53, 48
+	rotate: 90
 GatlingPea_barrel
-	bounds: 443, 87, 43, 27
+	bounds: 199, 118, 43, 27
 GatlingPea_blink1
-	bounds: 188, 2, 28, 23
+	bounds: 377, 213, 28, 23
 GatlingPea_blink2
-	bounds: 218, 2, 28, 23
+	bounds: 310, 98, 28, 23
 GatlingPea_head
-	bounds: 344, 116, 70, 65
+	bounds: 344, 451, 70, 65
+	rotate: 90
 GatlingPea_helmet
-	bounds: 192, 94, 82, 87
+	bounds: 103, 353, 82, 87
+	rotate: 90
 GatlingPea_mouth
-	bounds: 508, 215, 52, 60
-	rotate: 90
+	bounds: 104, 56, 52, 60
 GatlingPea_mouth_overlay
-	bounds: 508, 175, 38, 60
-	rotate: 90
+	bounds: 282, 237, 38, 60
+HypnoShroom_body
+	bounds: 209, 63, 45, 53
+HypnoShroom_eye1
+	bounds: 209, 2, 15, 16
+HypnoShroom_eye2
+	bounds: 398, 11, 11, 11
+HypnoShroom_head
+	bounds: 88, 118, 69, 70
 Jalapeno_body
-	bounds: 103, 124, 57, 86
-	rotate: 90
+	bounds: 88, 265, 57, 86
 Jalapeno_cheek
-	bounds: 556, 142, 13, 12
+	bounds: 364, 73, 13, 12
 	rotate: 90
 Jalapeno_eye1
-	bounds: 495, 32, 23, 23
+	bounds: 347, 128, 23, 23
 Jalapeno_eye2
-	bounds: 554, 100, 10, 11
+	bounds: 399, 48, 10, 11
 Jalapeno_eyebrow1
-	bounds: 65, 6, 19, 11
+	bounds: 372, 8, 19, 11
+	rotate: 90
 Jalapeno_eyebrow2
-	bounds: 402, 2, 11, 10
+	bounds: 399, 35, 11, 10
+	rotate: 90
 Jalapeno_mouth
-	bounds: 264, 27, 25, 20
+	bounds: 347, 153, 25, 20
 	rotate: 90
 Jalapeno_stem
-	bounds: 36, 2, 27, 15
+	bounds: 313, 2, 27, 15
+	rotate: 90
+Melonpult_blink1
+	bounds: 358, 207, 33, 17
+	rotate: 90
+Melonpult_blink2
+	bounds: 291, 87, 33, 17
+	rotate: 90
+Melonpult_body
+	bounds: 192, 371, 64, 43
+	rotate: 90
+Melonpult_eyebrow
+	bounds: 147, 266, 13, 7
+	rotate: 90
+Melonpult_melon
+	bounds: 286, 180, 55, 48
+	rotate: 90
+Melonpult_stalk
+	bounds: 298, 302, 41, 23
+	rotate: 90
 PeaShooter_Head
-	bounds: 416, 116, 70, 65
+	bounds: 344, 379, 70, 65
+	rotate: 90
 PeaShooter_blink1
-	bounds: 248, 2, 28, 23
+	bounds: 310, 73, 28, 23
 PeaShooter_blink2
-	bounds: 278, 2, 28, 23
+	bounds: 322, 43, 28, 23
+	rotate: 90
 PeaShooter_eyebrow
-	bounds: 359, 2, 22, 11
+	bounds: 387, 96, 22, 11
+PeaShooter_frontleaf
+	bounds: 156, 212, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 282, 2, 22, 29
+	rotate: 90
+PeaShooter_frontleaf_righttip
+	bounds: 378, 238, 15, 31
+	rotate: 90
+PeaShooter_headleaf_2rdfarthest
+	bounds: 358, 181, 17, 24
+PeaShooter_headleaf_3rdfarthest
+	bounds: 260, 2, 15, 18
+	rotate: 90
+PeaShooter_headleaf_farthest
+	bounds: 394, 109, 18, 13
+	rotate: 90
+PeaShooter_headleaf_nearest
+	bounds: 369, 153, 17, 22
+	rotate: 90
+PeaShooter_headleaf_tip_bottom
+	bounds: 291, 71, 17, 14
+PeaShooter_headleaf_tip_top
+	bounds: 385, 39, 14, 12
 	rotate: 90
 PeaShooter_mouth
-	bounds: 331, 57, 35, 49
+	bounds: 158, 61, 35, 49
+	rotate: 90
 PeaShooter_sprout
-	bounds: 554, 113, 18, 14
+	bounds: 336, 180, 18, 14
 	rotate: 90
 SnowPea_blink1
-	bounds: 286, 29, 28, 23
+	bounds: 347, 43, 28, 23
+	rotate: 90
 SnowPea_blink2
-	bounds: 372, 3, 28, 23
+	bounds: 377, 188, 28, 23
 SnowPea_crystals1
-	bounds: 488, 133, 40, 66
-	rotate: 90
+	bounds: 198, 213, 40, 66
 SnowPea_crystals2
-	bounds: 368, 28, 35, 33
-	rotate: 90
+	bounds: 303, 345, 35, 33
 SnowPea_crystals3
-	bounds: 403, 73, 38, 41
+	bounds: 159, 98, 38, 41
 SnowPea_head
-	bounds: 192, 27, 70, 65
+	bounds: 147, 281, 70, 65
+	rotate: 90
 SnowPea_mouth
-	bounds: 368, 65, 33, 49
-Squash_body
-	bounds: 104, 28, 86, 94
-Squash_eyebrows
-	bounds: 486, 57, 37, 18
-Squash_eyes
-	bounds: 327, 2, 21, 3
-Squash_stem
-	bounds: 327, 7, 30, 17
+	bounds: 256, 71, 33, 49
+Starfruit_body
+	bounds: 238, 433, 104, 88
+Starfruit_eyes1
+	bounds: 336, 200, 35, 20
+	rotate: 90
+Starfruit_eyes2
+	bounds: 356, 242, 35, 20
+	rotate: 90
+Starfruit_leaf
+	bounds: 385, 28, 12, 9
+Starfruit_mouth
+	bounds: 88, 105, 14, 11
+Starfruit_smile
+	bounds: 377, 172, 28, 14
+Starfruit_stem
+	bounds: 220, 350, 19, 15
+	rotate: 90
 Tallnut_body
-	bounds: 2, 121, 99, 146
+	bounds: 2, 375, 99, 146
+ThreePeater_blink1
+	bounds: 399, 24, 10, 9
+ThreePeater_blink2
+	bounds: 385, 4, 10, 9
+ThreePeater_head
+	bounds: 379, 307, 30, 30
+ThreePeater_mouth
+	bounds: 282, 26, 19, 43
 Wallnut_body
-	bounds: 2, 19, 100, 100
+	bounds: 2, 3, 100, 100
+WinterMelon_basket
+	bounds: 237, 381, 69, 50
+WinterMelon_basket_overlay
+	bounds: 159, 141, 69, 38
+	rotate: 90
+WinterMelon_blink1
+	bounds: 340, 88, 33, 17
+	rotate: 90
+WinterMelon_blink2
+	bounds: 303, 36, 33, 17
+	rotate: 90
+WinterMelon_eyebrow
+	bounds: 373, 102, 12, 6
+WinterMelon_melon
+	bounds: 199, 147, 64, 43
+	rotate: 90
+WinterMelon_projectile
+	bounds: 297, 123, 55, 48
+	rotate: 90
+WinterMelon_stalk
+	bounds: 323, 302, 41, 23
+	rotate: 90
 Zombie_football_head
-	bounds: 276, 54, 53, 52
+	bounds: 104, 2, 53, 52
 Zombie_football_helmet
-	bounds: 276, 108, 66, 73
+	bounds: 88, 190, 66, 73
 Zombie_football_leftarm_eatinghand
-	bounds: 403, 14, 32, 29
+	bounds: 322, 268, 32, 29
+	rotate: 90
 Zombie_football_leftarm_eatinglower
-	bounds: 264, 62, 30, 10
-	rotate: 90
+	bounds: 322, 31, 30, 10
 Zombie_football_leftarm_lower
-	bounds: 264, 62, 30, 10
-	rotate: 90
+	bounds: 322, 31, 30, 10
 Zombie_football_leftarm_hand
-	bounds: 443, 25, 32, 29
+	bounds: 322, 237, 32, 29
 Zombie_football_leftarm_upper
-	bounds: 556, 157, 12, 16
+	bounds: 385, 55, 12, 16
 Zombie_football_leftleg_foot
-	bounds: 403, 45, 38, 26
+	bounds: 383, 339, 38, 26
+	rotate: 90
 Zombie_football_leftleg_lower
-	bounds: 477, 28, 16, 26
+	bounds: 192, 353, 16, 26
+	rotate: 90
 Zombie_football_leftleg_upper
-	bounds: 525, 41, 34, 34
+	bounds: 308, 397, 34, 34
 Zombie_football_lowerbody
-	bounds: 104, 2, 50, 24
+	bounds: 256, 19, 50, 24
+	rotate: 90
 Zombie_football_outerarm_eatinghand
-	bounds: 156, 2, 24, 30
-	rotate: 90
+	bounds: 353, 279, 24, 30
 Zombie_football_rightleg_foot
-	bounds: 488, 77, 47, 21
-Zombie_football_rightleg_lower
-	bounds: 437, 2, 21, 26
+	bounds: 275, 299, 47, 21
 	rotate: 90
+Zombie_football_rightleg_lower
+	bounds: 330, 3, 21, 26
 Zombie_football_rightleg_upper
-	bounds: 443, 56, 29, 41
+	bounds: 340, 348, 29, 41
 	rotate: 90
 Zombie_football_upperbody
-	bounds: 103, 183, 133, 84
+	bounds: 2, 240, 133, 84
+	rotate: 90
 Zombie_football_upperbody2
-	bounds: 238, 183, 133, 84
+	bounds: 103, 437, 133, 84
 Zombie_football_upperbody3
-	bounds: 373, 183, 133, 84
+	bounds: 2, 105, 133, 84
+	rotate: 90
 Zombie_hair
-	bounds: 488, 100, 64, 31
+	bounds: 237, 348, 64, 31
 Zombie_jaw
-	bounds: 2, 2, 32, 15
+	bounds: 226, 2, 32, 15
 zombie_football_leftarm_upper2
-	bounds: 308, 2, 17, 22
+	bounds: 353, 5, 17, 22
 zombie_football_rightarm_hand
-	bounds: 331, 26, 35, 29
+	bounds: 348, 311, 35, 29
+	rotate: 90
 zombie_football_rightarm_lower
-	bounds: 537, 77, 31, 21
+	bounds: 378, 255, 31, 21
 zombie_football_rightarm_upper
-	bounds: 316, 34, 11, 18
+	bounds: 389, 76, 11, 18

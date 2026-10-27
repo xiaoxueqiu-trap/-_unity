@@ -13,7 +13,7 @@ public class gongyuan_parent : MonoBehaviour
     public AudioClip[] eat_sound;
 
     [Header("是否飞行")]
-    public bool is_fly = false;
+    public int is_fly = 0;
 
     [Header("啃食换行")]
     public bool eat_change_line = false;
@@ -22,6 +22,12 @@ public class gongyuan_parent : MonoBehaviour
 
     [Header("能否被魅惑")]
     public bool can_meihuo = true;
+
+    [Header("植物对其减伤")]
+    public float plant_damage_reduction = 0;
+
+    [Header("僵尸对其减伤")]
+    public float zombie_damage_reduction = 0;
 
     [Header("子弹发射dy")]
     public float bullet_dy = 0.45f;
@@ -77,7 +83,7 @@ public class gongyuan_parent : MonoBehaviour
 
     //名存实亡
     [HideInInspector] public bool is_delete_this = false;
-    protected bool is_delete_nospeed = false;
+    [HideInInspector] public bool is_delete_nospeed = false;
     protected Vector3 delete_main_pos;
 
     //必需品
@@ -92,8 +98,10 @@ public class gongyuan_parent : MonoBehaviour
     protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     [HideInInspector] public Vector3 terrain = Vector3.zero;
     [HideInInspector] public Transform main;
+    [HideInInspector] public bool will_meihuo = false;
     //栈位
-    protected int zhanwei_id;
+    [HideInInspector] public int zhanwei_id;
+    [HideInInspector] public bool no_set_zhanwei = false;
     [HideInInspector] public int zhanwei_nowid;
     protected virtual void Awake()
     {
@@ -102,7 +110,7 @@ public class gongyuan_parent : MonoBehaviour
         boxcollider = GetComponent<BoxCollider>();
         collision_script.collision_all[this_collider] = this;
         self_transform = transform;
-        zhanwei_id = global.zhanwei_add(zhanwei_select);
+        
         if (eat_sound.Length == 0)
         {
             eat_sound = prefab_use.eat_sound;
@@ -111,6 +119,8 @@ public class gongyuan_parent : MonoBehaviour
 
     protected virtual void Start()
     {
+        if(!no_set_zhanwei)
+            zhanwei_id = global.zhanwei_add(zhanwei_select);
         layer_num = grass_script.scr_grass_reversal(0, transform.position.y).y;
         terrain = global.terrian_set(self_transform.position);
         view_pos = transform.position + terrain;
@@ -135,12 +145,15 @@ public class gongyuan_parent : MonoBehaviour
         view_pos = self_transform.position + terrain;
     }
 
-    public void meihuo_set()
+    public void meihuo_set(bool no_part = false)
     {
-        GameWorld.Instance.sound_play(prefab_use.meihuo_sound[0]);
-        GameWorld.Instance.sound_play(prefab_use.meihuo_sound[1]);
+        if (!no_part)
+        {
+            GameWorld.Instance.sound_play(prefab_use.meihuo_sound[0]);
+            GameWorld.Instance.sound_play(prefab_use.meihuo_sound[1]);
+            global.instance_create(prefab_use.meihuopart, view_pos + new Vector3(0, 0.75f), Quaternion.identity, "layer_partical", 0);
+        }
 
-        global.instance_create(prefab_use.meihuopart, view_pos + new Vector3(0, 0.75f), Quaternion.identity, "layer_partical", 0);
         if (this is plantparent p)
         {
             if (is_plant)

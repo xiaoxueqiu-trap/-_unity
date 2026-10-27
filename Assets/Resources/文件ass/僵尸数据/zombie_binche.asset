@@ -13,7 +13,17 @@ MonoBehaviour:
   m_Name: zombie_binche
   m_EditorClassIdentifier: 
   "\u50F5\u5C38\u540D\u79F0": "\u51B0\u8F66\u50F5\u5C38"
-  "\u50F5\u5C38\u5361\u56FE": {fileID: 21300000, guid: be00f1b6404627045a8fb43e44668265, type: 3}
+  "\u50F5\u5C38\u5361\u56FE": {fileID: 21300000, guid: 280e8a0fe4e872245a3020e3f7ea8e75, type: 3}
+  "\u8D39\u7528": 275
+  "\u5361\u5E95\u6B3E\u5F0F": {fileID: 0}
+  "\u603B\u51B7\u5374\u65F6\u95F4": 30
+  "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 0
+  "\u5361\u724C\u4F4D\u7F6E": {x: -0.05, y: -0.1, z: 0}
+  "\u5361\u724C\u5927\u5C0F": {x: 0.12, y: 0.12, z: 1}
+  "\u653E\u7F6E\u663E\u793A\u504F\u79FB": {x: 0, y: 0, z: 0}
+  "\u653E\u7F6E\u663E\u793A\u5927\u5C0F": {x: -1, y: 1, z: 1}
+  vectorX: 0.8
+  vectorY: 1
   "\u51FA\u602A\u7B49\u7EA7": 7
   "\u51FA\u73B0\u65D7\u5E1C": 10
   "\u50F5\u5C38\u5165\u571F\u6DF1\u5EA6": 1.5

@@ -52,7 +52,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -215,8 +215,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zombie_data: {fileID: 0}
+  hete_data: {fileID: 0}
   dirt_time: 0
   rise_time: 1
+  number: 0
+  wuwang: {fileID: 0}
+  zhanwei_select: 0
+  zhanwei_id: 0
+  zhanwei_nowid: 0
+  layer_id: 
+  is_plant: 0
+  is_imitate: 0
+  layer_num: 1
   main_depth: 0.05
 --- !u!210 &5162544910742345429
 SortingGroup:

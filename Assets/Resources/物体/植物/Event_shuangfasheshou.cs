@@ -179,6 +179,7 @@ public class Event_shuangfasheshou : plantparent
         var bulletmask = bullet.transform.GetComponent<Event_bean>();
         bulletmask.moveSpeed = 3.6f;
         bulletmask.atk = atk;
+        bulletmask.obj_self = this;
         bulletmask.dy = bullet_dy + main.localPosition.y;
     }
 }

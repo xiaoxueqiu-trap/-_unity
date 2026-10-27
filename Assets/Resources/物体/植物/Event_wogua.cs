@@ -269,7 +269,7 @@ public class Event_wogua : plantparent
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0);
         collision_script.scr_collision_line_justify(temp_object_pos - new Vector3(global.grass_dx * 0.75f, 0), temp_object_pos + new Vector3(global.grass_dx * 0.75f,0), false,_buffer, layer_mask, funcp, funcz, -2, gameObject,
-           c => p_and_z_script.scr_hurt_calculate(atk, c, 0, 2), c => p_and_z_script.scr_hurt_calculate(atk, c, 0, 2));
+           c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 2), c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 2));
     }
 
     public override void zhanwei_set()

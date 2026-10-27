@@ -8,6 +8,8 @@ public class Event_conveyorbelt : MonoBehaviour
     [Header("预制体引用")]
     public GameObject obj_cardfight_conveyor_belt;
 
+    public List<Event_cardfight_conveyor_belt> Cardfight_Conveyor_Belts = new List<Event_cardfight_conveyor_belt>();
+
     private SpriteMask mask;
     private float card_create_time;
 
@@ -35,15 +37,20 @@ public class Event_conveyorbelt : MonoBehaviour
                 is_play = true;
                 animator.Play("ConveyorBelt");
             }
+
             if (card_create_time <= 0)
             {
                 card_create_time = UnityEngine.Random.Range(4f, 5f); ;
-                //if (collision_script.scr_collision_point_justify<Event_cardfight_conveyor_belt>(transform.position + new Vector3(0.08f + 0.5f * 9f, -0.1f)) == null)
+                if (global.choose_nownum < 10)
                 {
                     var a = global.instance_create(obj_cardfight_conveyor_belt, transform.position + new Vector3(0.075f + 0.5f * 10f, -0.09f), Quaternion.identity, "Default", 2, transform).GetComponent<Event_cardfight_conveyor_belt>();
                     SetupChildrenRenderers(a.transform);
-                    a.main = transform.GetComponent<Event_conveyorbelt>();
+                    Cardfight_Conveyor_Belts.Add(a);
+                    a.main = this;
+                    a.serial_choose_num = global.choose_nownum;
+                    global.choose_nownum += 1;
                     a.card_data = global.fight_data.出场植物[UnityEngine.Random.Range(0, global.fight_data.出场植物.Length)];
+                    
                 }
             }
             else

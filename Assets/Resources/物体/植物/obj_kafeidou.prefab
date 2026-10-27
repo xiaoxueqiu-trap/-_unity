@@ -173,7 +173,7 @@ SortingGroup:
   m_GameObject: {fileID: 8486738986331124096}
   m_Enabled: 1
   m_SortingLayerID: -1651641257
-  m_SortingLayer: 39
+  m_SortingLayer: 40
   m_SortingOrder: 200
   m_SortAtRoot: 0
 --- !u!1 &8534868803540549385
@@ -227,6 +227,8 @@ MonoBehaviour:
   is_fly: 0
   eat_change_line: 0
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: 0, y: 0, z: 0}
   be_throw_setting: {x: 0, y: 0.7}
@@ -257,12 +259,17 @@ MonoBehaviour:
   no_ice: 0
   no_dizzy: 0
   no_rampage: 0
+  is_delete_this: 0
   normal_hsp: 0
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
+  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   plant_prefab: {fileID: 11400000, guid: 9acc9ce689f534d46bfe2521071fc19c, type: 2}
   other_stuff_offset:
@@ -286,16 +293,18 @@ MonoBehaviour:
   is_other_stuff: 00000000
   is_ladder: 0
   cafeidou_buff: 0
-  is_beitou: 0
   now_speed: 1
   plant_self_card: {fileID: 0}
   plant_self_obj: {fileID: 0}
   ladder: {fileID: 0}
+  boss_zhenxie_time: 0
   is_fenying: 0
+  is_change_pos: 0
   change_pos_speed: 2
   end_pos: {x: 0, y: 0, z: 0}
   no_move: 0
   temp_grasspos: {x: 0, y: 0, z: 0}
+  huge_no_move: 0
   is_fuhuo: 1
   longqiujun_skill: 0
   is_toumin: 0
@@ -305,6 +314,7 @@ MonoBehaviour:
   "\u79CD\u7C7B": 0
   "\u540D\u79F0": 
   "\u6C34\u751F": 0
+  "\u74E6\u7247": 0
   "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   fight_sound: {fileID: 8300000, guid: bb2b45c58d348e748b6758ecdfc68860, type: 3}
   ani_idle: anim_idle

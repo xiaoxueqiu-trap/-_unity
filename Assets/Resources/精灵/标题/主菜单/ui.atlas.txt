@@ -1,0 +1,58 @@
+ui.png
+	size: 2007, 725
+	filter: Linear, Linear
+	pma: true
+SelectorScreen_BG_Center_
+	bounds: 1655, 3, 720, 350
+	rotate: 90
+SelectorScreen_BG_Left_
+	bounds: 2, 226, 497, 919
+	rotate: 90
+SelectorScreen_BG_Right
+	bounds: 923, 163, 730, 560
+SelectorScreen_Cloud1
+	bounds: 438, 4, 220, 206
+	rotate: 90
+SelectorScreen_Cloud2
+	bounds: 1475, 9, 152, 121
+	rotate: 90
+SelectorScreen_Cloud4
+	bounds: 646, 133, 239, 91
+SelectorScreen_Cloud5
+	bounds: 2, 80, 434, 144
+SelectorScreen_Cloud6
+	bounds: 389, 2, 76, 44
+	rotate: 90
+SelectorScreen_Flower1
+	bounds: 1598, 80, 36, 47
+	rotate: 90
+SelectorScreen_Flower2
+	bounds: 1598, 118, 43, 43
+SelectorScreen_Flower3
+	bounds: 829, 17, 46, 53
+	rotate: 90
+SelectorScreen_Leaf1
+	bounds: 1598, 38, 40, 41
+	rotate: 90
+SelectorScreen_Leaf2
+	bounds: 342, 2, 34, 33
+	rotate: 90
+SelectorScreen_Leaf3
+	bounds: 829, 65, 49, 66
+SelectorScreen_Leaf4
+	bounds: 295, 4, 32, 45
+	rotate: 90
+SelectorScreen_Leaf5
+	bounds: 887, 187, 25, 37
+SelectorScreen_Leaves
+	bounds: 1182, 26, 240, 62
+SelectorScreen_WoodSign1
+	bounds: 887, 11, 293, 150
+SelectorScreen_WoodSign2
+	bounds: 2, 7, 291, 71
+SelectorScreen_WoodSign2_press
+	bounds: 1182, 90, 291, 71
+SelectorScreen_WoodSign3
+	bounds: 295, 38, 92, 40
+SelectorScreen_almanac_key_shadow
+	bounds: 646, 21, 181, 110

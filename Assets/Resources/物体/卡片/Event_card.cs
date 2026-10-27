@@ -93,7 +93,7 @@ public class Event_card : MonoBehaviour,GameWorld.IClickable, GameWorld.IHoverab
                 {
                     imitate_card.isblack = true;
                     imitate_card.sqr.SetActive(true);
-                    c.main2 = imitate_card.transform.GetComponent<Event_imitate_card>();
+                    c.main2 = imitate_card;
                     c.startpos = imitate_card.transform.position;
                 }
             }
@@ -133,7 +133,6 @@ public class Event_card : MonoBehaviour,GameWorld.IClickable, GameWorld.IHoverab
         {
             global.ø®≈∆–≈œ¢.Hide();
         }
-            
     }
 
     public void Init(int page)

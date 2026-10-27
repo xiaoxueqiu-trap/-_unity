@@ -13,10 +13,15 @@ public class Global_data : ScriptableObject
     public Card_data[] normal_card;
     public Card_data[] pink_card;
     public Card_data[] white_card;
+    public Zombie_data[] zombie_card;
     [Header("卡片默认随机池")]
     public Card_data[] random_card;
+    [Header("僵尸卡片默认随机池")]
+    public Zombie_data[] random_zombie_card;
     [Header("模仿者")]
     public GameObject imitate_plant;
+    [Header("僵尸模仿者")]
+    public GameObject imitate_zombie;
     [Header("spine替换文件AtlasAssets")]
     public SpineAtlasAsset[] SpineAtlasAssets;
     [Header("特效物体")]

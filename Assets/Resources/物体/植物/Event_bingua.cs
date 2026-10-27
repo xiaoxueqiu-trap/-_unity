@@ -181,7 +181,7 @@ public class Event_bingua : plantparent
         GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
         var bullet = global.instance_create(obj_wintermelom, transform.position + new Vector3(bullet_dx, 0), Quaternion.identity, "layer_shadow", 0).GetComponent<Event_wintermelom>();
         var bulletchild = bullet.main;
-
+        bullet.obj_self = this;
         var real_phigh = main.localPosition.y + phigh;
         var g = bullet.gravity;
 

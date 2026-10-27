@@ -1,0 +1,2718 @@
+{
+"skeleton": { "hash": "s8vrLcpDBUo", "spine": "4.2.43", "images": "./image/", "audio": "./audio" },
+"bones": [
+	{ "name": "root", "x": -715, "y": 355 },
+	{
+		"name": "Boss_innerarm_bits",
+		"parent": "root",
+		"x": 297.6,
+		"y": 233.5,
+		"scaleX": 0.8,
+		"scaleY": 0.89,
+		"shearX": -20.3,
+		"shearY": -20.3
+	},
+	{
+		"name": "Zombie_boss_innerarm_lower",
+		"parent": "root",
+		"x": 304.6,
+		"y": 200.1,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"shearX": -62.4,
+		"shearY": -62.4
+	},
+	{
+		"name": "Zombie_boss_innerarm_fingerrope",
+		"parent": "root",
+		"x": 127.2,
+		"y": 76.3,
+		"scaleX": 0.68,
+		"scaleY": 0.71,
+		"shearX": -80.8,
+		"shearY": -80.8
+	},
+	{
+		"name": "Zombie_boss_innerarm_fingerrope2",
+		"parent": "root",
+		"x": 141.3,
+		"y": 57.6,
+		"scaleX": 0.62,
+		"scaleY": 0.68,
+		"shearX": -72.2,
+		"shearY": -72.2
+	},
+	{
+		"name": "Zombie_boss_innerarm_finger2",
+		"parent": "root",
+		"x": 121.9,
+		"y": 103.2,
+		"scaleX": 0.79,
+		"scaleY": 0.86,
+		"shearX": -83.7,
+		"shearY": -83.7
+	},
+	{
+		"name": "Zombie_boss_innerarm_fingerrope3",
+		"parent": "root",
+		"x": 115.7,
+		"y": 139.6,
+		"scaleX": 0.79,
+		"scaleY": 0.79,
+		"shearX": -90.3,
+		"shearY": -90.3
+	},
+	{
+		"name": "Zombie_boss_innerarm_hand",
+		"parent": "root",
+		"x": 199.1,
+		"y": 160.2,
+		"scaleX": 0.79,
+		"scaleY": 0.79,
+		"shearX": -87,
+		"shearY": -87
+	},
+	{ "name": "Zombie_boss_RVwheel", "parent": "root", "x": 153.9, "y": 133.5, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "Zombie_boss_RVwheel2", "parent": "root", "x": 16.4, "y": 109.4, "scaleX": 0.9, "scaleY": 0.9 },
+	{
+		"name": "Zombie_boss_rv",
+		"parent": "root",
+		"x": -35.4,
+		"y": 219.2,
+		"scaleX": 0.9,
+		"scaleY": 0.9,
+		"shearX": 11.2,
+		"shearY": 11.2
+	},
+	{
+		"name": "Zombie_boss_innerarm_thumb2",
+		"parent": "root",
+		"x": 176.3,
+		"y": 144.6,
+		"scaleX": 0.79,
+		"scaleY": 0.79,
+		"shearX": -87,
+		"shearY": -87
+	},
+	{
+		"name": "Zombie_boss_innerarm_thumb1",
+		"parent": "root",
+		"x": 192.7,
+		"y": 143.6,
+		"scaleX": 0.79,
+		"scaleY": 0.79,
+		"shearX": -87,
+		"shearY": -87
+	},
+	{
+		"name": "Zombie_boss_innerarm_upper",
+		"parent": "root",
+		"x": 316.3,
+		"y": 367.8,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"shearX": -20.3,
+		"shearY": -20.3
+	},
+	{
+		"name": "Zombie_boss_eyeglow_black",
+		"parent": "root",
+		"x": 408,
+		"y": -180.7,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"shearX": 16.6,
+		"shearY": 16.6
+	},
+	{
+		"name": "Zombie_boss_outerarm_thumb2",
+		"parent": "root",
+		"x": 806,
+		"y": -13.4,
+		"scaleX": 0.91,
+		"scaleY": 0.9,
+		"shearX": 31.8,
+		"shearY": 11.7
+	},
+	{
+		"name": "Zombie_boss_outerarm_hand",
+		"parent": "root",
+		"x": 893.2,
+		"y": 30.5,
+		"scaleX": 0.979,
+		"scaleY": 0.81,
+		"shearX": -16.5,
+		"shearY": -27.5
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger2",
+		"parent": "root",
+		"x": 869,
+		"y": -46,
+		"scaleX": 0.86,
+		"scaleY": 0.61,
+		"shearX": -46.5,
+		"shearY": -6.9
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger1",
+		"parent": "root",
+		"x": 922.5,
+		"y": -85,
+		"scaleX": 0.54,
+		"scaleY": 0.58,
+		"shearX": -44.8,
+		"shearY": -34.5
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger3",
+		"parent": "root",
+		"x": 853.3,
+		"y": -19.8,
+		"scaleX": 0.88,
+		"scaleY": 0.7,
+		"shearX": -55.6,
+		"shearY": -16.4
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger4",
+		"parent": "root",
+		"x": 890.6,
+		"y": -65.6,
+		"scaleX": 0.59,
+		"scaleY": 0.66,
+		"shearX": -41.7,
+		"shearY": -25.7
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger5",
+		"parent": "root",
+		"x": 884.7,
+		"y": -13.9,
+		"scaleX": 0.79,
+		"scaleY": 0.82,
+		"shearX": -77.4,
+		"shearY": -46
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger6",
+		"parent": "root",
+		"x": 863.5,
+		"y": -48.2,
+		"scaleX": 0.75,
+		"scaleY": 0.79,
+		"shearX": -27.8,
+		"shearY": -19.5
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger7",
+		"parent": "root",
+		"x": 834.3,
+		"y": -14.6,
+		"scaleX": 0.78,
+		"scaleY": 0.51,
+		"shearX": -62,
+		"shearY": -32.4
+	},
+	{
+		"name": "Zombie_boss_outerarm_finger8",
+		"parent": "root",
+		"x": 846.9,
+		"y": -34,
+		"scaleX": 0.71,
+		"scaleY": 0.75,
+		"shearX": -29,
+		"shearY": -19.2
+	},
+	{
+		"name": "Zombie_boss_outerarm_thumb1",
+		"parent": "root",
+		"x": 858,
+		"y": -27.5,
+		"scaleX": 0.86,
+		"scaleY": 0.9,
+		"shearX": -19.2,
+		"shearY": -19.2
+	},
+	{
+		"name": "Zombie_boss_arm_upper2",
+		"parent": "root",
+		"x": 929.1,
+		"y": 127.4,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"shearX": 28.8,
+		"shearY": 28.8
+	},
+	{
+		"name": "Zombie_boss_outerarm_lower",
+		"parent": "root",
+		"x": 941.8,
+		"y": 145.1,
+		"scaleX": 0.79,
+		"scaleY": 0.85,
+		"shearX": -8.5,
+		"shearY": -8.5
+	},
+	{
+		"name": "Zombie_boss_outerarm_upper",
+		"parent": "root",
+		"x": 807.2,
+		"y": 289.4,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"shearX": 28.8,
+		"shearY": 28.8
+	}
+],
+"slots": [
+	{ "name": "Boss_innerarm_bits", "bone": "Boss_innerarm_bits" },
+	{ "name": "Zombie_boss_innerarm_lower", "bone": "Zombie_boss_innerarm_lower" },
+	{ "name": "Zombie_boss_innerarm_finger4", "bone": "Zombie_boss_innerarm_fingerrope2" },
+	{ "name": "Zombie_boss_innerarm_finger2", "bone": "Zombie_boss_innerarm_finger2" },
+	{ "name": "Zombie_boss_innerarm_finger1", "bone": "Zombie_boss_innerarm_fingerrope3" },
+	{ "name": "Zombie_boss_innerarm_finger3", "bone": "Zombie_boss_innerarm_fingerrope" },
+	{ "name": "Zombie_boss_innerarm_hand", "bone": "Zombie_boss_innerarm_hand" },
+	{ "name": "Zombie_boss_RVwheel1", "bone": "Zombie_boss_RVwheel" },
+	{ "name": "Zombie_boss_RVwheel2", "bone": "Zombie_boss_RVwheel2" },
+	{ "name": "Zombie_boss_rv", "bone": "Zombie_boss_rv" },
+	{ "name": "Zombie_boss_innerarm_thumb2", "bone": "Zombie_boss_innerarm_thumb2" },
+	{ "name": "Zombie_boss_innerarm_thumb1", "bone": "Zombie_boss_innerarm_thumb1" },
+	{ "name": "Zombie_boss_innerarm_upper", "bone": "Zombie_boss_innerarm_upper" },
+	{ "name": "Zombie_boss_eyeglow_black", "bone": "Zombie_boss_eyeglow_black" },
+	{ "name": "Zombie_boss_outerarm_thumb2", "bone": "Zombie_boss_outerarm_thumb2" },
+	{ "name": "Zombie_boss_outerarm_hand", "bone": "Zombie_boss_outerarm_hand" },
+	{ "name": "Zombie_boss_outerarm_finger4", "bone": "Zombie_boss_outerarm_finger2" },
+	{ "name": "Zombie_boss_outerarm_knuckle4", "bone": "Zombie_boss_outerarm_finger1" },
+	{ "name": "Zombie_boss_outerarm_finger3", "bone": "Zombie_boss_outerarm_finger3" },
+	{ "name": "Zombie_boss_outerarm_knuckle3", "bone": "Zombie_boss_outerarm_finger4" },
+	{ "name": "Zombie_boss_outerarm_finger2", "bone": "Zombie_boss_outerarm_finger5" },
+	{ "name": "Zombie_boss_outerarm_knuckle2", "bone": "Zombie_boss_outerarm_finger6" },
+	{ "name": "Zombie_boss_outerarm_finger1", "bone": "Zombie_boss_outerarm_finger7" },
+	{ "name": "Zombie_boss_outerarm_knuckle1", "bone": "Zombie_boss_outerarm_finger8" },
+	{ "name": "Zombie_boss_outerarm_thumb1", "bone": "Zombie_boss_outerarm_thumb1" },
+	{ "name": "Zombie_boss_arm_bits", "bone": "Zombie_boss_arm_upper2" },
+	{ "name": "Zombie_boss_outerarm_lower", "bone": "Zombie_boss_outerarm_lower" },
+	{ "name": "Zombie_boss_outerarm_upper", "bone": "Zombie_boss_outerarm_upper" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Boss_innerarm_bits": {
+				"Zombie_boss_arm_upper2": { "x": 67.5, "y": -74, "width": 135, "height": 148 }
+			},
+			"Zombie_boss_arm_bits": {
+				"Zombie_boss_arm_upper2": { "x": 67.5, "y": -74, "width": 135, "height": 148 }
+			},
+			"Zombie_boss_eyeglow_black": {
+				"Zombie_boss_eyeglow_black": { "x": 98.5, "y": -44.5, "width": 197, "height": 89 }
+			},
+			"Zombie_boss_innerarm_finger1": {
+				"Zombie_boss_innerarm_finger4": { "path": "Zombie_boss_innerarm_finger", "x": 36.5, "y": -51.5, "width": 73, "height": 103 },
+				"Zombie_boss_innerarm_fingerrope": { "x": 36.5, "y": -51.5, "width": 73, "height": 103 }
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"Zombie_boss_innerarm_finger": { "x": 36.5, "y": -51.5, "width": 73, "height": 103 }
+			},
+			"Zombie_boss_innerarm_finger3": {
+				"Zombie_boss_innerarm_finger2": { "path": "Zombie_boss_innerarm_finger", "x": 36.5, "y": -51.5, "width": 73, "height": 103 },
+				"Zombie_boss_innerarm_fingerrope": { "x": 36.5, "y": -51.5, "width": 73, "height": 103 }
+			},
+			"Zombie_boss_innerarm_finger4": {
+				"Zombie_boss_innerarm_finger3": { "path": "Zombie_boss_innerarm_finger", "x": 36.5, "y": -51.5, "width": 73, "height": 103 },
+				"Zombie_boss_innerarm_fingerrope": { "x": 36.5, "y": -51.5, "width": 73, "height": 103 }
+			},
+			"Zombie_boss_innerarm_hand": {
+				"Zombie_boss_innerarm_hand": { "x": 80.5, "y": -70.5, "width": 161, "height": 141 }
+			},
+			"Zombie_boss_innerarm_lower": {
+				"Zombie_boss_innerarm_lower": { "x": 97, "y": -116, "width": 194, "height": 232 }
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"Zombie_boss_innerarm_thumb1": { "x": 31.5, "y": -28.5, "width": 63, "height": 57 }
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"Zombie_boss_innerarm_thumb2": { "x": 30, "y": -46.5, "width": 60, "height": 93 }
+			},
+			"Zombie_boss_innerarm_upper": {
+				"Zombie_boss_innerarm_upper": { "x": 113.5, "y": -125, "width": 227, "height": 250 }
+			},
+			"Zombie_boss_outerarm_finger1": {
+				"Zombie_boss_outerarm_finger2": { "x": 57, "y": -63.5, "width": 114, "height": 127 }
+			},
+			"Zombie_boss_outerarm_finger2": {
+				"Zombie_boss_outerarm_finger2": { "x": 57, "y": -63.5, "width": 114, "height": 127 }
+			},
+			"Zombie_boss_outerarm_finger3": {
+				"Zombie_boss_outerarm_finger2": { "x": 57, "y": -63.5, "width": 114, "height": 127 }
+			},
+			"Zombie_boss_outerarm_finger4": {
+				"Zombie_boss_outerarm_finger2": { "x": 57, "y": -63.5, "width": 114, "height": 127 }
+			},
+			"Zombie_boss_outerarm_hand": {
+				"Zombie_boss_outerarm_hand": { "x": 99, "y": -99, "width": 198, "height": 198 },
+				"Zombie_boss_outerarm_hand_damage1": { "x": 99, "y": -99, "width": 198, "height": 198 },
+				"Zombie_boss_outerarm_hand_damage2": { "x": 99, "y": -99, "width": 198, "height": 198 }
+			},
+			"Zombie_boss_outerarm_knuckle1": {
+				"Zombie_boss_outerarm_finger1": { "x": 38, "y": -38, "width": 76, "height": 76 }
+			},
+			"Zombie_boss_outerarm_knuckle2": {
+				"Zombie_boss_outerarm_finger1": { "x": 38, "y": -38, "width": 76, "height": 76 }
+			},
+			"Zombie_boss_outerarm_knuckle3": {
+				"Zombie_boss_outerarm_finger1": { "x": 38, "y": -38, "width": 76, "height": 76 }
+			},
+			"Zombie_boss_outerarm_knuckle4": {
+				"Zombie_boss_outerarm_finger1": { "x": 38, "y": -38, "width": 76, "height": 76 }
+			},
+			"Zombie_boss_outerarm_lower": {
+				"Zombie_boss_outerarm_lower": { "x": 115.5, "y": -105.5, "width": 231, "height": 211 }
+			},
+			"Zombie_boss_outerarm_thumb1": {
+				"Zombie_boss_outerarm_thumb1": { "x": 38, "y": -28, "width": 76, "height": 56 }
+			},
+			"Zombie_boss_outerarm_thumb2": {
+				"Zombie_boss_outerarm_thumb2": { "x": 43.5, "y": -50.5, "width": 87, "height": 101 },
+				"Zombie_boss_outerarm_thumb_damage1": { "x": 43.5, "y": -50.5, "width": 87, "height": 101 },
+				"Zombie_boss_outerarm_thumb_damage2": { "x": 43.5, "y": -50.5, "width": 87, "height": 101 }
+			},
+			"Zombie_boss_outerarm_upper": {
+				"Zombie_boss_outerarm_upper": { "x": 142.5, "y": -178, "width": 285, "height": 356 }
+			},
+			"Zombie_boss_rv": {
+				"Zombie_boss_rv": { "x": 149.5, "y": -85, "width": 299, "height": 170 },
+				"Zombie_boss_rv2": { "x": 149.5, "y": -85, "width": 299, "height": 170 }
+			},
+			"Zombie_boss_RVwheel1": {
+				"Zombie_boss_RVwheel": { "x": 24.5, "y": -24.5, "width": 49, "height": 49 }
+			},
+			"Zombie_boss_RVwheel2": {
+				"Zombie_boss_RVwheel": { "x": 24.5, "y": -24.5, "width": 49, "height": 49 }
+			}
+		}
+	}
+],
+"events": {
+	"benji": {},
+	"car": {},
+	"voice": {},
+	"zombie": {}
+},
+"animations": {
+	"anim_bungee_1_enter": {
+		"slots": {
+			"Boss_innerarm_bits": {
+				"attachment": [
+					{ "name": "Zombie_boss_arm_upper2" }
+				]
+			},
+			"Zombie_boss_innerarm_finger1": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" }
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_finger" }
+				]
+			},
+			"Zombie_boss_innerarm_finger3": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" }
+				]
+			},
+			"Zombie_boss_innerarm_finger4": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" }
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_hand" }
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_lower" }
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_thumb1" }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_thumb2" }
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_upper" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_upper": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_lower": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_arm_upper2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_thumb1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger8": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger7": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger6": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger5": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger4": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger3": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_hand": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_thumb2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_eyeglow_black": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": -39.4, "y": -71.2, "curve": "stepped" },
+					{ "time": 0.8, "x": -39.4, "y": -71.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 11.3, "y": 11.3, "curve": "stepped" },
+					{ "time": 0.8, "x": 11.3, "y": 11.3 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 15.3, "y": -77 },
+					{ "time": 0.5, "x": 13.3, "y": -70.7 },
+					{ "time": 0.5667, "x": 15.3, "y": -77, "curve": "stepped" },
+					{ "time": 0.8, "x": 15.3, "y": -77 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 14.1, "y": 14.1 },
+					{ "time": 0.5, "x": 12.8, "y": 12.8 },
+					{ "time": 0.5667, "x": 14.1, "y": 14.1, "curve": "stepped" },
+					{ "time": 0.8, "x": 14.1, "y": 14.1 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 15.2, "y": -87.1 },
+					{ "time": 0.5, "x": 13.2, "y": -79.7 },
+					{ "time": 0.5667, "x": 15.2, "y": -87.1, "curve": "stepped" },
+					{ "time": 0.8, "x": 15.2, "y": -87.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": -8.8, "y": -8.8 },
+					{ "time": 0.5, "x": -8, "y": -8 },
+					{ "time": 0.5667, "x": -8.8, "y": -8.8, "curve": "stepped" },
+					{ "time": 0.8, "x": -8.8, "y": -8.8 }
+				]
+			},
+			"Zombie_boss_rv": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_RVwheel2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_RVwheel": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": -7.2, "y": -81.5 },
+					{ "time": 0.5, "x": -7.1, "y": -74 },
+					{ "time": 0.5667, "x": -7.2, "y": -81.5, "curve": "stepped" },
+					{ "time": 0.8, "x": -7.2, "y": -81.5 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 1.013, "y": 1.013, "curve": "stepped" },
+					{ "time": 0.5, "x": 1.013, "y": 1.013, "curve": "stepped" },
+					{ "time": 0.5667, "x": 1.013, "y": 1.013, "curve": "stepped" },
+					{ "time": 0.8, "x": 1.013, "y": 1.013 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 32.9, "y": 21.5 },
+					{ "time": 0.5, "x": 30.1, "y": 19.6 },
+					{ "time": 0.5667, "x": 32.9, "y": 21.5, "curve": "stepped" },
+					{ "time": 0.8, "x": 32.9, "y": 21.5 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope3": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 26.6, "y": -119.1 },
+					{ "time": 0.5, "x": 23.5, "y": -109.1 },
+					{ "time": 0.5667, "x": 26.6, "y": -119.1, "curve": "stepped" },
+					{ "time": 0.8, "x": 26.6, "y": -119.1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "y": 1.253 },
+					{ "time": 0.5, "y": 1.241 },
+					{ "time": 0.5667, "y": 1.253, "curve": "stepped" },
+					{ "time": 0.8, "y": 1.253 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": -2.4, "y": -2.4 },
+					{ "time": 0.5, "x": -2, "y": -2 },
+					{ "time": 0.5667, "x": -2.4, "y": -2.4, "curve": "stepped" },
+					{ "time": 0.8, "x": -2.4, "y": -2.4 }
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 29.7, "y": -106.3 },
+					{ "time": 0.5, "x": 26.7, "y": -97.4 },
+					{ "time": 0.5667, "x": 29.7, "y": -106.3, "curve": "stepped" },
+					{ "time": 0.8, "x": 29.7, "y": -106.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 16.9, "y": 16.9 },
+					{ "time": 0.5, "x": 15.3, "y": 15.3 },
+					{ "time": 0.5667, "x": 16.9, "y": 16.9, "curve": "stepped" },
+					{ "time": 0.8, "x": 16.9, "y": 16.9 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope2": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 61.9, "y": -101.2 },
+					{ "time": 0.5, "x": 54.2, "y": -88.5 },
+					{ "time": 0.5667, "x": 61.9, "y": -101.2, "curve": "stepped" },
+					{ "time": 0.8, "x": 61.9, "y": -101.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 0.984, "y": 1.088 },
+					{ "time": 0.5, "x": 0.984, "y": 1.074 },
+					{ "time": 0.5667, "x": 0.984, "y": 1.088, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.984, "y": 1.088 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 104.4, "y": 104.4 },
+					{ "time": 0.5, "x": 95.6, "y": 95.6 },
+					{ "time": 0.5667, "x": 104.4, "y": 104.4, "curve": "stepped" },
+					{ "time": 0.8, "x": 104.4, "y": 104.4 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 58.3, "y": -100.2 },
+					{ "time": 0.5, "x": 52.9, "y": -91.8 },
+					{ "time": 0.5667, "x": 58.3, "y": -100.2, "curve": "stepped" },
+					{ "time": 0.8, "x": 58.3, "y": -100.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 1.015, "y": 1.042, "curve": "stepped" },
+					{ "time": 0.5, "x": 1.015, "y": 1.042, "curve": "stepped" },
+					{ "time": 0.5667, "x": 1.015, "y": 1.042, "curve": "stepped" },
+					{ "time": 0.8, "x": 1.015, "y": 1.042 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 19.7, "y": 19.7 },
+					{ "time": 0.5, "x": 18.1, "y": 18.1 },
+					{ "time": 0.5667, "x": 19.7, "y": 19.7, "curve": "stepped" },
+					{ "time": 0.8, "x": 19.7, "y": 19.7 }
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": 12.6, "y": -57.4 },
+					{ "time": 0.5, "x": 10.8, "y": -52.5 },
+					{ "time": 0.5667, "x": 12.6, "y": -57.4, "curve": "stepped" },
+					{ "time": 0.8, "x": 12.6, "y": -57.4 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.988, "y": 0.988 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 12, "y": 12 },
+					{ "time": 0.5, "x": 11, "y": 11 },
+					{ "time": 0.5667, "x": 12, "y": 12, "curve": "stepped" },
+					{ "time": 0.8, "x": 12, "y": 12 }
+				]
+			},
+			"Boss_innerarm_bits": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": -19.2, "y": -72.2, "curve": "stepped" },
+					{ "time": 0.8, "x": -19.2, "y": -72.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.4, "x": 11.3, "y": 11.3, "curve": "stepped" },
+					{ "time": 0.8, "x": 11.3, "y": 11.3 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.5, "name": "benji" }
+		]
+	},
+	"anim_bungee_1_leave": {
+		"slots": {
+			"Boss_innerarm_bits": {
+				"attachment": [
+					{ "name": "Zombie_boss_arm_upper2" },
+					{ "time": 0.1333, "name": "Zombie_boss_arm_upper2" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_finger1": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_finger" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_finger3": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_finger4": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_hand" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_lower" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_thumb1" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_thumb2" },
+					{ "time": 0.3333 }
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_upper" },
+					{ "time": 0.1333, "name": "Zombie_boss_innerarm_upper" },
+					{ "time": 0.3333 }
+				]
+			}
+		},
+		"bones": {
+			"Zombie_boss_innerarm_fingerrope2": {
+				"translate": [
+					{ "x": 61.9, "y": -101.2 },
+					{ "time": 0.2, "x": 59.9, "y": 0.7 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "x": 0.984, "y": 1.088, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.984, "y": 1.088 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 104.4, "y": 104.4, "curve": "stepped" },
+					{ "time": 0.2, "x": 104.4, "y": 104.4 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"translate": [
+					{ "x": -39.4, "y": -71.2, "curve": "stepped" },
+					{ "time": 0.1333, "x": -39.4, "y": -71.2 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 11.3, "y": 11.3, "curve": "stepped" },
+					{ "time": 0.1333, "x": 11.3, "y": 11.3 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_arm_upper2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_eyeglow_black": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"translate": [
+					{ "x": -7.2, "y": -81.5 },
+					{ "time": 0.2, "x": -7.2, "y": 20.5 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "x": 1.013, "y": 1.013, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.013, "y": 1.013 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 32.9, "y": 21.5, "curve": "stepped" },
+					{ "time": 0.2, "x": 32.9, "y": 21.5 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope": {
+				"translate": [
+					{ "x": 58.3, "y": -100.2 },
+					{ "time": 0.2, "x": 56.3, "y": 1.8 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "x": 1.015, "y": 1.042, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.015, "y": 1.042 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 19.7, "y": 19.7, "curve": "stepped" },
+					{ "time": 0.2, "x": 19.7, "y": 19.7 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_rv": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"translate": [
+					{ "x": 15.3, "y": -77 },
+					{ "time": 0.2, "x": 5.4, "y": 20.5 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 14.1, "y": 14.1 },
+					{ "time": 0.2, "x": 4.6, "y": 4.6 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"translate": [
+					{ "x": 15.2, "y": -87.1 },
+					{ "time": 0.2, "x": 5.3, "y": 16.9 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": -8.8, "y": -8.8 },
+					{ "time": 0.2, "x": -3, "y": -3 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"translate": [
+					{ "x": 12.6, "y": -57.4 },
+					{ "time": 0.2, "x": 54.7, "y": -14 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.988, "y": 0.988 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 12, "y": 12 },
+					{ "time": 0.2, "x": -23.8, "y": -23.8 },
+					{ "time": 0.3 }
+				]
+			},
+			"root": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"translate": [
+					{ "x": 29.7, "y": -106.3 },
+					{ "time": 0.2, "x": 27.7, "y": -4.4 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 16.9, "y": 16.9, "curve": "stepped" },
+					{ "time": 0.2, "x": 16.9, "y": 16.9 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_outerarm_thumb1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger7": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_hand": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_RVwheel2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"Boss_innerarm_bits": {
+				"translate": [
+					{ "x": -19.2, "y": -72.2, "curve": "stepped" },
+					{ "time": 0.1333, "x": -19.2, "y": -72.2 },
+					{ "time": 0.2, "x": -7.8, "y": -43 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": 11.3, "y": 11.3, "curve": "stepped" },
+					{ "time": 0.1333, "x": 11.3, "y": 11.3 },
+					{ "time": 0.2, "x": 6.8, "y": 6.8 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope3": {
+				"translate": [
+					{ "x": 26.6, "y": -119.1 },
+					{ "time": 0.2, "x": 24.6, "y": -17.1 },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "y": 1.253, "curve": "stepped" },
+					{ "time": 0.2, "y": 1.253 },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "x": -2.4, "y": -2.4, "curve": "stepped" },
+					{ "time": 0.2, "x": -2.4, "y": -2.4 },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_RVwheel": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 }
+				]
+			},
+			"Zombie_boss_outerarm_upper": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger8": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_thumb2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger6": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger4": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger3": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger5": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_lower": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			}
+		}
+	},
+	"anim_RV_1": {
+		"slots": {
+			"Boss_innerarm_bits": {
+				"attachment": [
+					{ "name": "Zombie_boss_arm_upper2" }
+				]
+			},
+			"Zombie_boss_innerarm_finger1": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" }
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_finger" }
+				]
+			},
+			"Zombie_boss_innerarm_finger3": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" }
+				]
+			},
+			"Zombie_boss_innerarm_finger4": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_fingerrope" }
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_hand" }
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_lower" }
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_thumb1" }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_thumb2" }
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"attachment": [
+					{ "name": "Zombie_boss_innerarm_upper" }
+				]
+			},
+			"Zombie_boss_rv": {
+				"rgba": [
+					{ "time": 1.0333, "color": "ffffffff" },
+					{ "time": 1.2333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "Zombie_boss_rv" }
+				]
+			},
+			"Zombie_boss_RVwheel1": {
+				"rgba": [
+					{ "time": 1.0333, "color": "ffffffff" },
+					{ "time": 1.2333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "Zombie_boss_RVwheel" }
+				]
+			},
+			"Zombie_boss_RVwheel2": {
+				"rgba": [
+					{ "time": 1.0333, "color": "ffffffff" },
+					{ "time": 1.2333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "Zombie_boss_RVwheel" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_upper": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_lower": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_arm_upper2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_thumb1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger8": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger7": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger6": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger5": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger4": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger3": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_hand": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_thumb2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_eyeglow_black": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"translate": [
+					{ "x": -14.5, "y": 125.8 },
+					{ "time": 0.3333, "x": 4.4, "y": -85.4 },
+					{ "time": 0.4, "x": 4.4, "y": -95.6 },
+					{ "time": 0.5, "x": 11.6, "y": -61.1 },
+					{ "time": 0.6, "x": 11.6, "y": -42.3 },
+					{ "time": 0.6667, "x": 33.4, "y": -49.5 },
+					{ "time": 0.7667, "x": 27.5, "y": -123.7 },
+					{ "time": 0.8333, "x": 7.3, "y": -146.6 },
+					{ "time": 0.9667, "x": 56.7, "y": -109.4 },
+					{ "time": 1.0333, "x": 82, "y": -79.9 },
+					{ "time": 1.1333, "x": 138.8, "y": -40.3 },
+					{ "time": 1.2333, "x": 193.6, "y": 124.5 }
+				],
+				"scale": [
+					{ "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.1333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.2333, "x": 0.988, "y": 0.988 }
+				],
+				"shear": [
+					{ "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.3333, "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.4, "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.5, "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.6, "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.6667, "x": 3.6, "y": 3.6 },
+					{ "time": 0.7667, "x": 25, "y": 25 },
+					{ "time": 0.8333, "x": 35.6, "y": 35.6 },
+					{ "time": 0.9667, "x": 26.4, "y": 26.4 },
+					{ "time": 1.0333, "x": 22.5, "y": 22.5 },
+					{ "time": 1.1333, "x": 18.6, "y": 18.6 },
+					{ "time": 1.2333, "x": 10.3, "y": 10.3 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"translate": [
+					{ "x": -35.1, "y": 150.4 },
+					{ "time": 0.3333, "x": -8.9, "y": -122.7 },
+					{ "time": 0.4, "x": -3.7, "y": -145.6 },
+					{ "time": 0.6, "x": 27.6, "y": 4.7 },
+					{ "time": 0.6667, "x": 27.7, "y": -98.8 },
+					{ "time": 0.7, "x": 45.6, "y": -151.6 },
+					{ "time": 0.7333, "x": 79, "y": -219.9 },
+					{ "time": 0.7667, "x": 224.3, "y": -306.1 },
+					{ "time": 0.8333, "x": 248.1, "y": -315.3 },
+					{ "time": 0.9667, "x": 180.8, "y": -223.1 },
+					{ "time": 1.0333, "x": 167.6, "y": -165.6 },
+					{ "time": 1.1333, "x": 172.1, "y": -83.1 },
+					{ "time": 1.2333, "x": 188.9, "y": 146.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667 },
+					{ "time": 0.7, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.987, "y": 0.987 },
+					{ "time": 1.1333, "curve": "stepped" },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{ "x": 44.4, "y": 44.4 },
+					{ "time": 0.3333, "x": 43.1, "y": 43.1 },
+					{ "time": 0.4, "x": 42.9, "y": 42.9 },
+					{ "time": 0.6, "x": -13.5, "y": -13.5 },
+					{ "time": 0.6667, "x": 35.4, "y": 35.4 },
+					{ "time": 0.7, "x": 83.5, "y": 83.5 },
+					{ "time": 0.7333, "x": 131.3, "y": 131.3 },
+					{ "time": 0.7667, "x": 179.2, "y": 179.2 },
+					{ "time": 0.8333, "x": 185.5, "y": 185.5 },
+					{ "time": 0.9667, "x": 117.5, "y": 117.5 },
+					{ "time": 1.0333, "x": 83.5, "y": 83.5 },
+					{ "time": 1.1333, "x": 64, "y": 64 },
+					{ "time": 1.2333, "x": 44.4, "y": 44.4 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"translate": [
+					{ "x": -35.8, "y": 134 },
+					{ "time": 0.3333, "x": -12.2, "y": -139.2 },
+					{ "time": 0.4, "x": -7.3, "y": -162.5 },
+					{ "time": 0.6, "x": 20.2, "y": 11.6 },
+					{ "time": 0.6667, "x": 22.6, "y": -112.5 },
+					{ "time": 0.7, "x": 58.7, "y": -160.5 },
+					{ "time": 0.7333, "x": 109.8, "y": -235.9 },
+					{ "time": 0.7667, "x": 256.9, "y": -297.8 },
+					{ "time": 0.8333, "x": 279.6, "y": -305.3 },
+					{ "time": 0.9667, "x": 203.6, "y": -221.6 },
+					{ "time": 1.0333, "x": 180.7, "y": -174.5 },
+					{ "time": 1.1333, "x": 178.5, "y": -94.4 },
+					{ "time": 1.2333, "x": 188.2, "y": 129.6 }
+				],
+				"scale": [
+					{ "x": 1.038, "y": 1.038 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7 },
+					{ "time": 0.7333, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.987, "y": 0.987, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.987, "y": 0.987 },
+					{ "time": 1.0333 },
+					{ "time": 1.1333, "x": 1.013, "y": 1.013 },
+					{ "time": 1.2333, "x": 1.038, "y": 1.038 }
+				],
+				"shear": [
+					{ "x": 37.3, "y": 37.3 },
+					{ "time": 0.3333, "x": 39.6, "y": 39.6 },
+					{ "time": 0.4, "x": 40.1, "y": 40.1 },
+					{ "time": 0.6, "x": -17, "y": -17 },
+					{ "time": 0.6667, "x": 31.9, "y": 31.9 },
+					{ "time": 0.7, "x": 82.2, "y": 82.2 },
+					{ "time": 0.7333, "x": 132.5, "y": 132.5 },
+					{ "time": 0.7667, "x": 153.4, "y": 153.4 },
+					{ "time": 0.8333, "x": 159.7, "y": 159.7 },
+					{ "time": 0.9667, "x": 107.9, "y": 107.9 },
+					{ "time": 1.0333, "x": 82.2, "y": 82.2 },
+					{ "time": 1.1333, "x": 59.9, "y": 59.9 },
+					{ "time": 1.2333, "x": 37.3, "y": 37.3 }
+				]
+			},
+			"Zombie_boss_rv": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 14, "y": -272.8 },
+					{ "time": 0.4, "x": 14, "y": -301.9 },
+					{ "time": 0.5, "x": 32.1, "y": -108.6 },
+					{ "time": 0.6, "x": 74.4, "y": 59.3 },
+					{ "time": 0.7, "x": 39.5, "y": -200 },
+					{ "time": 0.8, "x": 31.1, "y": -485.6 },
+					{ "time": 0.8667, "x": 30, "y": -496.6 },
+					{ "time": 1.0333, "x": -152.3, "y": -427.8 },
+					{ "time": 1.2333, "x": -346.5, "y": -342.5 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.6, "x": -55.3, "y": -55.3 },
+					{ "time": 0.8, "x": 1.7, "y": 1.7 },
+					{ "time": 0.8667, "x": 2.6, "y": 2.6 },
+					{ "time": 1.0333, "x": 22.7, "y": 22.7 },
+					{ "time": 1.2333, "x": 47.1, "y": 47.1 }
+				]
+			},
+			"Zombie_boss_RVwheel2": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 12.2, "y": -273.1 },
+					{ "time": 0.4, "x": 15.1, "y": -306.4 },
+					{ "time": 0.5, "x": -25.6, "y": -110.6 },
+					{ "time": 0.6, "x": -35.8, "y": 64.5 },
+					{ "time": 0.7, "x": -15.3, "y": -207.9 },
+					{ "time": 0.7667, "x": 11.6, "y": -391.6 },
+					{ "time": 0.8, "x": 34.7, "y": -479.2 },
+					{ "time": 0.8667, "x": 31.6, "y": -484.2 },
+					{ "time": 0.9333, "x": -22.8, "y": -452.6 },
+					{ "time": 1.2333, "x": -272.8, "y": -244.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 },
+					{ "time": 0.8, "x": 1.044, "y": 0.956 },
+					{ "time": 0.8667, "x": 1.2, "y": 0.844 },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": -28.8, "y": -28.8 },
+					{ "time": 0.6, "x": -57.9, "y": -57.9 },
+					{ "time": 0.7, "x": -23.1, "y": -23.1 },
+					{ "time": 0.7667, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.8, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.8667, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.9333, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 1.2333, "x": -0.8, "y": -0.8 }
+				]
+			},
+			"Zombie_boss_RVwheel": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 13.7, "y": -272.6 },
+					{ "time": 0.4, "x": 15.9, "y": -305.6 },
+					{ "time": 0.5, "x": -29.1, "y": -178 },
+					{ "time": 0.6, "x": -75.4, "y": -58.6 },
+					{ "time": 0.7, "x": -22.4, "y": -274.6 },
+					{ "time": 0.7667, "x": 11.3, "y": -412.3 },
+					{ "time": 0.8, "x": 30.4, "y": -478.5 },
+					{ "time": 0.8667, "x": 28.3, "y": -480.4 },
+					{ "time": 0.9333, "x": -28.9, "y": -430.2 },
+					{ "time": 1.2333, "x": -333.8, "y": -153.2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.7 },
+					{ "time": 0.7667, "x": 1.022, "y": 0.978 },
+					{ "time": 0.8, "x": 1.078, "y": 0.944 },
+					{ "time": 0.8667, "x": 1.167, "y": 0.9 },
+					{ "time": 0.9333, "curve": "stepped" },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": -28.8, "y": -28.8 },
+					{ "time": 0.6, "x": -57.9, "y": -57.9 },
+					{ "time": 0.7, "x": -23.1, "y": -23.1 },
+					{ "time": 0.7667, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.8, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.8667, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 0.9333, "x": -0.8, "y": -0.8, "curve": "stepped" },
+					{ "time": 1.2333, "x": -0.8, "y": -0.8 }
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"translate": [
+					{ "y": 136.7 },
+					{ "time": 0.3333, "x": 7, "y": -116.1 },
+					{ "time": 0.4, "x": 8.2, "y": -137.3 },
+					{ "time": 0.6, "x": 52.7, "y": -17.8 },
+					{ "time": 0.6667, "x": 46.5, "y": -95.6 },
+					{ "time": 0.7, "x": 39.6, "y": -138.4 },
+					{ "time": 0.7333, "x": 48.9, "y": -226.2 },
+					{ "time": 0.7667, "x": 193.1, "y": -338.9 },
+					{ "time": 0.8333, "x": 218.8, "y": -350.7 },
+					{ "time": 0.9667, "x": 156.1, "y": -214.6 },
+					{ "time": 1.0333, "x": 161.6, "y": -152.4 },
+					{ "time": 1.1333, "x": 187.8, "y": -73.6 },
+					{ "time": 1.2333, "x": 224, "y": 132.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.013, "y": 1.013, "curve": "stepped" },
+					{ "time": 0.4, "x": 1.013, "y": 1.013 },
+					{ "time": 0.6, "x": 1.013, "curve": "stepped" },
+					{ "time": 0.6667, "x": 1.013 },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8333, "curve": "stepped" },
+					{ "time": 0.9667, "curve": "stepped" },
+					{ "time": 1.0333, "curve": "stepped" },
+					{ "time": 1.1333, "curve": "stepped" },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": 27.6, "y": 18.1 },
+					{ "time": 0.4, "x": 33.2, "y": 21.8 },
+					{ "time": 0.6, "x": -29, "y": -38.6 },
+					{ "time": 0.6667, "x": 19.8, "y": 10.3 },
+					{ "time": 0.7, "x": 64.2, "y": 57.7 },
+					{ "time": 0.7333, "x": 108.2, "y": 105 },
+					{ "time": 0.7667, "x": 152.6, "y": 152.6 },
+					{ "time": 0.8333, "x": 158.9, "y": 158.9 },
+					{ "time": 0.9667, "x": 95.7, "y": 91.2 },
+					{ "time": 1.0333, "x": 64.2, "y": 57.7 },
+					{ "time": 1.1333, "x": 32.1, "y": 28.8 },
+					{ "time": 1.2333 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope3": {
+				"translate": [
+					{ "y": 136.6 },
+					{ "time": 0.3333, "x": 35.1, "y": -149.1 },
+					{ "time": 0.4, "x": 42.3, "y": -175 },
+					{ "time": 0.6, "x": 61.1, "y": 19.4 },
+					{ "time": 0.6667, "x": 68.1, "y": -120.4 },
+					{ "time": 0.7, "x": 129.5, "y": -173.8 },
+					{ "time": 0.7333, "x": 178.4, "y": -270.2 },
+					{ "time": 0.7667, "x": 352.9, "y": -332.9 },
+					{ "time": 0.8333, "x": 379.8, "y": -336.3 },
+					{ "time": 0.9667, "x": 264.1, "y": -240.2 },
+					{ "time": 1.0333, "x": 228.5, "y": -208.8 },
+					{ "time": 1.1333, "x": 223.8, "y": -111.8 },
+					{ "time": 1.2333, "x": 224, "y": 132.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 1.215 },
+					{ "time": 0.4, "y": 1.253 },
+					{ "time": 0.6, "y": 1.215, "curve": "stepped" },
+					{ "time": 0.6667, "y": 1.215 },
+					{ "time": 0.7, "x": 0.987, "y": 1.203, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.987, "y": 1.203, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.987, "y": 1.203, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.987, "y": 1.203, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.987, "y": 1.203, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.987, "y": 1.203 },
+					{ "time": 1.1333, "y": 1.101, "curve": "stepped" },
+					{ "time": 1.2333, "y": 1.101 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": -1.7, "y": -1.7 },
+					{ "time": 0.4, "x": -2.2, "y": -2.2 },
+					{ "time": 0.6, "x": -58.3, "y": -58.3 },
+					{ "time": 0.6667, "x": -9.5, "y": -9.5 },
+					{ "time": 0.7, "x": 43.4, "y": 43.4 },
+					{ "time": 0.7333, "x": 96.2, "y": 96.2 },
+					{ "time": 0.7667, "x": 149.1, "y": 149.1 },
+					{ "time": 0.8333, "x": 155.4, "y": 155.4 },
+					{ "time": 0.9667, "x": 80.8, "y": 80.8 },
+					{ "time": 1.0333, "x": 43.4, "y": 43.4 },
+					{ "time": 1.1333, "x": 21.6, "y": 21.6 },
+					{ "time": 1.2333 }
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"translate": [
+					{ "y": 136.5 },
+					{ "time": 0.3333, "x": 38.1, "y": -138.1 },
+					{ "time": 0.4, "x": 45.4, "y": -162.2 },
+					{ "time": 0.6, "x": 38.7, "y": 34.2 },
+					{ "time": 0.6667, "x": 67.5, "y": -110.4 },
+					{ "time": 0.7, "x": 131.3, "y": -152.2 },
+					{ "time": 0.7333, "x": 200.3, "y": -232.7 },
+					{ "time": 0.7667, "x": 368.9, "y": -271 },
+					{ "time": 0.8333, "x": 392.7, "y": -272.1 },
+					{ "time": 0.9667, "x": 279.9, "y": -214.9 },
+					{ "time": 1.0333, "x": 245.3, "y": -190.2 },
+					{ "time": 1.1333, "x": 231.8, "y": -98.1 },
+					{ "time": 1.2333, "x": 223.9, "y": 132.1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "x": 0.987, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.987, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.987, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.987, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.987, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.987, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.987, "y": 0.988 },
+					{ "time": 1.1333, "curve": "stepped" },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": 14.2, "y": 14.2 },
+					{ "time": 0.4, "x": 17.1, "y": 17.1 },
+					{ "time": 0.6, "x": -42.4, "y": -42.4 },
+					{ "time": 0.6667, "x": 6.5, "y": 6.5 },
+					{ "time": 0.7, "x": 57.9, "y": 57.9 },
+					{ "time": 0.7333, "x": 108.9, "y": 108.9 },
+					{ "time": 0.7667, "x": 148.3, "y": 148.3 },
+					{ "time": 0.8333, "x": 154.6, "y": 154.6 },
+					{ "time": 0.9667, "x": 89.9, "y": 89.9 },
+					{ "time": 1.0333, "x": 57.9, "y": 57.9 },
+					{ "time": 1.1333, "x": 28.8, "y": 28.8 },
+					{ "time": 1.2333 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope2": {
+				"translate": [
+					{ "y": 136.6 },
+					{ "time": 0.3333, "x": 61.8, "y": -125.8 },
+					{ "time": 0.4, "x": 77.7, "y": -156.9 },
+					{ "time": 0.6, "x": 15.3, "y": 25.7 },
+					{ "time": 0.6667, "x": 86.2, "y": -103.3 },
+					{ "time": 0.7, "x": 152.4, "y": -141.4 },
+					{ "time": 0.7333, "x": 210.5, "y": -157.9 },
+					{ "time": 0.7667, "x": 348, "y": -183.9 },
+					{ "time": 0.8333, "x": 367.3, "y": -185.5 },
+					{ "time": 0.9667, "x": 299.3, "y": -172.9 },
+					{ "time": 1.0333, "x": 274.4, "y": -155.4 },
+					{ "time": 1.1333, "x": 239.9, "y": -69.3 },
+					{ "time": 1.2333, "x": 224, "y": 132.1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.984, "y": 1.074 },
+					{ "time": 0.4, "x": 0.984, "y": 1.088 },
+					{ "time": 0.6, "x": 0.984, "y": 1.074, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.984, "y": 1.074 },
+					{ "time": 0.7, "x": 0.984, "y": 1.059, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.984, "y": 1.059, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.984, "y": 1.059, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.984, "y": 1.059, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.984, "y": 1.059, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.984, "y": 1.059 },
+					{ "time": 1.1333, "x": 0.984, "y": 1.029 },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": 87.1, "y": 87.1 },
+					{ "time": 0.4, "x": 104.6, "y": 104.6 },
+					{ "time": 0.6, "x": 30.6, "y": 30.6 },
+					{ "time": 0.6667, "x": 79.4, "y": 79.4 },
+					{ "time": 0.7, "x": 110.9, "y": 110.9 },
+					{ "time": 0.7333, "x": 142.5, "y": 142.5 },
+					{ "time": 0.7667, "x": 153.8, "y": 153.8 },
+					{ "time": 0.8333, "x": 160.1, "y": 160.1 },
+					{ "time": 0.9667, "x": 127.3, "y": 127.3 },
+					{ "time": 1.0333, "x": 110.9, "y": 110.9 },
+					{ "time": 1.1333, "x": 55.6, "y": 55.6 },
+					{ "time": 1.2333 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope": {
+				"translate": [
+					{ "y": 136.5 },
+					{ "time": 0.3333, "x": 62.1, "y": -133.1 },
+					{ "time": 0.4, "x": 74.1, "y": -155.9 },
+					{ "time": 0.6, "x": 31.4, "y": 24.8 },
+					{ "time": 0.6667, "x": 88.2, "y": -108.8 },
+					{ "time": 0.7, "x": 148.5, "y": -151.6 },
+					{ "time": 0.7333, "x": 215.4, "y": -186.1 },
+					{ "time": 0.7667, "x": 370.6, "y": -218.4 },
+					{ "time": 0.8333, "x": 391.6, "y": -218.8 },
+					{ "time": 0.9667, "x": 295.5, "y": -184.8 },
+					{ "time": 1.0333, "x": 260.5, "y": -166.6 },
+					{ "time": 1.1333, "x": 244, "y": -86 },
+					{ "time": 1.2333, "x": 224, "y": 132.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.015, "y": 1.028 },
+					{ "time": 0.4, "x": 1.015, "y": 1.042 },
+					{ "time": 0.6, "x": 1.015, "y": 1.028, "curve": "stepped" },
+					{ "time": 0.6667, "x": 1.015, "y": 1.028 },
+					{ "time": 0.7, "y": 1.028, "curve": "stepped" },
+					{ "time": 0.7333, "y": 1.028, "curve": "stepped" },
+					{ "time": 0.7667, "y": 1.028, "curve": "stepped" },
+					{ "time": 0.8333, "y": 1.028, "curve": "stepped" },
+					{ "time": 0.9667, "y": 1.028, "curve": "stepped" },
+					{ "time": 1.0333, "y": 1.028 },
+					{ "time": 1.1333, "y": 1.014 },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": 16.6, "y": 16.6 },
+					{ "time": 0.4, "x": 20, "y": 20 },
+					{ "time": 0.6, "x": -40, "y": -40 },
+					{ "time": 0.6667, "x": 8.9, "y": 8.9 },
+					{ "time": 0.7, "x": 63.2, "y": 63.2 },
+					{ "time": 0.7333, "x": 117.3, "y": 117.3 },
+					{ "time": 0.7667, "x": 158.7, "y": 158.7 },
+					{ "time": 0.8333, "x": 165, "y": 165 },
+					{ "time": 0.9667, "x": 97, "y": 97 },
+					{ "time": 1.0333, "x": 63.2, "y": 63.2 },
+					{ "time": 1.1333, "x": 31.7, "y": 31.7 },
+					{ "time": 1.2333 }
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"translate": [
+					{ "y": 136.6 },
+					{ "time": 0.3333, "x": 2.3, "y": -81.2 },
+					{ "time": 0.4, "x": 2.6, "y": -94.2 },
+					{ "time": 0.6, "x": 42.7, "y": -38.4 },
+					{ "time": 0.7, "x": 11.3, "y": -58.4 },
+					{ "time": 0.7667, "x": 69.6, "y": -144.8 },
+					{ "time": 0.8333, "x": 76.5, "y": -153.9 },
+					{ "time": 0.9667, "x": 116.1, "y": -88.9 },
+					{ "time": 1.0333, "x": 141.3, "y": -64.4 },
+					{ "time": 1.1333, "x": 187.6, "y": -26.6 },
+					{ "time": 1.2333, "x": 224, "y": 132.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.988, "y": 0.988, "curve": "stepped" },
+					{ "time": 1.1333, "x": 0.988, "y": 0.988 },
+					{ "time": 1.2333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": 14, "y": 14 },
+					{ "time": 0.4, "x": 16.8, "y": 16.8 },
+					{ "time": 0.6, "x": -18.3, "y": -18.3 },
+					{ "time": 0.7, "x": 35.9, "y": 35.9 },
+					{ "time": 0.7667, "x": 71.9, "y": 71.9 },
+					{ "time": 0.8333, "x": 75.6, "y": 75.6 },
+					{ "time": 0.9667, "x": 49.3, "y": 49.3 },
+					{ "time": 1.0333, "x": 35.9, "y": 35.9 },
+					{ "time": 1.1333, "x": 18, "y": 18 },
+					{ "time": 1.2333 }
+				]
+			},
+			"Boss_innerarm_bits": {
+				"translate": [
+					{ "x": -5.9, "y": 133.3 },
+					{ "time": 0.3333, "x": 13, "y": -78 },
+					{ "time": 0.4, "x": 13, "y": -88.2 },
+					{ "time": 0.5, "x": 20.2, "y": -53.7 },
+					{ "time": 0.6, "x": 40.7, "y": -15.8 },
+					{ "time": 0.6667, "x": 62.5, "y": -23 },
+					{ "time": 0.7667, "x": 95.4, "y": -93 },
+					{ "time": 0.8333, "x": 93.3, "y": -105.1 },
+					{ "time": 0.9667, "x": 126.8, "y": -77.4 },
+					{ "time": 1.0333, "x": 149.6, "y": -45.3 },
+					{ "time": 1.1333, "x": 199.2, "y": -8.9 },
+					{ "time": 1.2333, "x": 242.8, "y": 156.4 }
+				],
+				"scale": [
+					{ "x": 0.988, "curve": "stepped" },
+					{ "time": 0.3333, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.4, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.5, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.6, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.6667, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.8333, "x": 0.988, "curve": "stepped" },
+					{ "time": 0.9667, "x": 0.988, "curve": "stepped" },
+					{ "time": 1.0333, "x": 0.988, "curve": "stepped" },
+					{ "time": 1.1333, "x": 0.988 },
+					{ "time": 1.2333, "x": 0.988, "y": 1.135 }
+				],
+				"shear": [
+					{ "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.3333, "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.4, "x": 3.6, "y": 3.6, "curve": "stepped" },
+					{ "time": 0.5, "x": 3.6, "y": 3.6 },
+					{ "time": 0.6, "x": -13.8, "y": -13.8, "curve": "stepped" },
+					{ "time": 0.6667, "x": -13.8, "y": -13.8 },
+					{ "time": 0.7667, "x": 7.8, "y": 7.8 },
+					{ "time": 0.8333, "x": 18.3, "y": 18.3 },
+					{ "time": 0.9667, "x": 9.1, "y": 9.1 },
+					{ "time": 1.0333, "x": 5.3, "y": 5.3 },
+					{ "time": 1.1333, "x": 1.2, "y": 1.2 },
+					{ "time": 1.2333, "x": -7.1, "y": -7.1 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.7667, "name": "car" }
+		]
+	},
+	"anim_spawn_3": {
+		"slots": {
+			"Zombie_boss_arm_bits": {
+				"attachment": [
+					{ "name": "Zombie_boss_arm_upper2" },
+					{ "time": 0.6667, "name": "Zombie_boss_arm_upper2" }
+				]
+			},
+			"Zombie_boss_outerarm_finger1": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger2" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger2" }
+				]
+			},
+			"Zombie_boss_outerarm_finger2": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger2" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger2" }
+				]
+			},
+			"Zombie_boss_outerarm_finger3": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger2" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger2" }
+				]
+			},
+			"Zombie_boss_outerarm_finger4": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger2" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger2" }
+				]
+			},
+			"Zombie_boss_outerarm_hand": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_hand" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_hand" }
+				]
+			},
+			"Zombie_boss_outerarm_knuckle1": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger1" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger1" }
+				]
+			},
+			"Zombie_boss_outerarm_knuckle2": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger1" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger1" }
+				]
+			},
+			"Zombie_boss_outerarm_knuckle3": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger1" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger1" }
+				]
+			},
+			"Zombie_boss_outerarm_knuckle4": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_finger1" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_finger1" }
+				]
+			},
+			"Zombie_boss_outerarm_lower": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_lower" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_lower" }
+				]
+			},
+			"Zombie_boss_outerarm_thumb1": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_thumb1" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_thumb1" }
+				]
+			},
+			"Zombie_boss_outerarm_thumb2": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_thumb2" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_thumb2" }
+				]
+			},
+			"Zombie_boss_outerarm_upper": {
+				"attachment": [
+					{ "name": "Zombie_boss_outerarm_upper" },
+					{ "time": 0.6667, "name": "Zombie_boss_outerarm_upper" }
+				]
+			}
+		},
+		"bones": {
+			"Zombie_boss_arm_upper2": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -222.8, "y": -100.03 },
+					{ "time": 0.4667, "x": -222.8, "y": -25.1 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "x": 0.988, "y": 1.262, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.988, "y": 1.262 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -19.1, "y": -19.1, "curve": "stepped" },
+					{ "time": 0.4667, "x": -19.1, "y": -19.1 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_finger6": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -234.4, "y": -197.63 },
+					{ "time": 0.4667, "x": -219.4, "y": -185.4 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4667, "x": 0.987 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": 23.5, "y": 15.2 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_innerarm_upper": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger1": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -242.5, "y": -207.73 },
+					{ "time": 0.4667, "x": -221, "y": -187.6 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4667, "x": 0.981, "y": 1.017 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": 55.3, "y": 45 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_innerarm_thumb2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_lower": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -241.5, "y": -160.83 },
+					{ "time": 0.4667, "x": -241.5, "y": -104.1 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "y": 1.329, "curve": "stepped" },
+					{ "time": 0.4667, "y": 1.329 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": 3.5, "y": 3.5, "curve": "stepped" },
+					{ "time": 0.4667, "x": 3.5, "y": 3.5 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_thumb2": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -226.6, "y": -187.63 },
+					{ "time": 0.4667, "x": -194.4, "y": -98.1 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4667, "x": 0.945 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": -61.1, "y": -41 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_finger7": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -227.4, "y": -192.73 },
+					{ "time": 0.4667, "x": -244.2, "y": -175.5 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4667, "x": 0.897, "y": 1.51 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": 36, "y": 6.4 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_upper": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -170.9, "y": -44.53 },
+					{ "time": 0.4667, "x": -170.9, "y": 29.6 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "x": 0.988, "y": 1.112, "curve": "stepped" },
+					{ "time": 0.4667, "x": 0.988, "y": 1.112 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -18.8, "y": -18.8, "curve": "stepped" },
+					{ "time": 0.4667, "x": -18.8, "y": -18.8 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_innerarm_finger2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger8": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -231.4, "y": -194.83 },
+					{ "time": 0.4667, "x": -218.2, "y": -161.3 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4667, "x": 1.07, "y": 1.013 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": -0.3, "y": -10.1 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_finger4": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -238.1, "y": -202.23 },
+					{ "time": 0.4667, "x": -211.4, "y": -190.7 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "x": 0.983 },
+					{ "time": 0.4667, "x": 0.966 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": 41.2, "y": 25.2 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_thumb1": {
+				"translate": [
+					{ "y": 55 },
+					{ "time": 0.3, "x": -220.1, "y": -143.13 },
+					{ "time": 0.4667, "x": -213.2, "y": -103.1 },
+					{ "time": 0.6667, "y": 55 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "x": 0.988 },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": -10.1, "y": -10.1 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_eyeglow_black": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger3": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -228.9, "y": -196.33 },
+					{ "time": 0.4667, "x": -212.8, "y": -240.9 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3 },
+					{ "time": 0.4667, "x": 0.784 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": 47.7, "y": 8.5 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_finger5": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -228.5, "y": -202.23 },
+					{ "time": 0.4667, "x": -277.7, "y": -224.1 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "y": 0.988 },
+					{ "time": 0.4667, "x": 0.937, "y": 0.988 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": 67.3, "y": 35.9 },
+					{ "time": 0.6667 }
+				]
+			},
+			"root": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_RVwheel": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_outerarm_finger2": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -234.2, "y": -198.53 },
+					{ "time": 0.4667, "x": -201.9, "y": -232.5 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "y": 0.984 },
+					{ "time": 0.4667, "x": 0.767 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.7, "y": -10.8 },
+					{ "time": 0.4667, "x": 48, "y": 8.4 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_outerarm_hand": {
+				"translate": [
+					{},
+					{ "time": 0.3, "x": -220.4, "y": -204.63 },
+					{ "time": 0.4667, "x": -220, "y": -150.7 },
+					{ "time": 0.6667 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3, "x": 0.807, "y": 0.988 },
+					{ "time": 0.4667, "x": 0.807, "y": 0.975 },
+					{ "time": 0.6667 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3, "x": -10.8, "y": -10.8 },
+					{ "time": 0.4667, "x": -10, "y": 1 },
+					{ "time": 0.6667 }
+				]
+			},
+			"Zombie_boss_rv": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_thumb1": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Boss_innerarm_bits": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_fingerrope3": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_RVwheel2": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_hand": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			},
+			"Zombie_boss_innerarm_lower": {
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{}
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.3, "name": "voice" },
+			{ "time": 0.4, "name": "zombie" }
+		]
+	}
+}
+}

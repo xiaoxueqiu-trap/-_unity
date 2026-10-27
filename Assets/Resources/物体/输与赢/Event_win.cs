@@ -89,7 +89,7 @@ public class Event_win : MonoBehaviour
         }
         else
         {
-            black_time += Time.deltaTime * 5;
+            black_time += Time.deltaTime * Mathf.PI * 2;
             float t = Mathf.Abs(Mathf.Sin(black_time));
             float smoothT = Mathf.Lerp(0.3f, 1f, t);
             win_stuff.GetComponent<SpriteRenderer>().color = new Color(smoothT, smoothT, smoothT, 1);

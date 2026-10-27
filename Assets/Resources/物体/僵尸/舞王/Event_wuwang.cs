@@ -92,7 +92,6 @@ public class Event_wuwang : zombie_normal
     {
         base.Start();
         
-
         if (hete_data != null)
         {
             if (hete_data.皮肤 != "")
@@ -137,7 +136,7 @@ public class Event_wuwang : zombie_normal
         ani_fight = "anim_eat";
         ani_death = "anim_death";
                                         //moonwalk,point,walk,aemraise,eat,death
-        anim_speed = new float[] { 0.5f, 0.5f, 0.5f,0.5f,0.5f,0.5f };
+        anim_speed = new float[] { 0.8f, 0.75f, 0.5f,0.5f,1f,0.8f };
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState,0, ani_moonwalk, true, anim_speed[0]);
@@ -162,8 +161,6 @@ public class Event_wuwang : zombie_normal
     protected override void Update()
     {
         base.Update();
-        
-        
 
         TrackEntry currentEntry = spineAnimationState.GetCurrent(0);
         float animationTime = currentEntry.AnimationTime;
@@ -250,26 +247,31 @@ public class Event_wuwang : zombie_normal
                         }
                         break;
                     case 1:
-                        if (currentEntry.TrackTime >= currentEntry.AnimationEnd - 0.01f && is_point)
+                        if (currentEntry.IsComplete && is_point)
                         {
                             is_point = false;
                             if (_light == null)
-                                _light = global.instance_create(obj_wuwanglight, transform.position, Quaternion.identity, "Default", 0, main);
+                            {
+                                _light = Instantiate(obj_wuwanglight, transform.position, Quaternion.identity);
+                                _light.transform.SetParent(transform);
+                                _light.GetComponent<Event_wuwang_light>().event_wuwang = this;
+                            }
 
-                            Vector3[] pos = new Vector3[] { new Vector3(0, global.grass_dy), new Vector3(0, -global.grass_dy), new Vector3(global.grass_dx * 1.5f, 0), new Vector3(-global.grass_dx * 1.5f, 0) };
-                            var miny = grass_script.scr_grass(0, 1).y;
-                            var maxy = grass_script.scr_grass(0, global.本关行数).y;
+                            Vector3Int[] pos = new Vector3Int[] { new Vector3Int(0, 1), new Vector3Int(0, -1), new Vector3Int(1, 0), new Vector3Int(-1, 0) };
+                            var miny = 1;
+                            var maxy = global.本关行数;
                             for (int i = 0; i < pos.Length; i++)
                             {
-                                var posnow = transform.position + pos[i];
-                                if (posnow.y <= miny && posnow.y >= maxy && banwu[i] == null)
+                                var posnow = grass_script.scr_grass_reversal(transform.position.x, transform.position.y,false) + pos[i];
+                                if (posnow.y >= miny && posnow.y <= maxy && banwu[i] == null)
                                 {
-                                    var a = global.instance_create(obj_dirt_zombiemake, posnow, Quaternion.identity, global.scr_layer_change_update(transform.position, "zombie"), 0).GetComponent<Event_dirt_zombiemake>();
+                                    var a = Instantiate(obj_dirt_zombiemake, transform.position + Vector3.Scale(pos[i],new Vector3(1.5f * global.grass_dx,-global.grass_dy)), Quaternion.identity).GetComponent<Event_dirt_zombiemake>();
                                     a.dirt_time = dirt_time;
-                                    a.layer_num = layer_num;
                                     a.zombie_data = zombie_data;
                                     a.number = i;
-                                    a.wuwang = GetComponent<Event_wuwang>();
+                                    a.wuwang = this;
+                                    a.is_plant = is_plant;
+                                    a.is_imitate = imitate;
                                 }
                             }
                         }
@@ -287,13 +289,13 @@ public class Event_wuwang : zombie_normal
                         if (wuwang_temp_time <= 0)
                         {
                             scr_dance(0);
-                            Vector3[] pos = new Vector3[] { new Vector3(0, global.grass_dy), new Vector3(0, -global.grass_dy), new Vector3(global.grass_dx * 1.5f, 0), new Vector3(-global.grass_dx * 1.5f, 0) };
-                            var miny = grass_script.scr_grass(0, 1).y;
-                            var maxy = grass_script.scr_grass(0, global.本关行数).y;
+                            Vector3Int[] pos = new Vector3Int[] { new Vector3Int(0, 1), new Vector3Int(0, -1), new Vector3Int(1, 0), new Vector3Int(-1, 0) };
+                            var miny = 1;
+                            var maxy = global.本关行数;
                             for (int i = 0; i < pos.Length; i++)
                             {
-                                var posnow = transform.position + pos[i];
-                                if (posnow.y <= miny && posnow.y >= maxy && banwu[i] == null)
+                                var posnow = grass_script.scr_grass_reversal(transform.position.x, transform.position.y,false) + pos[i];
+                                if (posnow.y >= miny && posnow.y <= maxy && banwu[i] == null)
                                 {
                                     ani_action = 1;
                                     animation_script.animation_play(spineAnimationState, 0, ani_point, false, anim_speed[ani_action]);
@@ -313,7 +315,7 @@ public class Event_wuwang : zombie_normal
                         break;
                     case 3:
                         wuwang_temp_time -= Time.deltaTime * now_speed;
-                        if (currentEntry.TrackTime >= currentEntry.AnimationEnd)
+                        if (currentEntry.IsComplete)
                         {
                             currentEntry.TrackTime = 0;
                             skeleton.ScaleX *= -1;
@@ -349,6 +351,10 @@ public class Event_wuwang : zombie_normal
                                 ani_action = 2;
                                 animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
                                 wuwang_temp_time = arm_raise_alltime;
+                            }
+                            else
+                            {
+                                p_and_z_script.scr_hurt_calculate_zombie_atk(atk * now_speed * Time.deltaTime, eat_plant, this);
                             }
                             break;
                     }
@@ -467,7 +473,7 @@ public class Event_wuwang : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);

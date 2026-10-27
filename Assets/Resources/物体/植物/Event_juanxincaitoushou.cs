@@ -186,6 +186,7 @@ public class Event_juanxincaitoushou : plantparent
 
         bulletchild.transform.position = transform.position + new Vector3(bullet_dx, real_phigh);
         bullet.atk = atk;
+        bullet.obj_self = this;
         bullet.is_plant = is_plant;
 
         if (temp_object[0] != null)

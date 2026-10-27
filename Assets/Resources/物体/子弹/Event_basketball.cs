@@ -81,18 +81,16 @@ public class Event_basketball : throwbulletparent
                     }
 
                 }
-                (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, obj, 0, 0, 1);
+                (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, obj, obj_self, 0, 0, 1);
                 Destroy(transform.gameObject);
             }
         }
     }
     private void OnDestroy()
     {
-        if (!gameObject.scene.isLoaded || global.process != 6)
+        if (!gameObject.scene.isLoaded || global.process != 6 || is_tankai)
             return;
-        if (is_no_sound)
-        {
-            GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
-        }
+
+        GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
     }
 }

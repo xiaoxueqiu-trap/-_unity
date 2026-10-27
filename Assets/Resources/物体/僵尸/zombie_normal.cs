@@ -120,10 +120,15 @@ public class zombie_normal : zombieparent
     //变大
     protected bool is_big;
 
+    //模仿
+    [HideInInspector] public bool imitate = false;
+    [HideInInspector] public Vector2 模仿灰色倍率;
+
     //复活
     [HideInInspector] public bool is_fuhuo = false;
 
     protected SpriteRenderer shadow_sprrenderer;
+    protected string layer_set_id = "zombie";
 
     //spine动画位置
     protected Transform main_child;
@@ -161,7 +166,7 @@ public class zombie_normal : zombieparent
         hp = allhp;
         temp_phyhp = phy_hp;
         fly_allhp = fly_hp;
-        is_fly = fly_hp > 0;
+        is_fly = fly_hp > 0 ? 1 : 0;
     }
     protected override void Awake()
     {
@@ -201,7 +206,7 @@ public class zombie_normal : zombieparent
         main_locationpos_init();
         main_org_pos[0][1] = new Vector3(0, -water_depth, 0);
         main_localposition_set();
-        layer_id = "layer_fight_line_zombie_" + layer_num.ToString();
+        layer_id = "layer_fight_line_" + layer_set_id + "_" + layer_num.ToString();
         zhanwei_set();
 
         //死亡
@@ -250,13 +255,19 @@ public class zombie_normal : zombieparent
         change_line_time = 0;
 
         is_big = true;
+
+        if(will_meihuo)
+        {
+            will_meihuo = false;
+            meihuo_set(true);
+        }
     }
 
     // Update is called once per frame
     protected virtual void Update()
     {
         layer_num = grass_script.scr_grass_reversal(0, transform.position.y).y;
-        layer_id = "layer_fight_line_zombie_" + layer_num.ToString();
+        layer_id = "layer_fight_line_" + layer_set_id + "_" + layer_num.ToString();
 
         switch (kill)
         {
@@ -299,7 +310,7 @@ public class zombie_normal : zombieparent
         else
             hp = phy_hp + hat_hp + defence_hp;
 
-        is_fly = fly_hp > 0;
+        is_fly = fly_hp > 0 ? 1 : 0;
 
         //受伤发光
         if (hit)
@@ -701,20 +712,19 @@ public class zombie_normal : zombieparent
             Destroy(gameObject);
         }
     }
-    protected gongyuan_parent scr_justify_zombie_eat(Vector3 pos,Vector2 eat_data,int plant_unhit_hank = 1, int zombie_unhit_hank = 0)
+    protected gongyuan_parent scr_justify_zombie_eat(Vector3 pos,Vector2 eat_data,int plant_unhit_rank = 1, int zombie_unhit_hank = 0,bool is_car = false)
     {
         if (global.boss_ignore_plant > 0 || change_line_y != transform.position.y)
             return null;
 
         Func<plantparent, bool> funcp;
-        Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= zombie_unhit_hank);
+        Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly <= is_fly && c.unhit_rank <= zombie_unhit_hank);
 
         if (!is_use_ladder)
-            funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= plant_unhit_hank && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
+            funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= plant_unhit_rank && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
         else
-            funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= plant_unhit_hank && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu && c.ladder_list.Count == 0);
-        return collision_script.scr_collision_line_justify(pos + new Vector3(eat_data.x, 0) * transform.localScale.x * Mathf.Sign(main.localScale.x), pos - new Vector3(eat_data.y, 0) * transform.localScale.x * Mathf.Sign(main.localScale.x), false, _buffer, layer_mask, funcp, funcz, 0, gameObject, null, null, null, null, false)[0];
-
+            funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= plant_unhit_rank && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu && c.ladder_list.Count == 0);
+        return collision_script.scr_collision_line_justify(pos + new Vector3(eat_data.x, 0) * transform.localScale.x * Mathf.Sign(main.localScale.x), pos - new Vector3(eat_data.y, 0) * transform.localScale.x * Mathf.Sign(main.localScale.x), false, _buffer, layer_mask, funcp, funcz, 0, gameObject, null, c => { if (is_car) p_and_z_script.scr_hurt_calculate_zombie_atk(500 * Time.deltaTime * now_speed, c, this); } , null, null, false) [0];
     }
     protected void color_calculate()
     {
@@ -730,7 +740,7 @@ public class zombie_normal : zombieparent
                 tempcolor = new Color(0f, 1f, 0f);
             else if (rampage > 1)
                 tempcolor = new Color(1.2f, 0.2f, 0.2f);
-            else if (is_plant)
+            else if (is_plant && !imitate)
                 tempcolor = new Color(1f, 0f, 1f);
         }
     }
@@ -739,6 +749,18 @@ public class zombie_normal : zombieparent
         if(defence_rank != 3) 
             _propBlock.SetFloat("Intensity3", 1 + defence_white_alpha);
 
+        if (imitate)
+        {
+            _propBlock.SetFloat("_isGray", 1);
+            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+            _propBlock.SetFloat("_Grayscale", 模仿灰色倍率.x);
+            _propBlock.SetFloat("GrayIntensity", 模仿灰色倍率.y);
+            _propBlock.SetFloat("_RValue", 0.7f);
+            _propBlock.SetFloat("_GValue", 0.7f);
+            _propBlock.SetFloat("_BValue", 0.2f);
+        }
+        else 
+            _propBlock.SetFloat("_isGray", 0);
         _propBlock.SetFloat("Intensity", 1 + white_alpha);
         _propBlock.SetFloat("RedMult", tempcolor.r);
         _propBlock.SetFloat("GreenMult", tempcolor.g);
@@ -746,10 +768,38 @@ public class zombie_normal : zombieparent
 
         if(hat_rank != 3)
         {
+            if (imitate)
+            {
+                _propBlock.SetFloat("_isGray2", 1);
+                _propBlock.SetVector("_GrayColor2", new Vector4(1f, 1f, 1f, 1));
+                _propBlock.SetFloat("_Grayscale2", 模仿灰色倍率.x);
+                _propBlock.SetFloat("GrayIntensity2", 模仿灰色倍率.y);
+                _propBlock.SetFloat("_RValue2", 0.7f);
+                _propBlock.SetFloat("_GValue2", 0.7f);
+                _propBlock.SetFloat("_BValue2", 0.2f);
+            }
+            else
+                _propBlock.SetFloat("_isGray2", 0);
+
             _propBlock.SetFloat("Intensity2", 1 + white_alpha);
             _propBlock.SetFloat("RedMult2", tempcolor.r);
             _propBlock.SetFloat("GreenMult2", tempcolor.g);
             _propBlock.SetFloat("BlueMult2", tempcolor.b);
+        }
+        if (defence_rank != 3)
+        {
+            if (imitate)
+            {
+                _propBlock.SetFloat("_isGray3", 1);
+                _propBlock.SetVector("_GrayColor3", new Vector4(1f, 1f, 1f, 1));
+                _propBlock.SetFloat("_Grayscale3", 模仿灰色倍率.x);
+                _propBlock.SetFloat("GrayIntensity3", 模仿灰色倍率.y);
+                _propBlock.SetFloat("_RValue3", 0.7f);
+                _propBlock.SetFloat("_GValue3", 0.7f);
+                _propBlock.SetFloat("_BValue3", 0.2f);
+            }
+            else
+                _propBlock.SetFloat("_isGray", 0);
         }
         //半边绘制
         if (is_mask)

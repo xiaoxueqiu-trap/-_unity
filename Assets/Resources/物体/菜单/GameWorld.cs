@@ -2,30 +2,30 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameWorld : MonoBehaviour
 {
     [Header("预制体引用")]
     [SerializeField] private TextAsset data_plant_data;
-    [Header("背景音乐")]
-    [SerializeField] private AudioClip music1;
-    [SerializeField] private AudioClip music2;
-    [SerializeField] private AudioClip music3;
-    
-    public string globalmusic;
+
+    public float timerAccumulator = 0;
+    public AudioClip globalmusic;
     public AudioSource globalmusic_audiosource;
     public AudioSource globalsound_audiosource;
+    private float globalmusic_jumptime = -1f;
+    private float globalmusic_endtime_des = 0.06f;
     public float globalmusic_volumn = 1f;
-    public float globalsound_volumn = 1;
-    public float globalmusic_tempvolumn = 1;
-    public float globalmusic_changevolumn = 1;
+    public float globalsound_volumn = 1f;
+    public float globalmusic_tempvolumn = 1f;
+    public float globalmusic_changevolumn = 1f;
 
     public LayerMask clickableLayer;
     private Camera cam;
 
     private IHoverable currentHoverTarget;  // 当前鼠标悬停的物体
     private GameObject currentHoverObject;  // 当前悬停的GameObject，用于判断是否还在同一物体上
-    public static GameWorld Instance { get; private set; }
+    public static GameWorld Instance;
 
     private Dictionary<string, PlantInfo> plantDict = new();
 
@@ -44,13 +44,12 @@ public class GameWorld : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    
-    public void music_play(string str, float set_volume = 0.3f, float change_volumn = 1)
+
+    public void music_play(AudioClip music, float set_volume = 0.3f, float change_volumn = 1,float jump_end_to_start = -1,float endtime_des = 0.05f)
     {
-        var music = music_select(str);
         if (music != null)
         {
-            if (str != globalmusic)
+            if (music != globalmusic)
             {
                 globalmusic_audiosource.Stop();
                 globalmusic_audiosource.clip = null;
@@ -60,7 +59,9 @@ public class GameWorld : MonoBehaviour
                 globalmusic_audiosource.volume = set_volume * globalmusic_volumn * change_volumn;
                 globalmusic_tempvolumn = set_volume;
                 globalmusic_changevolumn = change_volumn;
-                globalmusic = str;
+                globalmusic = music;
+                globalmusic_jumptime = jump_end_to_start;
+                globalmusic_endtime_des = endtime_des;
                 globalmusic_audiosource.Play();
             }
         }
@@ -114,23 +115,6 @@ public class GameWorld : MonoBehaviour
         globalmusic_audiosource.volume = globalmusic_tempvolumn * globalmusic_volumn * globalmusic_changevolumn;
         return false;
     }
-
-    public AudioClip music_select(string str)
-    {
-        switch (str)
-        {
-            case "null":
-                return null;
-            case "main":
-                return music1;
-            case "diyiqi_1":
-                return music2;
-            case "diyiqi_2":
-                return music3;
-        }
-        Debug.LogWarning($"音乐文件未找到");
-        return null;
-    }
     //点击
     private void LoadData()
     {
@@ -159,10 +143,28 @@ public class GameWorld : MonoBehaviour
     }
     void Update()
     {
+        //循环bgm
+        if (globalmusic_jumptime >= 0)
+        {
+            if (globalmusic_audiosource.isPlaying && globalmusic_audiosource.time >= globalmusic_audiosource.clip.length - globalmusic_endtime_des)
+            {
+                globalmusic_audiosource.time = globalmusic_jumptime;
+            }
+        }
+
+        //时间流逝
+        if (SaveLoad.Save_Level != -1) 
+        {
+            timerAccumulator += Time.deltaTime;
+        }
+        //点击
         if (cam == null)
         {
             cam = Camera.main;
-            if (cam == null) return;
+            if (cam == null)
+            {
+                return;
+            }
         }
 
         if (global.is_click == 0 && pause_menu.game_is_pause != 2)
@@ -231,12 +233,12 @@ public class GameWorld : MonoBehaviour
     void OnApplicationPause(bool pauseStatus)
     {
         if (pauseStatus) 
-           SaveLoad.Save(); // 移动端靠这个
+           SaveLoad.SaveGame(); // 移动端靠这个
     }
 
     void OnApplicationQuit()
     {
-        SaveLoad.Save(); // PC端靠这个
+        SaveLoad.SaveGame(); // PC端靠这个
     }
 
     void ExitCurrentHover()
@@ -252,8 +254,17 @@ public class GameWorld : MonoBehaviour
     /// <summary>
     /// 物体销毁或场景切换时清理悬停状态
     /// </summary>
+    /// 
+    void OnEnable()
+    {
+        // 订阅场景加载完成事件
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
     void OnDisable()
     {
+        // 取消订阅，防止内存泄漏
+        SceneManager.sceneLoaded -= OnSceneLoaded;
         ExitCurrentHover();
     }
 
@@ -275,5 +286,11 @@ public class GameWorld : MonoBehaviour
     {
         void OnHoverEnter();
         void OnHoverExit();
+    }
+
+    // 每当场景加载完成时自动调用
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        pause_menu.game_is_pause = 0;
     }
 }

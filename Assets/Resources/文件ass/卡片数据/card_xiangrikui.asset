@@ -15,7 +15,7 @@ MonoBehaviour:
   "\u690D\u7269\u540D\u5B57": "\u5411\u65E5\u8475"
   "\u690D\u7269\u7C7B\u578B": 3
   "\u56FE\u6848": {fileID: 21300000, guid: 06f99eed7e1f96f488db9d41e8ce9425, type: 3}
-  "\u8D39\u7528": 25
+  "\u8D39\u7528": 50
   "\u5361\u5E95\u6B3E\u5F0F": {fileID: -1536011343, guid: ef2cb8a23580ad84dab33a04d57af3b4, type: 3}
   "\u603B\u51B7\u5374\u65F6\u95F4": 7.5
   "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 0
@@ -23,6 +23,7 @@ MonoBehaviour:
   "\u5361\u724C\u4F4D\u7F6E": {x: 0.013, y: -0.08, z: 0}
   "\u5361\u724C\u5927\u5C0F": {x: 0.25, y: 0.25, z: 1}
   "\u653E\u7F6E\u663E\u793A\u504F\u79FB": {x: 0, y: 0, z: 0}
+  "\u653E\u7F6E\u663E\u793A\u5927\u5C0F": {x: 1, y: 1, z: 1}
   vectorX: 0.8
   vectorY: 1
   "\u4E0D\u80FD\u79CD\u5728\u67D0\u79CD\u7C7B\u578B\u4E0A": 3
@@ -32,4 +33,5 @@ MonoBehaviour:
   "\u66F4\u6362\u7684\u690D\u7269\u662F\u5426\u6D88\u5931": 0
   "\u591C\u95F4\u690D\u7269": 0
   "\u6C34\u4E0A\u690D\u7269": 0
+  "\u74E6\u7247\u4E0A\u690D\u7269": 0
   "\u751F\u4EA7\u9633\u5149\u7684\u690D\u7269": 1

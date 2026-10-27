@@ -17,10 +17,25 @@ EditorBuildSettings:
   - enabled: 0
     path: "Assets/Resources/\u623F\u95F4/\u7B2C\u56DB\u671F.unity"
     guid: 52e0f6070062ffa4892a05a3e1a206fe
-  - enabled: 0
+  - enabled: 1
     path: "Assets/Resources/\u6D4B\u8BD5/\u6D4B\u8BD5.unity"
     guid: 52c5852702858eb4f812a840d36c37ab
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u6807\u9898.unity"
+    guid: 71569afd7a1966148b34458b31b2b71a
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u4E3B\u83DC\u5355.unity"
+    guid: c1fa286efb25c3746839eb0095952e3c
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/r_shenshe.unity"
+    guid: 2cd2ef60e32422d4894ee2c57a5ba0f9
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/r_shenshe2.unity"
+    guid: 9503105c5e4d6b947b723294726e2d63
   - enabled: 0
-    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E00\u671F\u5C01\u9762.unity"
-    guid: 19989d27ba1d11541b359929bc4b96c0
+    path: "Assets/Resources/\u623F\u95F4/r_square.unity"
+    guid: b5e18bb8362fca042922325cfa4a5664
+  - enabled: 1
+    path: "Assets/Resources/\u6D4B\u8BD5/New Scene.unity"
+    guid: cc6c5db928572614488e15c822250ca6
   m_configObjects: {}

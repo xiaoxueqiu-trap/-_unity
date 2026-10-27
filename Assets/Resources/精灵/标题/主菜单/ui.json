@@ -1,0 +1,765 @@
+{
+"skeleton": {
+	"hash": "Cu/8TtNQlS8",
+	"spine": "4.2.43",
+	"x": -403.5,
+	"y": -314.88,
+	"width": 804.5,
+	"height": 932.28,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -400, "y": 300 },
+	{ "name": "allleaf", "parent": "root" },
+	{ "name": "SelectorScreen_almanac_key_shadow", "parent": "allleaf", "x": 391.5, "y": -460.3 },
+	{ "name": "SelectorScreen_WoodSign3", "parent": "root", "x": 32, "y": 62.5 },
+	{ "name": "SelectorScreen_Leaves", "parent": "allleaf", "x": -2.9, "y": -537.3, "scaleX": 1.02, "scaleY": 1.02 },
+	{ "name": "SelectorScreen_Leaf5", "parent": "allleaf", "x": 250.3, "y": -573, "scaleX": 0.86, "scaleY": 0.86 },
+	{ "name": "SelectorScreen_Leaf4", "parent": "allleaf", "x": 222.9, "y": -558.7, "scaleX": 1.02, "scaleY": 1.02 },
+	{ "name": "SelectorScreen_Leaf3", "parent": "allleaf", "x": 255.4, "y": -553.5, "scaleX": 0.93, "scaleY": 0.93 },
+	{ "name": "SelectorScreen_Leaf2", "parent": "allleaf", "x": 23.6, "y": -557.8, "scaleX": 1.02, "scaleY": 1.02 },
+	{ "name": "SelectorScreen_Leaf1", "parent": "allleaf", "x": 285.8, "y": -565.4 },
+	{ "name": "SelectorScreen_Flower3", "parent": "allleaf", "x": 740, "y": -458 },
+	{ "name": "SelectorScreen_Flower2", "parent": "allleaf", "x": 640, "y": -437 },
+	{ "name": "SelectorScreen_Flower1", "parent": "allleaf", "x": 680, "y": -414 },
+	{
+		"name": "SelectorScreen_Cloud6",
+		"parent": "root",
+		"x": 486.4,
+		"y": -72.9,
+		"scaleX": 0.99,
+		"scaleY": 0.99,
+		"shearX": -26.6,
+		"shearY": -26.6
+	},
+	{ "name": "SelectorScreen_Cloud5", "parent": "root" },
+	{ "name": "SelectorScreen_Cloud4", "parent": "root" },
+	{
+		"name": "SelectorScreen_Cloud2",
+		"parent": "root",
+		"x": 581.1,
+		"y": -76.4,
+		"scaleX": 1.22,
+		"scaleY": 1.22,
+		"shearX": -40.6,
+		"shearY": -40.6
+	},
+	{
+		"name": "SelectorScreen_Cloud1",
+		"parent": "root",
+		"x": 975,
+		"y": 164.3,
+		"scaleX": 1.25,
+		"scaleY": 1.25,
+		"shearX": -54.5,
+		"shearY": -54.5
+	},
+	{ "name": "SelectorScreen_BG_Left_", "parent": "root", "y": 79.9 },
+	{ "name": "SelectorScreen_BG_Center_", "parent": "root", "x": 80, "y": -250 },
+	{ "name": "SelectorScreen_WoodSign1", "parent": "root", "x": 22, "y": 181.1 },
+	{ "name": "SelectorScreen_WoodSign2", "parent": "root", "x": 25, "y": 98.1 },
+	{ "name": "SelectorScreen_Leaf22", "parent": "allleaf", "x": 98.8, "y": -545.4, "scaleX": 1.02, "scaleY": 1.02 },
+	{ "name": "SelectorScreen_BG_Right", "parent": "allleaf", "x": 71, "y": -41 }
+],
+"slots": [
+	{ "name": "SelectorScreen_Cloud1", "bone": "SelectorScreen_Cloud1" },
+	{ "name": "SelectorScreen_Cloud2", "bone": "SelectorScreen_Cloud2" },
+	{ "name": "SelectorScreen_Cloud4", "bone": "SelectorScreen_Cloud4" },
+	{ "name": "SelectorScreen_Cloud6", "bone": "SelectorScreen_Cloud6" },
+	{ "name": "SelectorScreen_Cloud5", "bone": "SelectorScreen_Cloud5" },
+	{ "name": "SelectorScreen_BG_Center_", "bone": "SelectorScreen_BG_Center_", "attachment": "SelectorScreen_BG_Center_" },
+	{ "name": "SelectorScreen_BG_Left_", "bone": "SelectorScreen_BG_Left_", "attachment": "SelectorScreen_BG_Left_" },
+	{ "name": "SelectorScreen_BG_Right", "bone": "SelectorScreen_BG_Right", "attachment": "SelectorScreen_BG_Right" },
+	{ "name": "SelectorScreen_almanac_key_shadow", "bone": "SelectorScreen_almanac_key_shadow", "attachment": "SelectorScreen_almanac_key_shadow" },
+	{ "name": "SelectorScreen_Flower1", "bone": "SelectorScreen_Flower1", "attachment": "SelectorScreen_Flower1" },
+	{ "name": "SelectorScreen_Flower2", "bone": "SelectorScreen_Flower2", "attachment": "SelectorScreen_Flower2" },
+	{ "name": "SelectorScreen_Flower3", "bone": "SelectorScreen_Flower3", "attachment": "SelectorScreen_Flower3" },
+	{ "name": "SelectorScreen_Leaf3", "bone": "SelectorScreen_Leaf3", "attachment": "SelectorScreen_Leaf3" },
+	{ "name": "SelectorScreen_Leaf2", "bone": "SelectorScreen_Leaf2", "attachment": "SelectorScreen_Leaf2" },
+	{ "name": "SelectorScreen_Leaf22", "bone": "SelectorScreen_Leaf22", "attachment": "SelectorScreen_Leaf2" },
+	{ "name": "SelectorScreen_Leaves", "bone": "SelectorScreen_Leaves", "attachment": "SelectorScreen_Leaves" },
+	{ "name": "SelectorScreen_Leaf4", "bone": "SelectorScreen_Leaf4", "attachment": "SelectorScreen_Leaf4" },
+	{ "name": "SelectorScreen_Leaf5", "bone": "SelectorScreen_Leaf5", "attachment": "SelectorScreen_Leaf5" },
+	{ "name": "SelectorScreen_Leaf1", "bone": "SelectorScreen_Leaf1", "attachment": "SelectorScreen_Leaf1" },
+	{ "name": "SelectorScreen_WoodSign1", "bone": "SelectorScreen_WoodSign1" },
+	{ "name": "SelectorScreen_WoodSign2", "bone": "SelectorScreen_WoodSign2", "color": "ffffff00", "attachment": "SelectorScreen_WoodSign2" },
+	{ "name": "SelectorScreen_WoodSign3", "bone": "SelectorScreen_WoodSign3" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"SelectorScreen_almanac_key_shadow": {
+				"SelectorScreen_almanac_key_shadow": { "x": 90.5, "y": -55, "width": 181, "height": 110 }
+			},
+			"SelectorScreen_BG_Center_": {
+				"SelectorScreen_BG_Center_": { "x": 360, "y": -175, "width": 720, "height": 350 }
+			},
+			"SelectorScreen_BG_Left_": {
+				"SelectorScreen_BG_Left_": { "x": 245, "y": -222, "width": 497, "height": 919 }
+			},
+			"SelectorScreen_BG_Right": {
+				"SelectorScreen_BG_Right": { "x": 365, "y": -280, "width": 730, "height": 560 }
+			},
+			"SelectorScreen_Cloud1": {
+				"SelectorScreen_Cloud1": { "color": "ffffff7e", "x": 110, "y": -103, "width": 220, "height": 206 }
+			},
+			"SelectorScreen_Cloud2": {
+				"SelectorScreen_Cloud2": { "color": "ffffff7e", "x": 76, "y": -60.5, "width": 152, "height": 121 }
+			},
+			"SelectorScreen_Cloud4": {
+				"SelectorScreen_Cloud4": { "color": "ffffff7e", "x": 119.5, "y": -45.5, "width": 239, "height": 91 }
+			},
+			"SelectorScreen_Cloud5": {
+				"SelectorScreen_Cloud5": { "color": "ffffff7e", "x": 217, "y": -72, "width": 434, "height": 144 }
+			},
+			"SelectorScreen_Cloud6": {
+				"SelectorScreen_Cloud6": { "color": "ffffff7e", "x": 38, "y": -22, "width": 76, "height": 44 }
+			},
+			"SelectorScreen_Flower1": {
+				"SelectorScreen_Flower1": { "x": 18, "y": -23.5, "width": 36, "height": 47 }
+			},
+			"SelectorScreen_Flower2": {
+				"SelectorScreen_Flower2": { "x": 21.5, "y": -21.5, "width": 43, "height": 43 }
+			},
+			"SelectorScreen_Flower3": {
+				"SelectorScreen_Flower3": { "x": 23, "y": -21.5, "width": 46, "height": 53 }
+			},
+			"SelectorScreen_Leaf1": {
+				"SelectorScreen_Leaf1": { "x": 20, "y": -20.5, "width": 40, "height": 41 }
+			},
+			"SelectorScreen_Leaf2": {
+				"SelectorScreen_Leaf2": { "x": 17, "y": -16.5, "width": 34, "height": 33 }
+			},
+			"SelectorScreen_Leaf3": {
+				"SelectorScreen_Leaf3": { "x": 24.5, "y": -33, "width": 49, "height": 66 }
+			},
+			"SelectorScreen_Leaf4": {
+				"SelectorScreen_Leaf4": { "x": 16, "y": -22.5, "width": 32, "height": 45 }
+			},
+			"SelectorScreen_Leaf5": {
+				"SelectorScreen_Leaf5": { "x": 12.5, "y": -18.5, "width": 25, "height": 37 }
+			},
+			"SelectorScreen_Leaf22": {
+				"SelectorScreen_Leaf2": { "x": 17, "y": -16.5, "width": 34, "height": 33 }
+			},
+			"SelectorScreen_Leaves": {
+				"SelectorScreen_Leaves": { "x": 120, "y": -31, "width": 240, "height": 62 }
+			},
+			"SelectorScreen_WoodSign1": {
+				"SelectorScreen_WoodSign1": { "x": 146.5, "y": -75, "width": 293, "height": 150 }
+			},
+			"SelectorScreen_WoodSign2": {
+				"SelectorScreen_WoodSign2": { "x": 145.5, "y": -35.5, "width": 291, "height": 71 },
+				"SelectorScreen_WoodSign2_press": { "x": 145.5, "y": -35.5, "width": 291, "height": 71 }
+			},
+			"SelectorScreen_WoodSign3": {
+				"SelectorScreen_WoodSign3": { "x": 46, "y": -20, "width": 92, "height": 40 }
+			}
+		}
+	}
+],
+"animations": {
+	"anim_cloud1": {
+		"slots": {
+			"SelectorScreen_Cloud1": {
+				"attachment": [
+					{ "name": "SelectorScreen_Cloud1" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_Cloud1": {
+				"translate": [
+					{},
+					{ "time": 0.2, "x": -70.5, "y": 13.3 },
+					{ "time": 0.4, "x": -148, "y": 25.8 },
+					{ "time": 0.6333, "x": -229.4, "y": 34.5 },
+					{ "time": 0.8333, "x": -296.5, "y": 38.3 },
+					{ "time": 1.0667, "x": -368.8, "y": 37.3 },
+					{ "time": 1.3, "x": -440.7, "y": 34.3 },
+					{ "time": 1.5333, "x": -509.4, "y": 24.4 },
+					{ "time": 1.7667, "x": -574.4, "y": 14.9 },
+					{ "time": 2, "x": -643.8, "y": -4.6 },
+					{ "time": 2.2333, "x": -700.7, "y": -20.8 },
+					{ "time": 2.4667, "x": -770.1, "y": -47.1 },
+					{ "time": 2.7, "x": -829.5, "y": -75.2 },
+					{ "time": 2.9333, "x": -893.9, "y": -108.4 },
+					{ "time": 3.1667, "x": -960.9, "y": -151.7 },
+					{ "time": 3.4, "x": -1021.2, "y": -196.3 },
+					{ "time": 3.6333, "x": -1084.1, "y": -249.6 },
+					{ "time": 3.8667, "x": -1146, "y": -309.3 },
+					{ "time": 4.1, "x": -1200.9, "y": -357 },
+					{ "time": 4.3333, "x": -1262, "y": -425.6 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{},
+					{ "time": 0.2, "x": 2.6, "y": 2.6 },
+					{ "time": 0.4, "x": 5.4, "y": 5.4 },
+					{ "time": 0.6333, "x": 8.4, "y": 8.4 },
+					{ "time": 0.8333, "x": 11, "y": 11 },
+					{ "time": 1.0667, "x": 14.6, "y": 14.6 },
+					{ "time": 1.3, "x": 18.2, "y": 18.2 },
+					{ "time": 1.5333, "x": 21.7, "y": 21.7 },
+					{ "time": 1.7667, "x": 24.9, "y": 24.9 },
+					{ "time": 2, "x": 28.2, "y": 28.2 },
+					{ "time": 2.2333, "x": 31, "y": 31 },
+					{ "time": 2.4667, "x": 34.4, "y": 34.4 },
+					{ "time": 2.7, "x": 37.2, "y": 37.2 },
+					{ "time": 2.9333, "x": 40.7, "y": 40.7 },
+					{ "time": 3.1667, "x": 44.2, "y": 44.2 },
+					{ "time": 3.4, "x": 47.5, "y": 47.5 },
+					{ "time": 3.6333, "x": 50.7, "y": 50.7 },
+					{ "time": 3.8667, "x": 53.4, "y": 53.4 },
+					{ "time": 4.1, "x": 55.5, "y": 55.5 },
+					{ "time": 4.3333, "x": 58.2, "y": 58.2 }
+				]
+			}
+		}
+	},
+	"anim_cloud2": {
+		"slots": {
+			"SelectorScreen_Cloud2": {
+				"attachment": [
+					{ "name": "SelectorScreen_Cloud2" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_Cloud2": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": -46.1, "y": 0.3 },
+					{ "time": 0.3333, "x": -96.9, "y": 0.9 },
+					{ "time": 0.5, "x": -149.9, "y": -3.3 },
+					{ "time": 0.6667, "x": -193.3, "y": -6.7 },
+					{ "time": 0.8333, "x": -241.4, "y": -16 },
+					{ "time": 1, "x": -289.1, "y": -25.1 },
+					{ "time": 1.1667, "x": -334.6, "y": -37 },
+					{ "time": 1.3333, "x": -377.4, "y": -51.8 },
+					{ "time": 1.5, "x": -427.2, "y": -68.4 },
+					{ "time": 1.6667, "x": -467.6, "y": -85.5 },
+					{ "time": 1.8333, "x": -516.7, "y": -108.9 },
+					{ "time": 2, "x": -559.1, "y": -134.6 },
+					{ "time": 2.1667, "x": -598.1, "y": -159.4 },
+					{ "time": 2.3333, "x": -638.5, "y": -192.8 },
+					{ "time": 2.5, "x": -675.3, "y": -224.9 },
+					{ "time": 2.6667, "x": -713.5, "y": -264.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 2 },
+					{ "time": 2.1667, "x": 0.943, "y": 0.992 },
+					{ "time": 2.3333, "x": 0.885, "y": 0.984 },
+					{ "time": 2.5, "x": 0.836, "y": 0.975 },
+					{ "time": 2.6667, "x": 0.779, "y": 0.967 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1667, "x": 2.8, "y": 2.8 },
+					{ "time": 0.3333, "x": 5.7, "y": 5.7 },
+					{ "time": 0.5, "x": 8.8, "y": 8.8 },
+					{ "time": 0.6667, "x": 11.3, "y": 11.3 },
+					{ "time": 0.8333, "x": 13.8, "y": 13.8 },
+					{ "time": 1, "x": 16, "y": 16 },
+					{ "time": 1.1667, "x": 18.3, "y": 18.3 },
+					{ "time": 1.3333, "x": 20.1, "y": 20.1 },
+					{ "time": 1.5, "x": 23.3, "y": 23.3 },
+					{ "time": 1.6667, "x": 25.8, "y": 25.8 },
+					{ "time": 1.8333, "x": 28.8, "y": 28.8 },
+					{ "time": 2, "x": 31.4, "y": 31.4 },
+					{ "time": 2.1667, "x": 33.5, "y": 33.6 },
+					{ "time": 2.3333, "x": 35.6, "y": 35.6 },
+					{ "time": 2.5, "x": 37.6, "y": 37.6 },
+					{ "time": 2.6667, "x": 39.4, "y": 39.4 }
+				]
+			}
+		}
+	},
+	"anim_cloud3": {
+		"slots": {
+			"SelectorScreen_Cloud4": {
+				"attachment": [
+					{ "name": "SelectorScreen_Cloud4" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_Cloud4": {
+				"translate": [
+					{ "x": 520.5, "y": -280.3 },
+					{ "time": 0.2, "x": 449.3, "y": -279.1 },
+					{ "time": 0.4, "x": 379.1, "y": -282.2 },
+					{ "time": 0.6, "x": 303.9, "y": -289.5 },
+					{ "time": 0.8, "x": 234.4, "y": -302.5 },
+					{ "time": 1.0333, "x": 167.5, "y": -321.4 },
+					{ "time": 1.2667, "x": 99.3, "y": -346.9 },
+					{ "time": 1.5, "x": 28.7, "y": -379.6 },
+					{ "time": 1.7333, "x": -38.3, "y": -418.6 },
+					{ "time": 1.9667, "x": -102.7, "y": -458.2 },
+					{ "time": 2.1667, "x": -168.5, "y": -507.2 }
+				],
+				"scale": [
+					{ "x": 0.7, "y": 0.7 }
+				],
+				"shear": [
+					{ "x": 1.2, "y": 1.2 },
+					{ "time": 0.2, "x": 7.4, "y": 7.4 },
+					{ "time": 0.4, "x": 13.7, "y": 13.7 },
+					{ "time": 0.6, "x": 18, "y": 18 },
+					{ "time": 0.8, "x": 22.2, "y": 22.2 },
+					{ "time": 1.0333, "x": 26.7, "y": 26.7 },
+					{ "time": 1.2667, "x": 31.5, "y": 31.5 },
+					{ "time": 1.5, "x": 36.2, "y": 36.2 },
+					{ "time": 1.7333, "x": 40.8, "y": 40.8 },
+					{ "time": 1.9667, "x": 43, "y": 43 },
+					{ "time": 2.1667, "x": 45.4, "y": 45.4 }
+				]
+			}
+		}
+	},
+	"anim_cloud4": {
+		"slots": {
+			"SelectorScreen_Cloud5": {
+				"attachment": [
+					{ "name": "SelectorScreen_Cloud5" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_Cloud5": {
+				"translate": [
+					{ "x": 868.6, "y": -77.3 },
+					{ "time": 0.2, "x": 739, "y": -40.6 },
+					{ "time": 0.4, "x": 610.5, "y": -21.4 },
+					{ "time": 0.6, "x": 484.7, "y": -24.3 },
+					{ "time": 0.8, "x": 369.3, "y": -38.6 },
+					{ "time": 1, "x": 250.8, "y": -77.3 },
+					{ "time": 1.2, "x": 187.1, "y": -104.7 },
+					{ "time": 1.4, "x": 73.6, "y": -163.8 },
+					{ "time": 1.6, "x": -43.4, "y": -240.4 },
+					{ "time": 1.8, "x": -162.4, "y": -341.7 },
+					{ "time": 2, "x": -277.9, "y": -460 },
+					{ "time": 2.2, "x": -440.2, "y": -641.1 }
+				],
+				"scale": [
+					{ "x": 1.25, "y": 1.25 }
+				],
+				"shear": [
+					{ "x": -16.3, "y": -16.3 },
+					{ "time": 0.2, "x": -12, "y": -12 },
+					{ "time": 0.4, "x": -8, "y": -8 },
+					{ "time": 0.6, "x": -3, "y": -3 },
+					{ "time": 0.8, "x": 1.5, "y": 1.5 },
+					{ "time": 1, "x": 8, "y": 8 },
+					{ "time": 1.2, "x": 11.7, "y": 11.7 },
+					{ "time": 1.4, "x": 17.2, "y": 17.2 },
+					{ "time": 1.6, "x": 22, "y": 22 },
+					{ "time": 1.8, "x": 27.7, "y": 27.7 },
+					{ "time": 2, "x": 32.5, "y": 32.5 },
+					{ "time": 2.2, "x": 40.3, "y": 40.3 }
+				]
+			}
+		}
+	},
+	"anim_cloud5": {
+		"slots": {
+			"SelectorScreen_Cloud6": {
+				"attachment": [
+					{ "name": "SelectorScreen_Cloud6" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_Cloud6": {
+				"translate": [
+					{},
+					{ "time": 0.2333, "x": -56.9, "y": -7.8 },
+					{ "time": 0.4667, "x": -113.9, "y": -15.7 },
+					{ "time": 0.7, "x": -173.03, "y": -33.6 },
+					{ "time": 0.9333, "x": -230.1, "y": -52.1 },
+					{ "time": 1.1667, "x": -284.7, "y": -75.2 },
+					{ "time": 1.4, "x": -340.3, "y": -100.9 },
+					{ "time": 1.6333, "x": -397.5, "y": -133.6 },
+					{ "time": 1.8667, "x": -452, "y": -168.8 },
+					{ "time": 2.1, "x": -501.4, "y": -206.7 },
+					{ "time": 2.3, "x": -552, "y": -251.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 2.1 },
+					{ "time": 2.3, "x": 0.929 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.2333, "x": 4.1, "y": 4.1 },
+					{ "time": 0.4667, "x": 8.1, "y": 8.1 },
+					{ "time": 0.7, "x": 12.3, "y": 12.3 },
+					{ "time": 0.9333, "x": 16, "y": 16 },
+					{ "time": 1.1667, "x": 20.8, "y": 20.8 },
+					{ "time": 1.4, "x": 25.3, "y": 25.3 },
+					{ "time": 1.6333, "x": 27.3, "y": 27.3 },
+					{ "time": 1.8667, "x": 29.5, "y": 29.5 },
+					{ "time": 2.1, "x": 34.5, "y": 34.5 },
+					{ "time": 2.3, "x": 39.8, "y": 39.8 }
+				]
+			}
+		}
+	},
+	"anim_grass": {
+		"bones": {
+			"SelectorScreen_Leaf1": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "x": 3.3 },
+					{ "time": 0.2667 },
+					{ "time": 0.4, "x": -2.4 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "x": 1.02, "y": 1.02 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.1333, "y": -4.5 },
+					{ "time": 0.2667 },
+					{ "time": 0.4, "y": 3.2 },
+					{ "time": 0.5333 }
+				]
+			},
+			"SelectorScreen_Leaf5": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1333, "x": 3.2 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "x": -4 },
+					{ "time": 0.3333 },
+					{ "time": 0.4, "x": 3.2 },
+					{ "time": 0.4667 },
+					{ "time": 0.5333, "x": -4 },
+					{ "time": 0.6 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667 },
+					{ "time": 0.1333, "y": -5.7 },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "y": 7.1 },
+					{ "time": 0.3333 },
+					{ "time": 0.4, "y": -5.7 },
+					{ "time": 0.4667 },
+					{ "time": 0.5333, "y": 7.1 },
+					{ "time": 0.6 }
+				]
+			},
+			"SelectorScreen_Leaf4": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "x": 2.5 },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.6333, "x": 2.5 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{ "time": 0.2333 },
+					{ "time": 0.3, "y": -3.1 },
+					{ "time": 0.3667, "curve": "stepped" },
+					{ "time": 0.5667 },
+					{ "time": 0.6333, "y": -3.1 },
+					{ "time": 0.7 }
+				]
+			},
+			"SelectorScreen_Leaves": {
+				"translate": [
+					{},
+					{ "time": 0.1, "x": 3.2 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "x": -1.9 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "x": 3.2 },
+					{ "time": 0.6 },
+					{ "time": 0.7, "x": -1.9 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{},
+					{ "time": 0.1, "y": -2.9 },
+					{ "time": 0.2 },
+					{ "time": 0.3, "y": 1.7 },
+					{ "time": 0.4 },
+					{ "time": 0.5, "y": -2.9 },
+					{ "time": 0.6 },
+					{ "time": 0.7, "y": 1.7 },
+					{ "time": 0.8 }
+				]
+			},
+			"SelectorScreen_Leaf22": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 2.4 },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "x": 2.4 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 2.4 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 2.4 },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "x": 2.4 },
+					{ "time": 0.6667 },
+					{ "time": 0.7333, "x": 2.4 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "y": -3 },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "y": -3 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": -3 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "y": -3 },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "y": -3 },
+					{ "time": 0.6667 },
+					{ "time": 0.7333, "y": -3 },
+					{ "time": 0.8 }
+				]
+			},
+			"SelectorScreen_Leaf2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 1.7 },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "x": 1.7 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "x": 1.7 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 1.7 },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "x": 1.7 },
+					{ "time": 0.6667 },
+					{ "time": 0.7333, "x": 1.7 },
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{}
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "y": -3 },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "y": -3 },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "y": -3 },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "y": -3 },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "y": -3 },
+					{ "time": 0.6667 },
+					{ "time": 0.7333, "y": -3 },
+					{ "time": 0.8 }
+				]
+			},
+			"SelectorScreen_Leaf3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333 },
+					{ "time": 0.2333, "x": 4.9 },
+					{ "time": 0.3333 },
+					{ "time": 0.4333, "x": -1.6 },
+					{ "time": 0.5333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1333 },
+					{ "time": 0.2333, "y": -4.5 },
+					{ "time": 0.3333 },
+					{ "time": 0.4333, "y": 1.4 },
+					{ "time": 0.5333 }
+				]
+			}
+		}
+	},
+	"anim_idle": {
+		"slots": {
+			"SelectorScreen_WoodSign1": {
+				"attachment": [
+					{ "name": "SelectorScreen_WoodSign1" }
+				]
+			},
+			"SelectorScreen_WoodSign2": {
+				"rgba": [
+					{ "color": "ffffffff" }
+				]
+			},
+			"SelectorScreen_WoodSign3": {
+				"attachment": [
+					{ "name": "SelectorScreen_WoodSign3" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_WoodSign1": {
+				"translate": [
+					{ "x": 0.9, "y": -173.1 },
+					{ "time": 0.7667, "x": 0.9, "y": -178.6 },
+					{ "time": 1.2, "x": 0.9, "y": -173.1 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.7667, "y": 1.02 },
+					{ "time": 1.2 }
+				]
+			},
+			"SelectorScreen_WoodSign2": {
+				"translate": [
+					{ "x": 0.5, "y": -224.9, "curve": "stepped" },
+					{ "time": 0.2, "x": 0.5, "y": -224.9 },
+					{ "time": 0.4667, "x": 0.5, "y": -228.4 },
+					{ "time": 0.8667, "x": 0.5, "y": -232.5 },
+					{ "time": 1.2, "x": 0.5, "y": -224.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.2 },
+					{ "time": 0.4667, "y": 1.02 },
+					{ "time": 0.8667, "y": 1.05 },
+					{ "time": 1.2 }
+				]
+			},
+			"SelectorScreen_WoodSign3": {
+				"translate": [
+					{ "x": 0.4, "y": -242.9, "curve": "stepped" },
+					{ "time": 0.3, "x": 0.4, "y": -242.9 },
+					{ "time": 0.6, "x": 0.4, "y": -246.9 },
+					{ "time": 0.7333, "x": 0.4, "y": -249.1 },
+					{ "time": 1.2, "x": 0.4, "y": -242.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.6 },
+					{ "time": 0.7333, "y": 1.03 },
+					{ "time": 1.2 }
+				]
+			}
+		}
+	},
+	"anim_open": {
+		"bones": {
+			"allleaf": {
+				"translate": [
+					{ "y": -559.1 },
+					{ "time": 0.4 }
+				]
+			},
+			"SelectorScreen_BG_Left_": {
+				"translate": [
+					{ "y": -79.9 },
+					{ "time": 0.4 }
+				]
+			},
+			"SelectorScreen_BG_Center_": {
+				"translate": [
+					{ "y": -60 },
+					{ "time": 0.4 }
+				]
+			}
+		}
+	},
+	"anim_wood": {
+		"slots": {
+			"SelectorScreen_WoodSign1": {
+				"attachment": [
+					{ "name": "SelectorScreen_WoodSign1" }
+				]
+			},
+			"SelectorScreen_WoodSign2": {
+				"rgba": [
+					{ "color": "ffffffff" }
+				]
+			},
+			"SelectorScreen_WoodSign3": {
+				"attachment": [
+					{ "name": "SelectorScreen_WoodSign3" }
+				]
+			}
+		},
+		"bones": {
+			"SelectorScreen_WoodSign2": {
+				"translate": [
+					{},
+					{ "time": 0.3, "y": -218.9 },
+					{ "time": 0.4, "y": -233.9 },
+					{ "time": 0.5, "y": -224.9 },
+					{ "time": 0.6667, "y": -218.9 },
+					{ "time": 0.7667, "y": -229.9 },
+					{ "time": 0.8667, "y": -224.1 }
+				],
+				"scale": [
+					{ "time": 0.3 },
+					{ "time": 0.4, "y": 1.14 },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667 }
+				]
+			},
+			"SelectorScreen_WoodSign3": {
+				"translate": [
+					{},
+					{ "time": 0.3, "y": -232.8 },
+					{ "time": 0.4333, "y": -254.8 },
+					{ "time": 0.5333, "y": -242.8 },
+					{ "time": 0.6667, "y": -232.9 },
+					{ "time": 0.8, "y": -247.8 },
+					{ "time": 0.9, "y": -242.5 }
+				],
+				"scale": [
+					{ "time": 0.3 },
+					{ "time": 0.4333, "y": 1.15 },
+					{ "time": 0.5333 }
+				]
+			},
+			"SelectorScreen_WoodSign1": {
+				"translate": [
+					{},
+					{ "time": 0.2667, "y": -170.1 },
+					{ "time": 0.3667, "y": -177.1 },
+					{ "time": 0.4667, "y": -173.1 },
+					{ "time": 0.5667, "y": -170.1 },
+					{ "time": 0.7333, "y": -174.4 },
+					{ "time": 0.8333, "y": -173 }
+				],
+				"scale": [
+					{ "time": 0.2667 },
+					{ "time": 0.3667, "y": 1.07 },
+					{ "time": 0.4667 }
+				]
+			}
+		}
+	}
+}
+}

@@ -143,7 +143,7 @@ public class Event_tudoulei : plantparent
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2);
         collision_script.scr_collision_area_justify(transform.position, new Vector3(global.grass_dx * 0.75f, global.grass_dy * 0.2f), _buffer, layer_mask, funcp, funcz, "",gameObject,
-            c => p_and_z_script.scr_hurt_calculate(atk, c, 0, 2), c => p_and_z_script.scr_hurt_calculate(atk, c, 0, 2));
+            c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 2), c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 2));
 
         global.main_camera.shake_camera(0.1f, new Vector4(0.04f, 0.07f, 0f, 0.02f));
         var a = global.instance_create(obj_potato_boom, main.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_potato_boom>();

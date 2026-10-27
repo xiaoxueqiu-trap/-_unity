@@ -138,6 +138,9 @@ public class Event_zombiestart_idle : MonoBehaviour,Event_mouseonhover.normalobj
                 if (is_tongue[UnityEngine.Random.Range(0, is_tongue.Length)])
                     skeleton.FindSlot("Zombie_tongue").A = 0;
                 break;
+            case "ÎèÍõ½©Ê¬":
+                animation_script.animation_play(spineAnimationState, 0, "anim_moonwalk", true, Random.Range(zombie_data.idle_speed_scope.x, zombie_data.idle_speed_scope.y));
+                break;
             case "±ù³µ½©Ê¬":
                 animation_script.animation_play(spineAnimationState, 0, "anim_drive", true, Random.Range(zombie_data.idle_speed_scope.x, zombie_data.idle_speed_scope.y));
                 break;

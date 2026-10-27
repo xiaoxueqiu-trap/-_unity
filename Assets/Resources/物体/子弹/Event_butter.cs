@@ -41,36 +41,56 @@ public class Event_butter : throwbulletparent
         new_angle -= image_angle_real_speed * Time.deltaTime;
         main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
 
-        Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !c.tuopan_xuwu && layer_num == c.layer_num);
-        Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && layer_num == c.layer_num);
-        var obj = collision_script.scr_collision_area_justify(main.transform.position + y_position_offset, new Vector3(0.2f, 0.1f, 0), _buffer, layer_mask, funcp, funcz, "ջλ", gameObject);
-        if (obj != null)
+        if (is_tankai)
         {
-            int count = Physics.OverlapBoxNonAlloc(obj.self_transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, Quaternion.identity, LayerMask.GetMask("baohusan", "z_baohusan"));
-            if (count > 0)
+            if (tankai_time <= 0)
             {
-                for (int i = 0; i < count; i++)
+                main_sprite.color -= new Color(0, 0, 0, 2f) * Time.deltaTime;
+                if (main_sprite.color.a < 0)
+                    Destroy(gameObject);
+            }
+            else
+                tankai_time -= Time.deltaTime;
+        }
+        else
+        {
+            Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !c.tuopan_xuwu && layer_num == c.layer_num);
+            Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && layer_num == c.layer_num);
+            var obj = collision_script.scr_collision_area_justify(main.transform.position + y_position_offset, new Vector3(0.2f, 0.1f, 0), _buffer, layer_mask, funcp, funcz, "ջλ", gameObject);
+            if (obj != null)
+            {
+                int count = Physics.OverlapBoxNonAlloc(obj.self_transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, Quaternion.identity, LayerMask.GetMask("baohusan", "z_baohusan"));
+                if (count > 0)
                 {
-                    if (collision_script.collision_all.TryGetValue(_buffer[i], out var component))
+                    for (int i = 0; i < count; i++)
                     {
-                        if (component is Event_yezibaohusan y && is_plant != component.is_plant)
+                        if (collision_script.collision_all.TryGetValue(_buffer[i], out var component))
                         {
-                            y.Play();
-                            Destroy(transform.gameObject);
-                            return;
+                            if (component is Event_yezibaohusan y && is_plant != component.is_plant)
+                            {
+                                y.Play();
+                                sorting_group.sortingLayerName = "layer_partical";
+                                sorting_group.sortingOrder = 10;
+                                is_tankai = true;
+                                shadow_transform.gameObject.SetActive(false);
+                                vsp = 5f;
+                                hsp /= 2;
+                                gravity *= 1.2f;
+                                return;
+                            }
                         }
                     }
-                }
 
+                }
+                p_and_z_script.scr_hurt_calculate(atk, obj, obj_self, 0, 0, 1);
+                obj.butter = 3;
+                Destroy(transform.gameObject);
             }
-            p_and_z_script.scr_hurt_calculate(atk, obj, 0, 0, 1);
-            obj.butter = 3;
-            Destroy(transform.gameObject);
         }
     }
     private void OnDestroy()
     {
-        if (!gameObject.scene.isLoaded || global.process != 6)
+        if (!gameObject.scene.isLoaded || global.process != 6 || is_tankai)
             return;
 
         GameWorld.Instance.sound_play(snd_splat);

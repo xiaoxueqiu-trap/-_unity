@@ -96,6 +96,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0c4daece99bb31548a339609f74ebdf8, type: 2}
   - {fileID: 11400000, guid: 037313fc45a201a4cb594e64b402d200, type: 2}
   - {fileID: 11400000, guid: 351c8f636cbd72943b0ba9f89763b486, type: 2}
+  - {fileID: 11400000, guid: 65c337e15063eed428d82b99c7032675, type: 2}
+  - {fileID: 11400000, guid: 1c12867a0f9e73444850105f62f5caba, type: 2}
+  - {fileID: 11400000, guid: e29a07d2ad0dcae4e997ca91882a9d6d, type: 2}
   pink_card:
   - {fileID: 11400000, guid: 9a8f7d260c25fdd4784ad2597dc3cb7e, type: 2}
   - {fileID: 11400000, guid: fb2f6320b0a40a44ab607b8ede082346, type: 2}
@@ -105,8 +108,34 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fa5f2cce3062010429dd8bddf2890bfe, type: 2}
   - {fileID: 11400000, guid: 4bbe3f6026f4082468656b8169794d3c, type: 2}
   - {fileID: 11400000, guid: 19347b9567f0761488408d930b148ad1, type: 2}
+  - {fileID: 11400000, guid: c6623f7687f5203469393c2f0da16800, type: 2}
   white_card:
   - {fileID: 11400000, guid: ff58b65e22907f542a8d9962dc2c3b74, type: 2}
+  - {fileID: 11400000, guid: 4d328a3e7a76cbd4eae20a9ad90bb734, type: 2}
+  zombie_card:
+  - {fileID: 11400000, guid: 246075fa52be011418c440a9640d7b19, type: 2}
+  - {fileID: 11400000, guid: 11bb0fdd7e030c149887dd4f41ef9782, type: 2}
+  - {fileID: 11400000, guid: 34f49e545ceb6ce4e91a4a0376708b53, type: 2}
+  - {fileID: 11400000, guid: 0ebc3e415ab6b424db0bbc33db1c5cf3, type: 2}
+  - {fileID: 11400000, guid: 7dd1e844f5a10cb41a4de63b85fedc2f, type: 2}
+  - {fileID: 11400000, guid: df5e89e442e731b41b5bb7235c8fea15, type: 2}
+  - {fileID: 11400000, guid: 8efb47587a83411498882ba2af343657, type: 2}
+  - {fileID: 11400000, guid: 76c1c50e8daa7c3419d36b0e1ad9fc3a, type: 2}
+  - {fileID: 11400000, guid: f7902e9cb5af31f479661555ec40ed57, type: 2}
+  - {fileID: 11400000, guid: 13d13c471764b6547aef52a5c1066bdd, type: 2}
+  - {fileID: 11400000, guid: f0a536fd5ad487643b5a779583b333bb, type: 2}
+  - {fileID: 11400000, guid: 47aa8fa33960e654e9613db9b7ce3c18, type: 2}
+  - {fileID: 11400000, guid: 617174873d36475488ff8808bf8a9e32, type: 2}
+  - {fileID: 11400000, guid: 11a8c4285cd64b740817a5032d943da0, type: 2}
+  - {fileID: 11400000, guid: 1a63efa51148e904eb14dd4b0fd9fe49, type: 2}
+  - {fileID: 11400000, guid: a2e082d73351ff144b0e5919285b00ac, type: 2}
+  - {fileID: 11400000, guid: ec6102c861f04fa40990e7a88417d02d, type: 2}
+  - {fileID: 11400000, guid: 19666c708f34d5f4f9d0d180c85a26ed, type: 2}
+  - {fileID: 11400000, guid: 9c85f1853172e4f46a13fc04ebf9d4a0, type: 2}
+  - {fileID: 11400000, guid: b7cb2021f0305a8409c498ebd92713cf, type: 2}
+  - {fileID: 11400000, guid: 391e4f257e1212640a5c278f512663a6, type: 2}
+  - {fileID: 11400000, guid: 6f93b85aae99fcc4eb68c12ed1341f17, type: 2}
+  - {fileID: 11400000, guid: d5a91d8092592294b8d41b6c4fffdebb, type: 2}
   random_card:
   - {fileID: 11400000, guid: c29bf45ba0fecca4aae7f35c9df6d255, type: 2}
   - {fileID: 11400000, guid: 9f7b3817727a94241950597ef34bd2a9, type: 2}
@@ -154,7 +183,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 605fe3b99285db4478907f10e3a0580d, type: 2}
   - {fileID: 11400000, guid: 741f172b9ab45a045a21ba5791132688, type: 2}
   - {fileID: 11400000, guid: 03c2b16f2355495488a307bc51426265, type: 2}
+  random_zombie_card: []
   imitate_plant: {fileID: 8534868803540549385, guid: dc07aca1eb6723a46b86a62f9d097b5f, type: 3}
+  imitate_zombie: {fileID: 8534868803540549385, guid: 8d43d02323cff174c80dc09d7a9aa147, type: 3}
   SpineAtlasAssets:
   - {fileID: 11400000, guid: df63a6191f560ed47a96f33f28a08d7a, type: 2}
   - {fileID: 11400000, guid: a2f9c4f12dd336e4c921101d0eb4e52b, type: 2}

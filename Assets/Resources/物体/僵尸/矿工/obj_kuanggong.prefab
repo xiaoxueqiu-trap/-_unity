@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4947775627276405263
+--- !u!1 &5188256237207324856
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,10 +8,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5086343575025128796}
-  - component: {fileID: 9148411775612283113}
-  - component: {fileID: 6064374492907102164}
-  - component: {fileID: 6452632881473976595}
+  - component: {fileID: 4550732233126931058}
+  - component: {fileID: 2640358463726750572}
+  - component: {fileID: 1338706881576747530}
+  - component: {fileID: 7053704549894703057}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_digger)
   m_TagString: Untagged
@@ -19,13 +19,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5086343575025128796
+--- !u!4 &4550732233126931058
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4947775627276405263}
+  m_GameObject: {fileID: 5188256237207324856}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34,21 +34,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7684609624791945324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &9148411775612283113
+--- !u!33 &2640358463726750572
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4947775627276405263}
+  m_GameObject: {fileID: 5188256237207324856}
   m_Mesh: {fileID: 0}
---- !u!23 &6064374492907102164
+--- !u!23 &1338706881576747530
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4947775627276405263}
+  m_GameObject: {fileID: 5188256237207324856}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -84,20 +84,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6452632881473976595
+--- !u!114 &7053704549894703057
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4947775627276405263}
+  m_GameObject: {fileID: 5188256237207324856}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   skeletonDataAsset: {fileID: 11400000, guid: e976a4a5c0ccf4549a637b446d3fb199, type: 2}
-  initialSkinName: 
+  initialSkinName: main
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
   initialFlipY: 0
@@ -124,8 +124,8 @@ MonoBehaviour:
   physicsMovementRelativeTo: {fileID: 0}
   updateTiming: 1
   unscaledTime: 0
-  _animationName: anim_death
-  loop: 0
+  _animationName: anim_idle
+  loop: 1
   timeScale: 1
 --- !u!1 &7884037824554986303
 GameObject:
@@ -241,7 +241,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5086343575025128796}
+  - {fileID: 4550732233126931058}
   - {fileID: 8307908337723622075}
   - {fileID: 190263625150062112}
   - {fileID: 6884815677164003224}
@@ -316,8 +316,8 @@ MonoBehaviour:
   be_throw_setting: {x: -0.2, y: 0.7}
   mask_depth: 0.1
   zhanwei_select: 0
-  allhp: 370
-  hp: 370
+  allhp: 400
+  hp: 400
   hit: 0
   white_alpha: 0
   view_pos: {x: 0, y: 0, z: 0}
@@ -349,12 +349,13 @@ MonoBehaviour:
   boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0
   byboom: 0
   unbeatable: 0
-  temp_phyhp: 270
+  temp_phyhp: 300
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
@@ -384,7 +385,7 @@ MonoBehaviour:
   fly_hp: 0
   defence_hp: 0
   hat_hp: 100
-  phy_hp: 270
+  phy_hp: 300
   fly_allhp: 0
   defence_allhp: 0
   defence_rank: 0
@@ -395,12 +396,15 @@ MonoBehaviour:
   head_is_throw: 0
   is_die: 0
   change_line_y: 0
+  change_line: 0
   zombiedata: {fileID: 0}
   now_speed: 0
   ciligu_fangju: []
   is_car_death: 0
   tempcolor: {r: 0, g: 0, b: 0, a: 0}
   eat_plant_all: []
+  imitate: 0
+  "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
   is_mask: 1
   hete_data: {fileID: 0}

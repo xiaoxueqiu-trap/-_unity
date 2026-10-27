@@ -62,7 +62,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sun_sound: {fileID: 8300000, guid: 2478fec5c5ae5f344b7aa82403518ddb, type: 3}
   self_transform: {fileID: 0}
-  sun_count: 0
+  sun_count: 50
+  sun_is_click: 0
   movetime: 0.15
   traveledDistance: 0.5
   suntime: 8

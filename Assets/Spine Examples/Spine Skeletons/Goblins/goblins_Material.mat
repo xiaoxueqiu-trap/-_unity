@@ -13,6 +13,8 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
+  - _CLIPBELOW_ON
+  - _ISENABLE_ON
   - _USE8NEIGHBOURHOOD_ON
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
@@ -32,26 +34,37 @@ Material:
     m_Floats:
     - BlueAdd: 0
     - BlueMult: 1
+    - GrayIntensity: 1
     - GreenAdd: 0
     - GreenMult: 1
     - Intensity: 1
     - RedAdd: 0
     - RedMult: 1
+    - _BValue: 0.16
+    - _ClipBelow: 1
+    - _ClipBottomY: 0
     - _Cutoff: 0.1
+    - _EnableClip: 0
     - _Fill: 0
+    - _GValue: 0.2
+    - _Grayscale: 1
+    - _IsEnable: 1
     - _OutlineMipLevel: 0
     - _OutlineOpaqueAlpha: 1
     - _OutlineReferenceTexWidth: 1024
     - _OutlineSmoothness: 1
     - _OutlineWidth: 3
+    - _RValue: 0
     - _StencilComp: 8
     - _StencilRef: 1
     - _StraightAlphaInput: 0
     - _ThresholdEnd: 0.25
     - _Use8Neighbourhood: 1
     - _UseScreenSpaceOutlineWidth: 0
+    - _isGray: 0
     m_Colors:
     - _Black: {r: 1, g: 0, b: 0, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _GrayColor: {r: 0.82, g: 0.41, b: 0.82, a: 1}
     - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}
   m_BuildTextureStacks: []

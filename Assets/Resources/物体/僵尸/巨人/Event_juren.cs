@@ -387,7 +387,7 @@ public class Event_juren : zombie_normal
                         b.is_fuhuo = is_fuhuo;
                         b.zhanwei_select = zhanwei_select;
                         b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo);
+                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -416,7 +416,7 @@ public class Event_juren : zombie_normal
                 {
                     if (p.is_no_squash)
                     {
-                        p_and_z_script.scr_hurt_calculate(atk, eat_plant, 0);
+                        p_and_z_script.scr_hurt_calculate(atk, eat_plant,this, 0);
                     }
                     else
                     {
@@ -425,7 +425,7 @@ public class Event_juren : zombie_normal
                 }
                 else if (eat_plant is zombieparent)
                 {
-                    p_and_z_script.scr_hurt_calculate(atk, eat_plant, 0);
+                    p_and_z_script.scr_hurt_calculate(atk, eat_plant,this, 0);
                 }
             }
         }
@@ -435,7 +435,7 @@ public class Event_juren : zombie_normal
         {
             Spine.Bone bone = skeleton.FindSlot("Zombie_imp_body1").Bone;
             Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
-            var a = p_and_z_script.scr_zombie_create(throw_zombie, null, wpos.x,layer_num).GetComponent<Event_xiaogui>();
+            var a = p_and_z_script.scr_zombie_create(throw_zombie, null, wpos.x,layer_num,is_plant,imitate,模仿灰色倍率).GetComponent<Event_xiaogui>();
             if(a != null)
             {
                 a.is_throw = true;

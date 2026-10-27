@@ -1,96 +1,303 @@
 Zombie_catapult.png
-	size: 538, 272
+	size: 1444, 205
 	filter: Linear, Linear
 	pma: true
+Cabbagepult_basket
+	bounds: 751, 61, 63, 40
+Cabbagepult_basket_overlay
+	bounds: 1090, 56, 63, 40
+Cabbagepult_blink1
+	bounds: 1382, 32, 18, 12
+Cabbagepult_blink2
+	bounds: 1415, 49, 18, 12
+Cabbagepult_cabbage
+	bounds: 1415, 97, 30, 27
+	rotate: 90
+Cabbagepult_eyebrow
+	bounds: 1196, 19, 10, 8
+Cabbagepult_head
+	bounds: 856, 3, 59, 47
+	rotate: 90
+Cabbagepult_leaf
+	bounds: 1292, 57, 19, 19
+Cabbagepult_stalk1
+	bounds: 1365, 27, 13, 15
+	rotate: 90
+Cabbagepult_stalk2
+	bounds: 1193, 58, 23, 11
+	rotate: 90
+Cabbagepult_stalk3
+	bounds: 1402, 34, 16, 13
+Cabbagepult_stalk4
+	bounds: 369, 2, 9, 13
+	rotate: 90
+CherryBomb_leaf1
+	bounds: 1270, 57, 20, 20
+CherryBomb_leaf1tip
+	bounds: 629, 3, 9, 17
+	rotate: 90
+CherryBomb_leaf2
+	bounds: 737, 2, 16, 19
+	rotate: 90
+CherryBomb_leaf3
+	bounds: 1057, 56, 22, 13
+CherryBomb_left1
+	bounds: 1127, 3, 51, 45
+	rotate: 90
+CherryBomb_lefteye11
+	bounds: 804, 46, 13, 10
+	rotate: 90
+CherryBomb_lefteye21
+	bounds: 369, 13, 20, 13
+	rotate: 90
+CherryBomb_leftmouth1
+	bounds: 1388, 61, 24, 12
+	rotate: 90
+CherryBomb_leftstem
+	bounds: 1174, 2, 15, 33
+	rotate: 90
+CherryBomb_right1
+	bounds: 664, 18, 45, 41
+CherryBomb_righteye11
+	bounds: 1352, 27, 11, 11
+CherryBomb_righteye21
+	bounds: 1402, 49, 15, 11
+	rotate: 90
+CherryBomb_rightmouth1
+	bounds: 804, 23, 9, 8
+CherryBomb_rightstem
+	bounds: 974, 60, 53, 48
+	rotate: 90
+GatlingPea_barrel
+	bounds: 882, 64, 43, 27
+	rotate: 90
+GatlingPea_blink1
+	bounds: 1277, 27, 28, 23
+	rotate: 90
+GatlingPea_blink2
+	bounds: 1295, 2, 28, 23
+GatlingPea_head
+	bounds: 1164, 138, 70, 65
+GatlingPea_helmet
+	bounds: 1009, 116, 82, 87
+GatlingPea_mouth
+	bounds: 472, 6, 52, 60
+	rotate: 90
+GatlingPea_mouth_overlay
+	bounds: 816, 2, 38, 60
+HypnoShroom_body
+	bounds: 534, 5, 45, 53
+HypnoShroom_eye1
+	bounds: 1355, 9, 15, 16
+HypnoShroom_eye2
+	bounds: 1385, 19, 11, 11
+HypnoShroom_head
+	bounds: 1093, 133, 69, 70
+Jalapeno_body
+	bounds: 384, 53, 57, 86
+	rotate: 90
+Jalapeno_cheek
+	bounds: 1420, 35, 13, 12
+Jalapeno_eye1
+	bounds: 1304, 78, 23, 23
+Jalapeno_eye2
+	bounds: 804, 33, 10, 11
+Jalapeno_eyebrow1
+	bounds: 1352, 40, 19, 11
+	rotate: 90
+Jalapeno_eyebrow2
+	bounds: 616, 2, 11, 10
+Jalapeno_mouth
+	bounds: 1209, 2, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 1415, 80, 27, 15
 LawnMower_wheel2
-	bounds: 468, 173, 26, 26
+	bounds: 1225, 29, 26, 26
 LawnMower_wheelpiece
-	bounds: 342, 81, 27, 26
+	bounds: 1196, 29, 27, 26
+Melonpult_blink1
+	bounds: 760, 2, 33, 17
+Melonpult_blink2
+	bounds: 1243, 79, 33, 17
+Melonpult_body
+	bounds: 816, 64, 64, 43
+Melonpult_eyebrow
+	bounds: 1081, 56, 13, 7
+	rotate: 90
+Melonpult_melon
+	bounds: 905, 2, 55, 48
+Melonpult_stalk
+	bounds: 1372, 104, 41, 23
+PeaShooter_Head
+	bounds: 1236, 138, 70, 65
+PeaShooter_blink1
+	bounds: 1302, 27, 28, 23
+	rotate: 90
+PeaShooter_blink2
+	bounds: 1325, 2, 28, 23
+PeaShooter_eyebrow
+	bounds: 1402, 66, 22, 11
+	rotate: 90
+PeaShooter_frontleaf
+	bounds: 543, 62, 67, 40
+PeaShooter_frontleaf_lefttip
+	bounds: 1253, 26, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 1366, 87, 15, 31
+	rotate: 90
+PeaShooter_headleaf_2rdfarthest
+	bounds: 1278, 79, 17, 24
+	rotate: 90
+PeaShooter_headleaf_3rdfarthest
+	bounds: 1365, 42, 15, 18
+PeaShooter_headleaf_farthest
+	bounds: 1382, 46, 18, 13
+PeaShooter_headleaf_nearest
+	bounds: 1276, 2, 17, 22
+PeaShooter_headleaf_tip_bottom
+	bounds: 795, 2, 17, 14
+	rotate: 90
+PeaShooter_headleaf_tip_top
+	bounds: 1399, 90, 14, 12
+PeaShooter_mouth
+	bounds: 435, 2, 35, 49
+PeaShooter_sprout
+	bounds: 694, 2, 18, 14
+SnowPea_blink1
+	bounds: 1327, 27, 28, 23
+	rotate: 90
+SnowPea_blink2
+	bounds: 1358, 62, 28, 23
+SnowPea_crystals1
+	bounds: 683, 61, 40, 66
+	rotate: 90
+SnowPea_crystals2
+	bounds: 1294, 103, 35, 33
+SnowPea_crystals3
+	bounds: 1208, 98, 38, 41
+	rotate: 90
+SnowPea_head
+	bounds: 1308, 138, 70, 65
+SnowPea_mouth
+	bounds: 581, 11, 33, 49
+Starfruit_body
+	bounds: 903, 115, 104, 88
+Starfruit_eyes1
+	bounds: 1174, 19, 35, 20
+	rotate: 90
+Starfruit_eyes2
+	bounds: 1206, 76, 35, 20
+Starfruit_leaf
+	bounds: 648, 3, 12, 9
+Starfruit_mouth
+	bounds: 1372, 11, 14, 11
+	rotate: 90
+Starfruit_smile
+	bounds: 664, 2, 28, 14
+Starfruit_stem
+	bounds: 1313, 57, 19, 15
+	rotate: 90
+Tallnut_body
+	bounds: 547, 104, 99, 146
+	rotate: 90
+Wallnut_body
+	bounds: 695, 103, 100, 100
+WinterMelon_basket
+	bounds: 472, 60, 69, 50
+WinterMelon_basket_overlay
+	bounds: 612, 64, 69, 38
+WinterMelon_blink1
+	bounds: 1206, 57, 33, 17
+WinterMelon_blink2
+	bounds: 1331, 90, 33, 17
+WinterMelon_eyebrow
+	bounds: 974, 52, 12, 6
+WinterMelon_melon
+	bounds: 1024, 71, 64, 43
+WinterMelon_projectile
+	bounds: 962, 2, 55, 48
+WinterMelon_stalk
+	bounds: 1163, 83, 41, 23
 Zombie_catapult_basket
-	bounds: 223, 42, 62, 37
+	bounds: 1380, 166, 62, 37
 Zombie_catapult_basket_overlay
-	bounds: 287, 44, 62, 35
+	bounds: 1380, 129, 62, 35
 Zombie_catapult_basketball
-	bounds: 435, 176, 31, 31
+	bounds: 42, 2, 31, 31
 Zombie_catapult_body
-	bounds: 342, 109, 161, 91
-	rotate: 90
+	bounds: 384, 112, 161, 91
 Zombie_catapult_body_overlay1
-	bounds: 248, 7, 68, 33
+	bounds: 1093, 98, 68, 33
 Zombie_catapult_body_overlay2
-	bounds: 506, 64, 49, 28
-	rotate: 90
+	bounds: 274, 5, 49, 28
 Zombie_catapult_crank
-	bounds: 65, 4, 25, 20
+	bounds: 1231, 2, 25, 20
+	rotate: 90
 Zombie_catapult_crankarm
-	bounds: 92, 4, 25, 20
+	bounds: 1243, 57, 25, 20
 Zombie_catapult_driver_body
-	bounds: 410, 3, 94, 104
+	bounds: 797, 109, 94, 104
+	rotate: 90
 Zombie_catapult_driver_hankie
-	bounds: 2, 3, 13, 31
+	bounds: 1024, 56, 13, 31
 	rotate: 90
 Zombie_catapult_driver_head
-	bounds: 2, 18, 61, 61
+	bounds: 911, 52, 61, 61
 Zombie_catapult_driver_innerarm_hand
-	bounds: 371, 81, 26, 27
-	rotate: 90
+	bounds: 1330, 61, 26, 27
 Zombie_catapult_driver_innerarm_lower
-	bounds: 506, 20, 30, 42
+	bounds: 325, 3, 30, 42
+	rotate: 90
 Zombie_catapult_driver_innerarm_upper
-	bounds: 177, 3, 25, 36
+	bounds: 1155, 56, 25, 36
 	rotate: 90
 Zombie_catapult_driver_innerleg_foot
-	bounds: 435, 242, 42, 28
+	bounds: 1164, 108, 42, 28
 Zombie_catapult_driver_innerleg_lower
-	bounds: 475, 201, 39, 27
-	rotate: 90
+	bounds: 1331, 109, 39, 27
 Zombie_catapult_driver_innerleg_upper
-	bounds: 435, 209, 38, 31
+	bounds: 2, 2, 38, 31
 Zombie_catapult_driver_mouth
-	bounds: 119, 3, 22, 21
+	bounds: 1253, 2, 22, 21
 	rotate: 90
 Zombie_catapult_driver_outerarm_hand
-	bounds: 215, 4, 31, 24
+	bounds: 248, 2, 31, 24
+	rotate: 90
 Zombie_catapult_driver_outerarm_lower
-	bounds: 485, 115, 41, 38
-	rotate: 90
+	bounds: 1251, 98, 41, 38
 Zombie_catapult_driver_outerarm_upper
-	bounds: 119, 27, 51, 52
+	bounds: 1074, 2, 51, 52
 Zombie_catapult_driver_outerleg_foot
-	bounds: 506, 158, 53, 28
-	rotate: 90
+	bounds: 193, 5, 53, 28
 Zombie_catapult_driver_outerleg_lower
-	bounds: 367, 6, 42, 38
-	rotate: 90
+	bounds: 760, 21, 42, 38
 Zombie_catapult_driver_outerleg_upper
-	bounds: 435, 110, 46, 48
-	rotate: 90
+	bounds: 616, 14, 46, 48
 Zombie_catapult_engine
-	bounds: 318, 3, 39, 47
+	bounds: 711, 20, 39, 47
 	rotate: 90
 Zombie_catapult_manhole
-	bounds: 65, 26, 53, 52
-	rotate: 90
+	bounds: 1019, 2, 53, 52
 Zombie_catapult_manhole_overlay
-	bounds: 172, 30, 49, 49
+	bounds: 384, 2, 49, 49
 Zombie_catapult_pole
-	bounds: 2, 81, 189, 83
-	rotate: 90
+	bounds: 2, 120, 189, 83
 Zombie_catapult_pole_damage
-	bounds: 87, 81, 189, 83
-	rotate: 90
+	bounds: 2, 35, 189, 83
 Zombie_catapult_pole_damage_withball
-	bounds: 172, 81, 189, 83
-	rotate: 90
+	bounds: 193, 120, 189, 83
 Zombie_catapult_pole_withball
-	bounds: 257, 81, 189, 83
-	rotate: 90
+	bounds: 193, 35, 189, 83
 Zombie_catapult_siding
-	bounds: 351, 50, 29, 57
+	bounds: 75, 4, 29, 57
 	rotate: 90
 Zombie_catapult_siding_damage
-	bounds: 506, 213, 29, 57
+	bounds: 134, 4, 29, 57
+	rotate: 90
 Zombie_catapult_spring
-	bounds: 142, 2, 15, 23
+	bounds: 1415, 63, 15, 23
+	rotate: 90
 Zombie_catapult_tape
-	bounds: 159, 4, 16, 21
+	bounds: 714, 2, 16, 21
+	rotate: 90

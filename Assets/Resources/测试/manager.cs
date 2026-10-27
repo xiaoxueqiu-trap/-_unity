@@ -10,9 +10,9 @@ public class UnitManager : MonoBehaviour
 
     void Awake()
     {
-        for (var i = 0; i < 1000; i++)
+        for (var i = 0; i < 1; i++)
         {
-            var a = Instantiate(New_Prefab, transform.position + new Vector3(0.05f * i, 0), Quaternion.identity);
+            var a = Instantiate(New_Prefab, new Vector3(4.11f, -3.28f), Quaternion.identity);
             a.transform.SetParent(transform.parent, false);
         }
     }

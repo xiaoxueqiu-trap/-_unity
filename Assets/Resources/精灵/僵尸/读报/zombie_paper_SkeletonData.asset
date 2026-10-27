@@ -24,14 +24,8 @@ MonoBehaviour:
     multiplyMaterials: []
     screenMaterials: []
   skeletonDataModifiers: []
-  fromAnimation:
-  - anim_walk
-  - anim_eat
-  toAnimation:
-  - anim_angry
-  - anim_angry
-  duration:
-  - 0.05
-  - 0.05
+  fromAnimation: []
+  toAnimation: []
+  duration: []
   defaultMix: 0.2
   controller: {fileID: 0}

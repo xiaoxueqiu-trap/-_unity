@@ -1,55 +1,268 @@
 Zombie_jackbox.png
-	size: 371, 142
+	size: 1460, 142
 	filter: Linear, Linear
 	pma: true
+Cabbagepult_basket
+	bounds: 881, 39, 63, 40
+Cabbagepult_basket_overlay
+	bounds: 946, 39, 63, 40
+Cabbagepult_blink1
+	bounds: 106, 2, 18, 12
+Cabbagepult_blink2
+	bounds: 126, 2, 18, 12
+Cabbagepult_cabbage
+	bounds: 148, 11, 30, 27
+Cabbagepult_eyebrow
+	bounds: 1396, 45, 10, 8
+Cabbagepult_head
+	bounds: 549, 2, 59, 47
+Cabbagepult_leaf
+	bounds: 1408, 30, 19, 19
+Cabbagepult_stalk1
+	bounds: 1371, 20, 13, 15
+Cabbagepult_stalk2
+	bounds: 180, 2, 23, 11
+Cabbagepult_stalk3
+	bounds: 1384, 2, 16, 13
+	rotate: 90
+Cabbagepult_stalk4
+	bounds: 1277, 2, 9, 13
+	rotate: 90
+CherryBomb_leaf1
+	bounds: 1284, 13, 20, 20
+CherryBomb_leaf1tip
+	bounds: 1186, 5, 9, 17
+	rotate: 90
+CherryBomb_leaf2
+	bounds: 1263, 21, 16, 19
+	rotate: 90
+CherryBomb_leaf3
+	bounds: 1345, 21, 22, 13
+CherryBomb_left1
+	bounds: 610, 2, 51, 45
+	rotate: 90
+CherryBomb_lefteye11
+	bounds: 1011, 66, 13, 10
+	rotate: 90
+CherryBomb_lefteye21
+	bounds: 1345, 6, 20, 13
+CherryBomb_leftmouth1
+	bounds: 80, 2, 24, 12
+CherryBomb_leftstem
+	bounds: 1226, 2, 15, 33
+	rotate: 90
+CherryBomb_right1
+	bounds: 1085, 45, 45, 41
+CherryBomb_righteye11
+	bounds: 1399, 17, 11, 11
+CherryBomb_righteye21
+	bounds: 1205, 3, 15, 11
+CherryBomb_rightmouth1
+	bounds: 1292, 2, 9, 8
+	rotate: 90
+CherryBomb_rightstem
+	bounds: 452, 2, 53, 48
+	rotate: 90
+GatlingPea_barrel
+	bounds: 744, 6, 43, 27
+GatlingPea_blink1
+	bounds: 849, 5, 28, 23
+GatlingPea_blink2
+	bounds: 180, 15, 28, 23
+GatlingPea_head
+	bounds: 593, 75, 70, 65
+GatlingPea_helmet
+	bounds: 358, 53, 82, 87
+GatlingPea_mouth
+	bounds: 1094, 88, 52, 60
+	rotate: 90
+GatlingPea_mouth_overlay
+	bounds: 1023, 50, 38, 60
+	rotate: 90
+HypnoShroom_body
+	bounds: 502, 2, 45, 53
+HypnoShroom_eye1
+	bounds: 1367, 2, 15, 16
+HypnoShroom_eye2
+	bounds: 1399, 4, 11, 11
+HypnoShroom_head
+	bounds: 665, 71, 69, 70
+	rotate: 90
+Jalapeno_body
+	bounds: 505, 83, 57, 86
+	rotate: 90
+Jalapeno_cheek
+	bounds: 1160, 2, 13, 12
+Jalapeno_eye1
+	bounds: 123, 16, 23, 23
+Jalapeno_eye2
+	bounds: 240, 27, 10, 11
+Jalapeno_eyebrow1
+	bounds: 229, 2, 19, 11
+Jalapeno_eyebrow2
+	bounds: 1011, 53, 11, 10
+	rotate: 90
+Jalapeno_mouth
+	bounds: 1204, 16, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 1293, 35, 27, 15
+	rotate: 90
+Melonpult_blink1
+	bounds: 605, 56, 33, 17
+Melonpult_blink2
+	bounds: 1272, 64, 33, 17
+Melonpult_body
+	bounds: 699, 5, 64, 43
+	rotate: 90
+Melonpult_eyebrow
+	bounds: 146, 2, 13, 7
+Melonpult_melon
+	bounds: 252, 2, 55, 48
+Melonpult_stalk
+	bounds: 80, 16, 41, 23
+PeaShooter_Head
+	bounds: 737, 75, 70, 65
+PeaShooter_blink1
+	bounds: 210, 15, 28, 23
+PeaShooter_blink2
+	bounds: 1263, 39, 28, 23
+PeaShooter_eyebrow
+	bounds: 205, 2, 22, 11
+PeaShooter_frontleaf
+	bounds: 657, 2, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 1132, 57, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 789, 2, 15, 31
+PeaShooter_headleaf_2rdfarthest
+	bounds: 1345, 36, 17, 24
+	rotate: 90
+PeaShooter_headleaf_3rdfarthest
+	bounds: 640, 55, 15, 18
+PeaShooter_headleaf_farthest
+	bounds: 1429, 20, 18, 13
+PeaShooter_headleaf_nearest
+	bounds: 586, 51, 17, 22
+PeaShooter_headleaf_tip_bottom
+	bounds: 1261, 2, 17, 14
+	rotate: 90
+PeaShooter_headleaf_tip_top
+	bounds: 1144, 2, 14, 12
+PeaShooter_mouth
+	bounds: 415, 2, 35, 49
+PeaShooter_sprout
+	bounds: 1429, 35, 18, 14
+SnowPea_blink1
+	bounds: 1144, 16, 28, 23
+SnowPea_blink2
+	bounds: 1174, 16, 28, 23
+SnowPea_crystals1
+	bounds: 1340, 55, 40, 66
+	rotate: 90
+SnowPea_crystals2
+	bounds: 929, 2, 35, 33
+	rotate: 90
+SnowPea_crystals3
+	bounds: 1104, 2, 38, 41
+SnowPea_head
+	bounds: 809, 75, 70, 65
+SnowPea_mouth
+	bounds: 29, 6, 33, 49
+	rotate: 90
+Starfruit_body
+	bounds: 252, 52, 104, 88
+Starfruit_eyes1
+	bounds: 964, 2, 35, 20
+	rotate: 90
+Starfruit_eyes2
+	bounds: 986, 2, 35, 20
+	rotate: 90
+Starfruit_leaf
+	bounds: 1175, 2, 12, 9
+	rotate: 90
+Starfruit_mouth
+	bounds: 1386, 21, 14, 11
+	rotate: 90
+Starfruit_smile
+	bounds: 1310, 51, 28, 14
+Starfruit_stem
+	bounds: 1328, 11, 19, 15
+	rotate: 90
+Tallnut_body
+	bounds: 2, 41, 99, 146
+	rotate: 90
+ThreePeater_blink1
+	bounds: 1132, 45, 10, 9
+	rotate: 90
+ThreePeater_blink2
+	bounds: 240, 16, 10, 9
+ThreePeater_head
+	bounds: 554, 51, 30, 30
+ThreePeater_mouth
+	bounds: 1227, 65, 19, 43
+	rotate: 90
+Wallnut_body
+	bounds: 150, 40, 100, 100
+WinterMelon_basket
+	bounds: 1023, 90, 69, 50
+WinterMelon_basket_overlay
+	bounds: 744, 35, 69, 38
+WinterMelon_blink1
+	bounds: 1226, 19, 33, 17
+WinterMelon_blink2
+	bounds: 1310, 32, 33, 17
+WinterMelon_eyebrow
+	bounds: 1302, 2, 12, 6
+WinterMelon_melon
+	bounds: 815, 30, 64, 43
+WinterMelon_projectile
+	bounds: 309, 2, 55, 48
+WinterMelon_stalk
+	bounds: 806, 5, 41, 23
 Zombie_jackbox_body1
-	bounds: 2, 57, 61, 83
+	bounds: 442, 57, 61, 83
 Zombie_jackbox_body2
-	bounds: 243, 91, 47, 49
+	bounds: 366, 2, 47, 49
 Zombie_jackbox_box
-	bounds: 194, 20, 58, 57
-	rotate: 90
+	bounds: 1280, 83, 58, 57
 Zombie_jackbox_box2
-	bounds: 93, 3, 66, 43
-	rotate: 90
+	bounds: 1340, 97, 66, 43
 Zombie_jackbox_clownhead
-	bounds: 2, 5, 50, 57
-	rotate: 90
+	bounds: 1408, 83, 50, 57
 Zombie_jackbox_clownneck
-	bounds: 346, 84, 20, 20
+	bounds: 1306, 10, 20, 20
 Zombie_jackbox_handle
-	bounds: 194, 2, 23, 16
+	bounds: 1371, 37, 23, 16
 Zombie_jackbox_head
-	bounds: 138, 9, 60, 54
-	rotate: 90
+	bounds: 1156, 86, 60, 54
 Zombie_jackbox_head2
-	bounds: 187, 80, 60, 54
-	rotate: 90
+	bounds: 1218, 86, 60, 54
 Zombie_jackbox_innerarm_lower
-	bounds: 301, 47, 44, 43
-	rotate: 90
+	bounds: 1156, 41, 44, 43
 Zombie_jackbox_innerarm_upper
-	bounds: 328, 4, 41, 41
+	bounds: 1061, 2, 41, 41
 Zombie_jackbox_innerleg_foot
-	bounds: 61, 5, 50, 30
-	rotate: 90
+	bounds: 1408, 51, 50, 30
 Zombie_jackbox_innerleg_lower
-	bounds: 280, 4, 46, 35
+	bounds: 881, 2, 46, 35
 Zombie_jackbox_innerleg_upper
-	bounds: 343, 106, 25, 34
+	bounds: 1227, 38, 25, 34
+	rotate: 90
 Zombie_jackbox_jaw
-	bounds: 219, 4, 31, 14
+	bounds: 1307, 67, 31, 14
 Zombie_jackbox_outerarm_lower
-	bounds: 65, 71, 59, 69
+	bounds: 881, 81, 59, 69
+	rotate: 90
 Zombie_jackbox_outerarm_lower2
-	bounds: 126, 71, 59, 69
+	bounds: 952, 81, 59, 69
+	rotate: 90
 Zombie_jackbox_outerarm_upper
-	bounds: 318, 99, 23, 41
+	bounds: 1202, 43, 23, 41
 Zombie_jackbox_outerleg_foot
-	bounds: 292, 93, 47, 24
-	rotate: 90
+	bounds: 505, 57, 47, 24
 Zombie_jackbox_outerleg_lower
-	bounds: 253, 41, 48, 46
-	rotate: 90
+	bounds: 1011, 2, 48, 46
 Zombie_jackbox_outerleg_upper
-	bounds: 253, 2, 25, 37
+	bounds: 2, 2, 25, 37

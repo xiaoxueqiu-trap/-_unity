@@ -14,9 +14,11 @@ Material:
   m_ValidKeywords: []
   m_InvalidKeywords:
   - _ALPHAPREMULTIPLY_ON
+  - _CLIPBELOW_ON
   - _EMISSION
   - _FIXED_NORMALS
   - _FIXED_NORMALS_VIEWSPACE
+  - _ISENABLE_ON
   - _NORMALMAP
   - _USE8NEIGHBOURHOOD_ON
   m_LightmapFlags: 5
@@ -62,24 +64,32 @@ Material:
     m_Ints: []
     m_Floats:
     - BlueMult: 1
+    - GrayIntensity: 1
     - GreenMult: 1
     - Intensity: 1
     - PixelSnap: 0
     - RedMult: 1
+    - _BValue: 0.16
     - _BlendAmount: 0
     - _BlendMode: 0
     - _Brightness: 1
     - _BumpScale: 1
+    - _ClipBelow: 1
+    - _ClipBottomY: 0
     - _Cull: 0
     - _CustomRenderQueue: 0
     - _Cutoff: 0.1
     - _DstBlend: 10
     - _EmissionPower: 1
+    - _EnableClip: 0
     - _EnableExternalAlpha: 0
     - _Fill: 0
+    - _GValue: 0.2
     - _GlossMapScale: 1
     - _Glossiness: 0.5
+    - _Grayscale: 1
     - _Hue: 0
+    - _IsEnable: 1
     - _LightAffectsAdditive: 0
     - _Metallic: 0
     - _OutlineMipLevel: 0
@@ -87,6 +97,7 @@ Material:
     - _OutlineReferenceTexWidth: 1024
     - _OutlineSmoothness: 1
     - _OutlineWidth: 3
+    - _RValue: 0
     - _RenderQueue: 0
     - _RimPower: 1.79
     - _Saturation: 1
@@ -100,11 +111,13 @@ Material:
     - _Use8Neighbourhood: 1
     - _UseScreenSpaceOutlineWidth: 0
     - _ZWrite: 0
+    - _isGray: 0
     m_Colors:
     - _Black: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _FixedNormal: {r: 0, g: 0, b: 1, a: 1}
+    - _GrayColor: {r: 0.82, g: 0.41, b: 0.82, a: 1}
     - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}
     - _OverlayColor: {r: 0, g: 0, b: 0, a: 0}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}

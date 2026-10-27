@@ -1,0 +1,55 @@
+Zombie_boss_skill.png
+	size: 1871, 360
+	filter: Linear, Linear
+	pma: true
+Zombie_boss_RVwheel
+	bounds: 289, 8, 49, 49
+Zombie_boss_arm_upper2
+	bounds: 1440, 10, 135, 148
+Zombie_boss_eyeglow_black
+	bounds: 1241, 36, 197, 89
+Zombie_boss_innerarm_finger
+	bounds: 633, 3, 73, 103
+Zombie_boss_innerarm_fingerrope
+	bounds: 708, 3, 73, 103
+Zombie_boss_innerarm_hand
+	bounds: 1577, 17, 161, 141
+Zombie_boss_innerarm_lower
+	bounds: 862, 126, 194, 232
+Zombie_boss_innerarm_thumb1
+	bounds: 1798, 23, 63, 57
+Zombie_boss_innerarm_thumb2
+	bounds: 1179, 32, 60, 93
+Zombie_boss_innerarm_upper
+	bounds: 633, 108, 227, 250
+Zombie_boss_outerarm_finger1
+	bounds: 1740, 82, 76, 76
+Zombie_boss_outerarm_finger2
+	bounds: 872, 10, 114, 127
+	rotate: 90
+Zombie_boss_outerarm_hand
+	bounds: 1271, 160, 198, 198
+Zombie_boss_outerarm_hand_damage1
+	bounds: 1471, 160, 198, 198
+Zombie_boss_outerarm_hand_damage2
+	bounds: 1671, 160, 198, 198
+Zombie_boss_outerarm_lower
+	bounds: 1058, 127, 231, 211
+	rotate: 90
+Zombie_boss_outerarm_thumb1
+	bounds: 1740, 4, 76, 56
+	rotate: 90
+Zombie_boss_outerarm_thumb2
+	bounds: 783, 5, 87, 101
+Zombie_boss_outerarm_thumb_damage1
+	bounds: 1001, 23, 87, 101
+Zombie_boss_outerarm_thumb_damage2
+	bounds: 1090, 24, 87, 101
+Zombie_boss_outerarm_upper
+	bounds: 2, 2, 285, 356
+Zombie_boss_rv
+	bounds: 289, 59, 299, 170
+	rotate: 90
+Zombie_boss_rv2
+	bounds: 461, 59, 299, 170
+	rotate: 90

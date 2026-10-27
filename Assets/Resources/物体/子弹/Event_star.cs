@@ -74,7 +74,7 @@ public class Event_star : shootbulletparent
                 if (collision_script.collision_all.TryGetValue(col, out var component))
                 {
                     var dis = dy - component.terrain.y;
-                    if (((dis < component.be_throw_setting.y + 0.25f || is_fly || is_fly_bullet) && dis > 0) || is_track)
+                    if (((dis < component.be_throw_setting.y + 0.25f || is_fly > 0 || is_fly_bullet) && dis > 0) || is_track)
                     {
                         if (component is Event_huojushuzhuang huojushuzhuang)
                         {
@@ -249,19 +249,19 @@ public class Event_star : shootbulletparent
         {
             case 0:
                 if(component)
-                    p_and_z_script.scr_hurt_calculate(atk, component, 0, 0);
+                    p_and_z_script.scr_hurt_calculate(atk, component, obj_self, 0, 0);
                 GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
                 death_partical(component);
                 break;
             case 1:
                 if (component)
-                    p_and_z_script.scr_hurt_calculate(atk * 2, component, 0, 0);
+                    p_and_z_script.scr_hurt_calculate(atk * 2, component, obj_self, 0, 0);
                 GameWorld.Instance.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
                 death_partical(component);
                 break;
             case 2:
                 if (component)
-                    p_and_z_script.scr_hurt_calculate(atk * 4, component, 0, 0);
+                    p_and_z_script.scr_hurt_calculate(atk * 4, component, obj_self, 0, 0);
                 GameWorld.Instance.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
                 death_partical(component);
                 break;

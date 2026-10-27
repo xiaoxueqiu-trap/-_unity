@@ -1,16 +1,16 @@
 {
 "skeleton": {
-	"hash": "uQrGxX8HU20",
+	"hash": "0E0iROPLph4",
 	"spine": "4.2.43",
 	"x": -38.27,
-	"y": -14.43,
+	"y": -9.43,
 	"width": 68.54,
 	"height": 152.77,
 	"images": "./image/",
 	"audio": "./audio"
 },
 "bones": [
-	{ "name": "root", "x": -57.25, "y": 118.74 },
+	{ "name": "root", "x": -57.25, "y": 123.74 },
 	{
 		"name": "Zombie_dancer_belt",
 		"parent": "root",
