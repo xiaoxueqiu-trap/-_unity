@@ -38,7 +38,7 @@ public class boss_script : MonoBehaviour
                             if (unchoose_plants != null)
                             {
                                 for (int ii = 0; ii < unchoose_plants.Length; ii++)
-                                    if (plant.名称 == unchoose_plants[ii])
+                                    if (plant.carddata.植物名字 == unchoose_plants[ii])
                                     {
                                         have_name = true;
                                         break;
@@ -252,35 +252,68 @@ public class boss_script : MonoBehaviour
     }
 
     //强杀指定位置植物
-    public static bool plant_kill(Vector3 pos1, Vector3 pos2)
+    public static bool plant_kill(Vector3 pos1, Vector3 pos2,float bean_height = -1,float self_tery = -1)
     {
-        Vector3Int grass_pos1 = grass_script.scr_grass_reversal(pos1.x, pos1.y);
-        Vector3Int grass_pos2 = grass_script.scr_grass_reversal(pos2.x, pos2.y);
+        Vector3Int grass_pos1 = grass_script.scr_grass_reversal(pos1.x, pos1.y,false);
+        Vector3Int grass_pos2 = grass_script.scr_grass_reversal(pos2.x, pos2.y,false);
         var is_plant = false;
         for (int x = grass_pos1.x; x <= grass_pos2.x; x++)
         {
             for (int y = grass_pos1.y; y <= grass_pos2.y; y++)
             {
                 var pos = new Vector3Int(x, y);
-                if (pos.x >= 1 && pos.y <= 9 && pos.y >= 1 && pos.y <= global.本关行数)
+                if (pos.x >= 1 && pos.x <= 9 && pos.y >= 1 && pos.y <= global.本关行数)
                 {
-                    var plants = global.terrain.terrain_infos[pos.y - 1].plants[pos.x - 1];
-                    foreach (var plant in plants)
-                    {
-                        plant.kill = true;
-                        is_plant = true;
-                    }
                     var heye = global.terrain.terrain_infos[pos.y - 1].heye[pos.x - 1];
                     foreach (var plant in heye)
                     {
-                        plant.kill = true;
-                        is_plant = true;
+                        if (bean_height > 0)
+                        {
+                            if (self_tery + bean_height < plant.hbullet_height + plant.main.localPosition.y)
+                            {
+                                plant.kill = true;
+                                is_plant = true;
+                            }
+                        }
+                        else
+                        {
+                            plant.kill = true;
+                            is_plant = true;
+                        }
                     }
                     var huapen = global.terrain.terrain_infos[pos.y - 1].huapen[pos.x - 1];
                     foreach (var plant in huapen)
                     {
-                        plant.kill = true;
-                        is_plant = true;
+                        if (bean_height> 0)
+                        {
+                            if (self_tery + bean_height < plant.hbullet_height + plant.main.localPosition.y)
+                            {
+                                plant.kill = true;
+                                is_plant = true;
+                            }
+                        }
+                        else
+                        {
+                            plant.kill = true;
+                            is_plant = true;
+                        }
+                    }
+                    var plants = global.terrain.terrain_infos[pos.y - 1].plants[pos.x - 1];
+                    foreach (var plant in plants)
+                    {
+                        if (bean_height > 0)
+                        {
+                            if (self_tery + bean_height < plant.hbullet_height + plant.main.localPosition.y)
+                            {
+                                plant.kill = true;
+                                is_plant = true;
+                            }
+                        }
+                        else
+                        {
+                            plant.kill = true;
+                            is_plant = true;
+                        }
                     }
                 }
             }
@@ -362,7 +395,7 @@ public class boss_script : MonoBehaviour
                     foreach (var plant in plants)
                     {
                         var p = plant.place_set(des_pos + plant.end_pos, speed);
-                        if(p != null)
+                        if(p != null && allplants != null)
                             allplants.Add(p);
                     }
                     if(!is_linlei_set)
@@ -372,14 +405,14 @@ public class boss_script : MonoBehaviour
                     foreach (var plant in heye)
                     {
                         var p = plant.place_set(des_pos + plant.end_pos, speed);
-                        if (p != null)
+                        if (p != null && allplants != null)
                             allplants.Add(p);
                     }
                     var huapen = new HashSet<plantparent>(global.terrain.terrain_infos[pos.y - 1].huapen[pos.x - 1]);
                     foreach (var plant in huapen)
                     {
                         var p = plant.place_set(des_pos + plant.end_pos, speed);
-                        if (p != null)
+                        if (p != null && allplants != null)
                             allplants.Add(p);
                     }
                 }

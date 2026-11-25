@@ -27,7 +27,7 @@ public class Event_gameover_ui : MonoBehaviour
     {
         if(overscreen.GetComponent<SpriteRenderer>().color.a < 0.5f)
         {
-            overscreen.GetComponent<SpriteRenderer>().color += new Color(0,0,0,Time.deltaTime);
+            overscreen.GetComponent<SpriteRenderer>().color += new Color(0,0,0,Time.unscaledDeltaTime);
         }
         else
         {
@@ -35,7 +35,7 @@ public class Event_gameover_ui : MonoBehaviour
         }
         if(overdie.localScale.x < 1)
         {
-            overdie.localScale += new Vector3(1, 1, 0) *Time.deltaTime;
+            overdie.localScale += new Vector3(1, 1, 0) *Time.unscaledDeltaTime;
         }
         else
         {
@@ -54,7 +54,7 @@ public class Event_gameover_ui : MonoBehaviour
         }
         else
         {
-            over_time -= Time.deltaTime;
+            over_time -= Time.unscaledDeltaTime;
         }
     }
 }

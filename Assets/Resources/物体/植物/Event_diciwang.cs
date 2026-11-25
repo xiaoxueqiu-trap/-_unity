@@ -65,11 +65,15 @@ public class Event_diciwang : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
+        
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         //ÑªÁ¿
         hp_rank1 = allhp / 3f * 2f;
@@ -87,10 +91,6 @@ public class Event_diciwang : plantparent
         //ÉËº¦
         atk = 20;
         is_fight = false;
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         //»æÖÆ
         color_calculate();

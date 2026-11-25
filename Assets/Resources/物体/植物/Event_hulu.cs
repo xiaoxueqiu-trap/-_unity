@@ -59,9 +59,10 @@ public class Event_hulu : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { 0.5f, 0.5f };
 
@@ -69,14 +70,6 @@ public class Event_hulu : plantparent
         ani_action = 0;
         temp_time = idle_time;
         animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
-
-        plant_self_card = zombie_data.僵尸卡图;
-        plant_self_obj = zombie_data.僵尸实例;
-        种类 = Card_data.plant_zhonglei.一类;
-        名称 = "变身葫芦";
-        水生 = false;
-        瓦片 = false;
-        模仿灰色倍率 = zombie_data.模仿灰色倍率;
 
         //绘制
         color_calculate();
@@ -86,6 +79,13 @@ public class Event_hulu : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        plant_self_card = zombie_data.僵尸卡图;
+        plant_self_obj = zombie_data.僵尸实例;
     }
 
     // Update is called once per frame
@@ -125,7 +125,7 @@ public class Event_hulu : plantparent
                     var str = "layer_fight_line_bullet_" + layer_num.ToString();
                     global.instance_create(obj_imitate_part, main.position + new Vector3(0, 0.2f, 0), Quaternion.identity, str, 1);
                     p_and_z_script.scr_zombie_create(zombie_data, null, transform.position.x, layer_num,true,true,zombie_data.模仿灰色倍率);
-                    Destroy(gameObject);
+                    scr_die(is_fuhuo,is_toumin);
                 }
                 break ;
         }

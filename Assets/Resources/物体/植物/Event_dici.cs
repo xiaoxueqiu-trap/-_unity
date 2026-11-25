@@ -63,11 +63,14 @@ public class Event_dici : plantparent
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
         
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.75f };
 
@@ -80,11 +83,6 @@ public class Event_dici : plantparent
         //…À∫¶
         atk = 20;
         is_fight = false;
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
-
         //ªÊ÷∆
         color_calculate();
         if (_renderer != null)

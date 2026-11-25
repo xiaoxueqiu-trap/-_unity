@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,6 +9,8 @@ public class Event_boss4movemoon : boss_bullet_paret
     public int rank = 0;
     [Header("月球移动等待时间")]
     private float allt = 2f;
+    [Header("图偏移")]
+    public Vector3 pic_offset = new Vector3(0, 0.3f, 0);
     private float t = 0f;
     private Vector3[] move_pos;
 
@@ -15,9 +18,22 @@ public class Event_boss4movemoon : boss_bullet_paret
     public float image_angle_speed = 180;
 
     private Vector3 part_pos;
+    private SortingGroup sortingGroup;
+    public int flag_persistent;
+    private Transform main;
 
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
+    public SpriteRenderer re;
     // Start is called before the first frame update
+    private void Awake()
+    {
+        sortingGroup = GetComponent<SortingGroup>();
+        main = transform.GetChild(0);
+        var layer_id = global.scr_layer_change_update(transform.position, "boss");
+        sortingGroup.sortingLayerName = layer_id;
+        var terrian = global.terrian_set(transform.position);
+        main.localPosition = terrian + pic_offset;
+    }
+
     protected override void Start()
     {
         base.Start();
@@ -30,8 +46,16 @@ public class Event_boss4movemoon : boss_bullet_paret
     {
         base.Update();
         var layer_id = global.scr_layer_change_update(transform.position, "boss");
-        transform.GetComponent<SortingGroup>().sortingLayerName = layer_id;
-
+        sortingGroup.sortingLayerName = layer_id;
+        var terrian = global.terrian_set(transform.position);
+        main.localPosition = terrian + pic_offset;
+        if (flag_persistent <= global.flag)
+        {
+            if(re.color.a > 0)
+                re.color -= new Color(0, 0, 0, 2) * Time.deltaTime;
+            else
+                Destroy(gameObject);
+        }
         if (is_throw)
         {
             if (t < 0)
@@ -58,7 +82,7 @@ public class Event_boss4movemoon : boss_bullet_paret
                 new_angle -= image_angle_speed * Time.deltaTime;
             else
                 new_angle += image_angle_speed * Time.deltaTime;
-            transform.GetChild(0).rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+            main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
 
             var pos = grass_script.scr_grass_setup(transform.position.x, transform.position.y);
             if (part_pos != pos)

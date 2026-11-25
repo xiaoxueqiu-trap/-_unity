@@ -52,6 +52,7 @@ public class Event_scene_windowsblack_change : MonoBehaviour
                     {
                         is_black = true;
                         global.ui.windows_black_alpha_set(0);
+                        global.is_windowblack_none = true;
                     }
                 }
             }
@@ -75,6 +76,7 @@ public class Event_scene_windowsblack_change : MonoBehaviour
                     else
                     {
                         global.ui.windows_black_alpha_set(1);
+                        global.is_windowblack_none = false;
                         is_unblack = true;
                     }
                 }

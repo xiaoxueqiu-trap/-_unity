@@ -46,16 +46,23 @@ public class global : MonoBehaviour
     public static List<Zombie_data> zombie_data_all = new List<Zombie_data>();
     public static Card_data[] random_card;
     public static Zombie_data[] random_zombie_card;
+    public static GameObject longcard;
+    public static Transform background;
+    public static bool is_windowblack_none = false;
     public static int is_win;
     public static int no_win;
     public static int infinity_flag = 0;//1真无限，2正常显示波数
+    public static bool no_zombie_create = false;
     
     //游戏进度和自定义数据
+    public static LayerMask plant_layer_mask_use;
+    public static LayerMask zombie_layer_mask_use;
     public static bool is_get_card;
     public static Sprite[] tomstone;
     public static Sprite[] dirt;
     public static GameObject imitate_plant;
     public static GameObject imitate_zombie;
+    public static Card_data hulu_card;
     public static SpineAtlasAsset[] SpineAtlasAssets;
     public static GameObject obj_partical;
     public static int[][] tomstone_num;
@@ -70,6 +77,7 @@ public class global : MonoBehaviour
     public static int boss_healthup;
     public static int boss_unbeatable;
     public static int boss_ignore_plant;
+    public static int boss_7_3_bancard;
         //第一期
     public static bool boss1_bayunlan = false;
     public static bool boss1_zhenxie = false;
@@ -81,12 +89,15 @@ public class global : MonoBehaviour
     public Global_data global_data;
     private void Awake()
     {
+        plant_layer_mask_use = global_data.plant_layer_mask_use;
+        zombie_layer_mask_use = global_data.zombie_layer_mask_use;
         coffeebean_scale = global_data.coffeebean_scale;
         tomstone = global_data.tomstone;
         dirt = global_data.dirt;
         zombie_first_dy = global_data.zombie_first_dy;
         imitate_plant = global_data.imitate_plant;
         imitate_zombie = global_data.imitate_zombie;
+        hulu_card =  global_data.hulu_card;
         SpineAtlasAssets = global_data.SpineAtlasAssets;
         obj_partical = global_data.obj_partical;
         random_card = global_data.random_card;
@@ -112,8 +123,9 @@ public class global : MonoBehaviour
         //SceneManager.LoadScene("r_shenshe2");
         
         //SceneManager.LoadScene("标题");
-        //SceneManager.LoadScene("r_roof");
-        SceneManager.LoadScene("测试");
+        SceneManager.LoadScene("r_roof");
+        //SceneManager.LoadScene("r_测试");
+        //SceneManager.LoadScene("测试");
     }
 
     public static GameObject instance_create(GameObject _object, Vector3 position, Quaternion rotation, string layer, int depth, Transform parent = null)
@@ -160,11 +172,15 @@ public class global : MonoBehaviour
         zombie_data_all.Clear();
         no_win = 0;
         is_win = 0;
+        Time.timeScale = 1f;   //避免上一局进家冻结后残留
+        no_zombie_create = false;
         infinity_flag = 0;
+        is_windowblack_none = false;
         boss_speedup = 0;
         boss_healthup = 0;
         boss_unbeatable = 0;
         boss_ignore_plant = 0;
+        boss_7_3_bancard = 0;
         boss1_bayunlan = false;
         boss1_zhenxie = false;
         boss1_lian = false;
@@ -174,6 +190,7 @@ public class global : MonoBehaviour
         无冷却 = false;
         是否选择了咖啡豆 = 0;
         plantwillset = null;
+        longcard = null;
 
         Array.Clear(zhanwei_zheng_id, 0, zhanwei_zheng_id.Length);
         Array.Clear(zhanwei_fu_id, 0, zhanwei_fu_id.Length);

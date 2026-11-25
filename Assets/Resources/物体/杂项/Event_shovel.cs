@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class Event_shovel : MonoBehaviour, GameWorld.IClickable
 {
-    [Header("Ô¤ÖÆÌåÒýÓÃ")]
+    [Header("é¢„åˆ¶ä½“å¼•ç”¨")]
     [SerializeField] private AudioClip snd_seedlift;
 
     private GameObject shovel;
     public Sprite shovel_spr;
 
-    [Header("Êó±êÓÅÏÈ¼¶")]
+    [Header("é¼ æ ‡ä¼˜å…ˆçº§")]
     [SerializeField] private int _priority = -1;
     public bool is_click = true;
     public int priority => _priority;
@@ -32,6 +32,10 @@ public class Event_shovel : MonoBehaviour, GameWorld.IClickable
     }
     public void OnClick()
     {
+        // å¡æ§½è¢« BOSS é”ä½æ—¶é“²å­ä¹Ÿä¸å¯å“åº”
+        if (global.boss_7_3_bancard > 0)
+            return;
+
         if (global.is_click == 0 && is_click)
         {
             is_click = false;

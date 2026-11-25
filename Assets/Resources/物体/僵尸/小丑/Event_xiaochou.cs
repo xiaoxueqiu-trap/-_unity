@@ -81,6 +81,16 @@ public class Event_xiaochou : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[] { 0f, 1f, 4f, 6f, 8f, 9f, 12f, 14f, 16f, 18f};
+        walk_dis_slot = new float[] { 49.9f, 49.9f, 48f, 40.8f, 38.8f, 38.8f, 35.9f, 32.2f,32.2f, 29f};
+
+        ani_walk = "anim_walk";
+        ani_fight = "anim_eat";
+        ani_death = "anim_death";
+        ani_pop = "anim_pop";
+        //                                    walk,eat,die,boom
+        anim_speed = new float[] { UnityEngine.Random.Range(1f, 1.1f), 0.8f, 0.8f, 0.8f };
     }
     protected override void Start()
     {
@@ -116,16 +126,6 @@ public class Event_xiaochou : zombie_normal
                 }
             }
         }
-
-        walk_time_slot = new float[] { 0f, 1f, 4f, 6f, 8f, 9f, 12f, 14f, 16f, 18f};
-        walk_dis_slot = new float[] { 49.9f, 49.9f, 48f, 40.8f, 38.8f, 38.8f, 35.9f, 32.2f,32.2f, 29f};
-
-        ani_walk = "anim_walk";
-        ani_fight = "anim_eat";
-        ani_death = "anim_death";
-        ani_pop = "anim_pop";
-        //                                    walk,eat,die,boom
-        anim_speed = new float[] { UnityEngine.Random.Range(1f, 1.1f), 0.8f, 0.8f, 0.8f };
 
         //动画变量
         ani_action = 0;
@@ -167,12 +167,15 @@ public class Event_xiaochou : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -257,7 +260,7 @@ public class Event_xiaochou : zombie_normal
                 //行走停
                 if (ani_action == 0)
                 {
-                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                    float the_speed = currentEntry.TimeScale * main.localScale.x;
                     for (int i = 0; i < walk_dis_slot.Length - 1; i++)
                     {
                         var max_frame = walk_time_slot[i + 1];
@@ -268,7 +271,7 @@ public class Event_xiaochou : zombie_normal
                             Vector3 min_dis = new Vector3((walk_dis_slot[i]) / 100f, 0, 0);
                             Vector3 max_dis = new Vector3((walk_dis_slot[i + 1]) / 100f, 0, 0);
 
-                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;;
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);;
                         }
                     }
                     normal_hsp = 0.3f * the_speed;

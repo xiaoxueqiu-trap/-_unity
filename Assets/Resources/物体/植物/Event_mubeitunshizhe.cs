@@ -54,10 +54,10 @@ public class Event_mubeitunshizhe : plantparent
         part = main_child.Find("obj_rock_rise").gameObject;
         part.SetActive(false);
     }
-    protected override void Start()
-    {
-        base.Start();
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
         anim_speed = new float[] { 0.5f, 0.5f };
 
         //∂Øª≠±‰¡ø

@@ -18,7 +18,7 @@ MonoBehaviour:
   "\u8D39\u7528": 150
   "\u5361\u5E95\u6B3E\u5F0F": {fileID: 1245481240, guid: ef2cb8a23580ad84dab33a04d57af3b4, type: 3}
   "\u603B\u51B7\u5374\u65F6\u95F4": 30
-  "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 0
+  "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 30
   "\u5BF9\u5E94\u5B9E\u4F8B": {fileID: 8534868803540549385, guid: 8fe0ddc3b7adc05438182f7ff5455e01, type: 3}
   "\u5361\u724C\u4F4D\u7F6E": {x: 0.01, y: 0.05, z: 0}
   "\u5361\u724C\u5927\u5C0F": {x: 0.4, y: 0.4, z: 1}

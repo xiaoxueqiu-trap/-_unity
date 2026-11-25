@@ -7,7 +7,7 @@ using UnityEngine.Rendering;
 
 public class bossparent : zombieparent
 {
-    [SerializeField]protected boss_prefab_use boss_prefab;
+    [SerializeField] protected boss_prefab_use boss_prefab;
 
     public static HashSet<bossparent> boss_all = new HashSet<bossparent>();
     protected Animator animator;
@@ -15,25 +15,27 @@ public class bossparent : zombieparent
     [HideInInspector] public GameObject obj_scene_bac;
     [HideInInspector] public GameObject obj_scene_windowbla;
     [HideInInspector] public GameObject obj_blood;
-
     protected MaterialPropertyBlock _propBlock;
     [Header("第一次释放技能cd")]
     public float skill_time = 2f;
-    protected int skill = 0;
+    [HideInInspector] public int skill = 0;
+    public int is_set_skill = 0;
     [HideInInspector] public bool is_make_skill = false;
-    protected int skill_rank = 0;
+    [HideInInspector] public int skill_rank = 0;
     protected float start_time = 0;
     protected float end_time = 0;
     protected Vector3 temp_pos;
     protected Color tempcolor;
-    protected int event_num = 0;
+    [HideInInspector] public int event_num = 0;
     protected List<int> skill_pool = new List<int>();
     protected List<int> main_skill_pool = new List<int>();
     [HideInInspector] public int last_skill = -1;
     protected int skill_pool_num = 0;
     protected int currentIndex = 0;
     protected int temp_currentIndex = 0;
-
+    [HideInInspector] public int temp_sortingOrder;
+    //排序由创建它的boss统一管理（自己不走 zhanwei_set）
+    [HideInInspector] public bool no_zhanwei_set = false;
     protected float cool_speed;
     protected float ice_speed;
     [HideInInspector] public float now_speed;
@@ -65,13 +67,20 @@ public class bossparent : zombieparent
     protected float change_pos_time;
     protected float change_pos_alltime;
 
-    //立绘放出
-    [HideInInspector] public Sprite[] boss_picture_spr;
+    [Header("立绘放出")]
+    public Sprite[] boss_picture_spr;
+    [Header("符卡放出")]
+    public Sprite[] boss_spark_spr;
+    [Header("最后一波是否等钱袋才消失")]
+    public bool is_win_to_disappear = true;
     protected GameObject boss_picture_obj;
     protected bool is_picture_create = false;
 
     //残影
     protected float afterimage_time = 0;
+
+    //是否占两行
+    [HideInInspector] public bool is_two_line = false;
     private void OnValidate()
     {
         allhp = hp;
@@ -82,11 +91,13 @@ public class bossparent : zombieparent
     {
         base.Awake();
         boss_all.Add(this);
-        animator = transform.GetComponent<Animator>();
-        spriteRenderer = transform.GetComponent<SpriteRenderer>();
         _propBlock = new MaterialPropertyBlock();
         main_pos = transform.position;
         sorting_group = transform.GetComponent<SortingGroup>();
+        main = transform.GetChild(0);
+        main.localPosition = terrain;
+        animator = main.GetComponent<Animator>();
+        spriteRenderer = main.GetComponent<SpriteRenderer>();
         skill_pool_num = 0;
     }
     // Start is called before the first frame update
@@ -108,22 +119,31 @@ public class bossparent : zombieparent
         else
         {
             allhp = hp;
-            temp_phyhp = hp;
             boss_stagehp = new float[allstage - 1];
             for (int i = 1; i < allstage; i++)
             {
                 boss_stagehp[i - 1] = allhp / allstage * (allstage - i);
             }
         }
+        temp_sortingOrder = sorting_group.sortingOrder;
         layer_id = "layer_fight_line_boss_" + layer_num.ToString();
         zhanwei_set();
+        
         boss_now_rank = 0;
         speed_up = 1;
+        if (is_two_line)
+        {
+            boxcollider.size = new Vector3(0.64f, 1.52f, 0);
+            boxcollider.center = new Vector3(0, 0.29f, 0);
+        }
     }
 
     // Update is called once per frame
     protected virtual void Update()
     {
+        if (main)
+            main.localPosition = terrain;
+
         if (is_in_war)
         {
             layer_num = grass_script.scr_grass_reversal(0, self_transform.position.y).y;
@@ -135,13 +155,19 @@ public class bossparent : zombieparent
             case 0:
                 if (!infinity_hp)
                     hp = allhp;
-                if(is_appear())
+                if (is_appear())
                 {
                     boss_now_rank = 1;
                 }
                 break;
             case 1:
-                if(!infinity_hp)
+                //连体
+                if (other_gongyuan != null)
+                    hp = other_gongyuan.hp;
+                else if (is_lianty)
+                    hp = 0;
+
+                if (!infinity_hp)
                 {
                     if (allstage > 1)
                     {
@@ -155,17 +181,28 @@ public class bossparent : zombieparent
                             }
                         }
                     }
-                    if (temp_unbeatable)
-                        hp = temp_phyhp;
-                    else
-                        temp_phyhp = hp;
                 }
 
                 if (!is_make_skill)
                 {
                     if (!infinity_flag)
-                        if(flag_persistent <= global.flag || flag_persistent <= global.wave)
-                            boss_now_rank = 2;
+                    {
+                        if (flag_persistent <= global.flag || flag_persistent <= global.wave)
+                        {
+                            if (is_win_to_disappear)
+                            {
+                                //消失点正好是最后一波时，等僵尸全部清空、胜利结算（钱袋 obj_win）出现后再消失
+                                bool last_wave_disappear = global.allflag > 0 &&
+                                flag_persistent >= global.allflag && global.infinity_flag == 0;
+                                if (!last_wave_disappear || global.is_win > 0)
+                                    boss_now_rank = 2;
+                            }
+                            else
+                            {
+                                boss_now_rank = 2;
+                            }
+                        }
+                    }
 
                     if (!infinity_time)
                         if (time_persistent <= 0)
@@ -288,6 +325,9 @@ public class bossparent : zombieparent
     }
     public override void zhanwei_set()
     {
+        if (no_zhanwei_set)
+            return;
+
         if (is_in_war)
         {
             zhanwei_nowid = global.zhanwei_calculate(zhanwei_select, zhanwei_id);
@@ -297,8 +337,17 @@ public class bossparent : zombieparent
         else
         {
             sorting_group.sortingLayerName = "layer_boss";
-            sorting_group.sortingOrder = 0;
+            sorting_group.sortingOrder = temp_sortingOrder;
         }
+    }
+    //直接设置排序（给由其它boss创建、排序由创建者统一管理的boss用）
+    public void set_sorting(string layer, int order)
+    {
+        if (sorting_group == null)
+            return;
+
+        sorting_group.sortingLayerName = layer;
+        sorting_group.sortingOrder = order;
     }
     protected virtual bool is_appear()
     {
@@ -309,7 +358,7 @@ public class bossparent : zombieparent
             spriteRenderer.color = Color.white;
             return true;
         }
-            
+
         return false;
     }
     protected virtual void is_disaappear()
@@ -328,8 +377,8 @@ public class bossparent : zombieparent
             tempcolor = new Color(0.5f, 0.5f, 2f);
         else if (green > 0)
             tempcolor = new Color(0f, 1f, 0f);
-        else if (rampage > 1)
-            tempcolor = new Color(1.2f, 0.2f, 0.2f);
+        else if (rampage > 0)
+            tempcolor = new Color(2f, 0.5f, 0.5f);
     }
     protected void draw_event()
     {
@@ -345,7 +394,7 @@ public class bossparent : zombieparent
         _propBlock.SetFloat("BlueMult", tempcolor.b);
 
         _propBlock.SetFloat("_IsEnable", is_noyinxing);
-        _propBlock.SetColor("_Color",spriteRenderer.color);
+        _propBlock.SetColor("_Color", spriteRenderer.color);
         // 应用修改
         spriteRenderer.SetPropertyBlock(_propBlock);
     }
@@ -378,7 +427,7 @@ public class bossparent : zombieparent
             return true;
         }
     }
-    protected virtual bool scr_boss_picture_create(int pic_num,bool is_left = true)
+    protected virtual bool scr_boss_picture_create(int pic_num, float scale = 1,bool is_left = true)
     {
         if (!is_picture_create)
         {
@@ -387,14 +436,16 @@ public class bossparent : zombieparent
             {
                 if (is_left)
                 {
-                    boss_picture_obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x + 4, transform.position.y), Quaternion.identity, "layer_boss", 0);
+                    boss_picture_obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x + 5, global.main_camera_pos.y), Quaternion.identity, "layer_boss", 0);
                     boss_picture_obj.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num];
+                    boss_picture_obj.transform.localScale = new Vector3(scale, scale, scale);
                 }
                 else
                 {
-                    boss_picture_obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x - 5, transform.position.y), Quaternion.identity, "layer_boss", 0);
+                    boss_picture_obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x - 5, global.main_camera_pos.y), Quaternion.identity, "layer_boss", 0);
                     boss_picture_obj.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num];
                     boss_picture_obj.GetComponent<Event_boss_image>().is_left = false;
+                    boss_picture_obj.transform.localScale = new Vector3(scale, scale, scale);
                 }
             }
         }
@@ -405,11 +456,21 @@ public class bossparent : zombieparent
         }
         return false;
     }
+
+    protected void spark_create(int spa_num,int shang, int you)
+    {
+       var a=  Instantiate(boss_prefab.obj_spark_obj,transform.position,Quaternion.identity).GetComponent<Event_boss_spark>();
+       a.spriteRenderer.sprite = boss_spark_spr[spa_num];
+       a.set_pos(shang,you);
+    }
     protected virtual void scr_afterimage_create(float _time)
     {
         if (afterimage_time <= 0)
         {
-            global.instance_create(boss_prefab.obj_afterimage, transform.position, Quaternion.identity, "layer_boss", -1).GetComponent<SpriteRenderer>().sprite = GetComponent<SpriteRenderer>().sprite;
+            var a = global.instance_create(boss_prefab.obj_afterimage, main.position, Quaternion.identity,
+                "layer_boss", -1);
+            a.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
+            a.transform.localScale = main.localScale;
             afterimage_time = _time;
         }
         else
@@ -436,5 +497,13 @@ public class bossparent : zombieparent
         .Where(item => item != last_skill)
         .OrderBy(x => Random.value)  // 随机排序
         .First();
+    }
+
+    public virtual void anim_event()
+    {
+
+    }
+    public virtual void idle_anim_set()
+    {
     }
 }

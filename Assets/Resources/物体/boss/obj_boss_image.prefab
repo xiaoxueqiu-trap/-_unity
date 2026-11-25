@@ -73,7 +73,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1987550547
-  m_SortingLayer: 32
+  m_SortingLayer: 0
   m_SortingOrder: 1
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -125,3 +125,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f15477d4b04a3e4689d7c1c32cdd643, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  is_left: 1
+  dazhao: {fileID: 8300000, guid: 1e416c035a88b244e9ca60d140ad1875, type: 3}

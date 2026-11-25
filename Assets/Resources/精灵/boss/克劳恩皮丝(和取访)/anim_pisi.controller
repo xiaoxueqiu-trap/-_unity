@@ -51,12 +51,6 @@ AnimatorStateMachine:
     m_State: {fileID: 6396609687284331582}
     m_Position: {x: 640, y: 30, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: 7092882224275220877}
-    m_Position: {x: 640, y: 240, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 7349337192921416643}
-    m_Position: {x: 640, y: 300, z: 0}
-  - serializedVersion: 1
     m_State: {fileID: -8922665217795865236}
     m_Position: {x: 640, y: -100, z: 0}
   m_ChildStateMachines: []
@@ -202,58 +196,6 @@ AnimatorState:
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
   m_Motion: {fileID: 7400000, guid: 1356931eb9f27b84aa1c97dfbc9443cf, type: 2}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1102 &7092882224275220877
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: "\u53D1\u5C04\u53C9\u706B"
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 565b12ce5d0023442b6b4addffb5001a, type: 2}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1102 &7349337192921416643
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: "\u70E7\u5730"
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 93704c3d4577e31428d8ae7bef88a672, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

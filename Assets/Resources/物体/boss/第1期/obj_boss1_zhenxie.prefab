@@ -275,7 +275,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wupu: {fileID: 8300000, guid: b1ba56e3ec1e37f4f82069a0644d0181, type: 3}
   ren: {fileID: 8300000, guid: 0adfe26f73cf07a428a7c3b95eed31a2, type: 3}
-  boss1: {fileID: 0}
   vsp: 0
   gravity: 12
   alltime: 1
@@ -309,7 +308,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1376515088797933534}

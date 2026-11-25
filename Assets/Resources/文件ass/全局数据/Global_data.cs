@@ -14,6 +14,9 @@ public class Global_data : ScriptableObject
     public Card_data[] pink_card;
     public Card_data[] white_card;
     public Zombie_data[] zombie_card;
+    [Header("全局碰撞图层设置")]
+    public LayerMask plant_layer_mask_use;
+    public LayerMask zombie_layer_mask_use;
     [Header("卡片默认随机池")]
     public Card_data[] random_card;
     [Header("僵尸卡片默认随机池")]
@@ -22,6 +25,7 @@ public class Global_data : ScriptableObject
     public GameObject imitate_plant;
     [Header("僵尸模仿者")]
     public GameObject imitate_zombie;
+    public Card_data hulu_card;
     [Header("spine替换文件AtlasAssets")]
     public SpineAtlasAsset[] SpineAtlasAssets;
     [Header("特效物体")]

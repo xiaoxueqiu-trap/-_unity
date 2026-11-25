@@ -89,6 +89,14 @@ public class Event_toulan : zombie_normal
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
         smoke.SetActive(false);
+        
+        ani_walk = "anim_walk";
+        ani_shoot = "anim_shoot";
+        ani_death = "anim_bounce";
+        ani_idle = "anim_idle";
+
+        //                            walk,shoot,death,idle
+        anim_speed = new float[] { UnityEngine.Random.Range(0.2f, 0.3f), 0.5f, 0.5f };
     }
     protected override void Start()
     {
@@ -124,13 +132,7 @@ public class Event_toulan : zombie_normal
             }
         }
 
-        ani_walk = "anim_walk";
-        ani_shoot = "anim_shoot";
-        ani_death = "anim_bounce";
-        ani_idle = "anim_idle";
-
-        //                            walk,shoot,death,idle
-        anim_speed = new float[] { UnityEngine.Random.Range(0.2f, 0.3f), 0.5f, 0.5f };
+        
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState,1, ani_walk, true, anim_speed[0]);
@@ -172,12 +174,15 @@ public class Event_toulan : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "投篮";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -230,7 +235,7 @@ public class Event_toulan : zombie_normal
             //移动
             if ((ani_action == 0 || is_plant) && now_speed > 0)
             {
-                float the_speed = anim_speed[0] * now_speed * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                float the_speed = anim_speed[0] * now_speed * main.localScale.x;
                 normal_hsp = normal_speed * the_speed;
                 transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
             }
@@ -498,6 +503,7 @@ public class Event_toulan : zombie_normal
         if (temp_object[0] != null)
         {
             var temp_zombie = temp_object[0];
+            bullet.zombie_layer_num = temp_zombie.layer_num;
             var zsetting = temp_zombie.be_throw_setting;
 
             var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
@@ -513,7 +519,7 @@ public class Event_toulan : zombie_normal
 
             // 3. 计算初始水平速度
             var hsp = (temp_zombie.transform.position.x - bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
-
+            bullet.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
             bullet.hsp = hsp;
             bullet.vsp = vspeed;
         }

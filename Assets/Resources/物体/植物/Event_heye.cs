@@ -33,9 +33,10 @@ public class Event_heye : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         //»æÖÆ
         color_calculate();
@@ -43,6 +44,16 @@ public class Event_heye : plantparent
         {
             _renderer.GetPropertyBlock(_propBlock);
             draw_event(_propBlock);
+            if (longqiujun_skill)
+            {
+                _propBlock.SetFloat("_EnableEffect", 1f);
+                _propBlock.SetFloat("_Fade", 0.5f);
+            }
+            else
+            {
+                _propBlock.SetFloat("_Fade", 1f);
+                _propBlock.SetFloat("_EnableEffect", 0f);
+            }
             _renderer.SetPropertyBlock(_propBlock);
         }
     }
@@ -58,6 +69,16 @@ public class Event_heye : plantparent
         {
             _renderer.GetPropertyBlock(_propBlock);
             draw_event(_propBlock);
+            if (longqiujun_skill)
+            {
+                _propBlock.SetFloat("_EnableEffect", 1f);
+                _propBlock.SetFloat("_Fade", 0.5f);
+            }
+            else
+            {
+                _propBlock.SetFloat("_Fade", 1f);
+                _propBlock.SetFloat("_EnableEffect", 0f);
+            }
             _renderer.SetPropertyBlock(_propBlock);
         }
     }

@@ -16,13 +16,14 @@ Material:
   - _CLIPBELOW_ON
   - _COORDMODE_WORLD
   - _ISENABLE_ON
+  - _STRAIGHT_ALPHA_INPUT
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: _MaskSize
+  m_LockedProperties: _BValue _MaskSize
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -45,23 +46,35 @@ Material:
     m_Ints: []
     m_Floats:
     - BlueMult: 1
-    - GrayIntensity: 0.87
+    - GrayIntensity: 1
     - GreenMult: 1
     - Intensity: 1
     - PixelSnap: 0
     - RedMult: 1
+    - _AlphaCutoff: 0.5
     - _BValue: 0.2
+    - _BloomIntensity: 1.9
+    - _BloomMip0: 0.67
+    - _BloomMip1: 0.56
+    - _BloomMip2: 0.39
+    - _BloomRadius: 10.3
+    - _BloomSoftness: 0.38
+    - _BloomThreshold: 0.1
     - _BorderWidth: 0
     - _ClipBelow: 1
     - _ClipBottomY: 0
     - _ClipFeather: 0
     - _CoordMode: 2
     - _Cutoff: 0.1
+    - _Desaturate: 0.82
     - _EnableClip: 0
+    - _EnableEffect: 0
     - _EnableExternalAlpha: 0
+    - _Fade: 1
     - _Feather: 0
     - _GValue: 0.7
-    - _Grayscale: 0.93
+    - _Grayscale: 1
+    - _InnerIntensity: 1.5
     - _InverseMask: 0
     - _Invert: 0
     - _InvertMask: 0
@@ -70,6 +83,8 @@ Material:
     - _IsWhite: 0
     - _MaskEnabled: 1
     - _PolygonRadius: 0.4
+    - _PulseAmount: 0.2
+    - _PulseSpeed: 3.5
     - _RValue: 0.7
     - _Radius: 0.5
     - _ShapeType: 0
@@ -78,13 +93,15 @@ Material:
     - _Softness: 0.1
     - _StencilComp: 8
     - _StencilRef: 1
+    - _StraightAlphaInput: 1
     - _isGray: 0
     m_Colors:
+    - _BloomColor: {r: 0.96862745, g: 0.5529412, b: 0.8745098, a: 1}
     - _BorderColor: {r: 1, g: 1, b: 1, a: 1}
     - _Center: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
-    - _GrayColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GrayColor: {r: 0.81960785, g: 0.4117647, b: 0.81960785, a: 1}
     - _MaskCenter: {r: 0, g: -2.9, b: 0, a: 0}
     - _MaskSetting: {r: 4, g: -3, b: 10, a: 6}
     - _MaskSize: {r: 25, g: 1, b: 0, a: 0}
@@ -93,4 +110,5 @@ Material:
     - _RectMin: {r: 0.25, g: 0.25, b: 0, a: 0}
     - _RectSize: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _TintColor: {r: 1, g: 0.39607844, b: 0.8509804, a: 1}
   m_BuildTextureStacks: []

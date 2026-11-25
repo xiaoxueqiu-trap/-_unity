@@ -75,7 +75,7 @@ public class Event_boss10 : bossparent
             if (leimi_time <= 0)
             {
                 leimi_obj = global.instance_create(obj_boss10_leimi, new Vector3(global.main_camera_pos.x - 5 + 0.7f, grass_script.scr_grass(0, 3).y), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss10_leimi>();
-                global.instance_create(obj_boss_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_boss_font>().sprite = spr_坊子应战;
+                global.instance_create(obj_boss_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_boss_font>().spriteRenderer.sprite = spr_坊子应战;
             }
         }
 
@@ -198,7 +198,7 @@ public class Event_boss10 : bossparent
                                 is_extra_picture = false;
                                 scr_boss_picture_create_no_bool(picture);
                             }
-                            if (scr_boss_picture_create(3, false))
+                            if (scr_boss_picture_create(3, 1,false))
                             {
                                 global.instance_create(obj_bos10paqiuli, new Vector3(global.main_camera_pos.x - 5 + 0.7f, grass_script.scr_grass(0, 3).y), Quaternion.identity, "layer_boss", 0);
                                 is_extra_picture = true;
@@ -241,7 +241,7 @@ public class Event_boss10 : bossparent
                                 is_extra_picture = false;
                                 scr_boss_picture_create_no_bool(picture);
                             }
-                            if (scr_boss_picture_create(4, false))
+                            if (scr_boss_picture_create(4, 1,false))
                             {
                                 var num = UnityEngine.Random.Range(0, 3);
                                 List<Vector3> pos;
@@ -628,9 +628,9 @@ public class Event_boss10 : bossparent
             }
         }
     }
-    public void anim_event(int _event)
+    public override void anim_event()
     {
-        switch (_event)
+        switch (event_num)
         {
             case 0:
                 animator.Play("挥刀", 0, animation_script.scr_frame_to_time(8, animator.GetCurrentAnimatorClipInfo(0)[0].clip));
@@ -752,7 +752,7 @@ public class Event_boss10 : bossparent
                                 is_extra_picture = false;
                                 scr_boss_picture_create_no_bool(picture);
                             }
-                            if (scr_boss_picture_create(5, false))
+                            if (scr_boss_picture_create(5, 1,false))
                                 death_rank = 2;
                         }
                         break;

@@ -136,6 +136,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 391e4f257e1212640a5c278f512663a6, type: 2}
   - {fileID: 11400000, guid: 6f93b85aae99fcc4eb68c12ed1341f17, type: 2}
   - {fileID: 11400000, guid: d5a91d8092592294b8d41b6c4fffdebb, type: 2}
+  plant_layer_mask_use:
+    serializedVersion: 2
+    m_Bits: 20608
+  zombie_layer_mask_use:
+    serializedVersion: 2
+    m_Bits: 41024
   random_card:
   - {fileID: 11400000, guid: c29bf45ba0fecca4aae7f35c9df6d255, type: 2}
   - {fileID: 11400000, guid: 9f7b3817727a94241950597ef34bd2a9, type: 2}
@@ -186,6 +192,7 @@ MonoBehaviour:
   random_zombie_card: []
   imitate_plant: {fileID: 8534868803540549385, guid: dc07aca1eb6723a46b86a62f9d097b5f, type: 3}
   imitate_zombie: {fileID: 8534868803540549385, guid: 8d43d02323cff174c80dc09d7a9aa147, type: 3}
+  hulu_card: {fileID: 11400000, guid: 4d328a3e7a76cbd4eae20a9ad90bb734, type: 2}
   SpineAtlasAssets:
   - {fileID: 11400000, guid: df63a6191f560ed47a96f33f28a08d7a, type: 2}
   - {fileID: 11400000, guid: a2f9c4f12dd336e4c921101d0eb4e52b, type: 2}

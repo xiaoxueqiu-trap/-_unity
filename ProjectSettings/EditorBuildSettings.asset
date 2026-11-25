@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: "Assets/Resources/\u623F\u95F4/\u7B2C\u56DB\u671F.unity"
     guid: 52e0f6070062ffa4892a05a3e1a206fe
   - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E8C\u671F.unity"
+    guid: 9083b216522f119478b5eca63d39408c
+  - enabled: 1
     path: "Assets/Resources/\u6D4B\u8BD5/\u6D4B\u8BD5.unity"
     guid: 52c5852702858eb4f812a840d36c37ab
   - enabled: 1
@@ -35,6 +38,9 @@ EditorBuildSettings:
   - enabled: 0
     path: "Assets/Resources/\u623F\u95F4/r_square.unity"
     guid: b5e18bb8362fca042922325cfa4a5664
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/r_\u6D4B\u8BD5.unity"
+    guid: c636d02f6bc5d0b40832621ad6e92af7
   - enabled: 1
     path: "Assets/Resources/\u6D4B\u8BD5/New Scene.unity"
     guid: cc6c5db928572614488e15c822250ca6

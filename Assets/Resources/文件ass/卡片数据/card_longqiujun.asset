@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 355e93c2c5df98649af1e6e18b52d947, type: 3}
   m_Name: card_longqiujun
   m_EditorClassIdentifier: 
-  "\u690D\u7269\u540D\u5B57": "\u7B3C\u7403\u83CC"
+  "\u690D\u7269\u540D\u5B57": "\u6CE1\u5F71\u7B3C\u7403\u83CC"
   "\u690D\u7269\u7C7B\u578B": 3
   "\u56FE\u6848": {fileID: 21300000, guid: 03d6a9cf4dd839745894cc78ad64ae0b, type: 3}
-  "\u8D39\u7528": 100
+  "\u8D39\u7528": 200
   "\u5361\u5E95\u6B3E\u5F0F": {fileID: -1536011343, guid: ef2cb8a23580ad84dab33a04d57af3b4, type: 3}
   "\u603B\u51B7\u5374\u65F6\u95F4": 30
   "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 0
@@ -23,6 +23,7 @@ MonoBehaviour:
   "\u5361\u724C\u4F4D\u7F6E": {x: 0.013, y: -0.12, z: 0}
   "\u5361\u724C\u5927\u5C0F": {x: 0.18, y: 0.18, z: 1}
   "\u653E\u7F6E\u663E\u793A\u504F\u79FB": {x: 0, y: 0, z: 0}
+  "\u653E\u7F6E\u663E\u793A\u5927\u5C0F": {x: 1, y: 1, z: 1}
   vectorX: 0.8
   vectorY: 1
   "\u4E0D\u80FD\u79CD\u5728\u67D0\u79CD\u7C7B\u578B\u4E0A": 3

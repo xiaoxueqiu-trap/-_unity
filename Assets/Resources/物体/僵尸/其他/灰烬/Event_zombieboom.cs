@@ -41,7 +41,6 @@ public class Event_zombieboom : MonoBehaviour
             //∞Î±ﬂªÊ÷∆
             _propBlock.SetFloat("_EnableClip", 1);
             _propBlock.SetFloat("_ClipBottomY", mask_y);
-
             _renderer.SetPropertyBlock(_propBlock);
         }
     }

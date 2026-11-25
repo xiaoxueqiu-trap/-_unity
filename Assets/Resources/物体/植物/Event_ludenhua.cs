@@ -52,9 +52,10 @@ public class Event_ludenhua : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = UnityEngine.Random.Range(0.45f, 0.55f);
 
@@ -100,9 +101,9 @@ public class Event_ludenhua : plantparent
         }
     }
 
-    protected override void OnDestroy()
+    protected override void OnDisable()
     {
-        base.OnDestroy();
+        base.OnDisable();
         if (!gameObject.scene.isLoaded || global.process != 6)
             return;
 

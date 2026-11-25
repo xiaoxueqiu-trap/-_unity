@@ -66,14 +66,18 @@ public class Event_youyugu : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
+        
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         init(false);
         if (!global.fight_data.ÊÇ·ñÎªÒ¹Íí)
             sleep = true;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.5f ,0.5f};
 
@@ -92,11 +96,6 @@ public class Event_youyugu : plantparent
             ani_action = 0;
             animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
         }
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
-
         //»æÖÆ
         color_calculate();
         if (_renderer != null)

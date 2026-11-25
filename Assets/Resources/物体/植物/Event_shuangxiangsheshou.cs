@@ -70,11 +70,16 @@ public class Event_shuangxiangsheshou : plantparent
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
+        eventfrontData = skeletonAnimation.Skeleton.Data.FindEvent(eventfrontName);
+        eventhindData = skeletonAnimation.Skeleton.Data.FindEvent(eventhindName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
+        
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
         
         //                    (idle,head_idle,head_idle2),fight,fight2
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1.2f,1.2f };
@@ -93,10 +98,6 @@ public class Event_shuangxiangsheshou : plantparent
 
         //…À∫¶
         atk = 20;
-
-        eventfrontData = skeletonAnimation.Skeleton.Data.FindEvent(eventfrontName);
-        eventhindData = skeletonAnimation.Skeleton.Data.FindEvent(eventhindName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         bullet_dx = 0.05f;
 

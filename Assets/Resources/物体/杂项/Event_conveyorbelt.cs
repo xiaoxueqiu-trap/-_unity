@@ -21,6 +21,9 @@ public class Event_conveyorbelt : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (!global.longcard)
+            global.longcard = gameObject;
+
         mask = transform.GetChild(0).GetComponent<SpriteMask>();
         card_create_time = 0;
 

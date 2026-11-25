@@ -130,7 +130,7 @@ SortingGroup:
   m_GameObject: {fileID: 8486738986331124096}
   m_Enabled: 1
   m_SortingLayerID: -1651641257
-  m_SortingLayer: 39
+  m_SortingLayer: 40
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!1 &8534868803540549385
@@ -184,11 +184,16 @@ MonoBehaviour:
   is_fly: 0
   eat_change_line: 0
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: 0, y: 0, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.3}
   mask_depth: 0
   zhanwei_select: -3
+  unbeatable: 0
+  temp_unbeatable: 0
   allhp: 300
   hp: 300
   hit: 0
@@ -214,12 +219,19 @@ MonoBehaviour:
   no_ice: 0
   no_dizzy: 0
   no_rampage: 0
+  is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
+  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   plant_prefab: {fileID: 11400000, guid: 9acc9ce689f534d46bfe2521071fc19c, type: 2}
   other_stuff_offset:
@@ -230,7 +242,6 @@ MonoBehaviour:
   ladder_set: 0
   poge_jump_width: 0.1
   main_dirt_depth: 1
-  unbeatable: 0
   unhit_rank: 0
   is_high: 0
   is_zache: 0
@@ -243,26 +254,25 @@ MonoBehaviour:
   is_other_stuff: 00000000
   is_ladder: 0
   cafeidou_buff: 0
-  is_beitou: 0
   now_speed: 1
   plant_self_card: {fileID: 0}
   plant_self_obj: {fileID: 0}
+  skeletonRenderTexture: {fileID: 0}
   ladder: {fileID: 0}
-  is_fenying: 0
+  boss_zhenxie_time: 0
+  is_change_pos: 0
   change_pos_speed: 2
   end_pos: {x: 0, y: 0, z: 0}
   no_move: 0
   temp_grasspos: {x: 0, y: 0, z: 0}
+  huge_no_move: 0
   is_fuhuo: 1
+  fuhuo_pos: {x: 0, y: 0, z: 0}
   longqiujun_skill: 0
   is_toumin: 0
-  shiting: 0
   is_noyinxing: 1
   imitate: 0
-  "\u79CD\u7C7B": 0
-  "\u540D\u79F0": 
-  "\u6C34\u751F": 0
-  "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
+  carddata: {fileID: 0}
 --- !u!65 &-1175739571218628642
 BoxCollider:
   m_ObjectHideFlags: 0

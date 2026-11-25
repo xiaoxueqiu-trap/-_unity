@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class Event_plant_kill : MonoBehaviour
 {
-    protected Collider[] _buffer = new Collider[1000]; // ‘§∑÷≈‰ª∫≥Â«¯
-
     // Update is called once per frame
     void Update()
     {

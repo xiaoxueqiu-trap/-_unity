@@ -15,6 +15,9 @@ public class Event_seedbank : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (!global.longcard)
+            global.longcard = gameObject;
+
         time = alltime;
         objtext = transform.GetChild(0).GetComponent<TMP_Text>();
         exseedbank = transform.GetChild(1);

@@ -1,0 +1,953 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|f:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\bossparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\bossparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u690D\u7269\\plantparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u690D\u7269\\plantparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\event_terrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\event_terrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u63A7\u5236\\event_controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u63A7\u5236\\event_controller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u63A7\u5236\\event_fightcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u63A7\u5236\\event_fightcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1ball.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1ball.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\gongyuan_parent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\gongyuan_parent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3fenying.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3fenying.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\zombie_normal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\zombie_normal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1zidan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1zidan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\event_boss_event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\event_boss_event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\\u4F34\u821E\\event_banwu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\\u4F34\u821E\\event_banwu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3bullet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3bullet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\event_boss3star.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\event_boss3star.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\event_boss3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\event_boss3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\zombieparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\zombieparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\event_scene_windowsblack_change.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\event_scene_windowsblack_change.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\event_boss4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\event_boss4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u8389\u8389\u767D\\event_boss6.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u8389\u8389\u767D\\event_boss6.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1fashe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_1fashe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4_changdiyidong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4_changdiyidong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\boss_blood_parent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\boss_blood_parent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7blood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7blood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7blood_bianse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7blood_bianse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\world\\gameworld.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\world\\gameworld.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u811A\u672C\\collision_script.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u811A\u672C\\collision_script.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u811A\u672C\\p_and_z_script.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u811A\u672C\\p_and_z_script.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\world\\global.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\world\\global.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C3\u671F\\\u8299\u5170\\event_boss10blood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C3\u671F\\\u8299\u5170\\event_boss10blood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7zhuangshi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7zhuangshi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1blood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1blood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\event_scene_music_change.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\event_scene_music_change.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4_yinfu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4_yinfu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_2changdi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_2changdi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u5B50\u5F39\\event_jianci_bullet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u5B50\u5F39\\event_jianci_bullet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u5361\u7247\\event_cardfight_conveyor_belt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u5361\u7247\\event_cardfight_conveyor_belt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_lianzou.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_lianzou.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1noyangguang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1noyangguang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u811A\u672C\\boss_script.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u811A\u672C\\boss_script.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4changdi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_4changdi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1_throwsun.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\event_boss1_throwsun.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u690D\u7269\\event_hanbingu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u690D\u7269\\event_hanbingu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3fenyin_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\event_boss7_3fenyin_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\event_boss4huodan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\event_boss4huodan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\boss_bullet_paret.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\boss_bullet_paret.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\event_boss4throwmoon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\event_boss4throwmoon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\\u6295\u7BEE\\event_toulan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u50F5\u5C38\\\u6295\u7BEE\\event_toulan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u6742\u9879\\event_seedbank.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u6742\u9879\\event_seedbank.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u6742\u9879\\event_fight_start.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u6742\u9879\\event_fight_start.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u5361\u7247\\event_cardfight.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u5361\u7247\\event_cardfight.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u5B50\u5F39\\shootbulletparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u5B50\u5F39\\shootbulletparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\assets\\resources\\\u7269\u4F53\\\u7279\u6548\\event_partical.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A48B1303-BC20-1886-8F87-F140F4CE8B9F}|Assembly-CSharp.csproj|solutionrelative:assets\\resources\\\u7269\u4F53\\\u7279\u6548\\event_partical.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "global.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\world\\global.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\world\\global.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\world\\global.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\world\\global.cs",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAQwKcAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T04:42:04.01Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "gongyuan_parent.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\gongyuan_parent.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\gongyuan_parent.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\gongyuan_parent.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\gongyuan_parent.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAhwIQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T07:56:54.15Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "zombie_normal.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombie_normal.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombie_normal.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombie_normal.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombie_normal.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAAwJAAAABvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T08:13:41.053Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "plantparent.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\plantparent.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\plantparent.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\plantparent.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\plantparent.cs",
+              "ViewState": "AgIAAAEBAAAAAAAAAAAAAA0BAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:34:37.72Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Event_terrain.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_terrain.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_terrain.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_terrain.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_terrain.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAIwDIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T05:57:13.533Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Event_boss1.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAADwvyUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T05:18:01.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Event_banwu.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u4F34\u821E\\Event_banwu.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u4F34\u821E\\Event_banwu.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u4F34\u821E\\Event_banwu.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u4F34\u821E\\Event_banwu.cs",
+              "ViewState": "AgIAAKMAAAAAAAAAAAAAADoAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T05:15:37.48Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Event_boss_event.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\Event_boss_event.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\Event_boss_event.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\Event_boss_event.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\Event_boss_event.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T05:02:40.601Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "bossparent.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\bossparent.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\bossparent.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\bossparent.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\bossparent.cs",
+              "ViewState": "AgIAAFABAAAAAAAAAAAiwFcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T12:23:51.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Event_scene_windowsblack_change.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_windowsblack_change.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_windowsblack_change.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_windowsblack_change.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_windowsblack_change.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAIwDUAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T02:28:01.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "boss_blood_parent.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\boss_blood_parent.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\boss_blood_parent.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\boss_blood_parent.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\boss_blood_parent.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAADwvxIAAACWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T12:19:08.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Event_boss7blood.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAADwvzIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T11:24:20.662Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Event_boss10blood.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C3\u671F\\\u8299\u5170\\Event_boss10blood.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C3\u671F\\\u8299\u5170\\Event_boss10blood.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C3\u671F\\\u8299\u5170\\Event_boss10blood.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C3\u671F\\\u8299\u5170\\Event_boss10blood.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAIwCIAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T14:46:55.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Event_boss1blood.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1blood.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1blood.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1blood.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1blood.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAAwCsAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T14:45:52.161Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "zombieparent.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombieparent.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombieparent.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombieparent.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\zombieparent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T14:14:01.852Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "p_and_z_script.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u811A\u672C\\p_and_z_script.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u811A\u672C\\p_and_z_script.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u811A\u672C\\p_and_z_script.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u811A\u672C\\p_and_z_script.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAAP0AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T13:48:01.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Event_scene_music_change.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_music_change.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_music_change.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_music_change.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u573A\u666F\u7269\u4F53\\Event_scene_music_change.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAADwvx4AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T12:42:08.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Event_fightcontrol.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_fightcontrol.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_fightcontrol.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_fightcontrol.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_fightcontrol.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAQwOcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T12:11:19.579Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "GameWorld.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\world\\GameWorld.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\world\\GameWorld.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\world\\GameWorld.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\world\\GameWorld.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAawHwAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T11:32:23.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Event_boss7blood_bianse.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood_bianse.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood_bianse.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood_bianse.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7blood_bianse.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAIwEsAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T10:07:56.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Event_controller.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_controller.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_controller.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_controller.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u63A7\u5236\\Event_controller.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAQwEoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:10:44.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Event_boss7zhuangshi.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7zhuangshi.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7zhuangshi.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7zhuangshi.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7zhuangshi.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAAwDUAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-14T09:16:33.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Event_boss7_4_changdiyidong.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_changdiyidong.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_changdiyidong.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_changdiyidong.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_changdiyidong.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:44:17.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Event_lianzou.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_lianzou.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_lianzou.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_lianzou.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_lianzou.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAADwvykAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:28:13.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Event_boss1noyangguang.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1noyangguang.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1noyangguang.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1noyangguang.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1noyangguang.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAACPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:26:38.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Event_boss1_throwsun.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1_throwsun.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1_throwsun.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1_throwsun.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C1\u671F\\Event_boss1_throwsun.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:26:17.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Event_boss7_4changdi.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4changdi.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4changdi.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4changdi.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4changdi.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAADwvzcAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T09:00:19.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Event_boss7_4_yinfu.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_yinfu.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_yinfu.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_yinfu.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4_yinfu.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAADwvzUAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T08:38:58.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Event_boss7_3fenying.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenying.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenying.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenying.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenying.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAawDkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T10:07:52.672Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Event_hanbingu.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\Event_hanbingu.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\Event_hanbingu.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\Event_hanbingu.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u690D\u7269\\Event_hanbingu.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAQwIYAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T07:27:52.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "collision_script.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u811A\u672C\\collision_script.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u811A\u672C\\collision_script.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u811A\u672C\\collision_script.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u811A\u672C\\collision_script.cs",
+              "ViewState": "AgIAAP0CAAAAAAAAAAAawA0DAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T07:26:09.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Event_boss7_2changdi.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2changdi.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2changdi.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2changdi.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2changdi.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAowEgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T07:02:40.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Event_boss7_3fenyin_card.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenyin_card.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenyin_card.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenyin_card.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3fenyin_card.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T07:00:11.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Event_cardfight_conveyor_belt.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight_conveyor_belt.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight_conveyor_belt.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight_conveyor_belt.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight_conveyor_belt.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:38:27.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "Event_fight_start.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_fight_start.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_fight_start.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_fight_start.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_fight_start.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAIwDQAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:11:04.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "Event_cardfight.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u5361\u7247\\Event_cardfight.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T06:01:37.05Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Event_boss6.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u8389\u8389\u767D\\Event_boss6.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u8389\u8389\u767D\\Event_boss6.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u8389\u8389\u767D\\Event_boss6.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u8389\u8389\u767D\\Event_boss6.cs",
+              "ViewState": "AgIAAK0AAAAAAAAAAAAgwMUAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-13T05:42:24.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Event_seedbank.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_seedbank.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_seedbank.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_seedbank.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u6742\u9879\\Event_seedbank.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T11:13:55.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "boss_script.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u811A\u672C\\boss_script.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u811A\u672C\\boss_script.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u811A\u672C\\boss_script.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u811A\u672C\\boss_script.cs",
+              "ViewState": "AgIAAH4BAAAAAAAAAADwv4ABAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T10:10:19.118Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "shootbulletparent.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\shootbulletparent.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\shootbulletparent.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\shootbulletparent.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\shootbulletparent.cs",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAAwHEAAABtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T10:02:20.592Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Event_jianci_bullet.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\Event_jianci_bullet.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\Event_jianci_bullet.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\Event_jianci_bullet.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u5B50\u5F39\\Event_jianci_bullet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T10:02:18.122Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Event_boss3.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3.cs",
+              "ViewState": "AgIAANIAAAAAAAAAAAAIwOUAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T09:54:58.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Event_boss3star.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3star.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3star.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3star.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u96FE\u96E8\u9B54\u7406\u6C99\\Event_boss3star.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T09:57:47.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Event_boss7_3bullet.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3bullet.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3bullet.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3bullet.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3bullet.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAAC0AAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T09:54:20.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Event_boss4huodan.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4huodan.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4huodan.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4huodan.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4huodan.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T09:04:11.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Event_boss4.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4.cs",
+              "ViewState": "AgIAAEwBAAAAAAAAAAAIwGABAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T08:39:12.396Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "boss_bullet_paret.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\boss_bullet_paret.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\boss_bullet_paret.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\boss_bullet_paret.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\boss_bullet_paret.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T08:29:52.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Event_boss4throwmoon.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4throwmoon.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4throwmoon.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4throwmoon.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C2\u671F\\\u514B\u52B3\u6069\u76AE\u4E1D(\u548C\u53D6\u8BBF)\\Event_boss4throwmoon.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAADwvwsAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T08:29:25.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Event_toulan.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u6295\u7BEE\\Event_toulan.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u6295\u7BEE\\Event_toulan.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u6295\u7BEE\\Event_toulan.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u50F5\u5C38\\\u6295\u7BEE\\Event_toulan.cs",
+              "ViewState": "AgIAACQBAAAAAAAAAAAuwEIBAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T07:48:48.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Event_boss7_4.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_4.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAADwvwwAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T07:39:37.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Event_boss7_3.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_3.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAUwKQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T07:39:13.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Event_boss7_2.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_2.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAwDEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T07:38:52.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Event_boss7_1zidan.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1zidan.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1zidan.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1zidan.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1zidan.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAQwFQAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T05:43:28.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Event_boss7_1fashe.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1fashe.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1fashe.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1fashe.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1fashe.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAADwvy8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T05:43:20.532Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Event_boss7_1.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T04:38:37.08Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "Event_partical.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u7279\u6548\\Event_partical.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\\u7279\u6548\\Event_partical.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\\u7279\u6548\\Event_partical.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\\u7279\u6548\\Event_partical.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T03:49:12.884Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Event_boss7_1wave.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1wave.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1wave.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1wave.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1wave.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAswDUAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T03:45:22.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Event_boss7_1ball.cs",
+              "DocumentMoniker": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1ball.cs",
+              "RelativeDocumentMoniker": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1ball.cs",
+              "ToolTip": "F:\\\u65B0\u5EFA\u6587\u4EF6\u5939\\\u4E1C\u65B9\u6708\u7075\u68A6_unity\\Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1ball.cs",
+              "RelativeToolTip": "Assets\\Resources\\\u7269\u4F53\\boss\\\u7B2C4\u671F\\\u9A9A\u7075\u4E09\u59D0\u59B9\\Event_boss7_1ball.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAIwC4AAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T03:45:17.729Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

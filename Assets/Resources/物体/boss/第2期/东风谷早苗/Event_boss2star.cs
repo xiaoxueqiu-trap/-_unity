@@ -1,32 +1,55 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Event_boss2star : MonoBehaviour
 {
-    [Header("预制体引用")]
-    
-
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
-    private Rigidbody2D Rigidbody;
+    private Transform main;
+    private Vector3 terrain;
+    [Header("速度")]
+    private float hspeed = 6f;
+    [Header("子弹向上偏移高度")]
+    public float dy = 0.01f;
+    private string layer_id;
+    private SortingGroup sorting_group;
+    [SerializeField] private AudioClip bui;
+    [SerializeField] private AudioClip kill;
     // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
-        Rigidbody = GetComponent<Rigidbody2D>();
-        Rigidbody.velocity = new Vector3(-6f,0,0);
+        main = transform.GetChild(0);
+        sorting_group = GetComponent<SortingGroup>();
+        terrain = global.terrian_set(transform.position);
+        layer_id = global.scr_layer_change_update(transform.position, "bullet");
+        sorting_group.sortingLayerName = layer_id;
+        main.localPosition = terrain;
     }
 
     // Update is called once per frame
     void Update()
     {
-        var pos = grass_script.scr_grass_setup(transform.position.x, transform.position.y);
-        if (boss_script.plant_kill(pos, pos + new Vector3(0, global.grass_dy)))
+        var ter = global.terrian_set(transform.position);
+        transform.position -= new Vector3(hspeed,0) * Time.deltaTime;
+        if (ter.y - dy > terrain.y)
         {
-            var a = global.instance_create(global.obj_partical, transform.position + new Vector3(0,0.5f), Quaternion.Euler(new Vector3(0, 0, 180)), "layer_partical", 0).GetComponent<Event_partical>();
-            a.anim_name = "魔理沙星星";
-            a.transform.localScale = Vector3.one * 2;
-            Destroy(gameObject);
+            destroy();
+        }
+        if (boss_script.plant_kill(transform.position+ new Vector3(0, global.grass_dy), transform.position,dy,terrain.y))
+        {
+            destroy();
         }
         global.out_view_to_destroy(gameObject);
+    }
+
+    void destroy()
+    {
+        GameWorld.Instance.sound_play(bui);
+        GameWorld.Instance.sound_play(kill);
+        var a = global.instance_create(global.obj_partical, transform.position + new Vector3(0,0.5f), Quaternion.Euler(new Vector3(0, 0, 180)), "layer_partical", 0).GetComponent<Event_partical>();
+        a.anim_name = "魔理沙星星";
+        a.transform.localScale = Vector3.one * 2;
+        Destroy(gameObject);
     }
 }

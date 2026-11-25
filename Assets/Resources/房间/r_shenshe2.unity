@@ -591,6 +591,7 @@ MonoBehaviour:
   chomp_sound:
   - {fileID: 8300000, guid: 5d4bfbbb1befd1c4f8b76ddd062c0c25, type: 3}
   - {fileID: 8300000, guid: f36e9b37cb50aae44b9827a7e2489899, type: 3}
+  background: {fileID: 1736264098449217198}
   totalTime: 1.5
   shake_amount: {x: 0.01, y: 0.01, z: 0, w: 0}
   shake_time: 0.1
@@ -1123,6 +1124,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a52d7c792554ec54dbcfaa87e32a8f65, type: 3}
+--- !u!4 &1736264098449217198 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 656394973633062256, guid: a52d7c792554ec54dbcfaa87e32a8f65, type: 3}
+  m_PrefabInstance: {fileID: 1736264098449217197}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

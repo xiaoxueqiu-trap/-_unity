@@ -48,9 +48,10 @@ public class Event_gaojianguo : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = UnityEngine.Random.Range(0.45f, 0.55f);
 
@@ -60,7 +61,6 @@ public class Event_gaojianguo : plantparent
         //ÑªÁ¿
         hp_rank1 = allhp / 3f * 2f;
         hp_rank2 = allhp / 3f;
-        rank = 0;
 
         animation_script.animation_play(spineAnimationState,0, ani_idle, true, anim_speed);
 

@@ -44,10 +44,10 @@ public class Event_huapen : plantparent
 
         init();
     }
-    protected override void Start()
-    {
-        base.Start();
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0f };
 
         //∂Øª≠±‰¡ø

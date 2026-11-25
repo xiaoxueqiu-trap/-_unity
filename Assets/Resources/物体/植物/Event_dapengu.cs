@@ -69,14 +69,13 @@ public class Event_dapengu : plantparent
         init(false);
         if (!global.fight_data.是否为夜晚)
             sleep = true;
-    }
-    protected override void Start()
-    {
-        base.Start();
-        
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f ,0.5f};
-        ani_time_now = UnityEngine.Random.Range(0, ani_time);
+    }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        ani_time_now = UnityEngine.Random.Range(0, ani_time);
         //动画变量
         if (sleep && !no_sleep)
         {
@@ -90,11 +89,6 @@ public class Event_dapengu : plantparent
             ani_action = 0;
             animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
         }
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
-
         //绘制
         color_calculate();
         if (_renderer != null)
@@ -103,6 +97,14 @@ public class Event_dapengu : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
     }
 
     // Update is called once per frame

@@ -76,6 +76,9 @@ public class Event_anjianchangjian : MonoBehaviour
                 case "z":
                     global.Œﬁ¿‰»¥ = !global.Œﬁ¿‰»¥;
                     break;
+                case "x":
+                    global.no_zombie_create = !global.no_zombie_create;
+                    break;
             }
         }
     }

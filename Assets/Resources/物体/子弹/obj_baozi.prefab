@@ -5021,6 +5021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shoot_Bullet_Prefab_Use: {fileID: 11400000, guid: 80cf02621849c054ab3c97434d153bab, type: 2}
+  obj_self: {fileID: 0}
   terrian: 0
   is_plant: 1
   is_fly: 0

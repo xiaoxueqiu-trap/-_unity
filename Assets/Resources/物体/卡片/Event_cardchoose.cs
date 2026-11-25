@@ -204,6 +204,7 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
             c.zombie_data = zombie_data;
             c.is_imitate = is_imitate;
             c.serial_choose_num = serial_choose_num;
+            c.is_longcard_card = true;
             Destroy(gameObject);
         }
 

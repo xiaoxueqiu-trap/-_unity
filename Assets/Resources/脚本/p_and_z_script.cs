@@ -35,8 +35,9 @@ public class p_and_z_script : MonoBehaviour
         else
             real_atk = _atk;
 
-        if (_hurt_obj is zombie_normal zombie_normal_obj)
+        if (_hurt_obj is zombie_normal _zombie_normal_obj)
         {
+            var zombie_normal_obj = _zombie_normal_obj;
             if (zombie_normal_obj.is_die)
                 return (false,false);
 
@@ -61,10 +62,11 @@ public class p_and_z_script : MonoBehaviour
         if (object_get_parent(zombie_normal_obj.object_index) == obj_zombie_property or object_get_parent(zombie_normal_obj.object_index) == obj_zombie_car_property)
     {
         */
-
+            //气球
             if (zombie_normal_obj.fly_hp > 0)
             {
-                zombie_normal_obj.fly_hp -= real_atk;
+                if(!zombie_normal_obj.temp_unbeatable)
+                    zombie_normal_obj.fly_hp -= real_atk;
                 if (real_atk <= 0)
                 {
                     if (zombie_normal_obj.fly_hp > zombie_normal_obj.fly_allhp)
@@ -72,7 +74,7 @@ public class p_and_z_script : MonoBehaviour
                 }
                 else
                 {
-                    if (zombie_normal_obj.fly_hp < 0)
+                    if (zombie_normal_obj.fly_hp < 0 && !zombie_normal_obj.temp_unbeatable)
                         zombie_normal_obj.fly_hp = 0;
 
                     if (is_hit)
@@ -80,13 +82,14 @@ public class p_and_z_script : MonoBehaviour
                 }
                 return (false, false);
             }
-
+            //盾
             if (zombie_normal_obj.defence_hp > 0 && is_ignore_defence != 1 && zombie_normal_obj.defence_rank != 3)
             {
                 is_def = true;
                 if (real_atk < zombie_normal_obj.defence_hp)
                 {
-                    zombie_normal_obj.defence_hp -= real_atk;
+                    if (!zombie_normal_obj.temp_unbeatable)
+                        zombie_normal_obj.defence_hp -= real_atk;
                     if (real_atk <= 0)
                     {
                         if (zombie_normal_obj.defence_hp > zombie_normal_obj.defence_allhp)
@@ -106,9 +109,11 @@ public class p_and_z_script : MonoBehaviour
                 else
                 {
                     no_buff = true;
+
                     if (is_ignore_defence != 2)
                         real_atk -= zombie_normal_obj.defence_hp;
-                    zombie_normal_obj.defence_hp = 0;
+                    if (!zombie_normal_obj.temp_unbeatable)
+                        zombie_normal_obj.defence_hp = 0;
 
                     if (is_sound_play > 0 && !is_no_sound)
                         is_no_sound = zombie_normal_obj.hit_sound_play("defence");
@@ -119,14 +124,15 @@ public class p_and_z_script : MonoBehaviour
 
             if (is_sound_play == 1)
                 is_no_sound = true;
-
+            //帽子
             if (zombie_normal_obj.hat_hp > 0 && !is_ignore_hat && zombie_normal_obj.hat_rank != 3)
             {
                 if (buff_function != null && !no_buff)
                     buff_function?.Invoke(_hurt_obj);
                 if (real_atk < zombie_normal_obj.hat_hp)
                 {
-                    zombie_normal_obj.hat_hp -= real_atk;
+                    if (!zombie_normal_obj.temp_unbeatable)
+                        zombie_normal_obj.hat_hp -= real_atk;
                     if (real_atk <= 0)
                     {
                         if (zombie_normal_obj.hat_hp > zombie_normal_obj.hat_allhp)
@@ -144,14 +150,20 @@ public class p_and_z_script : MonoBehaviour
                 else
                 {
                     real_atk -= zombie_normal_obj.hat_hp;
-                    zombie_normal_obj.hat_hp = 0;
+                    if (!zombie_normal_obj.temp_unbeatable)
+                        zombie_normal_obj.hat_hp = 0;
                 }
             }
+            //本体
+            //共生本体血量互通
+            if (_hurt_obj.other_gongyuan is zombie_normal _zombie_normal_obj2)
+                zombie_normal_obj = _zombie_normal_obj2;
 
             if (real_atk < zombie_normal_obj.phy_hp)
             {
                 if (real_atk > 0 || !zombie_normal_obj.head_is_throw)
-                    zombie_normal_obj.phy_hp -= real_atk;
+                    if (!_zombie_normal_obj.temp_unbeatable)
+                        zombie_normal_obj.phy_hp -= real_atk;
                 if (real_atk <= 0)
                 {
                     if (zombie_normal_obj.phy_hp > zombie_normal_obj.phy_allhp)
@@ -160,45 +172,57 @@ public class p_and_z_script : MonoBehaviour
             }
             else
             {
-                zombie_normal_obj.phy_hp = 0;
-                switch (die_style)
+                if (!_zombie_normal_obj.temp_unbeatable)
                 {
-                    case 1:
-                        zombie_normal_obj.byboom = true;
-                        break;
-                    case 2:
-                        zombie_normal_obj.kill = 2;
-                        break;
+                    zombie_normal_obj.phy_hp = 0;
+                    switch (die_style)
+                    {
+                        case 1:
+                            zombie_normal_obj.byboom = true;
+                            _zombie_normal_obj.byboom = true;
+                            break;
+                        case 2:
+                            zombie_normal_obj.kill = 2;
+                            _zombie_normal_obj.kill = 2;
+                            break;
+                    }
                 }
             }
 
             if (buff_function != null && !no_buff)
                 buff_function?.Invoke(_hurt_obj);
             if (is_hit)
-                zombie_normal_obj.hit = true;
+                _zombie_normal_obj.hit = true;
             if (is_sound_play == 2 && !is_no_sound)
-                is_no_sound = zombie_normal_obj.hit_sound_play("none");
+                is_no_sound = _zombie_normal_obj.hit_sound_play("none");
 
             return (is_def,true);
         }
         else if (_hurt_obj is zombieparent || _hurt_obj is plantparent)
         {
+            var hurt_obj = _hurt_obj;
+            if (_hurt_obj.other_gongyuan)
+                hurt_obj = _hurt_obj.other_gongyuan;
+
             if (buff_function != null)
                 buff_function?.Invoke(_hurt_obj);
 
-            if (_hurt_obj.hp <= real_atk)
+            if (!_hurt_obj.temp_unbeatable)
             {
-                _hurt_obj.hp = 0;
-            }
-            else
-            {
-                _hurt_obj.hp -= real_atk;
+                if (hurt_obj.hp <= real_atk)
+                {
+                    hurt_obj.hp = 0;
+                }
+                else
+                {
+                    hurt_obj.hp -= real_atk;
+                }
             }
 
             if (real_atk <= 0)
             {
-                if (_hurt_obj.hp > _hurt_obj.allhp)
-                    _hurt_obj.hp = _hurt_obj.allhp;
+                if (hurt_obj.hp > hurt_obj.allhp)
+                    hurt_obj.hp = hurt_obj.allhp;
             }
             else
             {
@@ -214,19 +238,27 @@ public class p_and_z_script : MonoBehaviour
             return;
 
         var real_atk = _atk * (1 - _hurt_obj.zombie_damage_reduction);
-        if (_hurt_obj is plantparent hurt_obj)
+        if (_hurt_obj is plantparent)
         {
             if (_hurt_obj.is_meihuo_buff2 == 1)
                 return;
 
+            var hurt_obj = _hurt_obj;
+            if (_hurt_obj.other_gongyuan)
+                hurt_obj = _hurt_obj.other_gongyuan;
+
             if (hurt_obj.hp <= real_atk)
             {
-                _hurt_obj.zombie_eat_sound(true);
-                hurt_obj.hp = 0;
+                if (!_hurt_obj.temp_unbeatable)
+                {
+                    _hurt_obj.zombie_eat_sound(true);
+                    hurt_obj.hp = 0;
+                }
             }
             else
             {
-                hurt_obj.hp -= real_atk;
+                if (!_hurt_obj.temp_unbeatable)
+                    hurt_obj.hp -= real_atk;
             }
 
             if (real_atk <= 0)
@@ -264,7 +296,8 @@ public class p_and_z_script : MonoBehaviour
 
             if (zombie_normal_obj.fly_hp > 0)
             {
-                zombie_normal_obj.fly_hp -= real_atk;
+                if (!_hurt_obj.temp_unbeatable)
+                    zombie_normal_obj.fly_hp -= real_atk;
                 if (real_atk <= 0)
                 {
                     if (zombie_normal_obj.fly_hp > zombie_normal_obj.fly_allhp)
@@ -277,7 +310,8 @@ public class p_and_z_script : MonoBehaviour
             {
                 if (real_atk < zombie_normal_obj.defence_hp)
                 {
-                    zombie_normal_obj.defence_hp -= real_atk;
+                    if (!_hurt_obj.temp_unbeatable)
+                        zombie_normal_obj.defence_hp -= real_atk;
                     if (real_atk <= 0)
                     {
                         if (zombie_normal_obj.defence_hp > zombie_normal_obj.defence_allhp)
@@ -290,7 +324,8 @@ public class p_and_z_script : MonoBehaviour
                 {
                     if (is_ignore_defence != 2)
                         real_atk -= zombie_normal_obj.defence_hp;
-                    zombie_normal_obj.defence_hp = 0;
+                    if (!_hurt_obj.temp_unbeatable)
+                        zombie_normal_obj.defence_hp = 0;
                 }
 
             }
@@ -299,7 +334,8 @@ public class p_and_z_script : MonoBehaviour
             {
                 if (real_atk < zombie_normal_obj.hat_hp)
                 {
-                    zombie_normal_obj.hat_hp -= real_atk;
+                    if (!_hurt_obj.temp_unbeatable)
+                        zombie_normal_obj.hat_hp -= real_atk;
                     if (real_atk <= 0)
                     {
                         if (zombie_normal_obj.hat_hp > zombie_normal_obj.hat_allhp)
@@ -310,14 +346,21 @@ public class p_and_z_script : MonoBehaviour
                 else
                 {
                     real_atk -= zombie_normal_obj.hat_hp;
-                    zombie_normal_obj.hat_hp = 0;
+                    if (!_hurt_obj.temp_unbeatable)
+                        zombie_normal_obj.hat_hp = 0;
                 }
             }
+
+            //本体
+            //共生本体血量互通
+            if (_hurt_obj.other_gongyuan is zombie_normal _zombie_normal_obj2)
+                zombie_normal_obj = _zombie_normal_obj2;
 
             if (real_atk < zombie_normal_obj.phy_hp)
             {
                 if (real_atk > 0 || !zombie_normal_obj.head_is_throw)
-                    zombie_normal_obj.phy_hp -= real_atk;
+                    if (!_hurt_obj.temp_unbeatable)
+                        zombie_normal_obj.phy_hp -= real_atk;
                 if (real_atk <= 0)
                 {
                     if (zombie_normal_obj.phy_hp > zombie_normal_obj.phy_allhp)
@@ -326,20 +369,27 @@ public class p_and_z_script : MonoBehaviour
             }
             else
             {
-                zombie_normal_obj.phy_hp = 0;
-                _hurt_obj.zombie_eat_sound(true);
+                if (!_hurt_obj.temp_unbeatable)
+                {
+                    zombie_normal_obj.phy_hp = 0;
+                    _hurt_obj.zombie_eat_sound(true);
+                }
             }
         }
         else if (_hurt_obj is zombieparent zombieparent_obj)
         {
             if (zombieparent_obj.hp <= real_atk)
             {
-                zombieparent_obj.hp = 0;
-                _hurt_obj.zombie_eat_sound(true);
+                if (!_hurt_obj.temp_unbeatable)
+                {
+                    zombieparent_obj.hp = 0;
+                    _hurt_obj.zombie_eat_sound(true);
+                }
             }
             else
             {
-                zombieparent_obj.hp -= real_atk;
+                if (!_hurt_obj.temp_unbeatable)
+                    zombieparent_obj.hp -= real_atk;
             }
 
             if (real_atk <= 0)
@@ -488,7 +538,7 @@ public class p_and_z_script : MonoBehaviour
         if (is_imitate)
         {
             var b = Instantiate(global.imitate_plant, pos, Quaternion.identity).GetComponent<Event_mofangzhe>();
-            b.card_data = card_data;
+            b.carddata = card_data;
         }
         else
         {
@@ -496,11 +546,7 @@ public class p_and_z_script : MonoBehaviour
             a = Instantiate(card_data.对应实例, pos, Quaternion.identity).GetComponent<plantparent>();
             a.plant_self_card = card_data.图案;
             a.plant_self_obj = card_data.对应实例;
-            a.种类 = card_data.植物类型;
-            a.名称 = card_data.植物名字;
-            a.水生 = card_data.水上植物;
-            a.瓦片 = card_data.瓦片上植物;
-            a.模仿灰色倍率 = card_data.模仿灰色倍率;
+            a.carddata = card_data;
         }
     }
 }

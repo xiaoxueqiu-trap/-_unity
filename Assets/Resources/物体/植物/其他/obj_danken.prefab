@@ -134,7 +134,7 @@ MonoBehaviour:
   self_transform: {fileID: 0}
   tempt_text: "\u4F60\u4E0D\u80FD\u628A\u690D\u7269\u79CD\u5728\u5F39\u5751\u4E0A"
   "\u540D\u79F0": "\u5F39\u5751"
-  alltime: 20
+  alltime: 180
   danken_spr1:
   - {fileID: -1105581650, guid: 483e0e3968d346240b7fb5a960d2585c, type: 3}
   - {fileID: -1024223598, guid: 483e0e3968d346240b7fb5a960d2585c, type: 3}

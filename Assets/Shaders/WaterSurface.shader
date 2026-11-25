@@ -3,7 +3,7 @@ Shader "Custom/2D/WaterSurface"
     Properties
     {
         [MainTexture] _MainTex ("水面纹理", 2D) = "white" {}
-        [MainColor]   _BaseColor ("整体色调", Color) = (1,1,1,1)
+        _BaseColor ("整体色调", Color) = (1,1,1,1)
         _WaterColor        ("水体颜色", Color) = (0.2, 0.55, 0.85, 1)
         _WaterColorStrength("水色混合强度", Range(0,1)) = 0.3
 

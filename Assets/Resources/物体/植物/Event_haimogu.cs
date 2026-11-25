@@ -70,10 +70,13 @@ public class Event_haimogu : plantparent
         init(false);
         if (!global.fight_data.ÊÇ·ñÎªÒ¹Íí)
             sleep = true;
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         //                         idle,fight,sleep
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f, 0.5f};
@@ -97,9 +100,6 @@ public class Event_haimogu : plantparent
         //ÉËº¦
         atk = 20;
         is_fight = false;
-
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         bullet_dx = 0.05f;
 

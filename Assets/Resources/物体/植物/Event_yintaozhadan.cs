@@ -51,9 +51,10 @@ public class Event_yintaozhadan : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = 0.5f;
 

@@ -71,7 +71,6 @@ namespace Spine.Unity.Examples {
 				targetCamera = Camera.main;
 
 			propertyBlock = new MaterialPropertyBlock();
-			CreateQuadChild();
 		}
 		void Update()
 		{
@@ -115,6 +114,9 @@ namespace Spine.Unity.Examples {
 		}
 
 		void OnEnable () {
+			// 延迟到启用时才创建 RenderTexture quad，组件默认关闭时不会产生额外物体/材质开销
+			if (quad == null)
+				CreateQuadChild();
 			skeletonRenderer.OnMeshAndMaterialsUpdated += RenderOntoQuad;
 #if HAS_FORCE_RENDER_OFF
 			meshRenderer.forceRenderingOff = true;

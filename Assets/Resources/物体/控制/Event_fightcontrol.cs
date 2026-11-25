@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Entities.UniversalDelegates;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -129,8 +130,11 @@ public class Event_fightcontrol : MonoBehaviour
     void Update()
     {
         suntime -= Time.deltaTime;
-        wavetime -= Time.deltaTime;
-        time -= Time.deltaTime;
+        if (!global.no_zombie_create)
+        {
+            wavetime -= Time.deltaTime;
+            time -= Time.deltaTime;
+        }
 
         now_zombie_hp = 0;
         all_now_zombie_hp = 0;
@@ -231,7 +235,7 @@ public class Event_fightcontrol : MonoBehaviour
         //最后一波
         if (global.flag >= global.allflag && global.infinity_flag == 0)
         {
-            if (is_last_wave)
+            if (is_last_wave && global.no_win <= 0)
             {
                 global.instance_create(obj_lastwave, global.main_camera_pos + new UnityEngine.Vector3(0, 0, 10), UnityEngine.Quaternion.identity, "layer_ui", 0);
                     GameWorld.Instance.sound_play(lastwave_sound);
@@ -442,6 +446,13 @@ public class Event_fightcontrol : MonoBehaviour
         List<Zombie_data> save_z = new List<Zombie_data>();
         var zamboni = false;
         var qiqiu = false;
+        
+        var line = new List<int> { 1,2,3,4,5 }
+            .OrderBy(x => UnityEngine.Random.value)
+            .ToList();
+        
+        var _line = 0;
+        var line_now = 0;
         while (global.comes > 0)
         {
             for (var i = 0; i < global.zombie_data_all.Count; i++)
@@ -458,7 +469,7 @@ public class Event_fightcontrol : MonoBehaviour
                 Application.Quit();
             }
 
-            var _grass_x = UnityEngine.Random.Range(10.7f, 11.2f);
+            var _grass_x = 0;//UnityEngine.Random.Range(10.7f, 11.2f);
 
             var grass_pos = grass_script.scr_grass(_grass_x, 0, false);
 
@@ -468,7 +479,16 @@ public class Event_fightcontrol : MonoBehaviour
             if (zombiedata.僵尸名称 == "气球僵尸")
                 qiqiu = true;
             var hete_data = hete_calculate(zombiedata);
-            var zombie1 = p_and_z_script.scr_zombie_create(zombiedata, hete_data, grass_pos.x, UnityEngine.Random.Range(1, global.本关行数 + 1));
+            
+            if (_line < line.Count)
+            {
+                line_now = line[_line++];
+            }
+            else
+            {
+                line_now = UnityEngine.Random.Range(1, global.本关行数 + 1);
+            }
+            var zombie1 = p_and_z_script.scr_zombie_create(zombiedata, hete_data, grass_pos.x, line_now);
             all_zombie_hp += zombie1.allhp;
             zombie1.flag = global.flag;
 

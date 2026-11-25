@@ -52,10 +52,10 @@ public class Event_huobaolajiao : plantparent
 
         init();
     }
-    protected override void Start()
-    {
-        base.Start();
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
         anim_speed = 0.75f;
 
         //∂Øª≠±‰¡ø

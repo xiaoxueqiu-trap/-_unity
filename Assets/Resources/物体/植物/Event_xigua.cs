@@ -69,11 +69,14 @@ public class Event_xigua : plantparent
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f };
 
@@ -90,10 +93,6 @@ public class Event_xigua : plantparent
 
         //自身高度
         phigh = 1f;
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         bullet_dx = 0.05f;
 
@@ -194,6 +193,7 @@ public class Event_xigua : plantparent
         if (temp_object[0] != null)
         {
             var temp_zombie = temp_object[0];
+            bullet.zombie_layer_num = temp_zombie.layer_num;
             var zsetting = temp_zombie.be_throw_setting;
             
             var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
@@ -209,7 +209,7 @@ public class Event_xigua : plantparent
 
             // 3. 计算初始水平速度
             var hsp = (temp_zombie.transform.position.x - bullet_dx - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
-
+            bullet.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
             bullet.hsp = hsp;
             bullet.vsp = vspeed;
         }

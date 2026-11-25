@@ -23,6 +23,7 @@ MonoBehaviour:
   "\u5361\u724C\u4F4D\u7F6E": {x: 0, y: -0.1, z: 0}
   "\u5361\u724C\u5927\u5C0F": {x: 0.24, y: 0.24, z: 1}
   "\u653E\u7F6E\u663E\u793A\u504F\u79FB": {x: 0, y: 0, z: 0}
+  "\u653E\u7F6E\u663E\u793A\u5927\u5C0F": {x: 1, y: 1, z: 1}
   vectorX: 0.8
   vectorY: 0.8
   "\u4E0D\u80FD\u79CD\u5728\u67D0\u79CD\u7C7B\u578B\u4E0A": 3

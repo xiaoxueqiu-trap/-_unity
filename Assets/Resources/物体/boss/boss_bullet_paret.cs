@@ -12,24 +12,20 @@ public class boss_bullet_paret : MonoBehaviour
     public int style = 0;
 
     //移动
-    protected Vector3 main_pos;
     protected Vector3 start_pos;
     protected bool is_change_pos;
-    protected float change_pos_time;
+    public float change_pos_time;
     protected float change_pos_alltime;
 
     //抛射
     public float top = 1f;
 
-    protected Rigidbody2D rb;
-
     //是否落地
     public bool is_throw = false;
+    public Vector3 velocity;
     // Start is called before the first frame update
     protected virtual void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        
         if(style == 1)
         {
             phy_calculate();
@@ -59,16 +55,15 @@ public class boss_bullet_paret : MonoBehaviour
                             transform.position = goal_pos;
                             is_throw = true;
                         }
+                        velocity = (goal_pos - start_pos).normalized *  change_pos_speed;
                     }
                     else
                     {
                         if (change_pos_time < change_pos_alltime)
                         {
-                            {
-                                float t = Mathf.Clamp01(change_pos_time / change_pos_alltime);
-                                change_pos_time += Time.deltaTime;
-                                transform.position = Vector3.Lerp(start_pos, goal_pos, t);
-                            }
+                            float t = Mathf.Clamp01(change_pos_time / change_pos_alltime);
+                            change_pos_time += Time.deltaTime;
+                            transform.position = Vector3.Lerp(start_pos, goal_pos, t);
                         }
                         else
                         {
@@ -80,6 +75,8 @@ public class boss_bullet_paret : MonoBehaviour
                     break;
                     //抛射
                 case 1:
+                    transform.position += velocity * Time.deltaTime;
+                    velocity -= new Vector3(0,change_pos_speed) * Time.deltaTime;
                     if (change_pos_time > change_pos_alltime)
                     {
                         is_throw = true;
@@ -92,13 +89,11 @@ public class boss_bullet_paret : MonoBehaviour
         }
         
     }
-    protected virtual void phy_calculate()
+    public virtual void phy_calculate()
     {
         Vector2 start = transform.position;
         Vector2 end = goal_pos;
         var g = change_pos_speed;
-        rb.gravityScale = g;
-        var gravity = -g * Physics2D.gravity.y;
 
         float dx = end.x - start.x;
         float dy = end.y - start.y;
@@ -114,22 +109,21 @@ public class boss_bullet_paret : MonoBehaviour
         }
 
         // 计算垂直速度分量
-        float vy = Mathf.Sqrt(2 * Mathf.Abs(gravity) * actualMaxHeightFromStart);
+        float vy = Mathf.Sqrt(2 * Mathf.Abs(g) * actualMaxHeightFromStart);
 
         // 计算飞行时间
         // 上升时间
-        float timeToApex = vy / Mathf.Abs(gravity);
+        float timeToApex = vy / Mathf.Abs(g);
         // 从顶点下降到目标的时间
         float fallDistance = actualMaxHeightFromStart - dy;
-        float timeFromApexToTarget = Mathf.Sqrt(2 * fallDistance / Mathf.Abs(gravity));
+        float timeFromApexToTarget = Mathf.Sqrt(2 * fallDistance / Mathf.Abs(g));
 
         float totalTime = timeToApex + timeFromApexToTarget;
 
         // 计算水平速度分量
         float vx = dx / totalTime;
 
-        rb.velocity = new Vector2(vx, vy);
+        velocity = new Vector2(vx, vy);
         change_pos_alltime = totalTime;
     }
-
 }

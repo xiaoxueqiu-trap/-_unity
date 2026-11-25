@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &415498009265058197
+--- !u!1 &367214015613251539
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,10 +8,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1540059084155350864}
-  - component: {fileID: 8104329988552681004}
-  - component: {fileID: 8113179217052788526}
-  - component: {fileID: 2134942432899811402}
+  - component: {fileID: 2388677662110376232}
+  - component: {fileID: 5584237619200511564}
+  - component: {fileID: 2497671479968977190}
+  - component: {fileID: 7346279802404289490}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_Jackson)
   m_TagString: Untagged
@@ -19,36 +19,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1540059084155350864
+--- !u!4 &2388677662110376232
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415498009265058197}
+  m_GameObject: {fileID: 367214015613251539}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7684609624791945324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8104329988552681004
+--- !u!33 &5584237619200511564
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415498009265058197}
+  m_GameObject: {fileID: 367214015613251539}
   m_Mesh: {fileID: 0}
---- !u!23 &8113179217052788526
+--- !u!23 &2497671479968977190
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415498009265058197}
+  m_GameObject: {fileID: 367214015613251539}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -84,20 +84,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2134942432899811402
+--- !u!114 &7346279802404289490
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415498009265058197}
+  m_GameObject: {fileID: 367214015613251539}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   skeletonDataAsset: {fileID: 11400000, guid: 933df58ae9afc1545bf901c9dc508e9e, type: 2}
-  initialSkinName: 
+  initialSkinName: main
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
   initialFlipY: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   physicsMovementRelativeTo: {fileID: 0}
   updateTiming: 1
   unscaledTime: 0
-  _animationName: anim_walk
+  _animationName: 
   loop: 1
   timeScale: 1
 --- !u!1 &7884037824554986303
@@ -241,7 +241,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1540059084155350864}
+  - {fileID: 2388677662110376232}
   - {fileID: 8455097708631881454}
   - {fileID: 7623338630544288574}
   m_Father: {fileID: 6538460683379273874}
@@ -310,11 +310,15 @@ MonoBehaviour:
   is_fly: 0
   eat_change_line: 0
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
   be_throw_setting: {x: -0.2, y: 0.7}
   mask_depth: 0
   zhanwei_select: 0
+  unbeatable: 0
+  temp_unbeatable: 0
   allhp: 500
   hp: 500
   hit: 0
@@ -341,6 +345,8 @@ MonoBehaviour:
   no_dizzy: 0
   no_rampage: 0
   is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0
   layer_num: 0
   layer_id: 
@@ -355,8 +361,6 @@ MonoBehaviour:
   flag: 0
   kill: 0
   byboom: 0
-  unbeatable: 0
-  temp_phyhp: 500
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1

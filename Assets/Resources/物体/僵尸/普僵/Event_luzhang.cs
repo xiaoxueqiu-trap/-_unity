@@ -27,11 +27,12 @@ public class Event_luzhang : zombie_normal
     SkeletonAnimation skeletonAnimation2;
 
     private string ani_idle;
-    private string ani_fight;
-    private string ani_walk;
-    private string ani_death;
-    private string ani_la;
+    private string[] ani_fight;
+    private string[] ani_walk;
+    private string[] ani_death;
+    private string[] ani_la;
     private float[] anim_speed;
+    private int anim_is_swim = 0;
 
     private int ani_action;
 
@@ -42,7 +43,8 @@ public class Event_luzhang : zombie_normal
     [Header("la时间2")]
     public float la2 = 1f;
     private float temp_time;
-
+    private Vector3 now_bullet_get_pos_offset;
+    
     //插槽图ͣ插槽图
     private float[][] walk_time_slot;
     private float[][] walk_dis_slot;
@@ -74,11 +76,38 @@ public class Event_luzhang : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[3][];
+        walk_time_slot[0] = new float[] { 0f, 12f ,16f,20f,24f,32f,40f,46f};//走1
+        walk_time_slot[1] = new float[] { 0f ,16f,23f,39f,46f};//走2
+        walk_time_slot[2] = new float[] { 0f, 12f ,16f,20f,24f,32f,40f,41f};//游泳
+        walk_dis_slot = new float[3][];
+        walk_dis_slot[0] = new float[] { 9.9f, -7.1f ,-10.5f,-11f,-11f,-29.9f,-39.4f,-40f};
+        walk_dis_slot[1] = new float[] { 9.9f, -10.5f,-11f,-39.4f,-40f};
+        walk_dis_slot[2] = new float[] { 9.9f, -7.1f ,-10.5f,-11f,-11f,-29.9f,-39.4f,-40f};
+
+        string[] _walk = { "anim_walk", "anim_walk2" };
+        string[] _idle = { "anim_idle", "anim_idle2" };
+        string[] _death = { "anim_death", "anim_death2" };
+        ani_idle = _idle[UnityEngine.Random.Range(0, _idle.Length)];
+        ani_walk = new string[]{_walk[UnityEngine.Random.Range(0, _walk.Length)],"anim_swim"};
+        ani_fight = new string[]{ "anim_eat","anim_water_eat"};
+        ani_death= new string[]{ _death[UnityEngine.Random.Range(0, _death.Length)],"anim_waterdeath"};
+        ani_la = new string[]{ "anim_la","anim_swim_la"};
+        anim_is_swim = 0;
+        if (ani_death[anim_is_swim] == "anim_death2")
+        {
+            die_sprite_rank = 1;
+        }
+        else
+            die_sprite_rank = 0;
+        
+        anim_speed = new float[] { UnityEngine.Random.Range(0.4f,0.6f), 1f, 0.7f ,0f};
     }
     protected override void Start()
     {
         base.Start();
-
+        now_bullet_get_pos_offset = be_throw_setting;
         if (hete_data != null)
         {
             if(hete_data.皮肤 != "")
@@ -110,39 +139,16 @@ public class Event_luzhang : zombie_normal
             }
         }
 
-        walk_time_slot = new float[2][];
-        walk_time_slot[0] = new float[] { 0f, 12f ,16f,20f,24f,32f,40f,46f};
-        walk_time_slot[1] = new float[] { 0f ,16f,23f,39f,46f};
-        walk_dis_slot = new float[2][];
-        walk_dis_slot[0] = new float[] { 9.9f, -7.1f ,-10.5f,-11f,-11f,-29.9f,-39.4f,-40f};
-        walk_dis_slot[1] = new float[] { 9.9f, -10.5f,-11f,-39.4f,-40f};
-
-        string[] _walk = { "anim_walk", "anim_walk2" };
-        string[] _idle = { "anim_idle", "anim_idle2" };
-        string[] _death = { "anim_death", "anim_death2" };
-        ani_idle = _idle[UnityEngine.Random.Range(0, _idle.Length)];
-        ani_walk = _walk[UnityEngine.Random.Range(0, _walk.Length)];
-        ani_fight = "anim_eat";
-        ani_death = _death[UnityEngine.Random.Range(0, _death.Length)];
-        ani_la = "anim_la";
-        if (ani_death == "anim_death2")
-        {
-            die_sprite_rank = 1;
-        }
-        else
-            die_sprite_rank = 0;
-
-        anim_speed = new float[] { UnityEngine.Random.Range(0.4f,0.6f), 1f, 0.7f ,0f};
-
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
-        animation_script.animation_play(spineAnimationState,0, ani_walk, true, anim_speed[0]);
+        animation_script.animation_play(spineAnimationState,0, ani_walk[anim_is_swim], true, anim_speed[0]);
         bool[] is_tongue = { false, true };
         skeleton.FindSlot("Zombie_bucket1").Attachment = null;
         skeleton.FindSlot("Zombie_outerarm_screendoor").A = 0;
         skeleton.FindSlot("Zombie_innerarm_screendoor_hand").A = 0;
         skeleton.FindSlot("Zombie_screendoor1").A = 0;
         skeleton.FindSlot("Zombie_innerarm_screendoor").A = 0;
-        skeleton.FindSlot("Zombie_duckytube_whole").A = 0;
+        if(!is_in_waterline && anim_is_swim == 0)
+            skeleton.FindSlot("Zombie_duckytube_whole").A = 0;
         skeleton.FindSlot("Zombie_flaghand").Attachment = null;
         if (is_tongue[UnityEngine.Random.Range(0, is_tongue.Length)])
             skeleton.FindSlot("Zombie_tongue").A = 0;
@@ -178,12 +184,15 @@ public class Event_luzhang : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -252,7 +261,7 @@ public class Event_luzhang : zombie_normal
                         if (temp_time <= 0)
                         {
                             ani_action = 3;
-                            animation_script.animation_play(spineAnimationState, 0, ani_la, false, anim_speed[ani_action]);
+                            animation_script.animation_play(spineAnimationState, 0, ani_la[anim_is_swim], false, anim_speed[ani_action]);
                             temp_time = la2;
                             GameWorld.Instance.sound_play(zombie_prefab_use.la_sound[UnityEngine.Random.Range(0, zombie_prefab_use.la_sound.Length)]);
                         }
@@ -268,7 +277,7 @@ public class Event_luzhang : zombie_normal
                         if (temp_time <= 0)
                         {
                             ani_action = 0;
-                            animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
+                            animation_script.animation_play(spineAnimationState, 0, ani_walk[anim_is_swim], true, anim_speed[ani_action]);
                             change_anim = 0;
                         }
                     }
@@ -287,14 +296,14 @@ public class Event_luzhang : zombie_normal
                             if (eat_plant)
                             {
                                 ani_action = 1;
-                                animation_script.animation_play(spineAnimationState, 0, ani_fight, true, anim_speed[ani_action]);
+                                animation_script.animation_play(spineAnimationState, 0, ani_fight[anim_is_swim], true, anim_speed[ani_action]);
                             }
                             break;
                         case 1:
                             if (!eat_plant)
                             {
                                 ani_action = 0;
-                                animation_script.animation_play(spineAnimationState, 0, ani_walk, true, anim_speed[ani_action]);
+                                animation_script.animation_play(spineAnimationState, 0, ani_walk[anim_is_swim], true, anim_speed[ani_action]);
                             }
                             else
                             {
@@ -309,8 +318,8 @@ public class Event_luzhang : zombie_normal
                 if (ani_action == 0)
                 {
                     int now_anim = 0;
-                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
-                    switch (ani_walk)
+                    float the_speed = currentEntry.TimeScale * main.localScale.x;
+                    switch (ani_walk[anim_is_swim])
                     {
                         case "anim_walk":
                             now_anim = 0;
@@ -318,6 +327,10 @@ public class Event_luzhang : zombie_normal
                             break;
                         case "anim_walk2":
                             now_anim = 1;
+                            normal_hsp = 0.3f * the_speed;
+                            break;
+                        case "anim_swim":
+                            now_anim = 2;
                             normal_hsp = 0.3f * the_speed;
                             break;
                     }
@@ -331,7 +344,7 @@ public class Event_luzhang : zombie_normal
                             Vector3 min_dis = new Vector3((walk_dis_slot[now_anim][i]) / 100f, 0, 0);
                             Vector3 max_dis = new Vector3((walk_dis_slot[now_anim][i + 1]) / 100f, 0, 0);
 
-                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);
                         }
                     }
                 }
@@ -420,7 +433,7 @@ public class Event_luzhang : zombie_normal
                     now_speed = cool_speed * global.zombierampage;
                     currentEntry.TimeScale = anim_speed[2] * now_speed;
                     ani_action = 2;
-                    animation_script.animation_play(spineAnimationState,0,ani_death, false, anim_speed[ani_action]);
+                    animation_script.animation_play(spineAnimationState,0,ani_death[anim_is_swim], false, anim_speed[ani_action]);
 
                     is_die = true;
                 }
@@ -532,6 +545,54 @@ public class Event_luzhang : zombie_normal
             var bone_ag = bone.WorldRotationY - 90f;
             scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_ZombieHead, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 0);
             head_is_throw = true;
+        }
+    }
+    protected override void enter_water()
+    {
+        if(!is_in_waterline)
+            skeleton.FindSlot("Zombie_duckytube_whole").A = 1;
+        anim_is_swim = 1;
+        be_throw_setting -= new Vector2(0, water_depth);
+        change_water_idle();
+        is_noshadow = true;
+        var str = "layer_fight_line_bullet_" + layer_num.ToString();
+        var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
+        part.anim_name = "水花";
+        part.transform.localScale = Vector3.one * 0.6f;
+        GameWorld.Instance.sound_play(zombie_prefab_use.inwater_sound);
+    }
+
+    protected override void exit_water()
+    {
+        if(!is_in_waterline)
+            skeleton.FindSlot("Zombie_duckytube_whole").A = 0;
+        anim_is_swim = 0;
+        be_throw_setting = now_bullet_get_pos_offset;
+        is_noshadow = false;
+        change_water_idle();
+        var str = "layer_fight_line_bullet_" + layer_num.ToString();
+        var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
+        part.anim_name = "水花";
+        part.transform.localScale = Vector3.one * 0.6f;
+        GameWorld.Instance.sound_play(zombie_prefab_use.inwater_sound);
+    }
+
+    void change_water_idle()
+    {
+        switch (ani_action)
+        {
+            case 0:
+                animation_script.animation_play(spineAnimationState, 0, ani_walk[anim_is_swim], true, anim_speed[ani_action]);
+                break;
+            case 1:
+                animation_script.animation_play(spineAnimationState, 0, ani_fight[anim_is_swim], true, anim_speed[ani_action]);
+                break;
+            case 2:
+                animation_script.animation_play(spineAnimationState,0,ani_death[anim_is_swim], false, anim_speed[ani_action]);
+                break;
+            case 3:
+                animation_script.animation_play(spineAnimationState, 0, ani_la[anim_is_swim], false, anim_speed[ani_action]);
+                break;
         }
     }
     protected override void car_kill()

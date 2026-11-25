@@ -6,16 +6,18 @@ using UnityEngine.Rendering;
 
 public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IHoverable
 {
-    [Header("Ô¤ÖÆÌåÒıÓÃ")]
+    [Header("é¢„åˆ¶ä½“å¼•ç”¨")]
     [SerializeField] private AudioClip snd_seedlift;
 
     public static List<cardfightparent> card_all = new List<cardfightparent>();
+
     protected List<Card_data> cards = new List<Card_data>();
     protected List<Zombie_data> zombie_cards = new List<Zombie_data>();
     [HideInInspector] public Card_data card_data;
     [HideInInspector] public Zombie_data zombie_data;
     private Card_data normal_card_data;
     private Zombie_data normal_zombie_data;
+    public bool is_longcard_card = false;
     protected Transform sqr;
     protected Transform sqr2;
     protected Vector3 startpos;
@@ -40,19 +42,19 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
     [HideInInspector] public int cost;
 
     protected float end_pos;
-    [Header("ÎŞ·ÑÓÃ")]
+    [Header("æ— è´¹ç”¨")]
     public bool is_no_count = false;
-    [Header("ÎŞcd")]
+    [Header("æ— cd")]
     public bool is_no_cd = false;
-    [Header("Ò»´ÎĞÔ")]
+    [Header("ä¸€æ¬¡æ€§")]
     public bool is_once = false;
-    [Header("Êó±êÓÅÏÈ¼¶")]
+    [Header("é¼ æ ‡ä¼˜å…ˆçº§")]
     [SerializeField] private int _priority = 1;
     private bool _is_click = true;
     public int priority => _priority;
     public bool isClickable => _is_click;
     // Start is called before the first frame update
-    protected void Awake()
+    protected virtual void Awake()
     {
         card_all.Add(this);
         sorting_group = GetComponent<SortingGroup>();
@@ -75,19 +77,19 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         {
             normal_card_data = card_data;
             normal_zombie_data = zombie_data;
-            firstcd = card_data.³õÊ¼ÀäÈ´Ê±¼ä;
+            firstcd = card_data.åˆå§‹å†·å´æ—¶é—´;
 
             if (is_imitate)
             {
                 sprre.GetPropertyBlock(_propBlock);
                 _propBlock.SetFloat("_isGray", 1);
                 _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-                _propBlock.SetFloat("_Grayscale", card_data.Ä£·Â»ÒÉ«±¶ÂÊ.x);
-                _propBlock.SetFloat("GrayIntensity", card_data.Ä£·Â»ÒÉ«±¶ÂÊ.y);
+                _propBlock.SetFloat("_Grayscale", card_data.æ¨¡ä»¿ç°è‰²å€ç‡.x);
+                _propBlock.SetFloat("GrayIntensity", card_data.æ¨¡ä»¿ç°è‰²å€ç‡.y);
                 _propBlock.SetFloat("_RValue", 0.7f);
                 _propBlock.SetFloat("_GValue", 0.7f);
                 _propBlock.SetFloat("_BValue", 0.2f);
-                // Ó¦ÓÃĞŞ¸Ä
+                // åº”ç”¨ä¿®æ”¹
                 sprre.SetPropertyBlock(_propBlock);
             }
         }
@@ -95,19 +97,19 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         {
             normal_zombie_data = zombie_data;
 
-            firstcd = zombie_data.³õÊ¼ÀäÈ´Ê±¼ä;
+            firstcd = zombie_data.åˆå§‹å†·å´æ—¶é—´;
 
             if (is_imitate)
             {
                 sprre.GetPropertyBlock(_propBlock);
                 _propBlock.SetFloat("_isGray", 1);
                 _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-                _propBlock.SetFloat("_Grayscale", zombie_data.Ä£·Â»ÒÉ«±¶ÂÊ.x);
-                _propBlock.SetFloat("GrayIntensity", zombie_data.Ä£·Â»ÒÉ«±¶ÂÊ.y);
+                _propBlock.SetFloat("_Grayscale", zombie_data.æ¨¡ä»¿ç°è‰²å€ç‡.x);
+                _propBlock.SetFloat("GrayIntensity", zombie_data.æ¨¡ä»¿ç°è‰²å€ç‡.y);
                 _propBlock.SetFloat("_RValue", 0.7f);
                 _propBlock.SetFloat("_GValue", 0.7f);
                 _propBlock.SetFloat("_BValue", 0.2f);
-                // Ó¦ÓÃĞŞ¸Ä
+                // åº”ç”¨ä¿®æ”¹
                 sprre.SetPropertyBlock(_propBlock);
             }
         }
@@ -122,23 +124,35 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
     protected virtual void Update()
     {
         is_black = true;
-        if(global.ÎŞÀäÈ´)
+        if(global.æ— å†·å´)
             firstcd = 0;
         else  
             firstcd -= Time.deltaTime;
         warning_text = null;
-        var temp_plant = firstcd <= 0 && (global.×ÜÑô¹â >= cost || global.ÎŞÏŞÑô¹â);
+        var temp_plant = firstcd <= 0 && (global.æ€»é˜³å…‰ >= cost || global.æ— é™é˜³å…‰);
         if (temp_plant)
         {
             if (card_data)
             {
-                if (card_data.Ç°Ìá¸ü»»µÄÀàĞÍ != Card_data.plant_zhonglei.ÎŞ && card_data.Ç°Ìá¸ü»»µÄÀàĞÍ != Card_data.plant_zhonglei.ÕÏ°­Îï)
+                if (card_data.å‰ææ›´æ¢çš„ç±»å‹ != Card_data.plant_zhonglei.æ—  && card_data.å‰ææ›´æ¢çš„ç±»å‹ != Card_data.plant_zhonglei.éšœç¢ç‰©)
                 {
                     foreach (var p in plantparent.plant_all)
                     {
                         if (!p.tuopan_xuwu)
                         {
-                            if (p.Ãû³Æ == card_data.Ç°Ìá¸ü»»µÄÖ²Îï || p.ÖÖÀà == card_data.Ç°Ìá¸ü»»µÄÀàĞÍ)
+                            var is_huan = false;
+                            if (p.longqiujun_skill)
+                            {
+                                if (p.carddata.æ¤ç‰©åå­— == card_data.æ¤ç‰©åå­—)
+                                    is_huan = true;
+                            }
+                            else
+                            {
+                                if (p.carddata.æ¤ç‰©åå­— == card_data.å‰ææ›´æ¢çš„æ¤ç‰© || p.carddata.æ¤ç‰©ç±»å‹ == card_data.å‰ææ›´æ¢çš„ç±»å‹)
+                                    is_huan = true;
+                            }
+
+                            if(is_huan)
                             {
                                 if (p is Event_yumitoushou y)
                                 {
@@ -158,7 +172,7 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
                     }
                     if (is_black)
                     {
-                        warning_text = "ĞèÒª" + card_data.Ç°Ìá¸ü»»µÄÖ²Îï;
+                        warning_text = "éœ€è¦" + card_data.å‰ææ›´æ¢çš„æ¤ç‰©;
                     }
                 }
                 else
@@ -170,9 +184,9 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         else
         {
             if (firstcd > 0)
-                warning_text = "ÕıÔÚ×°ÌîÖĞ... " + firstcd.ToString("F1") + "s";
-            else if (global.×ÜÑô¹â < cost && !global.ÎŞÏŞÑô¹â)
-                warning_text = "Ã»ÓĞ×ã¹»µÄÑô¹â";
+                warning_text = "æ­£åœ¨è£…å¡«ä¸­... " + firstcd.ToString("F1") + "s";
+            else if (global.æ€»é˜³å…‰ < cost && !global.æ— é™é˜³å…‰)
+                warning_text = "æ²¡æœ‰è¶³å¤Ÿçš„é˜³å…‰";
         }
 
         float t = 0;
@@ -195,6 +209,10 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
     }
     public void OnClick()
     {
+        // å¡æ§½è¢« BOSS é”ä½æ—¶ä¸å¯å“åº”
+        if (is_longcard_card && global.boss_7_3_bancard > 0)
+            return;
+
         if (!is_can_plant)
         {
             is_click = true;
@@ -209,22 +227,22 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
     }
     public void OnHoverEnter()
     {
-        if (!global.¿¨ÅÆĞÅÏ¢)
+        if ((is_longcard_card && global.boss_7_3_bancard > 0) || !global.å¡ç‰Œä¿¡æ¯)
             return;
 
         is_xianshi = true;
         if(card_data != null)
-            global.¿¨ÅÆĞÅÏ¢.Show(card_data.Ö²ÎïÃû×Ö, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            global.å¡ç‰Œä¿¡æ¯.Show(card_data.æ¤ç‰©åå­—, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
         else if (zombie_data != null)
-            global.¿¨ÅÆĞÅÏ¢.Show(zombie_data.½©Ê¬Ãû³Æ, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            global.å¡ç‰Œä¿¡æ¯.Show(zombie_data.åƒµå°¸åç§°, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
     }
     public void OnHoverExit()
     {
         is_xianshi = false;
-        if (!global.¿¨ÅÆĞÅÏ¢)
+        if (!global.å¡ç‰Œä¿¡æ¯)
             return;
 
-        global.¿¨ÅÆĞÅÏ¢.Hide();
+        global.å¡ç‰Œä¿¡æ¯.Hide();
     }
 
     public void default_carddata(Card_data _card_data,Zombie_data _zombie_data)
@@ -233,27 +251,27 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         {
             card_data = _card_data;
             zombie_data = null;
-            sprre.sprite = card_data.Í¼°¸;
-            card_image.localPosition = card_data.¿¨ÅÆÎ»ÖÃ + new Vector3(0.25f, -0.35f, 0);
-            card_image.localScale = card_data.¿¨ÅÆ´óĞ¡;
+            sprre.sprite = card_data.å›¾æ¡ˆ;
+            card_image.localPosition = card_data.å¡ç‰Œä½ç½® + new Vector3(0.25f, -0.35f, 0);
+            card_image.localScale = card_data.å¡ç‰Œå¤§å°;
             if (!is_imitate)
-                GetComponent<SpriteRenderer>().sprite = card_data.¿¨µ×¿îÊ½;
+                GetComponent<SpriteRenderer>().sprite = card_data.å¡åº•æ¬¾å¼;
             if (!is_no_count && count_text != null)
                 count_text.text = cost.ToString();
-            objplant = card_data.¶ÔÓ¦ÊµÀı;
+            objplant = card_data.å¯¹åº”å®ä¾‹;
         }
         else if (_zombie_data != null)
         {
             zombie_data = _zombie_data;
             card_data = null;
-            sprre.sprite = zombie_data.½©Ê¬¿¨Í¼;
-            card_image.localPosition = zombie_data.¿¨ÅÆÎ»ÖÃ + new Vector3(0.25f, -0.35f, 0);
-            card_image.localScale = zombie_data.¿¨ÅÆ´óĞ¡;
+            sprre.sprite = zombie_data.åƒµå°¸å¡å›¾;
+            card_image.localPosition = zombie_data.å¡ç‰Œä½ç½® + new Vector3(0.25f, -0.35f, 0);
+            card_image.localScale = zombie_data.å¡ç‰Œå¤§å°;
             if (!is_imitate)
-                GetComponent<SpriteRenderer>().sprite = zombie_data.¿¨µ×¿îÊ½;
+                GetComponent<SpriteRenderer>().sprite = zombie_data.å¡åº•æ¬¾å¼;
             if (!is_no_count && count_text != null)
                 count_text.text = cost.ToString();
-            objplant = zombie_data.½©Ê¬ÊµÀı;
+            objplant = zombie_data.åƒµå°¸å®ä¾‹;
         }
     }
 
@@ -263,9 +281,9 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         {
             if (!_is_no_count)
             {
-                cost = card_data.·ÑÓÃ;
+                cost = card_data.è´¹ç”¨;
                 count_text.enabled = true;
-                count_text.text = card_data.·ÑÓÃ.ToString();
+                count_text.text = card_data.è´¹ç”¨.ToString();
             }
             else
             {
@@ -275,7 +293,7 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
 
             if (!_is_no_cd)
             {
-                cd = card_data.×ÜÀäÈ´Ê±¼ä;
+                cd = card_data.æ€»å†·å´æ—¶é—´;
                 if (firstcd > cd)
                     firstcd = cd;
             }
@@ -289,9 +307,9 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         {
             if (!_is_no_count)
             {
-                cost = zombie_data.·ÑÓÃ;
+                cost = zombie_data.è´¹ç”¨;
                 count_text.enabled = true;
-                count_text.text = zombie_data.·ÑÓÃ.ToString();
+                count_text.text = zombie_data.è´¹ç”¨.ToString();
             }
             else
             {
@@ -301,7 +319,7 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
 
             if (!_is_no_cd)
             {
-                cd = zombie_data.×ÜÀäÈ´Ê±¼ä;
+                cd = zombie_data.æ€»å†·å´æ—¶é—´;
                 if (firstcd > cd)
                     firstcd = cd;
             }
@@ -336,7 +354,7 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
             }
             if (global.plantwillset.main == this)
             {
-                if (firstcd > 0 || (global.×ÜÑô¹â < cost && !global.ÎŞÏŞÑô¹â))
+                if (firstcd > 0 || (global.æ€»é˜³å…‰ < cost && !global.æ— é™é˜³å…‰))
                 {
                     global.plantwillset.sr.enabled = false;
                     global.plantwillset.gameObject.SetActive(false);
@@ -345,8 +363,8 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
                 {
                     global.plantwillset.card_data = card_data;
                     global.plantwillset.zombie_data = null;
-                    global.plantwillset.sppr.sprite = card_data.Í¼°¸;
-                    global.plantwillset.sr.sprite = card_data.Í¼°¸;
+                    global.plantwillset.sppr.sprite = card_data.å›¾æ¡ˆ;
+                    global.plantwillset.sr.sprite = card_data.å›¾æ¡ˆ;
                 }
             }
         }
@@ -368,7 +386,7 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
             }
             if (global.plantwillset.main == this)
             {
-                if (firstcd > 0 || (global.×ÜÑô¹â < cost && !global.ÎŞÏŞÑô¹â))
+                if (firstcd > 0 || (global.æ€»é˜³å…‰ < cost && !global.æ— é™é˜³å…‰))
                 {
                     global.plantwillset.sr.enabled = false;
                     global.plantwillset.gameObject.SetActive(false);
@@ -377,8 +395,8 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
                 {
                     global.plantwillset.zombie_data = zombie_data;
                     global.plantwillset.card_data = null;
-                    global.plantwillset.sppr.sprite = zombie_data.½©Ê¬¿¨Í¼;
-                    global.plantwillset.sr.sprite = zombie_data.½©Ê¬¿¨Í¼;
+                    global.plantwillset.sppr.sprite = zombie_data.åƒµå°¸å¡å›¾;
+                    global.plantwillset.sr.sprite = zombie_data.åƒµå°¸å¡å›¾;
                 }
             }
         }
@@ -389,7 +407,7 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
         default_carddata(normal_card_data, normal_zombie_data);
         if (global.plantwillset.main == this)
         {
-            if (firstcd > 0 || (global.×ÜÑô¹â < cost && !global.ÎŞÏŞÑô¹â))
+            if (firstcd > 0 || (global.æ€»é˜³å…‰ < cost && !global.æ— é™é˜³å…‰))
             {
                 global.plantwillset.sr.enabled = false;
                 global.plantwillset.gameObject.SetActive(false);
@@ -400,15 +418,15 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
                 {
                     global.plantwillset.card_data = card_data;
                     global.plantwillset.zombie_data = null;
-                    global.plantwillset.sppr.sprite = card_data.Í¼°¸;
-                    global.plantwillset.sr.sprite = card_data.Í¼°¸;
+                    global.plantwillset.sppr.sprite = card_data.å›¾æ¡ˆ;
+                    global.plantwillset.sr.sprite = card_data.å›¾æ¡ˆ;
                 }
                 else if(zombie_data != null)
                 {
                     global.plantwillset.zombie_data = zombie_data;
                     global.plantwillset.card_data = null;
-                    global.plantwillset.sppr.sprite = zombie_data.½©Ê¬¿¨Í¼;
-                    global.plantwillset.sr.sprite = zombie_data.½©Ê¬¿¨Í¼;
+                    global.plantwillset.sppr.sprite = zombie_data.åƒµå°¸å¡å›¾;
+                    global.plantwillset.sr.sprite = zombie_data.åƒµå°¸å¡å›¾;
                 }
             }
         }
@@ -420,8 +438,8 @@ public class cardfightparent : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
 
         temp_warning_text = warning_text;
         if(card_data != null)
-            global.¿¨ÅÆĞÅÏ¢.Show(card_data.Ö²ÎïÃû×Ö, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            global.å¡ç‰Œä¿¡æ¯.Show(card_data.æ¤ç‰©åå­—, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
         else if (zombie_data != null)
-            global.¿¨ÅÆĞÅÏ¢.Show(zombie_data.½©Ê¬Ãû³Æ, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
+            global.å¡ç‰Œä¿¡æ¯.Show(zombie_data.åƒµå°¸åç§°, null, warning_text, transform, new Vector3(0.25f, -0.7f), new Vector3(0.25f, 0));
     }
 }

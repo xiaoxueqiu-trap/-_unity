@@ -64,9 +64,10 @@ public class Event_tudoulei : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { 0f, 0.5f, UnityEngine.Random.Range(0.45f, 0.55f) };
 
@@ -146,10 +147,8 @@ public class Event_tudoulei : plantparent
             c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 2), c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 2));
 
         global.main_camera.shake_camera(0.1f, new Vector4(0.04f, 0.07f, 0f, 0.02f));
-        var a = global.instance_create(obj_potato_boom, main.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_potato_boom>();
-        a.zhanwei_id = zhanwei_id;
-        a.zhanwei_select = zhanwei_select;
-        is_recycle_zhanwei = false;
-        Destroy(gameObject);
+        var _layer_id = "layer_fight_line_bullet_" + layer_num.ToString();
+        global.instance_create(obj_potato_boom, main.position, Quaternion.identity, _layer_id, -1);
+        scr_die(is_fuhuo,is_toumin);
     }
 }

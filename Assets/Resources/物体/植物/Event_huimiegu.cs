@@ -57,11 +57,11 @@ public class Event_huimiegu : plantparent
         if (!global.fight_data.是否为夜晚)
             sleep = true;
     }
-    protected override void Start()
-    {
-        base.Start();
 
-        anim_speed = new float[] { 1f, 0.5f };
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        anim_speed = new float[] { 1f, 0.7f };
 
         //动画变量
         if (sleep && !no_sleep)

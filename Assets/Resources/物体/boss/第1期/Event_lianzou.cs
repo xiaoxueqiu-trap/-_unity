@@ -47,7 +47,6 @@ public class Event_lianzou : zombie_normal
         base.Awake();
         main = transform.GetChild(0);
         main_child = main.GetChild(0);
-        main_child.localScale = Vector3.one * 0.85f;
         sorting_group = main.GetComponent<SortingGroup>();
         animator = main_child.GetComponent<Animator>();
         re = main_child.GetComponent<SpriteRenderer>();
@@ -191,7 +190,7 @@ public class Event_lianzou : zombie_normal
         }
         if (rank > 0)
         {
-            float the_speed = now_speed * transform.localScale.x * Mathf.Sign(main.localScale.x);
+            float the_speed = now_speed * main.localScale.x;
             normal_hsp = normal_speed * the_speed;
             transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
             if(jianxi)
@@ -214,6 +213,7 @@ public class Event_lianzou : zombie_normal
                         boss_script.plant_place_set(plant_list, temp_grasspos + new Vector3Int(-1, -1), temp_grasspos + new Vector3Int(-1, 0),new Vector3(0, -global.grass_dy), global.grass_dx * 2);
                         boss_script.plant_place_set(plant_list, temp_grasspos + new Vector3Int(-1, 1), temp_grasspos + new Vector3Int(0, 1),new Vector3(global.grass_dx, 0), global.grass_dx * 2);
                         boss_script.plant_place_set(plant_list, temp_grasspos + new Vector3Int(1, 0), temp_grasspos + new Vector3Int(1, 1),new Vector3(0, global.grass_dy), global.grass_dx * 2);
+                        //这里防止移动后的物体的endpos在另一格子上然后又被移动造成循环，所以用huge_no_move打断令移动过的不参与二次计算
                         var num = plant_list.Count;
                         if (num > 0)
                             for (var i = 0; i < num; i++)

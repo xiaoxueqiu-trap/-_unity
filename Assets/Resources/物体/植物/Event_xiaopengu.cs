@@ -64,14 +64,18 @@ public class Event_xiaopengu : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
+        
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         init(false);
         if (!global.fight_data.ÊÇ·ñÎªÒ¹Íí)
             sleep = true;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         //                         idle,fight,sleep
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f, 0.5f};
@@ -95,9 +99,6 @@ public class Event_xiaopengu : plantparent
         //ÉËº¦
         atk = 20;
         is_fight = false;
-
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         bullet_dx = 0.05f;
 

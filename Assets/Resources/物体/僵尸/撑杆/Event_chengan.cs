@@ -88,6 +88,23 @@ public class Event_chengan : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[2][];
+        walk_time_slot[0] = new float[] { 0f,36f };
+        walk_time_slot[1] = new float[] { 0f, 4f, 8f,16f,24f,28f,36f,40f,44f};
+        walk_dis_slot = new float[2][];
+        walk_dis_slot[0] = new float[] { 59.9f , 29.9f};
+        walk_dis_slot[1] = new float[] { 59.9f , 57f , 49.3f, 33f , 17.1f ,  7.8f , -7.2f,- 8.2f,- 7.9f };
+
+        ani_idle = "anim_idle";
+        ani_run = "anim_run";
+        ani_walk = "anim_walk";
+        ani_fight = "anim_eat";
+        ani_death = "anim_death";
+        ani_jump = "anim_jump";
+        
+        //                                    run,jump,walk,eat,die
+        anim_speed = new float[] { UnityEngine.Random.Range(1f, 1.1f), 0.8f,UnityEngine.Random.Range(0.3f, 0.4f), 0.7f, 0.7f };
     }
     protected override void Start()
     {
@@ -122,22 +139,6 @@ public class Event_chengan : zombie_normal
                 }
             }
         }
-
-        walk_time_slot = new float[2][];
-        walk_time_slot[0] = new float[] { 0f,36f };
-        walk_time_slot[1] = new float[] { 0f, 4f, 8f,16f,24f,28f,36f,40f,44f};
-        walk_dis_slot = new float[2][];
-        walk_dis_slot[0] = new float[] { 59.9f , 29.9f};
-        walk_dis_slot[1] = new float[] { 59.9f , 57f , 49.3f, 33f , 17.1f ,  7.8f , -7.2f,- 8.2f,- 7.9f };
-
-        ani_idle = "anim_idle";
-        ani_run = "anim_run";
-        ani_walk = "anim_walk";
-        ani_fight = "anim_eat";
-        ani_death = "anim_death";
-        ani_jump = "anim_jump";
-        //                                    run,jump,walk,eat,die
-        anim_speed = new float[] { UnityEngine.Random.Range(1f, 1.1f), 0.8f,UnityEngine.Random.Range(0.3f, 0.4f), 0.7f, 0.7f };
 
         //动画变量
         ani_action = 0;
@@ -174,12 +175,15 @@ public class Event_chengan : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -247,7 +251,7 @@ public class Event_chengan : zombie_normal
                         }
                         break;
                     case 1:
-                        transform.position -= new Vector3(global.grass_dx * 1.5f, 0, 0) * Time.deltaTime * currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                        transform.position -= new Vector3(global.grass_dx * 1.5f, 0, 0) * Time.deltaTime * currentEntry.TimeScale * main.localScale.x;
                         if (eat_plant)
                         {
                             Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu && c.is_high && (c.layer_num == layer_num || c.layer_num == eat_plant.layer_num));
@@ -307,7 +311,7 @@ public class Event_chengan : zombie_normal
                 //行走停
                 if (ani_action == 0 || ani_action == 2)
                 {
-                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                    float the_speed = currentEntry.TimeScale * main.localScale.x;
                     int now_anim = 0;
                     switch (ani_action)
                     {
@@ -330,7 +334,7 @@ public class Event_chengan : zombie_normal
                             Vector3 min_dis = new Vector3((walk_dis_slot[now_anim][i]) / 100f, 0, 0);
                             Vector3 max_dis = new Vector3((walk_dis_slot[now_anim][i + 1]) / 100f, 0, 0);
 
-                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;;
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);;
                         }
                     }
                 }
@@ -372,8 +376,8 @@ public class Event_chengan : zombie_normal
                     ice = 0;
                     dizzy = 0;
                     now_speed = cool_speed * global.zombierampage;
-                    currentEntry.TimeScale = anim_speed[2] * now_speed;
                     ani_action = 4;
+                    currentEntry.TimeScale = anim_speed[ani_action] * now_speed;
                     animation_script.animation_play(spineAnimationState,0,ani_death, false, anim_speed[ani_action]);
                     skeleton.FindSlot("Zombie_polevaulter_innerhand").A = 1;
                     skeleton.FindSlot("Zombie_polevaulter_innerarm_lower").A = 1;

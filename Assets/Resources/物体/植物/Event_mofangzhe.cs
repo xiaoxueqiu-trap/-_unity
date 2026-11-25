@@ -35,8 +35,7 @@ public class Event_mofangzhe : plantparent
     public bool use_sleep = false;
     private float[] anim_speed;
     private int ani_action;
-
-    public Card_data card_data;
+    
     [Header("待机时间")]
     public float idle_time = 2;
     [Header("旋转时间")]
@@ -61,9 +60,10 @@ public class Event_mofangzhe : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { 0.5f, 1f };
 
@@ -71,15 +71,7 @@ public class Event_mofangzhe : plantparent
         ani_action = 0;
         temp_time = idle_time;
         animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
-
-        plant_self_card = card_data.图案;
-        plant_self_obj = card_data.对应实例;
-        种类 = card_data.植物类型;
-        名称 = "模仿者";
-        水生 = card_data.水上植物;
-        瓦片 = card_data.瓦片上植物;
-        模仿灰色倍率 = card_data.模仿灰色倍率;
-
+        
         //绘制
         color_calculate();
         if (_renderer != null)
@@ -88,6 +80,13 @@ public class Event_mofangzhe : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        plant_self_card = carddata.图案;
+        plant_self_obj = carddata.对应实例;
     }
 
     // Update is called once per frame
@@ -127,16 +126,12 @@ public class Event_mofangzhe : plantparent
                     var str = "layer_fight_line_bullet_" + layer_num.ToString();
                     global.instance_create(obj_imitate_part, main.position + new Vector3(0, 0.2f, 0), Quaternion.identity, str, 1);
                     var a = Instantiate(plant_self_obj, transform.position, Quaternion.identity).GetComponent<plantparent>();
-                    a.plant_self_card = card_data.图案;
-                    a.plant_self_obj = card_data.对应实例;
-                    a.种类 = card_data.植物类型;
-                    a.名称 = card_data.植物名字;
-                    a.水生 = card_data.水上植物;
-                    a.瓦片 = card_data.瓦片上植物;
-                    a.模仿灰色倍率 = card_data.模仿灰色倍率;
+                    a.plant_self_card = carddata.图案;
+                    a.plant_self_obj = carddata.对应实例;
+                    a.carddata = carddata;
                     a.imitate = true;
                     if (use_sleep)
-                        a.sleep = is_sleep;
+                        a.set_sleep(is_sleep);
                     Destroy(gameObject);
                 }
                 break ;

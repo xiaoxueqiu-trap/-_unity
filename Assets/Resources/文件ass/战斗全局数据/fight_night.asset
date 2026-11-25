@@ -12,23 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d49f7010b00b8cf48a9fa6f11b23e104, type: 3}
   m_Name: fight_night
   m_EditorClassIdentifier: 
-  "\u672C\u5173\u51FA\u73B0\u7684\u50F5\u5C38": []
+  "\u672C\u5173\u51FA\u73B0\u7684\u50F5\u5C38":
+  - {fileID: 11400000, guid: df5e89e442e731b41b5bb7235c8fea15, type: 2}
+  - {fileID: 11400000, guid: a2e082d73351ff144b0e5919285b00ac, type: 2}
+  - {fileID: 11400000, guid: 1a63efa51148e904eb14dd4b0fd9fe49, type: 2}
   "\u672C\u5173\u51FA\u73B0\u7684\u5F02\u53D8":
   - {fileID: 11400000, guid: f50031ce0aab6fc47b86518e5e23a62f, type: 2}
   "\u5F02\u53D8\u51FA\u73B0\u6982\u7387": 0
-  "\u521D\u59CB\u51FA\u602A\u70B9\u6570": 1
-  "\u603B\u6CE2\u6570": 30
+  "\u521D\u59CB\u51FA\u602A\u70B9\u6570": 2
+  "\u603B\u6CE2\u6570": 1
   "\u521D\u59CB\u9633\u5149": 100000
-  "\u521D\u59CB\u50F5\u5C38\u5237\u65B0\u65F6\u95F4": 0
-  "\u662F\u5426\u51FA\u73B0\u8E66\u6781": 1
-  "\u5893\u7891\u51FA\u73B0\u7C7B\u578B": -1
+  "\u521D\u59CB\u50F5\u5C38\u5237\u65B0\u65F6\u95F4": 1
+  "\u662F\u5426\u51FA\u73B0\u8E66\u6781": 0
+  "\u5893\u7891\u51FA\u73B0\u7C7B\u578B": -2
   "\u521D\u59CB\u5893\u7891\u6570\u91CF": 5
   "\u5893\u7891\u53EC\u5524\u7C7B\u578B": 0
   "\u5893\u7891\u53EC\u5524\u7684\u50F5\u5C38":
   - {fileID: 11400000, guid: 246075fa52be011418c440a9640d7b19, type: 2}
   "\u662F\u5426\u6709\u96FE": 0
   "\u96FE\u6C14x\u4F4D\u7F6E": -5
-  "\u662F\u5426\u4E3A\u591C\u665A": 0
+  "\u662F\u5426\u4E3A\u591C\u665A": 1
   "\u662F\u5426\u6709\u6C34\u5730\u5F62": 1
   "\u662F\u5426\u6709\u74E6\u7247\u5730\u5F62": 1
   "\u6240\u6709\u5361\u724C\u662F\u5426\u53EF\u7528": 1
@@ -46,6 +49,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 74a2ece731229fe4ea0c5a30f0334e24, type: 2}
   - {fileID: 11400000, guid: c29bf45ba0fecca4aae7f35c9df6d255, type: 2}
   - {fileID: 11400000, guid: 037313fc45a201a4cb594e64b402d200, type: 2}
+  - {fileID: 11400000, guid: 20c80a479897e964ea84f6d17ddf0c95, type: 2}
+  - {fileID: 11400000, guid: 605fe3b99285db4478907f10e3a0580d, type: 2}
   "\u53EF\u9009\u62E9\u5361\u7247\u7684\u6700\u5927\u6570": 12
   terrain:
     serializedVersion: 2

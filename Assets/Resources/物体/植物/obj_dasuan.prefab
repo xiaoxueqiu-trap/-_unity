@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6435920942505251250}
   - component: {fileID: 7560453227847430952}
   - component: {fileID: 332338990843096557}
+  - component: {fileID: 165641062553265197}
   m_Layer: 0
   m_Name: Spine GameObject (Garlic)
   m_TagString: Untagged
@@ -312,13 +313,18 @@ MonoBehaviour:
   is_fly: 0
   eat_change_line: 1
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: 0, y: 0, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.5}
   mask_depth: 0
   zhanwei_select: 0
-  allhp: 300
-  hp: 300
+  unbeatable: 0
+  temp_unbeatable: 0
+  allhp: 500
+  hp: 500
   hit: 0
   white_alpha: 0
   view_pos: {x: 0, y: 0, z: 0}
@@ -343,6 +349,8 @@ MonoBehaviour:
   no_dizzy: 0
   no_rampage: 0
   is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0
   layer_num: 0
   layer_id: 
@@ -350,8 +358,12 @@ MonoBehaviour:
   boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   plant_prefab: {fileID: 11400000, guid: 9acc9ce689f534d46bfe2521071fc19c, type: 2}
+  skeletonRenderTexture: {fileID: 165641062553265197}
   other_stuff_offset:
   - {x: 0, y: 0.56, z: 0}
   - {x: 0, y: 0, z: 0}
@@ -360,7 +372,6 @@ MonoBehaviour:
   ladder_set: 0
   poge_jump_width: 0.1
   main_dirt_depth: 1
-  unbeatable: 0
   unhit_rank: 0
   is_high: 0
   is_zache: 0
@@ -378,7 +389,6 @@ MonoBehaviour:
   plant_self_obj: {fileID: 0}
   ladder: {fileID: 0}
   boss_zhenxie_time: 0
-  is_fenying: 0
   is_change_pos: 0
   change_pos_speed: 2
   end_pos: {x: 0, y: 0, z: 0}
@@ -738,3 +748,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5837860284288477502, guid: 5370f855c4d6bd749bd8f61596aa7c15, type: 3}
   m_PrefabInstance: {fileID: 5081328210316587398}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &165641062553265197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5260085735717474630}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e6ceb271c9af848ae53f2af1073d0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
+  maxRenderTextureSize: 1024
+  quad: {fileID: 0}
+  quadMaterial: {fileID: 2100000, guid: 0ebccf423d7ca9a44b87f850dbea5121, type: 2}
+  renderTexture: {fileID: 0}
+  targetCamera: {fileID: 0}
+  texture_size_add: {x: 0, y: 0, z: 0, w: 0}
+  shaderPasses: 00000000

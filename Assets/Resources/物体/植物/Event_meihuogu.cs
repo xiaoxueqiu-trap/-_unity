@@ -50,9 +50,10 @@ public class Event_meihuogu : plantparent
         if (!global.fight_data.ÊÇ·ñÎªÒ¹Íí)
             sleep = true;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.5f };
 

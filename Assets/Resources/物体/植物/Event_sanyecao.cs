@@ -54,11 +54,14 @@ public class Event_sanyecao : plantparent
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { 0.75f, 0.75f };
 
@@ -66,9 +69,6 @@ public class Event_sanyecao : plantparent
         ani_action = 0;
 
         animation_script.animation_play(spineAnimationState, 0, ani_idle, false, anim_speed[ani_action]);
-
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         //»æÖÆ
         color_calculate();

@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 5517295894178142683}
   - component: {fileID: 7864067048072156905}
   - component: {fileID: 5520888137721352587}
+  - component: {fileID: 65112052378495990}
   m_Layer: 0
   m_Name: Spine GameObject (melonplot)
   m_TagString: Untagged
@@ -352,6 +353,7 @@ MonoBehaviour:
   main: {fileID: 0}
   zhanwei_nowid: 0
   plant_prefab: {fileID: 11400000, guid: 9acc9ce689f534d46bfe2521071fc19c, type: 2}
+  skeletonRenderTexture: {fileID: 65112052378495990}
   other_stuff_offset:
   - {x: 0, y: 0.56, z: 0}
   - {x: 0, y: 0, z: 0}
@@ -745,3 +747,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5837860284288477502, guid: 5ebf9f98e357f04438f16bc9851ae5ac, type: 3}
   m_PrefabInstance: {fileID: 8484467739790885486}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &65112052378495990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8264578896247073353}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e6ceb271c9af848ae53f2af1073d0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
+  maxRenderTextureSize: 1024
+  quad: {fileID: 0}
+  quadMaterial: {fileID: 2100000, guid: 0ebccf423d7ca9a44b87f850dbea5121, type: 2}
+  renderTexture: {fileID: 0}
+  targetCamera: {fileID: 0}
+  texture_size_add: {x: 0, y: 0, z: 0, w: 0}
+  shaderPasses: 00000000

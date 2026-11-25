@@ -287,7 +287,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   start_sound: {fileID: 8300000, guid: a5cfeb076925d974e8f53e4b3f054930, type: 3}
-  music: {fileID: 8300000, guid: 5194f8270f39e4447a5e4c256684e3ef, type: 3}
+  music: {fileID: 8300000, guid: 1e14e91001bfa7c489a82cf21e144335, type: 3}
   bac_spr: {fileID: 21300000, guid: e9fc2c24f86e31140b24252ea7249fe1, type: 3}
   bac: {fileID: 1127766936}
   event_load_doors:

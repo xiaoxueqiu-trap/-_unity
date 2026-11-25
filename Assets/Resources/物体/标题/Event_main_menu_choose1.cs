@@ -94,8 +94,8 @@ public class Event_main_menu_choose1 : MonoBehaviour, GameWorld.IClickable, Game
 
     public void OnClick()
     {
-        if (is_black)
-            return;
+        //if (is_black)
+           // return;
 
         switch(scene_index)
         {
@@ -108,13 +108,13 @@ public class Event_main_menu_choose1 : MonoBehaviour, GameWorld.IClickable, Game
                 GameWorld.Instance.sound_play(over_sound);
                 break;
             case 1:
-                LoadSceneWithLoading("r_caodi");
+                LoadSceneWithLoading("r_测试");
                 break;
             case 2:
-                LoadSceneWithLoading("第一期");
+                LoadSceneWithLoading("第二期");
                 break;
             case 3:
-                LoadSceneWithLoading("第一期");
+                LoadSceneWithLoading("第二期");
                 break;
             case 4:
                 ui.click_setting();

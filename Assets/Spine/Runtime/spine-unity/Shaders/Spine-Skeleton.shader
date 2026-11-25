@@ -37,7 +37,7 @@ Shader "Spine/Skeleton" {
 		[Header(World Space Clip)]
 		[Toggle] _EnableClip ("Enable Clip", Float) = 0
 		_ClipBottomY ("xiabian_y", Float) = 0
-		[Toggle] _ClipBelow ("is_xiabian", Float) = 1
+		[Toggle] _ClipBelow ("is_xiabian", Float) = 0
 	}
 
 	SubShader {

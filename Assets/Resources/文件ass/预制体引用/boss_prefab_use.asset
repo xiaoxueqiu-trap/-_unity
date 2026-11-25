@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obj_boss_image: {fileID: 8156182610421613051, guid: 6088d180c7d7ef84085f0fc46a1be2a4, type: 3}
   obj_afterimage: {fileID: 6031831001844278274, guid: 47e2222413cb8024293bb6b579ca29d0, type: 3}
+  obj_spark_obj: {fileID: 8323401464796256146, guid: e8313e821d1ede449a7cf745ad414296, type: 3}

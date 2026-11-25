@@ -60,6 +60,15 @@ public class Event_binche : zombie_normal
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
         smoke.SetActive(false);
+        
+        ani_idle = "anim_drive";
+        ani_death = "anim_wheelie1";
+        ani_death2 = "anim_wheelie2";
+
+        anim_speed = new float[] { UnityEngine.Random.Range(0.5f, 0.6f), 0.5f, 0.5f };
+
+        // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
+        animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[0]);
     }
     protected override void Start()
     {
@@ -110,15 +119,6 @@ public class Event_binche : zombie_normal
             }
         }
 
-        ani_idle = "anim_drive";
-        ani_death = "anim_wheelie1";
-        ani_death2 = "anim_wheelie2";
-
-        anim_speed = new float[] { UnityEngine.Random.Range(0.5f, 0.6f), 0.5f, 0.5f };
-
-        // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
-        animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[0]);
-
         //动画变量
         ani_action = 0;
         phy_hp1 = phy_allhp * 2 / 3;
@@ -167,12 +167,15 @@ public class Event_binche : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "冰车";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -269,7 +272,7 @@ public class Event_binche : zombie_normal
                         p.scr_squash();
                     }
                 }
-                float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                float the_speed = currentEntry.TimeScale * main.localScale.x;
                 normal_hsp = normal_speed * the_speed;
                 transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
             }

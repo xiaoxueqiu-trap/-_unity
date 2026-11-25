@@ -13,9 +13,6 @@ public class Event_potato_boom : MonoBehaviour
     public float alltime = 2f;
     [Header("×ÖÌåÊ±¼ä")]
     public float font_alltime = 0.5f;
-
-    public int zhanwei_select;
-    public int zhanwei_id;
     // Start is called before the first frame update
     void Start()
     {
@@ -59,13 +56,5 @@ public class Event_potato_boom : MonoBehaviour
             else
                 Destroy(gameObject);
         }
-    }
-
-    void OnDestroy()
-    {
-        if (!gameObject.scene.isLoaded)
-            return;
-
-        global.zhanwei_remove(zhanwei_select, zhanwei_id);
     }
 }

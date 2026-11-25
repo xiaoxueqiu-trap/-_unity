@@ -11,6 +11,7 @@ public class Event_controller : MonoBehaviour
     [SerializeField] private GameObject obj_seedchooser_Background;
     [SerializeField] private GameObject obj_gameover_ui;
     [SerializeField] private AudioClip[] chomp_sound;
+    [SerializeField] private Transform background;
 
     private Vector3 endPoint;
     public float totalTime = 3f; // 总运动时间
@@ -33,13 +34,12 @@ public class Event_controller : MonoBehaviour
     public float shake_time = 0.1f;
     [Header("颜色时间")]
     public float light_time = 0.1f;
-
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     private void Awake()
     {
         global.main_camera_pos = transform.position;
         global.main_camera = this;
         spriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        global.background = background;
     }
     void Start()
     {
@@ -69,7 +69,7 @@ public class Event_controller : MonoBehaviour
         float t = Mathf.Clamp01(elapsedTime / totalTime);
         if (global.main_camera_pos != endPoint)
         {
-            elapsedTime += Time.deltaTime;
+            elapsedTime += Time.unscaledDeltaTime;   //进家冻结后镜头仍然要能动
             float smoothT = Mathf.SmoothStep(0f, 1f, t);
             global.main_camera_pos = Vector3.Lerp(startPoint, endPoint, smoothT);
         }
@@ -124,7 +124,7 @@ public class Event_controller : MonoBehaviour
                 case 4:
                     if (gameovertime > 0)
                     {
-                        gameovertime -= Time.deltaTime;
+                        gameovertime -= Time.unscaledDeltaTime;   //冻结时死亡倒计时照常走
                         if (gameovertime < 1 && chomp == 0)
                         {
                             GameWorld.Instance.sound_play(chomp_sound[UnityEngine.Random.Range(0, chomp_sound.Length)]);

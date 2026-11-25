@@ -171,9 +171,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   goal_pos: {x: 0, y: 0, z: 0}
+  real_pos: {x: 0, y: 0, z: 0}
   change_pos_speed: -1
   change_pos_time_: -1
   style: 0
+  change_pos_time: 0
   top: 1
   is_throw: 0
+  velocity: {x: 0, y: 0, z: 0}
   main: {fileID: 0}
+  boss5: {fileID: 0}
+  _style: 0
+  yun: {fileID: 8300000, guid: cbcb30ed37068c846bd06adf9212e675, type: 3}

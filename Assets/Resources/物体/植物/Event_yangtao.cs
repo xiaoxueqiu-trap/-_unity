@@ -65,12 +65,16 @@ public class Event_yangtao : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
+        
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f };
 
@@ -84,10 +88,6 @@ public class Event_yangtao : plantparent
         //…À∫¶
         atk = 20;
         is_fight = false;
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         //∑¢…‰∑ΩœÚ
         dir[0] = 30;

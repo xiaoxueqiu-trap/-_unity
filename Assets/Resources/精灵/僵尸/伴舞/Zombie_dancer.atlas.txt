@@ -1,57 +1,284 @@
 Zombie_dancer.png
-	size: 343, 78
+	size: 348, 523
 	filter: Linear, Linear
 	pma: true
+Cabbagepult_basket
+	bounds: 278, 281, 63, 40
+Cabbagepult_basket_overlay
+	bounds: 273, 239, 63, 40
+Cabbagepult_blink1
+	bounds: 285, 14, 18, 12
+	rotate: 90
+Cabbagepult_blink2
+	bounds: 289, 56, 18, 12
+	rotate: 90
+Cabbagepult_cabbage
+	bounds: 319, 162, 30, 27
+	rotate: 90
+Cabbagepult_eyebrow
+	bounds: 207, 340, 10, 8
+	rotate: 90
+Cabbagepult_head
+	bounds: 158, 291, 59, 47
+	rotate: 90
+Cabbagepult_leaf
+	bounds: 264, 9, 19, 19
+Cabbagepult_stalk1
+	bounds: 303, 56, 13, 15
+	rotate: 90
+Cabbagepult_stalk2
+	bounds: 188, 27, 23, 11
+Cabbagepult_stalk3
+	bounds: 325, 2, 16, 13
+Cabbagepult_stalk4
+	bounds: 320, 74, 9, 13
+CherryBomb_leaf1
+	bounds: 254, 54, 20, 20
+CherryBomb_leaf1tip
+	bounds: 92, 356, 9, 17
+CherryBomb_leaf2
+	bounds: 73, 248, 16, 19
+CherryBomb_leaf3
+	bounds: 249, 3, 22, 13
+	rotate: 90
+CherryBomb_left1
+	bounds: 158, 238, 51, 45
+	rotate: 90
+CherryBomb_lefteye11
+	bounds: 307, 174, 13, 10
+	rotate: 90
+CherryBomb_lefteye21
+	bounds: 299, 146, 20, 13
+	rotate: 90
+CherryBomb_leftmouth1
+	bounds: 289, 88, 24, 12
+	rotate: 90
+CherryBomb_leftstem
+	bounds: 161, 107, 15, 33
+CherryBomb_right1
+	bounds: 69, 63, 45, 41
+CherryBomb_righteye11
+	bounds: 333, 52, 11, 11
+CherryBomb_righteye21
+	bounds: 331, 79, 15, 11
+CherryBomb_rightmouth1
+	bounds: 139, 238, 9, 8
+CherryBomb_rightstem
+	bounds: 288, 323, 53, 48
+GatlingPea_barrel
+	bounds: 319, 194, 43, 27
+	rotate: 90
+GatlingPea_blink1
+	bounds: 232, 173, 28, 23
+GatlingPea_blink2
+	bounds: 232, 148, 28, 23
+GatlingPea_head
+	bounds: 2, 125, 70, 65
+	rotate: 90
+GatlingPea_helmet
+	bounds: 205, 434, 82, 87
+GatlingPea_mouth
+	bounds: 289, 373, 52, 60
+GatlingPea_mouth_overlay
+	bounds: 139, 198, 38, 60
+	rotate: 90
+HypnoShroom_body
+	bounds: 73, 156, 45, 53
+	rotate: 90
+HypnoShroom_eye1
+	bounds: 303, 71, 15, 16
+HypnoShroom_eye2
+	bounds: 331, 23, 11, 11
+HypnoShroom_head
+	bounds: 2, 197, 69, 70
+Jalapeno_body
+	bounds: 289, 435, 57, 86
+Jalapeno_cheek
+	bounds: 333, 65, 13, 12
+Jalapeno_eye1
+	bounds: 186, 2, 23, 23
+Jalapeno_eye2
+	bounds: 205, 421, 10, 11
+Jalapeno_eyebrow1
+	bounds: 276, 55, 19, 11
+	rotate: 90
+Jalapeno_eyebrow2
+	bounds: 285, 2, 11, 10
+Jalapeno_mouth
+	bounds: 232, 50, 25, 20
+	rotate: 90
+Jalapeno_stem
+	bounds: 242, 87, 27, 15
+	rotate: 90
+Melonpult_blink1
+	bounds: 114, 2, 33, 17
+Melonpult_blink2
+	bounds: 178, 107, 33, 17
+	rotate: 90
+Melonpult_body
+	bounds: 92, 248, 64, 43
+Melonpult_eyebrow
+	bounds: 105, 5, 13, 7
+	rotate: 90
+Melonpult_melon
+	bounds: 205, 198, 55, 48
+Melonpult_stalk
+	bounds: 116, 63, 41, 23
+	rotate: 90
+PeaShooter_Head
+	bounds: 2, 53, 70, 65
+	rotate: 90
+PeaShooter_blink1
+	bounds: 259, 89, 28, 23
+PeaShooter_blink2
+	bounds: 316, 116, 28, 23
+	rotate: 90
+PeaShooter_eyebrow
+	bounds: 259, 76, 22, 11
+PeaShooter_frontleaf
+	bounds: 175, 352, 67, 40
+	rotate: 90
+PeaShooter_frontleaf_lefttip
+	bounds: 292, 115, 22, 29
+PeaShooter_frontleaf_righttip
+	bounds: 225, 77, 15, 31
+PeaShooter_headleaf_2rdfarthest
+	bounds: 303, 89, 17, 24
+PeaShooter_headleaf_3rdfarthest
+	bounds: 213, 27, 15, 18
+	rotate: 90
+PeaShooter_headleaf_farthest
+	bounds: 294, 36, 18, 13
+	rotate: 90
+PeaShooter_headleaf_nearest
+	bounds: 322, 92, 17, 22
+PeaShooter_headleaf_tip_bottom
+	bounds: 315, 17, 17, 14
+	rotate: 90
+PeaShooter_headleaf_tip_top
+	bounds: 309, 2, 14, 12
+PeaShooter_mouth
+	bounds: 2, 2, 35, 49
+PeaShooter_sprout
+	bounds: 299, 16, 18, 14
+	rotate: 90
+SnowPea_blink1
+	bounds: 163, 34, 28, 23
+	rotate: 90
+SnowPea_blink2
+	bounds: 188, 40, 28, 23
+	rotate: 90
+SnowPea_crystals1
+	bounds: 205, 248, 40, 66
+	rotate: 90
+SnowPea_crystals2
+	bounds: 124, 107, 35, 33
+SnowPea_crystals3
+	bounds: 74, 20, 38, 41
+SnowPea_head
+	bounds: 103, 354, 70, 65
+SnowPea_mouth
+	bounds: 39, 2, 33, 49
+Starfruit_body
+	bounds: 2, 269, 104, 88
+	rotate: 90
+Starfruit_eyes1
+	bounds: 149, 2, 35, 20
+Starfruit_eyes2
+	bounds: 262, 146, 35, 20
+Starfruit_leaf
+	bounds: 322, 44, 12, 9
+	rotate: 90
+Starfruit_mouth
+	bounds: 320, 58, 14, 11
+	rotate: 90
+Starfruit_smile
+	bounds: 314, 146, 28, 14
+Starfruit_stem
+	bounds: 277, 34, 19, 15
+	rotate: 90
+Tallnut_body
+	bounds: 2, 375, 99, 146
+ThreePeater_blink1
+	bounds: 298, 2, 10, 9
+	rotate: 90
+ThreePeater_blink2
+	bounds: 283, 76, 10, 9
+	rotate: 90
+ThreePeater_head
+	bounds: 260, 114, 30, 30
+ThreePeater_mouth
+	bounds: 262, 168, 19, 43
+	rotate: 90
+Wallnut_body
+	bounds: 103, 421, 100, 100
+WinterMelon_basket
+	bounds: 217, 330, 69, 50
+WinterMelon_basket_overlay
+	bounds: 207, 290, 69, 38
+WinterMelon_blink1
+	bounds: 197, 107, 33, 17
+	rotate: 90
+WinterMelon_blink2
+	bounds: 216, 110, 33, 17
+	rotate: 90
+WinterMelon_eyebrow
+	bounds: 322, 36, 12, 6
+WinterMelon_melon
+	bounds: 73, 203, 64, 43
+WinterMelon_projectile
+	bounds: 262, 189, 55, 48
+WinterMelon_stalk
+	bounds: 141, 64, 41, 23
+	rotate: 90
 Zombie_dancer_belt
-	bounds: 287, 10, 29, 16
-	rotate: 90
+	bounds: 74, 2, 29, 16
 Zombie_dancer_body1
-	bounds: 54, 12, 64, 59
-	rotate: 90
+	bounds: 92, 293, 64, 59
 Zombie_dancer_body2
-	bounds: 217, 2, 30, 26
-	rotate: 90
+	bounds: 172, 142, 30, 26
 Zombie_dancer_colar
-	bounds: 165, 23, 26, 53
+	bounds: 128, 170, 26, 53
+	rotate: 90
 Zombie_dancer_earing
-	bounds: 330, 9, 11, 18
+	bounds: 309, 36, 11, 18
 Zombie_dancer_hair
-	bounds: 2, 6, 70, 50
-	rotate: 90
+	bounds: 217, 382, 70, 50
 Zombie_dancer_head
-	bounds: 115, 23, 53, 48
-	rotate: 90
+	bounds: 69, 106, 53, 48
 Zombie_dancer_innerarm_hand
-	bounds: 194, 2, 21, 25
-Zombie_dancer_innerarm_lower
-	bounds: 305, 3, 15, 23
+	bounds: 233, 27, 21, 25
 	rotate: 90
+Zombie_dancer_innerarm_lower
+	bounds: 232, 2, 15, 23
 Zombie_dancer_innerarm_upper
-	bounds: 324, 29, 15, 22
+	bounds: 260, 30, 15, 22
 Zombie_dancer_innerleg_foot
-	bounds: 273, 41, 35, 19
+	bounds: 187, 70, 35, 19
 	rotate: 90
 Zombie_dancer_innerleg_lower
-	bounds: 245, 36, 26, 40
+	bounds: 114, 21, 26, 40
 Zombie_dancer_innerleg_upper
-	bounds: 193, 29, 22, 47
+	bounds: 183, 174, 22, 47
+	rotate: 90
 Zombie_dancer_outerarm_hand
-	bounds: 294, 49, 27, 26
+	bounds: 204, 145, 27, 26
 	rotate: 90
 Zombie_dancer_outerarm_lower
-	bounds: 305, 20, 17, 27
+	bounds: 213, 44, 17, 27
 Zombie_dancer_outerarm_upper
-	bounds: 262, 4, 23, 30
+	bounds: 235, 116, 23, 30
 Zombie_dancer_outerleg_foot
-	bounds: 155, 2, 37, 19
+	bounds: 166, 68, 37, 19
+	rotate: 90
 Zombie_dancer_outerleg_lower
-	bounds: 217, 34, 26, 42
+	bounds: 128, 142, 26, 42
+	rotate: 90
 Zombie_dancer_outerleg_toe
-	bounds: 322, 53, 23, 19
+	bounds: 211, 2, 23, 19
 	rotate: 90
 Zombie_dancer_outerleg_upper
-	bounds: 115, 2, 19, 38
-	rotate: 90
+	bounds: 142, 24, 19, 38
 Zombie_jaw
-	bounds: 245, 2, 32, 15
+	bounds: 208, 73, 32, 15
 	rotate: 90

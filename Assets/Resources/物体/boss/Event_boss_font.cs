@@ -1,21 +1,18 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Event_boss_font : MonoBehaviour
 {
-    public Sprite sprite;
-    protected SpriteRenderer spriteRenderer;
+    public SpriteRenderer spriteRenderer;
     private int rank;
     public float _time;
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         spriteRenderer = transform.GetComponent<SpriteRenderer>();
-        spriteRenderer.sprite = sprite;
-        spriteRenderer.color = new Color(1,1,1,0);
+        //在 Awake 里就设成全透明，避免生成那一帧用默认颜色（不透明）渲染
+        spriteRenderer.color = new Color(1, 1, 1, 0);
     }
-
     // Update is called once per frame
     void Update()
     {

@@ -1,0 +1,815 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class Event_plantwillset : MonoBehaviour
+{
+    [Header("预制体引用")]
+    [SerializeField] private GameObject obj_dirt;
+    [SerializeField] private GameObject obj_water;
+    [SerializeField] private AudioClip[] snd_plant;
+    [SerializeField] private GameObject willplant;
+    
+    public SpriteRenderer sr;
+    public SpriteRenderer sppr;
+    public cardfightparent main;
+    public Event_shovel main2 = null;
+    private bool use = false;
+    public Card_data card_data;
+    public Zombie_data zombie_data;
+    private bool inscope = false;
+    public bool is_imitate = false;
+    private Vector3Int temp_grasspos;
+    private Vector3 real_temp_pos;
+    private MaterialPropertyBlock _propBlock;
+    private Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
+    void Awake()
+    {
+        sr = willplant.GetComponent<SpriteRenderer>();
+        sppr = GetComponent<SpriteRenderer>();
+        gameObject.SetActive(false);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector3 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition) + new Vector3(0, 0, 10);
+        transform.position = pos;
+        var temp_pos = Vector3.zero;
+        if (card_data || zombie_data)
+        {
+            if (main != null)
+            {
+                if (main.firstcd > 0 || (global.总阳光 < main.cost && !global.无限阳光))
+                {
+                    sr.enabled = false;
+                    gameObject.SetActive(false);
+                    return;
+                }
+            }
+            else if (main2 == null)
+            {
+                sr.enabled = false;
+                gameObject.SetActive(false);
+                return;
+            }
+
+            if (card_data != null)
+                temp_pos = card_data.放置显示偏移;
+            else if (zombie_data != null)
+                temp_pos = zombie_data.放置显示偏移;
+        }
+
+        pos -= temp_pos;
+        pos -= global.terrian_set(pos);
+        temp_grasspos = grass_script.scr_grass_reversal(pos.x, pos.y);
+        inscope = pos.x > 2.45f && pos.x < 9.9f && pos.y < -1f && pos.y > -5.9f;
+
+        var real_pos = grass_script.scr_grass(temp_grasspos.x, temp_grasspos.y);
+        real_temp_pos = real_pos + global.terrian_set(real_pos);
+        var willplant_pos = real_temp_pos + temp_pos;
+
+        plantparent longqiujun_plant = null;
+        plantparent mainplant = null;
+        plantparent mainplant2 = null;
+        string obstancle_text = null;
+        bool is_in_water = false;
+        var haveplant = 0;
+
+        if (inscope)
+        {
+            if (zombie_data != null)
+            {
+                haveplant = -1;
+            }
+            else
+            {
+                var info = global.terrain.terrain_infos[temp_grasspos.y - 1];
+                var obs = info.terrain[temp_grasspos.x - 1];
+                if (obs == Event_terrain.mood.水)
+                    is_in_water = true;
+                do
+                {
+                    if (main2 == null)
+                    {
+                        //梦魂
+                        var fuhuoplant = info.fuhuo_obj[temp_grasspos.x - 1];
+                        for (var i = 0; i < fuhuoplant.Count; i++)
+                        {
+                            if(fuhuoplant[i])
+                                if (fuhuoplant[i].longqiujun_skill)
+                                {
+                                    if (fuhuoplant[i].carddata.植物类型 == card_data.植物类型)
+                                    {
+                                        longqiujun_plant = fuhuoplant[i];
+                                        haveplant = -1;
+                                        break;
+                                    }
+                                }
+                        }
+                        
+                        if (haveplant != 0)
+                            break;
+                        
+                        //判断障碍物
+                        var count = Physics.OverlapSphereNonAlloc(real_pos, 0.1f, _buffer,
+                            LayerMask.GetMask("obstancle", "zombie_obstancle", "bindao"));
+                        for (var i = 0; i < count; i++)
+                        {
+                            if (collision_script.obstancle_all.TryGetValue(_buffer[i], out var component))
+                            {
+                                haveplant = -1;
+                                if (card_data.前提更换的类型 == Card_data.plant_zhonglei.障碍物 &&
+                                    card_data.前提更换的植物 == component.名称)
+                                {
+                                    break;
+                                }
+                                else
+                                {
+                                    obstancle_text = component.tempt_text;
+                                }
+                            }
+                            else if (collision_script.collision_all.TryGetValue(_buffer[i], out var component2))
+                            {
+                                if (component2 is zombie_obstancle obs2)
+                                {
+                                    haveplant = -1;
+                                    if (card_data.前提更换的类型 == Card_data.plant_zhonglei.障碍物 &&
+                                        card_data.前提更换的植物 == obs2.名称)
+                                    {
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        obstancle_text = component.tempt_text;
+                                    }
+                                }
+                            }
+                        }
+
+                        //判断特殊地形
+                        if (haveplant != 0)
+                            break;
+                        
+                        if (card_data.前提更换的植物 == "睡莲")
+                        {
+                            if (info.heye[temp_grasspos.x - 1].Count > 0 &&
+                                info.plants[temp_grasspos.x - 1].Count <= 0)
+                            {
+                                haveplant = -1;
+                                mainplant = info.heye[temp_grasspos.x - 1].ElementAt(0);
+                            }
+                            else
+                                haveplant = 1;
+                        }
+
+                        if (haveplant != 0)
+                            break;
+                        
+                        if (obs == Event_terrain.mood.水)
+                        {
+                            if (card_data.植物名字 == "睡莲")
+                            {
+                                if (info.heye[temp_grasspos.x - 1].Count > 0 ||
+                                    info.huapen[temp_grasspos.x - 1].Count > 0 ||
+                                    info.teshu_plant[temp_grasspos.x - 1].Count > 0||
+                                    info.plants[temp_grasspos.x - 1].Count > 0 )
+                                {
+                                    haveplant = 1;
+                                }
+                                else
+                                {
+                                    haveplant = -1;
+                                }
+                            }
+                            else
+                            {
+                                if (info.heye[temp_grasspos.x - 1].Count <= 0)
+                                {
+                                    if (info.teshu_plant[temp_grasspos.x - 1].Count <= 0)
+                                    {
+                                        if (!card_data.水上植物)
+                                        {
+                                            obstancle_text = "请先种睡莲";
+                                            haveplant = -1;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        haveplant = 1;
+                                        if (card_data.植物类型 == Card_data.plant_zhonglei.二类 || card_data.植物类型 == Card_data.plant_zhonglei.三类)
+                                        {
+                                            var teshu = info.teshu_plant[temp_grasspos.x - 1];
+                                            foreach (var plant in teshu)
+                                            {
+                                                if (plant.carddata.植物名字 == "猫尾草" && card_data.植物类型 == Card_data.plant_zhonglei.二类)
+                                                {
+                                                    haveplant = 0;
+                                                    break;
+                                                }
+
+                                                if (plant.sleep && card_data.植物名字 == "咖啡豆")
+                                                {
+                                                    haveplant = -1;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    if (card_data.水上植物)
+                                    {
+                                        haveplant = 1;
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (card_data.水上植物)
+                            {
+                                haveplant = 1;
+                            }
+                        }
+
+                        if (haveplant != 0)
+                            break;
+
+                        if (card_data.植物类型 != Card_data.plant_zhonglei.三类)
+                        {
+                            if (card_data.植物名字 == "花盆")
+                            {
+                                if (info.heye[temp_grasspos.x - 1].Count > 0 ||
+                                    info.huapen[temp_grasspos.x - 1].Count > 0 ||
+                                    info.plants[temp_grasspos.x - 1].Count > 0)
+                                {
+                                    haveplant = 1;
+                                }
+                                else
+                                    haveplant = -1;
+                            }
+                            else
+                            {
+                                if (info.huapen[temp_grasspos.x - 1].Count <= 0)
+                                {
+                                    if (obs == Event_terrain.mood.瓦片)
+                                    {
+                                        if (!card_data.瓦片上植物)
+                                            obstancle_text = "请先种花盆";
+                                        haveplant = -1;
+                                    }
+                                    else
+                                    {
+                                        if (card_data.瓦片上植物)
+                                        {
+                                            haveplant = 1;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    if (card_data.瓦片上植物)
+                                    {
+                                        haveplant = 1;
+                                    }
+                                    else
+                                        willplant_pos += new Vector3(0, 0.25f);
+                                }
+                            }
+                        }
+                        else
+                            haveplant = 0;
+
+                        if (haveplant != 0)
+                            break;
+                        //透明
+                        var toumin_obj = info.toumin_obj[temp_grasspos.x - 1];
+                        if (toumin_obj != null)
+                        {
+                            if (toumin_obj != card_data.对应实例)
+                            {
+                                haveplant = 1;
+                            }
+
+                        }
+
+                        if (haveplant != 0)
+                            break;
+                        //植物
+                        var plants = info.plants[temp_grasspos.x - 1];
+                        if (plants.Count > 0)
+                        {
+                            foreach (var plant in plants)
+                            {
+                                if (card_data.前提更换的类型 != Card_data.plant_zhonglei.无)
+                                {
+                                    if (card_data.前提更换的植物 == plant.carddata.植物名字)
+                                    {
+                                        if (plant is Event_yumitoushou y)
+                                        {
+                                            if (y.other_yumi)
+                                            {
+                                                haveplant = -1;
+                                                mainplant = plant;
+                                            }
+                                            else
+                                            {
+                                                haveplant = 1;
+                                                break;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            haveplant = -1;
+                                            mainplant = plant;
+                                        }
+                                    }
+                                    else if (haveplant != -1)
+                                        haveplant = 1;
+
+                                    if (card_data.前提更换的类型 == plant.carddata.植物类型)
+                                    {
+                                        if (card_data.植物名字 == "咖啡豆")
+                                        {
+                                            if (plant.sleep)
+                                            {
+                                                haveplant = -1;
+                                                mainplant = plant;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            haveplant = -1;
+                                            mainplant = plant;
+                                        }
+                                    }
+                                    else if (haveplant != -1)
+                                        haveplant = 1;
+                                }
+                                else if (haveplant == 1)
+                                    break;
+
+                                if (haveplant != 0 && card_data.植物类型 != Card_data.plant_zhonglei.三类)
+                                    break;
+                                
+                                if (card_data.不能种在某种植物上 == plant.carddata.植物名字)
+                                {
+                                    haveplant = 1;
+                                    break;
+                                }
+
+                                if (card_data.不能种在某种类型上 == plant.carddata.植物类型)
+                                {
+                                    haveplant = 1;
+                                    break;
+                                }
+
+                                
+                            }
+                        }
+                        else if (card_data.前提更换的类型 == Card_data.plant_zhonglei.无)
+                            haveplant = -1;
+                        else
+                            haveplant = 1;
+                    }
+                    else
+                    {
+                        var plants = info.plants[temp_grasspos.x - 1];
+                        if (plants.Count > 0)
+                        {
+                            foreach (var plant in plants)
+                            {
+                                if (plant.carddata.植物类型 == Card_data.plant_zhonglei.一类)
+                                    mainplant = plant;
+                                else
+                                    mainplant2 = plant;
+                            }
+                        }
+                        else
+                        {
+                            var _plants = info.teshu_plant[temp_grasspos.x - 1];
+                            if (_plants.Count > 0)
+                            {
+                                foreach (var plant in _plants)
+                                {
+                                    if (plant.carddata.植物类型 == Card_data.plant_zhonglei.一类)
+                                        mainplant = plant;
+                                    else
+                                        mainplant2 = plant;
+                                }
+                            }
+                            else
+                            {
+                                var plants2 = info.huapen[temp_grasspos.x - 1];
+                                if (plants2.Count > 0)
+                                {
+                                    mainplant = plants2.ElementAt(0);
+                                }
+                                else
+                                {
+                                    var plants3 = info.heye[temp_grasspos.x - 1];
+                                    if (plants3.Count > 0)
+                                    {
+                                        mainplant = plants3.ElementAt(0);
+                                    }
+                                }
+                            }
+                        }
+                        
+                    }
+                } while (false);
+            }
+        }
+
+        willplant.transform.position = willplant_pos;
+        sr.enabled = haveplant <= 0 && inscope && obstancle_text == null;
+
+        if (global.process != 6 || !use)
+        {
+            use = true;
+            return;
+        }
+
+        if (Input.GetMouseButtonDown(1) && main2 == null)
+        {
+            sr.enabled = false;
+            gameObject.SetActive(false);
+        }
+        
+        if(global.is_click != 1 || haveplant > 0)
+            return;
+        
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (obstancle_text == null)
+            {
+                if (inscope)
+                {
+                    if (zombie_data)
+                    {
+                        set_zombie(real_pos, is_in_water);
+                    }
+                    else if (main2 == null)
+                    {
+                        if (longqiujun_plant == null)
+                        {
+                            if ((card_data.前提更换的类型 != Card_data.plant_zhonglei.无) && mainplant)
+                            {
+                                var use_sleep = true;
+                                if (card_data.植物名字 == "咖啡豆")
+                                    use_sleep = false;
+                                set_plant(real_pos, is_in_water, mainplant.sleep, use_sleep);
+
+                                if (card_data.更换的植物是否消失)
+                                {
+                                    if (mainplant is Event_yumitoushou y)
+                                    {
+                                        if (y.other_yumi)
+                                        {
+                                            Destroy(y.other_yumi);
+                                        }
+                                    }
+
+                                    Destroy(mainplant.gameObject);
+                                }
+                            }
+                            else
+                            {
+                                set_plant(real_pos, is_in_water);
+                            }
+                        }
+                        else
+                        {
+                            if (longqiujun_plant.carddata.植物名字 == card_data.植物名字)
+                            {
+                                var fuhuo_list = global.terrain.fuhuo_plants_now;
+                                for (var i = 0; i < fuhuo_list.Count; i++)
+                                {
+                                    if (fuhuo_list[i])
+                                        if (fuhuo_list[i].carddata.植物名字 == longqiujun_plant.carddata.植物名字)
+                                        {
+                                            fuhuo_list[i].longqiujun_skill = false;
+                                            if(fuhuo_list[i].skeletonRenderTexture)
+                                                fuhuo_list[i].skeletonRenderTexture.enabled = false;
+                                            if (fuhuo_list[i].partRenderTextures != null)
+                                            {
+                                                for (int k = 0; k < fuhuo_list[i].partRenderTextures.Length; k++)
+                                                    if (fuhuo_list[i].partRenderTextures[k] != null)
+                                                        fuhuo_list[i].partRenderTextures[k].enabled = false;
+                                            }
+                                            fuhuo_list[i].is_fuhuo = true;
+                                            fuhuo_list[i].rampage = 5f;
+                                            global.terrain.dis_fuhuo(fuhuo_list[i]);
+                                            var number = Mathf.Clamp(
+                                                grass_script.scr_grass_reversal(0,
+                                                    fuhuo_list[i].self_transform.position.y).y, 1, global.本关行数);
+                                            var layer_id = "layer_fight_line_bullet_" + number.ToString();
+
+                                            if (is_in_water)
+                                            {
+                                                global.instance_create(obj_water, real_temp_pos,
+                                                    Quaternion.identity, layer_id, 0);
+                                            }
+                                            else
+                                            {
+                                                global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity,
+                                                    layer_id, 0);
+                                            }
+                                        }
+                                }
+
+                                if (is_in_water)
+                                {
+                                    GameWorld.Instance.sound_play(snd_plant[2]);
+                                }
+                                else
+                                {
+                                    GameWorld.Instance.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
+                                }
+
+                                if (!global.无限阳光)
+                                    global.总阳光 -= main.cost;
+
+                                if (main.is_once)
+                                    Destroy(main.gameObject);
+                                else
+                                    main.firstcd = main.cd;
+                            }
+                            else
+                            {
+                                longqiujun_plant.kill = true;
+                                if ((card_data.前提更换的类型 != Card_data.plant_zhonglei.无) && mainplant)
+                                {
+                                    var use_sleep = true;
+                                    if (card_data.植物名字 == "咖啡豆")
+                                        use_sleep = false;
+                                    set_plant(real_pos, is_in_water, mainplant.sleep, use_sleep);
+
+                                    if (card_data.更换的植物是否消失)
+                                    {
+                                        if (mainplant is Event_yumitoushou y)
+                                        {
+                                            if (y.other_yumi)
+                                            {
+                                                Destroy(y.other_yumi);
+                                            }
+                                        }
+
+                                        Destroy(mainplant.gameObject);
+                                    }
+                                }
+                                else
+                                {
+                                    set_plant(real_pos, is_in_water);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (mainplant)
+                        {
+                            var number = Mathf.Clamp(grass_script.scr_grass_reversal(0, real_pos.y).y, 1,
+                                global.本关行数);
+                            var layer_id = "layer_fight_line_bullet_" + number.ToString();
+                            mainplant.scr_die(mainplant.is_fuhuo, mainplant.is_toumin);
+                            if (is_in_water)
+                            {
+                                global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id,
+                                    0);
+                                GameWorld.Instance.sound_play(snd_plant[2]);
+                            }
+                            else
+                            {
+                                global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id,
+                                    0);
+                                GameWorld.Instance.sound_play(snd_plant[1]);
+                            }
+                        }
+                    }
+                }
+
+                sr.enabled = false;
+                gameObject.SetActive(false);
+            }
+            else
+                global.show_prompt(obstancle_text);
+        }
+        else if (Input.GetMouseButtonDown(1))
+        {
+            if (main2 != null)
+            {
+                if (inscope)
+                {
+                    if (mainplant2)
+                    {
+                        var number = Mathf.Clamp(grass_script.scr_grass_reversal(0, real_pos.y).y, 1, global.本关行数);
+                        var layer_id = "layer_fight_line_bullet_" + number.ToString();
+                        mainplant2.scr_die(mainplant2.is_fuhuo, mainplant2.is_toumin);
+                        if (is_in_water)
+                        {
+                            global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id, 0);
+                            GameWorld.Instance.sound_play(snd_plant[2]);
+                        }
+                        else
+                        {
+                            global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id, 0);
+                            GameWorld.Instance.sound_play(snd_plant[1]);
+                        }
+                    }
+                }
+            }
+            sr.enabled = false;
+            gameObject.SetActive(false);
+        }
+    }
+    private plantparent set_plant(Vector3 real_pos, bool is_in_water, bool is_sleep = false, bool use_sleep = false)
+    {
+        var number = Mathf.Clamp(grass_script.scr_grass_reversal(0, real_pos.y).y, 1, global.本关行数);
+        var layer_id = "layer_fight_line_bullet_" + number.ToString();
+
+        if(!global.无限阳光)
+            global.总阳光 -= main.cost;
+        plantparent a = null;
+        if (is_imitate)
+        {
+            var b = Instantiate(global.imitate_plant, real_pos, Quaternion.identity).GetComponent<Event_mofangzhe>();
+            b.carddata = card_data;
+            b.use_sleep = use_sleep;
+            b.is_sleep = is_sleep;
+        }
+        else
+        {
+            a = Instantiate(card_data.对应实例, real_pos, Quaternion.identity).GetComponent<plantparent>();
+            a.plant_self_card = card_data.图案;
+            a.plant_self_obj = card_data.对应实例;
+            a.carddata =  card_data;
+            if (use_sleep)
+            {
+                a.sleep = is_sleep;
+            }
+        }
+        if (is_in_water)
+        {
+            global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id, 0);
+            GameWorld.Instance.sound_play(snd_plant[2]);
+        }
+        else
+        {
+            global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id, 0);
+            GameWorld.Instance.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
+        }
+
+        if (main.is_once)
+            Destroy(main.gameObject);
+        else
+            main.firstcd = main.cd;
+        
+        return a;
+    }
+
+    private zombie_normal set_zombie(Vector3 real_pos, bool is_in_water)
+    {
+        var number = Mathf.Clamp(grass_script.scr_grass_reversal(0, real_pos.y).y, 1, global.本关行数);
+        var layer_id = "layer_fight_line_bullet_" + number.ToString();
+
+        if (!global.无限阳光)
+            global.总阳光 -= main.cost;
+        zombie_normal a = null;
+        if (is_imitate)
+        {
+            var b = Instantiate(global.imitate_zombie, real_pos, Quaternion.identity).GetComponent<Event_hulu>();
+            b.carddata = global.hulu_card;
+            b.zombie_data = zombie_data;
+        }
+        else
+        {
+            a = p_and_z_script.scr_zombie_create(zombie_data, null, real_pos.x, number);
+        }
+        if (is_in_water)
+        {
+            global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id, 0);
+            GameWorld.Instance.sound_play(snd_plant[2]);
+        }
+        else
+        {
+            if (is_imitate)
+                global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id, 0);
+            GameWorld.Instance.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
+        }
+
+        if (main.is_once)
+            Destroy(main.gameObject);
+        else
+            main.firstcd = main.cd;
+        return a;
+    }
+
+    private void OnEnable()
+    {
+        Vector3 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition) + new Vector3(0, 0, 10);
+        transform.position = pos;
+        use = false;
+        if (main != null)
+        {
+            if (card_data != null)
+            {
+                sppr.sprite = card_data.图案;
+                sr.sprite = card_data.图案;
+            }
+            else if (zombie_data != null) {
+                sppr.sprite = zombie_data.僵尸卡图;
+                sr.sprite = zombie_data.僵尸卡图;
+            }
+
+            _propBlock = new MaterialPropertyBlock();
+            sr.GetPropertyBlock(_propBlock);
+            if (is_imitate)
+            {
+                _propBlock.SetFloat("_isGray", 1);
+                _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                if (card_data != null)
+                {
+                    _propBlock.SetFloat("_Grayscale", card_data.模仿灰色倍率.x);
+                    _propBlock.SetFloat("GrayIntensity", card_data.模仿灰色倍率.y);
+                }
+                else if(zombie_data!= null)
+                {
+                    _propBlock.SetFloat("_Grayscale", zombie_data.模仿灰色倍率.x);
+                    _propBlock.SetFloat("GrayIntensity", zombie_data.模仿灰色倍率.y);
+                }
+                _propBlock.SetFloat("_RValue", 0.7f);
+                _propBlock.SetFloat("_GValue", 0.7f);
+                _propBlock.SetFloat("_BValue", 0.2f);
+            }
+            else
+                _propBlock.SetFloat("_isGray", 0);
+            // 应用修改
+            sr.SetPropertyBlock(_propBlock);
+
+            sppr.GetPropertyBlock(_propBlock);
+            if (is_imitate)
+            {
+                _propBlock.SetFloat("_isGray", 1);
+                _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                if (card_data != null)
+                {
+                    _propBlock.SetFloat("_Grayscale", card_data.模仿灰色倍率.x);
+                    _propBlock.SetFloat("GrayIntensity", card_data.模仿灰色倍率.y);
+                }
+                else if (zombie_data != null)
+                {
+                    _propBlock.SetFloat("_Grayscale", zombie_data.模仿灰色倍率.x);
+                    _propBlock.SetFloat("GrayIntensity", zombie_data.模仿灰色倍率.y);
+                }
+                _propBlock.SetFloat("_RValue", 0.7f);
+                _propBlock.SetFloat("_GValue", 0.7f);
+                _propBlock.SetFloat("_BValue", 0.2f);
+            }
+            else
+                _propBlock.SetFloat("_isGray", 0);
+            // 应用修改
+            sppr.SetPropertyBlock(_propBlock);
+        }
+        if (main2 != null)
+        {
+            transform.localScale = Vector3.one;
+            sppr.sprite = main2.shovel_spr;
+            willplant.transform.localScale = Vector3.one;
+            sr.sprite = sppr.sprite;
+        }
+        else
+        {
+            if (card_data)
+            {
+                transform.localScale = Vector3.Scale(Vector3.one, card_data.放置显示大小) * 0.5f;
+                willplant.transform.localScale = Vector3.Scale(Vector3.one, card_data.放置显示大小) * 0.5f;
+            }
+            else if (zombie_data)
+            {
+                transform.localScale = Vector3.Scale(Vector3.one, zombie_data.放置显示大小) * 0.5f;
+                willplant.transform.localScale = Vector3.Scale(Vector3.one, zombie_data.放置显示大小) * 0.5f;
+            }
+        }
+    }
+
+    private void OnDisable()
+    {
+        global.is_click = 0;
+        if (main != null)
+            main.is_click = false;
+        if (main2 != null)
+            main2.is_click = true;
+        is_imitate = false;
+        main = null;
+        main2 = null;
+        card_data = null;
+        zombie_data = null;
+    }
+}

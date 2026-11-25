@@ -70,9 +70,10 @@ public class Event_ciligu : plantparent
         if (!global.fight_data.ÊÇ·ñÎªÒ¹Íí)
             sleep = true;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         //                        idle,xi,xi_idle,sleep
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1, 0.2f, 0.5f };
@@ -153,7 +154,7 @@ public class Event_ciligu : plantparent
                                     var data = component.ciligu_fangju[i];
                                     Spine.Bone bone = skeleton.FindSlot(data.bone_name).Bone;
                                     Vector3 wpos = component.skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
-                                    fangju = global.instance_create(obj_ciligu_fangju, wpos + data.fangju_offset, Quaternion.identity, layer_id,zhanwei_nowid, transform);
+                                    fangju = global.instance_create(obj_ciligu_fangju, wpos + data.fangju_offset, Quaternion.identity, "layer_ui",100, main);
                                     var fangju_e = fangju.GetComponent<Event_ciligu_fangju>();
                                     fangju_e.main = this;
                                     fangju_e.zhanwei_nowid = component.zhanwei_nowid;
@@ -176,7 +177,7 @@ public class Event_ciligu : plantparent
                                 if (obj != null)
                                 {
                                     var ladder = obj.GetComponent<Event_ladder>().main_child;
-                                    fangju = global.instance_create(obj_ciligu_fangju, ladder.transform.position, Quaternion.identity, layer_id, zhanwei_nowid, transform);
+                                    fangju = global.instance_create(obj_ciligu_fangju, ladder.transform.position, Quaternion.identity, "layer_ui",100, main);
                                     var fangju_e = fangju.GetComponent<Event_ciligu_fangju>();
                                     fangju_e.main = this;
                                     fangju_e.zhanwei_nowid = component2.zhanwei_nowid;

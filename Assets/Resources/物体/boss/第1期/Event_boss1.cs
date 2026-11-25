@@ -27,7 +27,6 @@ public class Event_boss1 : bossparent
     [SerializeField] private AudioClip wupu;
 
     public int now_rank = 0; //当前形态
-    public int is_set_skill = 0;
 
     [Header("另一个召唤时间")]
     public float alltime = 3;
@@ -60,6 +59,20 @@ public class Event_boss1 : bossparent
         main_skill_pool = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };//默认顺序
     }
 
+    protected override void LateUpdate()
+    {
+        base.LateUpdate();
+        //召唤出来的另一个boss始终排在本体后面一格
+        if (no_zhanwei_set)
+            return;
+
+        if (other_boss1 != null && other_boss1 != this)
+        {
+            other_boss1.no_zhanwei_set = true;
+            other_boss1.set_sorting(sorting_group.sortingLayerName, sorting_group.sortingOrder - 1);
+        }
+    }
+
     // Update is called once per frame
     protected override void Update()
     {
@@ -75,7 +88,7 @@ public class Event_boss1 : bossparent
                 alltime -= Time.deltaTime;
                 if (alltime <= 0)
                 {
-                    other_boss1 = global.instance_create(boss1, global.main_camera_pos + new Vector3(5-0.6f, 0.45f, 10), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss1>();
+                    other_boss1 = global.instance_create(boss1, new Vector3(transform.position.x, grass_script.scr_grass(0, 2).y), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss1>();
                     other_boss1.flag_persistent = -1;
                     other_boss1.time_persistent = -1;
                     other_boss1.hp = -1;
@@ -83,6 +96,8 @@ public class Event_boss1 : bossparent
                     other_boss1.flag = -1;
                     other_boss1.now_rank = 3;
                     other_boss1.other_boss1 = this;
+                    other_boss1.no_zhanwei_set = true;
+                    other_boss1.temp_sortingOrder = 0;
                 }
             }
         
@@ -95,7 +110,7 @@ public class Event_boss1 : bossparent
                     if (!is_chuansong)
                     {
                         is_chuansong = true;
-                        var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 1).GetComponent<Event_boss1_chuansong>();
+                        var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 10).GetComponent<Event_boss1_chuansong>();
                         GameWorld.Instance.sound_play(mirror);
                         a.boss1 = this;
                         a.des_pos = self_transform.position;
@@ -111,7 +126,7 @@ public class Event_boss1 : bossparent
                     {
                         is_chuansong = true;
                         var pos_list = boss_script.boss_grass_get(new Vector2Int(3, 1), new Vector2Int(7, global.本关行数), 1);
-                        var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 1).GetComponent<Event_boss1_chuansong>();
+                        var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 10).GetComponent<Event_boss1_chuansong>();
                         GameWorld.Instance.sound_play(mirror);
                         a.boss1 = this;
                         a.des_pos = pos_list[0];
@@ -127,7 +142,7 @@ public class Event_boss1 : bossparent
                 skill_time -= Time.deltaTime;
             else
             {
-                if (global.flag >= flag_persistent - 10 && now_rank == 0)
+                if (global.flag >= flag + 10 && now_rank == 0)
                     now_rank = 1;
                 is_set_skill = 1;
             }
@@ -355,7 +370,7 @@ public class Event_boss1 : bossparent
             }
         }
     }
-    public void anim_event()
+    public override void anim_event()
     {
         List<Vector3> pos_list = new List<Vector3>();
         switch (event_num)
@@ -462,7 +477,8 @@ public class Event_boss1 : bossparent
                 break;
         }
     }
-    public void idle_anim_set()
+    //释放技能或死亡
+    public override void idle_anim_set()
     {
         if (is_set_skill == 0)
             return;
@@ -493,6 +509,7 @@ public class Event_boss1 : bossparent
                         }
                         else
                         {
+                            Debug.Log("dd");
                             skill = skill_pool[currentIndex++];
                             last_skill = skill;
                         }
@@ -563,7 +580,6 @@ public class Event_boss1 : bossparent
                 death_rank = 3;
                 break;
             case 3:
-                Debug.Log("111");
                 animator.Play("die",0,0);
                 death_rank = 1;
                 break;

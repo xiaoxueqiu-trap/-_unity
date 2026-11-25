@@ -7,14 +7,6 @@ using static UnityEngine.Rendering.DebugUI.Table;
 
 public class Event_boss8 : bossparent
 {
-    [Header("Ô¤ÖÆÌåÒıÓÃ")]
-    public GameObject obj_boss8butterfly;
-    public GameObject obj_boss8dangkacao;
-    public GameObject obj_boss8huabao;
-    public GameObject obj_boss8qiehoupai;
-    public GameObject obj_boss8yixing;
-    public GameObject obj_boss8genman;
-
     // Start is called before the first frame update
     protected override void Start()
     {
@@ -61,7 +53,7 @@ public class Event_boss8 : bossparent
         {
             switch(skill)
             {
-                //ÕÙ»½ºûµû
+                //å¬å”¤è´è¶
                 case 0:
                     switch (skill_rank)
                     {
@@ -82,7 +74,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //ÒşĞÎ
+                //éšå½¢
                 case 1:
                     switch (skill_rank)
                     {
@@ -103,7 +95,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //¸ùÂû
+                //æ ¹è”“
                 case 2:
                     switch (skill_rank)
                     {
@@ -124,7 +116,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //¿´ĞÇĞÇ
+                //çœ‹æ˜Ÿæ˜Ÿ
                 case 3:
                     switch (skill_rank)
                     {
@@ -145,7 +137,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //ÇĞºóÅÅ
+                //åˆ‡åæ’
                 case 4:
                     switch (skill_rank)
                     {
@@ -166,7 +158,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //É¾¿¨
+                //åˆ å¡
                 case 5:
                     switch (skill_rank)
                     {
@@ -187,7 +179,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //µ²¿¨²Û
+                //æŒ¡å¡æ§½
                 case 6:
                     switch (skill_rank)
                     {
@@ -208,7 +200,7 @@ public class Event_boss8 : bossparent
                             break;
                     }
                     break;
-                //»¨°ú
+                //èŠ±è‹
                 case 7:
                     switch (skill_rank)
                     {
@@ -234,16 +226,16 @@ public class Event_boss8 : bossparent
     }
     public void anim_event(int _event)
     {
-        var camera_min_pos = global.main_camera_pos + new Vector3(-4, 3);
-        var camera_max_pos = global.main_camera_pos + new Vector3(4, -3);
+        var camera_min_pos = Camera.main.transform.position + new Vector3(-4, 3);
+        var camera_max_pos = Camera.main.transform.position + new Vector3(4, -3);
         switch (_event)
         {
            case 0:
-                List<Vector3> pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.±¾¹ØĞĞÊı), UnityEngine.Random.Range(1,4));
+                List<Vector3> pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.æœ¬å…³è¡Œæ•°), UnityEngine.Random.Range(1,4));
 
                 for (int i = 0; i < pos.Count; i++)
                 {
-                    var a = global.instance_create(obj_boss8butterfly, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss8butterfly>();
+                    var a = global.instance_create(Resources.Load<GameObject>("ç‰©ä½“/boss/ç¬¬4æœŸ/å¹½å¹½å­/obj_boss8butterfly"), transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss8butterfly>();
                     a.goal_pos = pos[i];
                     a.change_pos_speed = 10f;
                     a.style = 0;
@@ -254,16 +246,16 @@ public class Event_boss8 : bossparent
                 List<float> pos2 = boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 },new Vector2Int(1,9), 3);
                 for (int i = 0; i < pos2.Count; i++)
                 {
-                    global.instance_create(obj_boss8yixing, new Vector3(camera_max_pos.x, pos2[i]), Quaternion.identity, "layer_boss", 0);
+                    global.instance_create(Resources.Load<GameObject>("ç‰©ä½“/boss/ç¬¬4æœŸ/å¹½å¹½å­/obj_boss8yixing"), new Vector3(camera_max_pos.x, pos2[i]), Quaternion.identity, "layer_boss", 0);
                 }
                 break;
             case 2:
-                List<Vector3> pos3 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.±¾¹ØĞĞÊı), 5);
+                List<Vector3> pos3 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.æœ¬å…³è¡Œæ•°), 5);
 
                 for (int i = 0; i < pos3.Count; i++)
                 {
-                    var a = global.instance_create(obj_boss8genman, pos3[i], Quaternion.identity, global.scr_layer_change_update(pos3[i], "boss"), 0).GetComponent<Event_boss8genman>();
-                    Func<plantparent, bool> funcp = c => (c.is_plant && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
+                    var a = global.instance_create(Resources.Load<GameObject>("ç‰©ä½“/å¯è¢«æ‰“éšœç¢/obj_boss8genman"), pos3[i], Quaternion.identity, global.scr_layer_change_update(pos3[i], "bossskill"), 0).GetComponent<Event_boss8genman>();
+                    Func<plantparent, bool> funcp = c => (c.is_plant && !c.tuopan_xuwu);
                     Func<zombieparent, bool> funcz = _ => false;
                     collision_script.scr_collision_point_justify(pos3[i], _buffer, LayerMask.GetMask("plant", "plant2"), funcp, funcz, -2, gameObject,
                         c =>
@@ -274,11 +266,11 @@ public class Event_boss8 : bossparent
                 }
                 break;
             case 3:
-                List<Vector3> pos4 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.±¾¹ØĞĞÊı), 5);
+                List<Vector3> pos4 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.æœ¬å…³è¡Œæ•°), 5);
 
                 for (int i = 0; i < pos4.Count; i++)
                 {
-                    Func<plantparent, bool> funcp = c => (c.is_plant && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
+                    Func<plantparent, bool> funcp = c => (c.is_plant && !c.tuopan_xuwu);
                     Func<zombieparent, bool> funcz = _ => false;
                     collision_script.scr_collision_point_justify(pos4[i], _buffer, LayerMask.GetMask("plant", "plant2"), funcp, funcz, -2, gameObject,
                         c =>
@@ -288,10 +280,10 @@ public class Event_boss8 : bossparent
                 }
                 break;
             case 4:
-                for (int i = 0; i < global.±¾¹ØĞĞÊı; i++)
+                for (int i = 0; i < global.æœ¬å…³è¡Œæ•°; i++)
                 {
                     var pos5 = grass_script.scr_grass(0, i + 1).y;
-                    var a = global.instance_create(obj_boss8qiehoupai, new Vector3(camera_min_pos.x, pos5), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss8qiehoupai>();
+                    var a = global.instance_create(Resources.Load<GameObject>("ç‰©ä½“/boss/ç¬¬4æœŸ/å¹½å¹½å­/obj_boss8qiehoupai"), new Vector3(camera_min_pos.x, pos5), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss8qiehoupai>();
                     a.angle = 0;
                 }
                 break;
@@ -312,20 +304,20 @@ public class Event_boss8 : bossparent
                 }
                 foreach(var plant in plants)
                 {
-                    if (plant.Ãû³Æ == choose.Ö²ÎïÃû×Ö)
+                    if (plant.carddata.æ¤ç‰©åå­— == choose.æ¤ç‰©åå­—)
                         plant.scr_die(true, false);
                 }
                 break;
             case 6:
                 Event_conveyorbelt longcard = FindObjectOfType<Event_conveyorbelt>();
                 if (longcard != null)
-                    global.instance_create(obj_boss8dangkacao, longcard.transform.position + new Vector3(5.16f, 0), Quaternion.identity, "layer_longcard2", 1);
+                    global.instance_create(Resources.Load<GameObject>("ç‰©ä½“/boss/ç¬¬4æœŸ/å¹½å¹½å­/obj_boss8dangkacao"), longcard.transform.position + new Vector3(5.16f, 0), Quaternion.identity, "layer_longcard2", 1);
                 break;
             case 7:
-                Vector3[] pos6s = new Vector3[] { grass_script.scr_grass(3, 2), grass_script.scr_grass(3, 4 + global.±¾¹ØĞĞÊı) , grass_script.scr_grass(7, 2) , grass_script.scr_grass(7, 4 + global.±¾¹ØĞĞÊı) };
+                Vector3[] pos6s = new Vector3[] { grass_script.scr_grass(3, 2), grass_script.scr_grass(3, 4 + global.æœ¬å…³è¡Œæ•°) , grass_script.scr_grass(7, 2) , grass_script.scr_grass(7, 4 + global.æœ¬å…³è¡Œæ•°) };
                 foreach(Vector3 pos6 in pos6s)
                 {
-                    global.instance_create(obj_boss8huabao, pos6, Quaternion.identity, global.scr_layer_change_update(pos6, "boss"), 0);
+                    global.instance_create(Resources.Load<GameObject>("ç‰©ä½“/boss/ç¬¬4æœŸ/å¹½å¹½å­/obj_boss8huabao"), pos6, Quaternion.identity, global.scr_layer_change_update(pos6, "bossskill"), 0);
                     boss_script.plant_kill(pos6, pos6);
                 }
                     

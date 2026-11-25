@@ -11,12 +11,6 @@ public class zombieparent : gongyuan_parent
 
     [HideInInspector] public bool byboom = false;
 
-    [HideInInspector] public bool unbeatable = false;//是否无敌
-    protected bool temp_unbeatable;
-    [HideInInspector] public float temp_phyhp;
-    protected float temp_hathp;
-    protected float temp_defencehp;
-
     [Header("不被打等级，0会被打，1直线禁止，2直线投掷禁止")]
     //隐匿等级(0:无隐匿;1:不会被子弹打中(除非子弹的bullet_rank大于0),2:子弹和僵尸无视(除非子弹的bullet_rank大于1))
     public int unhit_rank;

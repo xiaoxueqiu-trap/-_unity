@@ -1,0 +1,74 @@
+Zombie_snorkle.png
+	size: 109, 457
+	filter: Linear, Linear
+	pma: true
+Zombie_outerarm_hand
+	bounds: 67, 134, 25, 27
+	rotate: 90
+Zombie_snorkle_body1
+	bounds: 2, 2, 47, 47
+Zombie_snorkle_body2
+	bounds: 67, 253, 37, 27
+Zombie_snorkle_head
+	bounds: 2, 399, 56, 63
+	rotate: 90
+Zombie_snorkle_head3
+	bounds: 2, 341, 56, 63
+	rotate: 90
+Zombie_snorkle_head4
+	bounds: 2, 283, 56, 63
+	rotate: 90
+Zombie_snorkle_head_jaw
+	bounds: 2, 225, 56, 63
+	rotate: 90
+Zombie_snorkle_headlips
+	bounds: 2, 167, 56, 63
+	rotate: 90
+Zombie_snorkle_headwater
+	bounds: 2, 109, 56, 63
+	rotate: 90
+Zombie_snorkle_innerarm_hand
+	bounds: 51, 18, 21, 23
+	rotate: 90
+Zombie_snorkle_innerarm_lower
+	bounds: 94, 38, 13, 23
+Zombie_snorkle_innerarm_upper
+	bounds: 67, 161, 22, 37
+	rotate: 90
+Zombie_snorkle_innerleg_foot
+	bounds: 67, 63, 34, 18
+Zombie_snorkle_innerleg_lower
+	bounds: 67, 41, 20, 25
+	rotate: 90
+Zombie_snorkle_innerleg_upper
+	bounds: 67, 108, 24, 28
+	rotate: 90
+Zombie_snorkle_outerarm_lower
+	bounds: 76, 16, 20, 24
+	rotate: 90
+Zombie_snorkle_outerarm_upper
+	bounds: 67, 315, 31, 36
+	rotate: 90
+Zombie_snorkle_outerarm_upper2
+	bounds: 67, 282, 31, 36
+	rotate: 90
+Zombie_snorkle_outerleg_foot
+	bounds: 67, 397, 58, 33
+	rotate: 90
+Zombie_snorkle_outerleg_lower
+	bounds: 67, 348, 33, 47
+Zombie_snorkle_outerleg_upper
+	bounds: 67, 83, 23, 27
+	rotate: 90
+Zombie_snorkle_snorkle
+	bounds: 2, 51, 56, 63
+	rotate: 90
+Zombie_snorkle_whitewater1
+	bounds: 67, 185, 66, 12
+	rotate: 90
+Zombie_snorkle_whitewater2
+	bounds: 81, 185, 66, 12
+	rotate: 90
+Zombie_snorkle_whitewater3
+	bounds: 95, 185, 66, 12
+	rotate: 90

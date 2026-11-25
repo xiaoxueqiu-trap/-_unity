@@ -13,7 +13,6 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
-  - _CLIPBELOW_ON
   - _ISENABLE_ON
   - _USE8NEIGHBOURHOOD_ON
   m_LightmapFlags: 4
@@ -33,25 +32,25 @@ Material:
     m_Ints: []
     m_Floats:
     - BlueMult: 1
-    - GrayIntensity: 1
+    - GrayIntensity: 0.54
     - GreenMult: 1
     - Intensity: 1
     - RedMult: 1
     - _BValue: 0.16
-    - _ClipBelow: 1
+    - _ClipBelow: 0
     - _ClipBottomY: 0
     - _Cutoff: 0.1
     - _EnableClip: 0
     - _Fill: 0
-    - _GValue: 0.2
-    - _Grayscale: 1
+    - _GValue: 0.75
+    - _Grayscale: 0.62
     - _IsEnable: 1
     - _OutlineMipLevel: 0
     - _OutlineOpaqueAlpha: 1
     - _OutlineReferenceTexWidth: 1024
     - _OutlineSmoothness: 1
     - _OutlineWidth: 3
-    - _RValue: 0
+    - _RValue: 0.52
     - _StencilComp: 8
     - _StencilRef: 1
     - _StraightAlphaInput: 0

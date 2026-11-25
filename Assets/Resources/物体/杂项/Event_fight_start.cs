@@ -44,7 +44,24 @@ public class Event_fight_start : MonoBehaviour
             var a = global.instance_create(obj_fightcontrol, global.main_camera_pos + new Vector3(4, -3, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_fightcontrol>();
             global.choose_nownum = 0;
             global.ui.fightcontrol = a;
-            global.instance_create(obj_shovel_back, global.main_camera_pos + new Vector3(4 - 0.948f,  3-0.36f, 10), Quaternion.identity, "layer_menu", 0);
+
+            var pos = global.main_camera_pos + new Vector3(4 - 0.948f, 3 - 0.36f, 10);
+            if (global.longcard)
+            {
+                if (global.fight_data.本关模式 == Fight_data.mood.传送带)
+                {
+                    pos = global.longcard.transform.position + new Vector3(5.16f + 0.35f, - 0.36f);
+                }
+                else
+                {
+                    var a2 = global.longcard.transform.Find("SeedBank");
+                    if (a2)
+                    {
+                        pos = a2.position + new Vector3(0.35f, - 0.36f);
+                    }
+                }
+            }    
+            global.instance_create(obj_shovel_back, pos, Quaternion.identity, "layer_longcard2", -100);
         }
     }
 }

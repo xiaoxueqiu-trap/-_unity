@@ -272,7 +272,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42e69f1170266334ba3e3c8ddbbc8ac7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boss: {fileID: 0}
+  obj_boss_font: {fileID: 0}
+  hp: 1000
+  obj_scene_bac: {fileID: 0}
+  obj_scene_window_bla: {fileID: 0}
+  is_bgm_change: 0
+  mask: {fileID: 5880220069921394948}
+  xuetiao_sr: {fileID: 2408111571740722451}
+  xuekuang_sr: {fileID: 8395085993694189984}
+  boss: {fileID: 4296238105011733408, guid: e944b3d489c9a814fb7a823abd7e24b6, type: 3}
 --- !u!1 &7964930193611459423
 GameObject:
   m_ObjectHideFlags: 0

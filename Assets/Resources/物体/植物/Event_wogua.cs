@@ -76,28 +76,22 @@ public class Event_wogua : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
-
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
-        ladder = main.Find("ladder");
-        sleeping = main.Find("zzz");
-
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
-        ladder.gameObject.SetActive(false);
-        sleeping.gameObject.SetActive(false);
+        
+        init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
         //                         idle,lookleft,lookright,jump,jumpover
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f,1f,2f,8f };
-
+        
         //动画变量
         ani_action = 0;
-
+        rank = 0;
         animation_script.animation_play(spineAnimationState,0, ani_idle, true, anim_speed[ani_action]);
-
+        shadow.gameObject.SetActive(true);
+        boxcollider.enabled = true;
         //绘制
         color_calculate();
         if (_renderer != null)
@@ -186,7 +180,7 @@ public class Event_wogua : plantparent
                     float t = Mathf.Clamp01(change_pos_time / change_pos_alltime);
                     change_pos_time += Time.deltaTime;
                     transform.position = Vector3.Lerp(start_pos, end_pos, t);
-                    if(shadow != null)
+                    if(shadow.gameObject.activeSelf)
                         shadow.position = Vector3.Lerp(start_pos, end_pos - new Vector3(0,height), t) + terrain;
                     if (t == 1)
                     {
@@ -213,16 +207,16 @@ public class Event_wogua : plantparent
                     float t2 = Mathf.Clamp01(change_pos_time / change_pos_alltime);
                     change_pos_time += Time.deltaTime;
                     transform.position = Vector3.Lerp(start_pos, end_pos, t2);
-                    if (shadow != null)
+                    if (shadow.gameObject.activeSelf)
                         shadow.position = shadow_pos;
                     if (t2 == 1)
                     {
                         rank = 5;
-                        if (shadow)
-                            Destroy(shadow.gameObject);
-                        if (boxcollider != null)
+                        if (shadow.gameObject.activeSelf)
+                            shadow.gameObject.SetActive(false);
+                        if (boxcollider.enabled)
                         {
-                            Destroy(boxcollider);
+                            boxcollider.enabled = false;
                             global.main_camera.shake_camera(0.1f, new Vector4(0.04f, -0.05f, 0f, 0.02f));
                         }
                             
@@ -235,7 +229,7 @@ public class Event_wogua : plantparent
                                 var part = global.instance_create(global.obj_partical, end_pos + terrain, Quaternion.identity, str, 0).GetComponent<Event_partical>();
                                 part.anim_name = "水花";
                                 part.transform.localScale = Vector3.one * 0.6f;
-                                Destroy(gameObject);
+                                scr_die(is_fuhuo, is_toumin);
                                 return;
                             }
                         }

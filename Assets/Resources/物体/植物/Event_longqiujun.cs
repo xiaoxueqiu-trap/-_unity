@@ -14,6 +14,8 @@ public class Event_longqiujun : plantparent
 {
     private SpriteRenderer _renderer;
     private MaterialPropertyBlock _propBlock;
+    [SerializeField] private AudioClip bao1;
+    [SerializeField] private AudioClip bao2;
 
     private Animator animator;
     private float anim_speed;
@@ -24,27 +26,42 @@ public class Event_longqiujun : plantparent
     {
         base.Awake();
         main = transform.GetChild(0);
+        main_child = main.GetChild(0);
+        animator =  main_child.GetComponent<Animator>();
         sorting_group = main.GetComponent<SortingGroup>();
-        animator = main.GetComponent<Animator>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main.GetComponent<SpriteRenderer>();
-
+        _renderer = main_child.GetComponent<SpriteRenderer>();
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
+
+        is_part = true;
         animator.Play("idle");
         anim_speed = 1;
-
+        this_collider.enabled = true;
+        rank = 0;
         //»æÖÆ
         color_calculate();
         if (_renderer != null)
         {
             _renderer.GetPropertyBlock(_propBlock);
             draw_event(_propBlock);
+            if (longqiujun_skill)
+            {
+                _propBlock.SetFloat("_EnableEffect", 1f);
+                _propBlock.SetFloat("_Fade", 0.5f);
+            }
+            else
+            {
+                _propBlock.SetFloat("_Fade", 1f);
+                _propBlock.SetFloat("_EnableEffect", 0f);
+            }
             _renderer.SetPropertyBlock(_propBlock);
         }
+        GameWorld.Instance.sound_play(bao1);
     }
 
     // Update is called once per frame
@@ -57,24 +74,33 @@ public class Event_longqiujun : plantparent
             var part = global.instance_create(global.obj_partical, transform.position, Quaternion.Euler(new Vector3(0, 0, 90)), "layer_partical", 0).GetComponent<Event_partical>();
             part.anim_name = "longqiujun_boom";
             is_part = false;
+            GameWorld.Instance.sound_play(bao2);
+            this_collider.enabled = false;
+            delete_this();
+            global.zhanwei_remove(zhanwei_select, zhanwei_id);
+            return;
         }
         if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1 && now_speed > 0)
         {
-            if (rank > 0)
+            switch (rank)
             {
-                for(int i = -1; i <= 1; i++)
+                case 0:
+                    animator.Play("boom");
+                    rank++;
+                    break;
+                case 1:
+                    for(int i = -1; i <= 1; i++)
                     for(int j = -1; j <= 1; j++)
                     {
                         var pos = new Vector3Int(i,j);
-
-                        global.terrain.make_fuhuo(transform.position + new Vector3(i * global.grass_dx, j * global.grass_dy), grass_script.scr_grass_reversal(self_transform.position.x, self_transform.position.y) + pos);
+                        global.terrain.make_fuhuo(grass_script.scr_grass_reversal(self_transform.position.x, self_transform.position.y) + pos);
                     }
-                scr_die(is_fuhuo, is_toumin);
-            }
-            else
-            {
-                animator.Play("boom");
-                rank++;
+
+                    rank++;
+                    break;
+                case 2:
+                    scr_die(is_fuhuo, is_toumin);
+                    break;
             }
         }
         //»æÖÆ
@@ -83,6 +109,16 @@ public class Event_longqiujun : plantparent
         {
             _renderer.GetPropertyBlock(_propBlock);
             draw_event(_propBlock);
+            if (longqiujun_skill)
+            {
+                _propBlock.SetFloat("_EnableEffect", 1f);
+                _propBlock.SetFloat("_Fade", 0.5f);
+            }
+            else
+            {
+                _propBlock.SetFloat("_Fade", 1f);
+                _propBlock.SetFloat("_EnableEffect", 0f);
+            }
             _renderer.SetPropertyBlock(_propBlock);
         }
     }

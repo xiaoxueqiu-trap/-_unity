@@ -65,9 +65,10 @@ public class Event_hanbingu : plantparent
         if (!global.fight_data.ÊÇ·ñÎªÒ¹Íí)
             sleep = true;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.5f };
 
@@ -133,7 +134,14 @@ public class Event_hanbingu : plantparent
                 Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.unhit_rank <= 1);
                 collision_script.scr_collision_all_justify(funcp, funcz,  -2,gameObject,
                     fight_set, fight_set);
-
+                foreach (var component in collision_script.obstancle_all.Values)
+                {
+                    if (component.Ãû³Æ == "»ğ")
+                    {
+                        Destroy(component.gameObject);
+                    }
+                }
+                GameWorld.Instance.sound_play(fight_sound);
                 global.instance_create(obj_ice_part, main.position + new Vector3(0, 0.3f), Quaternion.identity, "layer_partical", 0);
                 scr_die(is_fuhuo, is_toumin);
             }
@@ -150,7 +158,6 @@ public class Event_hanbingu : plantparent
     }
     private void fight_set(gongyuan_parent component)
     {
-        GameWorld.Instance.sound_play(fight_sound);
         global.main_camera.light_camera(0.5f, new Color(0,1,1,1));
         p_and_z_script.scr_hurt_calculate(atk, component,this, 0);
         component.cool = 8 + freeze_time_random;

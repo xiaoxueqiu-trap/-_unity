@@ -16,7 +16,6 @@ public class Event_boss1_zhenxie : MonoBehaviour
     private Transform jianxi;
     private Transform other_jianxi;
     private Transform main;
-    private Transform mask;
     private SpriteRenderer re;
     private List<plantparent> plants = new List<plantparent>();
 
@@ -48,7 +47,6 @@ public class Event_boss1_zhenxie : MonoBehaviour
         animator2 = other_jianxi.GetComponent<Animator>();
         other_jianxi.gameObject.SetActive(false);
         main = transform.Find("main");
-        mask = transform.Find("mask");
         main.GetComponent<Animator>().Play("正邪");
         re = main.GetComponent<SpriteRenderer>();
         terrain = global.terrian_set(transform.position);
@@ -101,7 +99,7 @@ public class Event_boss1_zhenxie : MonoBehaviour
                         var _plants = plantparent.plant_all;
                         foreach (var _plant in _plants)
                         {
-                            if (_plant.名称 != "花盆" && _plant.名称 != "睡莲")
+                            if (_plant.carddata.植物名字 != "花盆" && _plant.carddata.植物名字 != "睡莲")
                                 plants.Add(_plant);
                         }
                         if (plants.Count > 0)

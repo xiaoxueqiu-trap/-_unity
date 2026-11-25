@@ -11,6 +11,10 @@ public class Event_cardfight_conveyor_belt : cardfightparent
     public Event_conveyorbelt main;
     // Start is called before the first frame update
     // Update is called once per frame
+    protected override void Awake()
+    {
+        is_longcard_card = true;
+    }
     protected override void Update()
     {
         base.Update();

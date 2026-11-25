@@ -54,8 +54,11 @@ public class Event_butter : throwbulletparent
         }
         else
         {
-            Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !c.tuopan_xuwu && layer_num == c.layer_num);
-            Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && layer_num == c.layer_num);
+            int temp_num = layer_num;
+            if(zombie_layer_num != -1)
+                temp_num = zombie_layer_num;
+            Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !c.tuopan_xuwu && temp_num == c.layer_num);
+            Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && temp_num == c.layer_num);
             var obj = collision_script.scr_collision_area_justify(main.transform.position + y_position_offset, new Vector3(0.2f, 0.1f, 0), _buffer, layer_mask, funcp, funcz, "ջλ", gameObject);
             if (obj != null)
             {

@@ -115,7 +115,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 960051876732582878}
-  - component: {fileID: -983586696694659825}
   - component: {fileID: 2293089061047655325}
   - component: {fileID: 5662542301594560156}
   m_Layer: 0
@@ -141,33 +140,6 @@ Transform:
   - {fileID: 5823280370227473473}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &-983586696694659825
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9126072948635328735}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0
-  m_GravityScale: 0.98
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 1
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &2293089061047655325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,11 +153,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   goal_pos: {x: 0, y: 0, z: 0}
+  real_pos: {x: 0, y: 0, z: 0}
   change_pos_speed: 0
   change_pos_time_: -1
   style: 0
+  change_pos_time: 0
   top: 1
   is_throw: 0
+  velocity: {x: 0, y: 0, z: 0}
+  obj_boss4huomiao: {fileID: 5795028589165715182, guid: 46026a68b7b08d548908d16c4c0fc3c2, type: 3}
+  shao: {fileID: 8300000, guid: f0aa348caebca6b4bae5e4c44b015eab, type: 3}
 --- !u!210 &5662542301594560156
 SortingGroup:
   m_ObjectHideFlags: 0

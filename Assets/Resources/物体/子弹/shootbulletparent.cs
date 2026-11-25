@@ -10,12 +10,7 @@ using UnityEngine.UI;
 public class shootbulletparent : bulletparent
 {
     [SerializeField] protected shoot_bullet_prefab_use shoot_Bullet_Prefab_Use;
-    protected bool bchange;
-    protected float y_position_offset;
-
-    protected LayerMask plant_mask;
-    protected LayerMask zombie_mask;
-
+    
     protected Transform main;
     protected Transform shadow_transform;
     [HideInInspector] public gongyuan_parent obj_self;
@@ -28,7 +23,6 @@ public class shootbulletparent : bulletparent
     public int is_fly = 0;
     //视野范围外消失宽度
     protected float view_disappear_w = 0.2f;
-    protected Rect bound;
 
     //子弹上下位移
     [HideInInspector] public Vector3 move_offset = Vector3.zero;
@@ -43,7 +37,6 @@ public class shootbulletparent : bulletparent
 
     [Header("子弹向上偏移高度")]
     public float dy = 0.2f;
-
     [Header("是否为追踪子弹")]
     public bool is_track = false;
     [Header("是否能攻击飞行单位")]
@@ -63,12 +56,6 @@ public class shootbulletparent : bulletparent
     [HideInInspector] public gongyuan_parent target;
     private Vector3 currentVelocity;  // 当前移动方向
 
-    //必需品
-    [HideInInspector] public string layer_id;
-    [HideInInspector] public Transform self_transform;
-    protected SortingGroup sorting_group;
-    protected LayerMask layer_mask;
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     protected virtual void Start()
     {
         layer_id = global.scr_layer_change_update(transform.position, "bullet");
@@ -173,11 +160,7 @@ public class shootbulletparent : bulletparent
         is_left_move = currentVelocity.x < 0;
         transform.position += currentVelocity * Time.deltaTime;
     }
-    protected virtual void layer_mask_set()
-    {
-        plant_mask = LayerMask.GetMask("plant", "baohusan", "huoju", "z_huoju","portal");
-        zombie_mask = LayerMask.GetMask("zombie", "z_baohusan", "huoju", "z_huoju", "portal");
-    }
+    
     protected float rotation_set(int rotation_rank)
     {
         //0不转，1移动方向=旋转方向，2一定速度旋转

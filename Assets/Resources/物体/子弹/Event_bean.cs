@@ -77,8 +77,7 @@ public class Event_bean : shootbulletparent
             {
                 if (collision_script.collision_all.TryGetValue(col, out var component))
                 {
-                    var dis = dy - component.terrain.y;
-                    if (((dis < component.be_throw_setting.y + 0.25f || is_fly > 0 || is_fly_bullet) && dis > 0) || is_track)
+                    if (dy - 0.25f < component.hbullet_height + component.main.localPosition.y || is_fly > 0 || is_fly_bullet || is_track)
                     {
                         if (component is Event_huojushuzhuang huojushuzhuang)
                         {
@@ -93,7 +92,7 @@ public class Event_bean : shootbulletparent
                             if (component is plantparent p)
                             {
                                 //0子弹�?啃食或投掷，2灰烬
-                                if (p.is_plant != is_plant && (p.is_fly == is_fly || is_fly_bullet) && p.unhit_rank <= 0 && !p.is_delete_this)
+                                if (p.is_plant != is_plant && (p.is_fly == is_fly || is_fly_bullet) && p.unhit_rank <= 0 && !p.is_delete_this && !p.tuopan_xuwu)
                                 {
                                     bullet_hit(component);
                                     penetrate -= 1;
@@ -175,7 +174,7 @@ public class Event_bean : shootbulletparent
         for (int i = 0; i < currentColliders.Count; i++)
             currentFrame.Add(currentColliders[i]);
         currentColliders.Clear();
-        // 4. 交换：当前帧变成下一帧的“上一帧�?
+        // 4. 交换：当前帧变成下一帧的“上�?帧�??
         var temp = lastFrame;
         lastFrame = currentFrame;
         currentFrame = temp;

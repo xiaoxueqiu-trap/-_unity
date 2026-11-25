@@ -72,6 +72,16 @@ public class Event_xiaogui : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[] { 0f, 3f, 6f, 9f, 13f ,16f,19f,22f,25f,29f,32f};
+        walk_dis_slot = new float[] { 59.9f,50f,  43.6f,  34f,  30.5f,25.3f,  13.6f ,10.1f,3.4f,-0.9f,-3f};
+
+        ani_throw = "anim_thrown";
+        ani_walk = "anim_walk";
+        ani_fight = "anim_eat";
+        ani_death = "anim_death";
+
+        anim_speed = new float[] { 0.7f,UnityEngine.Random.Range(0.2f, 0.3f), 0.8f, 0.7f };
     }
     protected override void Start()
     {
@@ -106,16 +116,6 @@ public class Event_xiaogui : zombie_normal
                 }
             }
         }
-
-        walk_time_slot = new float[] { 0f, 3f, 6f, 9f, 13f ,16f,19f,22f,25f,29f,32f};
-        walk_dis_slot = new float[] { 59.9f,50f,  43.6f,  34f,  30.5f,25.3f,  13.6f ,10.1f,3.4f,-0.9f,-3f};
-
-        ani_throw = "anim_thrown";
-        ani_walk = "anim_walk";
-        ani_fight = "anim_eat";
-        ani_death = "anim_death";
-
-        anim_speed = new float[] { 0.7f,UnityEngine.Random.Range(0.2f, 0.3f), 0.8f, 0.7f };
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         //动画变量
@@ -163,12 +163,15 @@ public class Event_xiaogui : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "小鬼";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -228,7 +231,7 @@ public class Event_xiaogui : zombie_normal
                 {
                     case 0:
                         if (!is_stop_move)
-                            transform.position -= new Vector3(throw_speed, 0) * currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x) * Time.deltaTime;
+                            transform.position -= new Vector3(throw_speed, 0) * currentEntry.TimeScale * main.localScale.x * Time.deltaTime;
                         if (currentEntry.TrackTime >= currentEntry.AnimationEnd)
                         {
                             ani_action = 1;
@@ -262,7 +265,7 @@ public class Event_xiaogui : zombie_normal
                 //行走停
                 if (ani_action == 1)
                 {
-                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                    float the_speed = currentEntry.TimeScale * main.localScale.x;
                     for (int i = 0; i < walk_dis_slot.Length - 1; i++)
                     {
                         var max_frame = walk_time_slot[i + 1];
@@ -273,7 +276,7 @@ public class Event_xiaogui : zombie_normal
                             Vector3 min_dis = new Vector3((walk_dis_slot[i]) / 100f, 0, 0);
                             Vector3 max_dis = new Vector3((walk_dis_slot[i + 1]) / 100f, 0, 0);
 
-                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;;
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);;
                         }
                     }
                     normal_hsp = 0.3f * the_speed;

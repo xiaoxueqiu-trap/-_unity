@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,12 +8,19 @@ public class Event_boss_image : MonoBehaviour
     private Rigidbody2D Rigidbody;
     private SpriteRenderer spriteRenderer;
     public bool is_left = true;
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private AudioClip dazhao;
+
+    private void Awake()
     {
+        GameWorld.Instance.sound_play(dazhao);
         spriteRenderer = GetComponent<SpriteRenderer>();
         Rigidbody = GetComponent<Rigidbody2D>();
         spriteRenderer.color = new Color(1, 1, 1, 0.75f);
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
         if (is_left )
         {
             Rigidbody.velocity = new Vector2(-7.5f, 0);
@@ -20,9 +28,8 @@ public class Event_boss_image : MonoBehaviour
         else
         {
             Rigidbody.velocity = new Vector2(7.5f, 0);
-            transform.localScale = new Vector3(-1,1,1);
+            transform.localScale = Vector3.Scale(transform.localScale,new Vector3(-1,1,1)) ;
         }
-            
     }
 
     // Update is called once per frame

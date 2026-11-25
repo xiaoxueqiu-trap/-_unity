@@ -58,9 +58,10 @@ public class Event_xiangrikui : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = UnityEngine.Random.Range(0.45f, 0.55f);
 
@@ -165,8 +166,8 @@ public class Event_xiangrikui : plantparent
         {
             _propBlock.SetFloat("_isGray", 1);
             _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-            _propBlock.SetFloat("_Grayscale", 模仿灰色倍率.x);
-            _propBlock.SetFloat("GrayIntensity", 模仿灰色倍率.y);
+            _propBlock.SetFloat("_Grayscale", carddata.模仿灰色倍率.x);
+            _propBlock.SetFloat("GrayIntensity", carddata.模仿灰色倍率.y);
             _propBlock.SetFloat("_RValue", 0.7f);
             _propBlock.SetFloat("_GValue", 0.7f);
             _propBlock.SetFloat("_BValue", 0.2f);
@@ -177,21 +178,12 @@ public class Event_xiangrikui : plantparent
             _propBlock.SetFloat("_isGray", 1);
             _propBlock.SetFloat("_Grayscale", 1);
             _propBlock.SetFloat("GrayIntensity", 1);
-            _propBlock.SetFloat("_RValue", 0);
-            _propBlock.SetFloat("_GValue", 0.2f);
-            _propBlock.SetFloat("_BValue", 0.16f);
+            _propBlock.SetFloat("_RValue", 0.7f);
+            _propBlock.SetFloat("_GValue", 0.7f);
+            _propBlock.SetFloat("_BValue", 0.2f);
         }
-        else if (shiting)
-        {
-            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-            _propBlock.SetFloat("_isGray", 1);
-            _propBlock.SetFloat("_Grayscale", 1);
-            _propBlock.SetFloat("GrayIntensity", 1);
-            _propBlock.SetFloat("_RValue", 0.299f);
-            _propBlock.SetFloat("_GValue", 0.587f);
-            _propBlock.SetFloat("_BValue", 0.114f);
-        }
-        else _propBlock.SetFloat("_isGray", 0);
+        else
+            _propBlock.SetFloat("_isGray", 0);
         //半边绘制
         if (is_mask)
         {

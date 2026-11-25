@@ -18,11 +18,12 @@ MonoBehaviour:
   "\u8D39\u7528": 100
   "\u5361\u5E95\u6B3E\u5F0F": {fileID: -1536011343, guid: ef2cb8a23580ad84dab33a04d57af3b4, type: 3}
   "\u603B\u51B7\u5374\u65F6\u95F4": 30
-  "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 0
+  "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 15
   "\u5BF9\u5E94\u5B9E\u4F8B": {fileID: 8534868803540549385, guid: bb52f342d2d4a944f9132df319b6bed2, type: 3}
   "\u5361\u724C\u4F4D\u7F6E": {x: 0.013, y: -0.08, z: 0}
   "\u5361\u724C\u5927\u5C0F": {x: 0.25, y: 0.25, z: 1}
   "\u653E\u7F6E\u663E\u793A\u504F\u79FB": {x: 0, y: 0, z: 0}
+  "\u653E\u7F6E\u663E\u793A\u5927\u5C0F": {x: 1, y: 1, z: 1}
   vectorX: 0.8
   vectorY: 0.8
   "\u4E0D\u80FD\u79CD\u5728\u67D0\u79CD\u7C7B\u578B\u4E0A": 3

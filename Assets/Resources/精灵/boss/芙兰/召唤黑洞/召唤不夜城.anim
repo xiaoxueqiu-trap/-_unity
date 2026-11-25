@@ -22,76 +22,76 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 21300000, guid: 33f6ba934a856c046bc79b5c22c3c97e, type: 3}
-    - time: 0.1
+    - time: 0.083333
       value: {fileID: 21300000, guid: 72bfe7ff4dd275745806b41d0a0ccaaf, type: 3}
-    - time: 0.2
+    - time: 0.166667
       value: {fileID: 21300000, guid: b4696241bba9b8d4bbfbac0893ccc906, type: 3}
-    - time: 0.3
+    - time: 0.25
       value: {fileID: 21300000, guid: 85ad241c0bb7217458765184318809a7, type: 3}
-    - time: 0.4
+    - time: 0.333333
       value: {fileID: 21300000, guid: 85c8e703c0854404f9bc5279a0ba44b3, type: 3}
-    - time: 0.5
+    - time: 0.416667
       value: {fileID: 21300000, guid: f13f0ccd8e139b74d8d87e4125a61c2a, type: 3}
-    - time: 0.6
+    - time: 0.5
       value: {fileID: 21300000, guid: ea4dc426600082e4f84d7a119446ec3e, type: 3}
-    - time: 0.7
+    - time: 0.583333
       value: {fileID: 21300000, guid: 8edcc8ae7d1e86148a45e7750ca3df60, type: 3}
-    - time: 0.8
+    - time: 0.666667
       value: {fileID: 21300000, guid: e424d0cadfe2e9e48b0ecd0f4d158444, type: 3}
-    - time: 0.9
+    - time: 0.75
       value: {fileID: 21300000, guid: c6a6a27dace6dce478daafa7cf8e416d, type: 3}
-    - time: 1
+    - time: 0.833333
       value: {fileID: 21300000, guid: 2025fac5fa34ba74aacecde238c86492, type: 3}
-    - time: 1.1
+    - time: 0.916667
       value: {fileID: 21300000, guid: 8fdce063cd5562e4aad72d140e3956f5, type: 3}
-    - time: 1.2
+    - time: 1
       value: {fileID: 21300000, guid: c6a6a27dace6dce478daafa7cf8e416d, type: 3}
-    - time: 1.3
+    - time: 1.083333
       value: {fileID: 21300000, guid: 3cdb99a795e626b42b97c611e4c25f25, type: 3}
-    - time: 1.4
+    - time: 1.166667
       value: {fileID: 21300000, guid: b61557cad0672d2458527e9845072def, type: 3}
-    - time: 1.5
+    - time: 1.25
       value: {fileID: 21300000, guid: e60a20d197c5e5a4989a2da2ed0c40c9, type: 3}
-    - time: 1.6
+    - time: 1.333333
       value: {fileID: 21300000, guid: adcdfb1fb102ded44bfc8daf26f18c93, type: 3}
-    - time: 1.7
+    - time: 1.416667
       value: {fileID: 21300000, guid: c0fb15389989ec34c843a5e68c776906, type: 3}
-    - time: 1.8
+    - time: 1.5
       value: {fileID: 21300000, guid: 23c2c8d2280ca524e85754090c88e20c, type: 3}
-    - time: 1.9
+    - time: 1.583333
       value: {fileID: 21300000, guid: 6976f2ed5c82fef4abad8c9088daaa4d, type: 3}
-    - time: 2
+    - time: 1.666667
       value: {fileID: 21300000, guid: e42a04e1dcb53474ea7a876790e4a253, type: 3}
-    - time: 2.1
+    - time: 1.75
       value: {fileID: 21300000, guid: 957a9faeb2ea430478a64f13fddd7b14, type: 3}
-    - time: 2.2
+    - time: 1.833333
       value: {fileID: 21300000, guid: 562016efb29ede7449a0373269310c48, type: 3}
-    - time: 2.3
+    - time: 1.916667
       value: {fileID: 21300000, guid: c4c1263a0af236445b21748ca59ec156, type: 3}
-    - time: 2.4
+    - time: 2
       value: {fileID: 21300000, guid: eb9b7fbcfb3f26649973acd739f1f97c, type: 3}
-    - time: 2.5
+    - time: 2.083333
       value: {fileID: 21300000, guid: 7853ecdbb55da1041b1df2043b74b1db, type: 3}
-    - time: 2.6
+    - time: 2.166667
       value: {fileID: 21300000, guid: 56e3d826a1b21294c9f5dd2703d9ba7b, type: 3}
-    - time: 2.7
+    - time: 2.25
       value: {fileID: 21300000, guid: 9e8507d0e0b3cfd4db5d7696244a3f1a, type: 3}
-    - time: 2.8
+    - time: 2.333333
       value: {fileID: 21300000, guid: 3ba9f852249b3fb4b884e71ca31bad2a, type: 3}
-    - time: 2.9
+    - time: 2.416667
       value: {fileID: 21300000, guid: 41bdd5423ffbc4e4db7971e13b9e180a, type: 3}
-    - time: 3
+    - time: 2.5
       value: {fileID: 21300000, guid: 1702bf8d6e2846c4b856dfb9d82d550d, type: 3}
-    - time: 3.1
+    - time: 2.583333
       value: {fileID: 21300000, guid: af609614afaf7af48acaac9394c17e28, type: 3}
-    - time: 3.2
+    - time: 2.666667
       value: {fileID: 21300000, guid: f79e7b740ef12ce46aeedf0980cc6c9b, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 10
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -146,7 +146,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 3.3
+    m_StopTime: 2.75
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -166,14 +166,14 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.7
+  - time: 0.583333
     functionName: anim_event
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 9
     messageOptions: 0
-  - time: 1.2
+  - time: 1
     functionName: anim_event
     data: 
     objectReferenceParameter: {fileID: 0}

@@ -77,12 +77,18 @@ public class Event_sanxiansheshou : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
+        
+        eventfight1Data = skeletonAnimation.Skeleton.Data.FindEvent(eventfight1Name);
+        eventfightata = skeletonAnimation.Skeleton.Data.FindEvent(eventfight2Name);
+        eventfight3Data = skeletonAnimation.Skeleton.Data.FindEvent(eventfight3Name);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
         
         //                    (idle,head_idle,head_idle2,head_idle3),(fight,fight2,fight3)
         anim_speed = new float[] { UnityEngine.Random.Range(0.55f, 0.65f), 1f };
@@ -102,12 +108,7 @@ public class Event_sanxiansheshou : plantparent
 
         //伤害
         atk = 20;
-
-        eventfight1Data = skeletonAnimation.Skeleton.Data.FindEvent(eventfight1Name);
-        eventfightata = skeletonAnimation.Skeleton.Data.FindEvent(eventfight2Name);
-        eventfight3Data = skeletonAnimation.Skeleton.Data.FindEvent(eventfight3Name);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
-
+        
         bullet_dx = 0.05f;
 
         no_fight = new Vector2(grass_script.scr_grass(0,1).y, grass_script.scr_grass(0, 5+global.本关行数).y);

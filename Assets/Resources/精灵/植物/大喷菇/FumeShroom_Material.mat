@@ -37,13 +37,13 @@ Material:
     - GreenMult: 1
     - Intensity: 1
     - RedMult: 1
-    - _BValue: 0.16
+    - _BValue: 0.2
     - _ClipBelow: 1
     - _ClipBottomY: 0
     - _Cutoff: 0.1
     - _EnableClip: 0
     - _Fill: 0
-    - _GValue: 0.2
+    - _GValue: 0.7
     - _Grayscale: 1
     - _IsEnable: 1
     - _OutlineMipLevel: 0
@@ -51,7 +51,7 @@ Material:
     - _OutlineReferenceTexWidth: 1024
     - _OutlineSmoothness: 1
     - _OutlineWidth: 3
-    - _RValue: 0
+    - _RValue: 0.7
     - _StencilComp: 8
     - _StencilRef: 1
     - _StraightAlphaInput: 0

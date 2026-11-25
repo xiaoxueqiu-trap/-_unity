@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2340465835657255389}
   - component: {fileID: 3251248407144203478}
   - component: {fileID: 2948677623767985500}
+  - component: {fileID: 504709041232895008}
   m_Layer: 0
   m_Name: Spine GameObject (Cabbagepult)
   m_TagString: Untagged
@@ -350,6 +351,7 @@ MonoBehaviour:
   main: {fileID: 0}
   zhanwei_nowid: 0
   plant_prefab: {fileID: 11400000, guid: 9acc9ce689f534d46bfe2521071fc19c, type: 2}
+  skeletonRenderTexture: {fileID: 504709041232895008}
   other_stuff_offset:
   - {x: 0, y: 0.56, z: 0}
   - {x: 0, y: 0, z: 0}
@@ -741,3 +743,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3626078405796881080, guid: 1226cc826d615cf449a69042613bb947, type: 3}
   m_PrefabInstance: {fileID: 8748406724554895705}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &504709041232895008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2977981556475842989}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e6ceb271c9af848ae53f2af1073d0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 1}
+  maxRenderTextureSize: 1024
+  quad: {fileID: 0}
+  quadMaterial: {fileID: 2100000, guid: 0ebccf423d7ca9a44b87f850dbea5121, type: 2}
+  renderTexture: {fileID: 0}
+  targetCamera: {fileID: 0}
+  texture_size_add: {x: 0, y: 0, z: 0, w: 0}
+  shaderPasses: 00000000

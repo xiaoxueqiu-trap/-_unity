@@ -67,12 +67,7 @@ public class Event_bengji : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
-    }
-    protected override void Start()
-    {
-        base.Start();
-        mubiao_spr.sortingLayerName = "layer_fight_line_bullet_" + layer_num.ToString();
-
+        
         anim_drop = "anim_drop";
         anim_grab = "anim_grab";
         anim_hold = "anim_hold";
@@ -80,6 +75,11 @@ public class Event_bengji : zombie_normal
         anim_raise = "anim_raise";
         //                                    下，抱，抱走，idle,降人
         anim_speed = new float[] { 0.5f, 0.8f, 0.8f,UnityEngine.Random.Range(0.5f, 0.7f), 0.7f };
+    }
+    protected override void Start()
+    {
+        base.Start();
+        mubiao_spr.sortingLayerName = "layer_fight_line_bullet_" + layer_num.ToString();
 
         //动画变量
         ani_action = 0;
@@ -108,16 +108,6 @@ public class Event_bengji : zombie_normal
         //被灰烬炸死
         if (byboom)
         {
-            if (is_noyinxing == 1)
-            {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
-                is_recycle_zhanwei = false;
-            }
             Destroy(gameObject);
             return;
         }
@@ -249,6 +239,15 @@ public class Event_bengji : zombie_normal
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+    }
+    protected override void enter_water()
+    {
+        
+    }
+
+    protected override void exit_water()
+    {
+
     }
     protected override void LateUpdate()
     {

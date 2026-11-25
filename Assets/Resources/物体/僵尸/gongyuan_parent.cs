@@ -32,8 +32,11 @@ public class gongyuan_parent : MonoBehaviour
     [Header("子弹发射dy")]
     public float bullet_dy = 0.45f;
 
-    [Header("子弹打中点位偏移")]
+    [Header("水平子弹打中的特效位置偏移")]
     public Vector3 bullet_get_pos_offset = new Vector3(-0.2f,0.5f);
+
+    [Header("水平子弹能打中的高度")] 
+    public float hbullet_height = 0.7f;
 
     [Header("x偏移和高度,用于计算投掷高度")]
     public Vector2 be_throw_setting = new Vector2(-0.2f, 0.7f);
@@ -46,6 +49,8 @@ public class gongyuan_parent : MonoBehaviour
 
     protected bool is_recycle_zhanwei = true;
 
+    [HideInInspector] public bool unbeatable = false;//是否无敌
+    [HideInInspector] public bool temp_unbeatable;
     [HideInInspector] public float allhp;
     [Header("血量(除normal_zombie设置)")]
     public float hp = 300;
@@ -85,6 +90,11 @@ public class gongyuan_parent : MonoBehaviour
     [HideInInspector] public bool is_delete_this = false;
     [HideInInspector] public bool is_delete_nospeed = false;
     protected Vector3 delete_main_pos;
+    protected bool _isdestroy = false;
+
+    //血量连体
+    [HideInInspector] public gongyuan_parent other_gongyuan;
+    protected bool is_lianty = false;
 
     //必需品
     [HideInInspector] public float normal_hsp = 0f;
@@ -128,7 +138,12 @@ public class gongyuan_parent : MonoBehaviour
 
     protected virtual void OnDestroy()
     {
-        if (!gameObject.scene.isLoaded || is_delete_this)
+        disable_set();
+    }
+
+    protected void disable_set()
+    {
+        if (!gameObject.scene.isLoaded || is_delete_this || global.process != 6 || _isdestroy)
             return;
 
         collision_script.collision_all.Remove(this_collider);
@@ -136,6 +151,8 @@ public class gongyuan_parent : MonoBehaviour
         {
             global.zhanwei_remove(zhanwei_select, zhanwei_id);
         }
+
+        _isdestroy = true;
     }
 
     protected virtual void LateUpdate()
@@ -159,14 +176,14 @@ public class gongyuan_parent : MonoBehaviour
             if (is_plant)
             {
                 is_plant = false;
-                layer_mask = LayerMask.GetMask("plant", "baohusan", "huoju");
+                layer_mask = global.plant_layer_mask_use;
                 gameObject.layer = zombie_mask;
                 p.main_pos[2][1] = new Vector3(-1, 1, 1);
             }
             else
             {
                 is_plant = true;
-                layer_mask = LayerMask.GetMask("zombie", "z_baohusan", "z_huoju");
+                layer_mask = global.zombie_layer_mask_use;
                 gameObject.layer = plant_mask;
                 p.main_pos[2][1] = Vector3.one;
             }
@@ -189,17 +206,17 @@ public class gongyuan_parent : MonoBehaviour
             if (is_plant)
             {
                 is_plant = false;
-                layer_mask = LayerMask.GetMask("plant", "baohusan", "huoju");
+                layer_mask = global.plant_layer_mask_use;
                 gameObject.layer = zombie_mask;
-                z.main_pos[2][1] = Vector3.one;
+                z.main_pos[1][1] = Vector3.one;
 
             }
             else
             {
                 is_plant = true;
-                layer_mask = LayerMask.GetMask("zombie", "z_baohusan", "z_huoju");
+                layer_mask = global.zombie_layer_mask_use;
                 gameObject.layer = plant_mask;
-                z.main_pos[2][1] = new Vector3(-1, 1, 1);
+                z.main_pos[1][1] = new Vector3(-1, 1, 1);
             }
         }
     }

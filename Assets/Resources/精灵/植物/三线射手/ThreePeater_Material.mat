@@ -16,6 +16,8 @@ Material:
   - _CLIPBELOW_ON
   - _ISENABLE_ON
   - _USE8NEIGHBOURHOOD_ON
+  - _USEGLOW_ON
+  - _USESOLIDCOLOR_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -44,6 +46,8 @@ Material:
     - _EnableClip: 0
     - _Fill: 0
     - _GValue: 0.2
+    - _GlowIntensity: 2
+    - _GlowWidth: 2
     - _Grayscale: 1
     - _IsEnable: 1
     - _OutlineMipLevel: 0
@@ -51,15 +55,21 @@ Material:
     - _OutlineReferenceTexWidth: 1024
     - _OutlineSmoothness: 1
     - _OutlineWidth: 3
+    - _PulseAmount: 0.3
+    - _PulseSpeed: 2
     - _RValue: 0
     - _StencilComp: 8
     - _StencilRef: 1
     - _StraightAlphaInput: 0
     - _ThresholdEnd: 0.25
     - _Use8Neighbourhood: 1
+    - _UseGlow: 1
     - _UseScreenSpaceOutlineWidth: 0
+    - _UseSolidColor: 1
     - _isGray: 0
     m_Colors:
+    - _GlowColor: {r: 1, g: 0.2, b: 0.8, a: 1}
     - _GrayColor: {r: 0.82, g: 0.41, b: 0.82, a: 1}
     - _OutlineColor: {r: 1, g: 1, b: 0, a: 1}
+    - _SolidColor: {r: 1, g: 0.2, b: 0.8, a: 1}
   m_BuildTextureStacks: []

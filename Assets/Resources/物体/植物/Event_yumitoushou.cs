@@ -38,7 +38,6 @@ public class Event_yumitoushou : plantparent
     [Header("攻击间隔")]
     public float ani_time = 0.8f;
     
-    
     private float ani_time_now;
 
     [Header("玉米粒攻击力")]
@@ -77,14 +76,17 @@ public class Event_yumitoushou : plantparent
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
+        
+        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
+        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         init();
     }
-    protected override void Start()
-    {
-        base.Start();
-        
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f };
 
         //动画变量
@@ -98,10 +100,6 @@ public class Event_yumitoushou : plantparent
 
         //自身高度
         phigh = 1.2f;
-
-        //skeletonAnimation.CustomSlotMaterials[skeleton.FindSlot("Zombie_cone1")] = material;
-        eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
-        skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
 
         bullet_dx = 0.08f;
 
@@ -214,6 +212,7 @@ public class Event_yumitoushou : plantparent
         if (temp_object[0] != null)
         {
             var temp_zombie = temp_object[0];
+            bullet.zombie_layer_num = temp_zombie.layer_num;
             var zsetting = temp_zombie.be_throw_setting;
 
             var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
@@ -229,7 +228,7 @@ public class Event_yumitoushou : plantparent
 
             // 3. 计算初始水平速度
             var hsp = (temp_zombie.transform.position.x - bullet_dx - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
-
+            bullet.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
             bullet.hsp = hsp;
             bullet.vsp = vspeed;
         }

@@ -40,7 +40,7 @@ public class Event_futi : zombie_normal
     private float ladder_speed;
 
     [Header("伤害")]
-    public float atk = 50;
+    public float atk = 100;
 
     //行走停数据
     private float[] walk_time_slot;
@@ -73,6 +73,17 @@ public class Event_futi : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[] {0f, 4f,8f,13f,18f,22f,27f,32f,37f,41f,46f};
+        walk_dis_slot = new float[] { 39.9f, 36.6f, 25.1f, 5.5f, 1.7f, 1.7f, -3f, -13.9f, -24.2f,-26.1f, -26.1f };
+        ani_idle = "anim_idle";
+        ani_walk = new string[] { "anim_ladderwalk","anim_walk" };
+        ani_fight = new string[] { "anim_laddereat", "anim_eat" };
+        ani_death = "anim_death";
+        ani_placeladder = "anim_placeladder";
+
+        //                                  walk.eat,placeladder,die
+        anim_speed = new float[] { UnityEngine.Random.Range(1f, 1.1f), 1.2f, 1f ,0.8f};
     }
     protected override void Start()
     {
@@ -107,17 +118,7 @@ public class Event_futi : zombie_normal
                 }
             }
         }
-
-        walk_time_slot = new float[] {0f, 4f,8f,13f,18f,22f,27f,32f,37f,41f,46f};
-        walk_dis_slot = new float[] { 39.9f, 36.6f, 25.1f, 5.5f, 1.7f, 1.7f, -3f, -13.9f, -24.2f,-26.1f, -26.1f };
-        ani_idle = "anim_idle";
-        ani_walk = new string[] { "anim_ladderwalk","anim_walk" };
-        ani_fight = new string[] { "anim_laddereat", "anim_eat" };
-        ani_death = "anim_death";
-        ani_placeladder = "anim_placeladder";
-
-        //                                  walk.eat,placeladder,die
-        anim_speed = new float[] { UnityEngine.Random.Range(1f, 1.1f), 1.2f, 1f ,0.8f};
+        
         ladder_rank = 0;
         ladder_speed = 0.5f;
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
@@ -162,12 +163,15 @@ public class Event_futi : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -251,7 +255,7 @@ public class Event_futi : zombie_normal
                 //行走停
                 if (ani_action == 0)
                 {
-                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                    float the_speed = currentEntry.TimeScale * main.localScale.x;
                     for (int i = 0; i < walk_dis_slot.Length - 1; i++)
                     {
                         var max_frame = walk_time_slot[i + 1];
@@ -262,7 +266,7 @@ public class Event_futi : zombie_normal
                             Vector3 min_dis = new Vector3((walk_dis_slot[i]) / 100f, 0, 0);
                             Vector3 max_dis = new Vector3((walk_dis_slot[i + 1]) / 100f, 0, 0);
 
-                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;;
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);;
                         }
                     }
                     normal_hsp = 0.3f * the_speed;

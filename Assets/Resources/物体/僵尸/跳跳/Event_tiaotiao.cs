@@ -85,6 +85,17 @@ public class Event_tiaotiao : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[] { 0f, 12f, 16f, 20f, 24f ,32f,40f,46f};
+        walk_dis_slot = new float[] { 9.9f,-7.1f,  -10.5f, -11f, -11f,  -29.9f ,-39.4f,-40f};
+
+        ani_idle = "anim_idle";
+        ani_pogo = "anim_pogo";
+        ani_walk = "anim_walk";
+        ani_fight = "anim_eat";
+        ani_death = "anim_death";
+        //                                 idle,pogo,walk,eat,death
+        anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.5f,UnityEngine.Random.Range(0.45f, 0.55f), 1.1f, 0.7f };
     }
     protected override void Start()
     {
@@ -119,17 +130,6 @@ public class Event_tiaotiao : zombie_normal
                 }
             }
         }
-
-        walk_time_slot = new float[] { 0f, 12f, 16f, 20f, 24f ,32f,40f,46f};
-        walk_dis_slot = new float[] { 9.9f,-7.1f,  -10.5f, -11f, -11f,  -29.9f ,-39.4f,-40f};
-
-        ani_idle = "anim_idle";
-        ani_pogo = "anim_pogo";
-        ani_walk = "anim_walk";
-        ani_fight = "anim_eat";
-        ani_death = "anim_death";
-        //                                 idle,pogo,walk,eat,death
-        anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.5f,UnityEngine.Random.Range(0.45f, 0.55f), 1.1f, 0.7f };
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         //∂Øª≠±‰¡ø
@@ -179,12 +179,15 @@ public class Event_tiaotiao : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "∆’Ω©";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -329,7 +332,7 @@ public class Event_tiaotiao : zombie_normal
                     if (is_sprint == 2)
                     {
                         if (main_change_pos_speed[0][3] < jump_speed * 0.9f)
-                            transform.position -= new Vector3(sprint_speed, 0) * Time.deltaTime * now_speed * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                            transform.position -= new Vector3(sprint_speed, 0) * Time.deltaTime * now_speed * main.localScale.x;
                         if (eat_plant != null && main_change_pos_speed[0][3] <= 0)
                         { 
                             Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu && c.is_high && (c.layer_num == layer_num || c.layer_num == eat_plant.layer_num));
@@ -351,11 +354,11 @@ public class Event_tiaotiao : zombie_normal
                         }
                     }
                     else if (!eat_plant)
-                        transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime * transform.localScale.x * Mathf.Sign(main.localScale.x) * now_speed;
+                        transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime * main.localScale.x * now_speed;
                 }
                 else if (ani_action == 2 && is_move)
                 {
-                    float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                    float the_speed = currentEntry.TimeScale * main.localScale.x;
                     for (int i = 0; i < walk_dis_slot.Length - 1; i++)
                     {
                         var max_frame = walk_time_slot[i + 1];
@@ -366,7 +369,7 @@ public class Event_tiaotiao : zombie_normal
                             Vector3 min_dis = new Vector3((walk_dis_slot[i]) / 100f, 0, 0);
                             Vector3 max_dis = new Vector3((walk_dis_slot[i + 1]) / 100f, 0, 0);
 
-                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;
+                            transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);
                         }
                     }
                     normal_hsp = 0.3f * the_speed;

@@ -74,9 +74,10 @@ public class Event_yangguanggu : plantparent
         if (!global.fight_data.是否为夜晚)
             sleep = true;
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
         float random_num = UnityEngine.Random.Range(0.45f, 0.55f);
         //                        idle, sleep, grow, bigidle, bigsleep
         anim_speed = new float[] { random_num, 0.5f ,0.75f,random_num,0.5f};
@@ -212,7 +213,7 @@ public class Event_yangguanggu : plantparent
                             else
                             {
                                 var sun = global.instance_create(obj_sun, main.position + new Vector3(0, 0.1f), Quaternion.identity, "layer_sun", 0).GetComponent<Event_sun>();
-                                sun.sun_count = 15;
+                                sun.sun_count = 25;
                                 sun.self_transform.localScale = Vector3.one * 0.3f;
                             }
                             
@@ -292,8 +293,8 @@ public class Event_yangguanggu : plantparent
         {
             _propBlock.SetFloat("_isGray", 1);
             _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-            _propBlock.SetFloat("_Grayscale", 模仿灰色倍率.x);
-            _propBlock.SetFloat("GrayIntensity", 模仿灰色倍率.y);
+            _propBlock.SetFloat("_Grayscale", carddata.模仿灰色倍率.x);
+            _propBlock.SetFloat("GrayIntensity", carddata.模仿灰色倍率.y);
             _propBlock.SetFloat("_RValue", 0.7f);
             _propBlock.SetFloat("_GValue", 0.7f);
             _propBlock.SetFloat("_BValue", 0.2f);
@@ -304,21 +305,12 @@ public class Event_yangguanggu : plantparent
             _propBlock.SetFloat("_isGray", 1);
             _propBlock.SetFloat("_Grayscale", 1);
             _propBlock.SetFloat("GrayIntensity", 1);
-            _propBlock.SetFloat("_RValue", 0);
-            _propBlock.SetFloat("_GValue", 0.2f);
-            _propBlock.SetFloat("_BValue", 0.16f);
+            _propBlock.SetFloat("_RValue", 0.7f);
+            _propBlock.SetFloat("_GValue", 0.7f);
+            _propBlock.SetFloat("_BValue", 0.2f);
         }
-        else if (shiting)
-        {
-            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
-            _propBlock.SetFloat("_isGray", 1);
-            _propBlock.SetFloat("_Grayscale", 1);
-            _propBlock.SetFloat("GrayIntensity", 1);
-            _propBlock.SetFloat("_RValue", 0.299f);
-            _propBlock.SetFloat("_GValue", 0.587f);
-            _propBlock.SetFloat("_BValue", 0.114f);
-        }
-        else _propBlock.SetFloat("_isGray", 0);
+        else
+            _propBlock.SetFloat("_isGray", 0);
         //半边绘制
         if (is_mask)
         {

@@ -778,8 +778,11 @@ public class collision_script : MonoBehaviour
     public static (Vector3 start, Vector3 end) ClampLineToBounds(Vector3 p1, Vector3 p2)
     {
         // 边界范围变量
-        float xMin = global.grass_startx, xMax = global.grass_startx + global.grass_dx * 9.5f;
-        float yMin = -6f, yMax = 0f;
+        float xMin = global.grass_startx;
+        var des =  global.is_windowblack_none ? global.grass_dx * 10.5f : global.grass_dx * 9.5f;
+        float xMax = global.grass_startx + des;
+        float yMin = -6f, 
+            yMax = 0f;
 
         // 两点都在范围内，直接返回
         if (IsInBounds(p1, xMin, xMax, yMin, yMax) && IsInBounds(p2, xMin, xMax, yMin, yMax))

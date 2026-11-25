@@ -2,22 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_mopao : MonoBehaviour
+public class Event_boss3_mopao : MonoBehaviour
 {
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     Animator animator;
-    public string anim_name;
     private bool is_kill=false;
+    [SerializeField] private AudioClip pao;
     // Start is called before the first frame update
     private void Awake()
     {
         animator = GetComponent<Animator>();
         
     }
-    void Start()
-    {
-    }
-
     // Update is called once per frame
     void Update()
     {
@@ -25,12 +20,14 @@ public class Event_mopao : MonoBehaviour
             Destroy(gameObject);
         if(is_kill)
         {
-            boss_script.plant_kill(transform.position, transform.position + new Vector3(0,global.grass_dy * global.本关行数));
+            var pos = grass_script.scr_grass(0, 1);
+            boss_script.plant_kill(new Vector3(transform.position.x,pos.y), new Vector3(transform.position.x,pos.y) - new Vector3(0,global.grass_dy * (global.本关行数 - 1)));
         }
     }
 
     public void kill_plant()
     {
         is_kill = true;
+        GameWorld.Instance.sound_play(pao);
     }
 }

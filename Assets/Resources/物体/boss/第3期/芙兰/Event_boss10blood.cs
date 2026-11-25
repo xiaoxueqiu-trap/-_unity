@@ -4,14 +4,10 @@ using UnityEngine;
 
 public class Event_boss10blood : boss_blood_parent
 {
-    private float boss_allhp;
-    private Transform mask;
     private GameObject jieduan;
     private Transform gunzi;
 
     private SpriteRenderer gunzi_sr;
-    private SpriteRenderer xuetiao_sr;
-    private SpriteRenderer xuekuang_sr;
     private SpriteRenderer huawen_sr;
     private SpriteRenderer chibang_sr;
     private Animator animator;
@@ -36,7 +32,7 @@ public class Event_boss10blood : boss_blood_parent
         chibang_sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
 
-        scr_alpha_change(alpha);
+        //scr_alpha_change(alpha);
 
         xuekuang_sr.color = new Color(1, 1, 1, 0);
     }
@@ -44,10 +40,9 @@ public class Event_boss10blood : boss_blood_parent
     // Update is called once per frame
     void Update()
     {
+        /*
         if (!is_default)
         {
-            if (boss != null)
-            {
                 var stage = boss.allstage;
                 switch (stage)
                 {
@@ -66,9 +61,7 @@ public class Event_boss10blood : boss_blood_parent
                         break;
                 }
                 animator.Play("³á°ò");
-                boss_allhp = boss.allhp;
                 is_default = true;
-            }
         }
 
         if (is_default)
@@ -117,5 +110,8 @@ public class Event_boss10blood : boss_blood_parent
         xuetiao_sr.color = new Color(1, 1, 1, alpha);
         huawen_sr.color = new Color(1, 1, 1, alpha);
         chibang_sr.color = new Color(1, 1, 1, alpha);
+    }
+        
+        */
     }
 }

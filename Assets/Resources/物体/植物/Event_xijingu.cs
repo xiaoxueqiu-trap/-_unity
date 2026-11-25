@@ -44,9 +44,10 @@ public class xijingu : plantparent
 
         init();
     }
-    protected override void Start()
+
+    protected override void OnEnable()
     {
-        base.Start();
+        base.OnEnable();
 
         anim_speed = UnityEngine.Random.Range(0.45f, 0.55f);
 

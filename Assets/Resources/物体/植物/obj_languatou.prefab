@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8350809252899847373}
   - component: {fileID: 7141515288449126629}
   - component: {fileID: 2536856496771203169}
+  - component: {fileID: 219172162134649074}
   m_Layer: 0
   m_Name: 1
   m_TagString: Untagged
@@ -109,6 +110,27 @@ SortingGroup:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_SortAtRoot: 0
+--- !u!114 &219172162134649074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545236530089907436}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1113138e9ee2342bde1c6ccf4b58e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 0.5}
+  maxRenderTextureSize: 1024
+  quad: {fileID: 0}
+  quadMaterial: {fileID: 2100000, guid: 0ebccf423d7ca9a44b87f850dbea5121, type: 2}
+  renderTexture: {fileID: 0}
+  targetCamera: {fileID: 0}
+  texture_size_add: {x: 0, y: 0, z: 0, w: 0}
+  shaderPasses: 00000000
+  partsRenderer: {fileID: 7141515288449126629}
 --- !u!1 &4030704908122422816
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,6 +327,7 @@ GameObject:
   - component: {fileID: 9208587287687700188}
   - component: {fileID: 4849738494122435874}
   - component: {fileID: 8623886820289413881}
+  - component: {fileID: 395132066826621420}
   m_Layer: 0
   m_Name: 0
   m_TagString: Untagged
@@ -401,6 +424,27 @@ SortingGroup:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_SortAtRoot: 0
+--- !u!114 &395132066826621420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7790207705552603506}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1113138e9ee2342bde1c6ccf4b58e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  color: {r: 1, g: 1, b: 1, a: 0.5}
+  maxRenderTextureSize: 1024
+  quad: {fileID: 0}
+  quadMaterial: {fileID: 2100000, guid: 0ebccf423d7ca9a44b87f850dbea5121, type: 2}
+  renderTexture: {fileID: 0}
+  targetCamera: {fileID: 0}
+  texture_size_add: {x: 0, y: 0, z: 0, w: 0}
+  shaderPasses: 00000000
+  partsRenderer: {fileID: 4849738494122435874}
 --- !u!1 &8534868803540549385
 GameObject:
   m_ObjectHideFlags: 0
@@ -457,9 +501,12 @@ MonoBehaviour:
   zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: 0, y: 0, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.5}
   mask_depth: 0
   zhanwei_select: 1
+  unbeatable: 0
+  temp_unbeatable: 0
   allhp: 4000
   hp: 4000
   hit: 0
@@ -486,6 +533,8 @@ MonoBehaviour:
   no_dizzy: 0
   no_rampage: 0
   is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0
   layer_num: 0
   layer_id: 
@@ -506,7 +555,6 @@ MonoBehaviour:
   ladder_set: 1
   poge_jump_width: 0.1
   main_dirt_depth: 1
-  unbeatable: 0
   unhit_rank: 0
   is_high: 0
   is_zache: 0
@@ -522,9 +570,10 @@ MonoBehaviour:
   now_speed: 0
   plant_self_card: {fileID: 0}
   plant_self_obj: {fileID: 0}
+  skeletonRenderTexture: {fileID: 0}
+  partRenderTextures: []
   ladder: {fileID: 0}
   boss_zhenxie_time: 0
-  is_fenying: 0
   is_change_pos: 0
   change_pos_speed: 2
   end_pos: {x: 0, y: 0, z: 0}
@@ -532,16 +581,12 @@ MonoBehaviour:
   temp_grasspos: {x: 0, y: 0, z: 0}
   huge_no_move: 0
   is_fuhuo: 1
+  fuhuo_pos: {x: 0, y: 0, z: 0}
   longqiujun_skill: 0
   is_toumin: 0
-  shiting: 0
   is_noyinxing: 1
   imitate: 0
-  "\u79CD\u7C7B": 0
-  "\u540D\u79F0": 
-  "\u6C34\u751F": 0
-  "\u74E6\u7247": 0
-  "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
+  carddata: {fileID: 0}
   ani_idle: anim_idle
   zhanwei_tempselect: -1
 --- !u!65 &-9138777216505420438

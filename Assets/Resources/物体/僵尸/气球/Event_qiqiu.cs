@@ -72,11 +72,23 @@ public class Event_qiqiu : zombie_normal
 
         butter_hat.gameObject.SetActive(false);
         ice_shadow.gameObject.SetActive(false);
+        
+        walk_time_slot = new float[] { 0f, 4f, 8f, 12f, 16f, 20f, 28f, 32f, 36f, 40f};
+        walk_dis_slot = new float[] { 9.9f, 4f, -1f, -5.4f, -13f, -13.1f, -26.8f, -30.1f,-40f, -40.1f};
+
+        ani_maozi = "anim_maozi";
+        ani_fly = "anim_idle";
+        ani_fly_eat = "anim_fly_eat";
+        ani_down = "anim_pop";
+        ani_walk = "anim_walk";
+        ani_fight = "anim_eat";
+        ani_death = "anim_death";
+        //                                    maozi,fly,fly_eat,down,walk,eat,die
+        anim_speed = new float[] { 1f,0.5f,0.7f,1f,UnityEngine.Random.Range(0.5f, 0.6f), 0.7f, 0.8f};
     }
     protected override void Start()
     {
         base.Start();
-        
 
         if (hete_data != null)
         {
@@ -107,19 +119,6 @@ public class Event_qiqiu : zombie_normal
                 }
             }
         }
-
-        walk_time_slot = new float[] { 0f, 4f, 8f, 12f, 16f, 20f, 28f, 32f, 36f, 40f};
-        walk_dis_slot = new float[] { 9.9f, 4f, -1f, -5.4f, -13f, -13.1f, -26.8f, -30.1f,-40f, -40.1f};
-
-        ani_maozi = "anim_maozi";
-        ani_fly = "anim_idle";
-        ani_fly_eat = "anim_fly_eat";
-        ani_down = "anim_pop";
-        ani_walk = "anim_walk";
-        ani_fight = "anim_eat";
-        ani_death = "anim_death";
-        //                                    maozi,fly,fly_eat,down,walk,eat,die
-        anim_speed = new float[] { 1f,0.5f,0.7f,1f,UnityEngine.Random.Range(0.5f, 0.6f), 0.7f, 0.8f};
 
         //动画变量
         ani_action = 1;
@@ -154,12 +153,15 @@ public class Event_qiqiu : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
+                var pos = Vector3.zero;
+                if (is_water)
+                    pos = main_org_pos[0][1];
+                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
                 b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
                 b.zhanwei_select = zhanwei_select;
                 b.zhanwei_id = zhanwei_id;
                 b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -289,12 +291,12 @@ public class Event_qiqiu : zombie_normal
             }
             if (now_speed > 0)
             {
-                float the_speed = currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                float the_speed = currentEntry.TimeScale * main.localScale.x;
                 //行走停
                 switch (ani_action)
                 {
                     case 1:
-                        normal_hsp = fly_speed * currentEntry.TimeScale * transform.localScale.x * Mathf.Sign(main.localScale.x);
+                        normal_hsp = fly_speed * currentEntry.TimeScale * main.localScale.x;
                         transform.position -= new Vector3(normal_hsp, 0) * Time.deltaTime;
                         break;
                     case 4:
@@ -308,7 +310,7 @@ public class Event_qiqiu : zombie_normal
                                 Vector3 min_dis = new Vector3((walk_dis_slot[i]) / 100f, 0, 0);
                                 Vector3 max_dis = new Vector3((walk_dis_slot[i + 1]) / 100f, 0, 0);
 
-                                transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * Time.deltaTime;;
+                                transform.position += (max_dis - min_dis) / ((max_frame - min_frame) / global.FPS) * the_speed * (is_gameover_walk ? Time.unscaledDeltaTime : Time.deltaTime);;
                             }
                         }
                         normal_hsp = 0.3f * the_speed;

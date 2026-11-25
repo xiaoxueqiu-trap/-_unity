@@ -16,6 +16,8 @@ public class Event_scene_background_change : MonoBehaviour
     public int flag;
     [Header("出现时字体精灵")]
     public Sprite Font_sprite;
+    [Header("字体精灵大小")]
+    public Vector3 Font_size = Vector3.one;
     [Header("字体持续时间")]
     public float Font_time = 2f;
     [Header("达到该波后多少秒后消失")]
@@ -87,8 +89,9 @@ public class Event_scene_background_change : MonoBehaviour
                         {
                             is_font = true;
                             var spr = global.instance_create(obj_boss_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_boss_font>();
-                            spr.sprite = Font_sprite;
+                            spr.spriteRenderer.sprite = Font_sprite;
                             spr._time = Font_time;
+                            spr.transform.localScale = Font_size;
                         }
                     }
                     if (change_pos_time2 < change_pos_alltime)

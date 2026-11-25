@@ -14,6 +14,8 @@ public class Event_boss1hudie : boss_bullet_paret
     private void Awake()
     {
         re = GetComponent<SpriteRenderer>();
+        var anim =  GetComponent<Animator>();
+        anim.Play("anim_hudie");
     }
 
     // Update is called once per frame

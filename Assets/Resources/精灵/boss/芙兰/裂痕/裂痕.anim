@@ -22,40 +22,40 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 21300000, guid: 1c1efea8d370620468fad655800077fe, type: 3}
-    - time: 0.1
+    - time: 0.083333
       value: {fileID: 21300000, guid: 1b6dc57e8e69122489e9c0236ffc52fb, type: 3}
-    - time: 0.2
+    - time: 0.166667
       value: {fileID: 21300000, guid: 0719ecc3f85958f45aa52f9c2ae46e27, type: 3}
-    - time: 0.3
+    - time: 0.25
       value: {fileID: 21300000, guid: e2cd1abb01c4c604597af1c17510d9e7, type: 3}
-    - time: 0.4
+    - time: 0.333333
       value: {fileID: 21300000, guid: fe4fafc9cdba3574cbb4114a9e7d0184, type: 3}
-    - time: 0.5
+    - time: 0.416667
       value: {fileID: 21300000, guid: 7e3c1999eb7034745a8d91a2071793bb, type: 3}
-    - time: 0.6
+    - time: 0.5
       value: {fileID: 21300000, guid: c8724469f6b438f46b9a58f3db54a00f, type: 3}
-    - time: 0.7
+    - time: 0.583333
       value: {fileID: 21300000, guid: 3c6b11311c62e684dadfe980f94368a0, type: 3}
-    - time: 0.8
+    - time: 0.666667
       value: {fileID: 21300000, guid: 41b308cef47090c4daabf7589e8ce77e, type: 3}
-    - time: 0.9
+    - time: 0.75
       value: {fileID: 21300000, guid: a71205afb55240f499dbd7d0d1ebcff1, type: 3}
-    - time: 1
+    - time: 0.833333
       value: {fileID: 21300000, guid: af24e60c17a3c584587a3891398161e4, type: 3}
-    - time: 1.1
+    - time: 0.916667
       value: {fileID: 21300000, guid: ccb62b659b587e146894d0ae5cd8893a, type: 3}
-    - time: 1.2
+    - time: 1
       value: {fileID: 21300000, guid: 9911f2319f54dd847a107d2cd86f12e8, type: 3}
-    - time: 1.3
+    - time: 1.083333
       value: {fileID: 21300000, guid: 2ec5f97834acc01448676c420d1a4da7, type: 3}
-    - time: 1.4
+    - time: 1.166667
       value: {fileID: 21300000, guid: 8c3c5812395feba4999e2e689c1127e3, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 10
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -92,7 +92,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.5
+    m_StopTime: 1.25
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

@@ -92,7 +92,6 @@ public class pause_menu : MonoBehaviour
     public void Resume()
     {
         pausemanu_ui.SetActive(false);
-        global.is_click = 0;
         GameWorld.Instance.globalmusic_audiosource.UnPause();
         mainResume();
     }
