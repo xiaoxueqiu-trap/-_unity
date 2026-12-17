@@ -41,42 +41,42 @@ public class Event_boss7_1wave : MonoBehaviour
         sorting_group.sortingLayerName = layer_id;
         spr = main.GetComponent<SpriteRenderer>();
         c = new Color(0, 0, 0, 3);
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
+    
         animator.Play("音浪启动");
         var move2 = Vector3.zero;
         switch (move)
         {
-            case 0:
-                move2 = new Vector3(1, 0, 0);
-                break;
-            case 90:
-                move2 = new Vector3(0, 1, 0);
-                break;
-            case 180:
-                move2 = new Vector3(-1, 0, 0);
-                break;
-            case 270:
-                move2 = new Vector3(0, -1, 0);
-                break;
+        case 0:
+        move2 = new Vector3(1, 0, 0);
+        break;
+        case 90:
+        move2 = new Vector3(0, 1, 0);
+        break;
+        case 180:
+        move2 = new Vector3(-1, 0, 0);
+        break;
+        case 270:
+        move2 = new Vector3(0, -1, 0);
+        break;
         }
-
         vspeed = move2 * 3.6f;
         times = UnityEngine.Random.Range(1, 4);
         if (vspeed.y == 0)
         {
-            main.localEulerAngles = new Vector3(0, 0, 0);
-            scale = vspeed.x > 0 ?  -1 : 1;
+        main.localEulerAngles = new Vector3(0, 0, 0);
+        scale = vspeed.x > 0 ?  -1 : 1;
         }
         else if (vspeed.x == 0)
         {
-            main.localEulerAngles = new Vector3(0, 0, 90);
-            scale = vspeed.y > 0 ?  -1 : 1;
+        main.localEulerAngles = new Vector3(0, 0, 90);
+        scale = vspeed.y > 0 ?  -1 : 1;
         }
         startPoint = main.localScale;
     }
+    // Start is called before the first frame update
+
+
+
 
     // Update is called once per frame
     void Update()
@@ -126,8 +126,10 @@ public class Event_boss7_1wave : MonoBehaviour
                 if (boss_script.plant_kill(pos, pos,dy,the_main.terrain.y))
                 {
                     part_pos = pos;
-                    var part = global.instance_create(obj_texiao, pos + global.terrian_set(pos), Quaternion.identity, "layer_partical", 0).GetComponent<Event_partical>();
-                    part.anim_name = "击中";
+                    global.instance_create<Event_partical>(obj_texiao, pos + global.terrian_set(pos), Quaternion.identity, item =>
+                    {
+                        item.Play("击中");
+                    }, o => { global.sorting_set(o, "layer_partical", 0); });
                     vspeed *= -1;
                     if (times <= 0)
                     {
@@ -179,8 +181,10 @@ public class Event_boss7_1wave : MonoBehaviour
         Destroy(all);
         if(is_texiao)
         {
-            var part = global.instance_create(obj_texiao, transform.position, Quaternion.identity, "layer_partical", 0).GetComponent<Event_partical>();
-            part.anim_name = "击中";
+            global.instance_create<Event_partical>(obj_texiao, transform.position, Quaternion.identity, item =>
+            {
+                item.Play("击中");
+            }, o => { global.sorting_set(o, "layer_partical", 0); });
         }
     }
 }

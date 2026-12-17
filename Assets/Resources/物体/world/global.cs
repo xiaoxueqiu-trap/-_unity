@@ -1,12 +1,9 @@
 using Spine.Unity;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-using static SaveLoad;
 
 public class global : MonoBehaviour
 {
@@ -37,8 +34,11 @@ public class global : MonoBehaviour
     public static bool 无限阳光;
     public static Event_fog fog;
     public static Event_terrain terrain;
-    public static int 本关行数 = 0;
     public static int 是否选择了咖啡豆 = 0;
+    //睡觉中的植物数量 - 已经给出的咖啡豆卡片数量（>0 说明还需要咖啡豆）
+    public static int plant_sleep_num = 0;
+    //场上的墓碑数量 - 已经给出的墓碑吞噬者卡片数量（>0 说明还需要吞噬者）
+    public static int tombstone_num = 0;
     public static TooltipBox 卡牌信息;
     public static Event_plantwillset plantwillset;
     public static Vector3 main_camera_pos;
@@ -46,9 +46,11 @@ public class global : MonoBehaviour
     public static List<Zombie_data> zombie_data_all = new List<Zombie_data>();
     public static Card_data[] random_card;
     public static Zombie_data[] random_zombie_card;
-    public static GameObject longcard;
+    public static longcardparent longcard;
     public static Transform background;
     public static bool is_windowblack_none = false;
+    //时停：为 true 时植物/植物子弹/背景统一降饱和（灰度）
+    public static int is_shiting = 0;
     public static int is_win;
     public static int no_win;
     public static int infinity_flag = 0;//1真无限，2正常显示波数
@@ -87,6 +89,7 @@ public class global : MonoBehaviour
     public static AnimationCurve coffeebean_scale;
 
     public Global_data global_data;
+    [Header("跳转房间")] public int scene = 1;
     private void Awake()
     {
         plant_layer_mask_use = global_data.plant_layer_mask_use;
@@ -123,43 +126,61 @@ public class global : MonoBehaviour
         //SceneManager.LoadScene("r_shenshe2");
         
         //SceneManager.LoadScene("标题");
-        SceneManager.LoadScene("r_roof");
+        //SceneManager.LoadScene(1);
+        SceneManager.LoadScene(scene);
         //SceneManager.LoadScene("r_测试");
         //SceneManager.LoadScene("测试");
     }
 
-    public static GameObject instance_create(GameObject _object, Vector3 position, Quaternion rotation, string layer, int depth, Transform parent = null)
+    //带回调的创建（返回组件）：回调里给字段赋值，赋值完自动调用 Start_Init()
+    public static (T return_t, GameObject return_obj) instance_create<T>(GameObject _object, Vector3 position, Quaternion rotation,
+        System.Action<T> t_init = null,System.Action<GameObject> obj_init = null) where T : UnitScript
     {
         GameObject obj = Instantiate(_object, position, rotation);
 
-        obj.transform.SetParent(parent);
-        if (obj.GetComponent<SortingGroup>() != null)
+        if (obj_init != null)
         {
-            obj.GetComponent<SortingGroup>().sortingLayerName = layer;
-            obj.GetComponent<SortingGroup>().sortingOrder += depth;
+            obj_init.Invoke(obj);
+        }
+        
+        if (typeof(T).IsSubclassOf(typeof(UnitScript)))
+        {
+            var unit = obj.GetComponent<T>();
+            if (unit != null)
+            {
+                if(t_init != null)
+                {
+                    t_init.Invoke(unit);
+                }
+                unit.Start_Init();
+            }
+            else
+                Debug.LogWarning("没有找到组件");
+            return (unit,obj);
+        }
+        return (null,obj);
+    }
+    //只处理排序：创建时在 obj_init 里调用；物体自身初始化里已经设过排序的不要调用
+    public static void sorting_set(GameObject obj, string layer, int depth)
+    {
+        var sort = obj.GetComponent<SortingGroup>();
+        if (sort != null)
+        {
+            sort.sortingLayerName = layer;
+            sort.sortingOrder += depth;
         }
         else
-            SetChildrenSortingLayer(obj, layer, depth);
-
-        return obj;
-    }
-    public static void SetChildrenSortingLayer(GameObject obj, string layerName, int depth)
-    {
-        // 设置当前对象的排序图层
-        if (obj.GetComponent<Renderer>() != null)
         {
-            obj.GetComponent<Renderer>().sortingLayerName = layerName;
-            obj.GetComponent<Renderer>().sortingOrder += depth;
-        }
-
-        // 遍历所有子对象并设置其排序图层
-        foreach (Transform child in obj.transform)
-        {
-            SetChildrenSortingLayer(child.gameObject, layerName, depth);
+            Debug.LogWarning("不存在sortinggroup");
         }
     }
+
+    //本关行数（= terrain_infos 数量）
+    public static int 本关行数 = 0;
+
     public static void FightDefault()
     {
+        bullet_pool.Clear();
         collision_script.collision_all.Clear();
         Event_ladder.ladder_all.Clear();
         Event_zaboni_ice_mask.zaboni_ice_all.Clear();
@@ -176,6 +197,7 @@ public class global : MonoBehaviour
         no_zombie_create = false;
         infinity_flag = 0;
         is_windowblack_none = false;
+        is_shiting = 0;
         boss_speedup = 0;
         boss_healthup = 0;
         boss_unbeatable = 0;
@@ -185,10 +207,14 @@ public class global : MonoBehaviour
         boss1_zhenxie = false;
         boss1_lian = false;
         boss1_yaomeng = false;
+        Event_boss9shiting.pause_num = 0;
+        boss_blood_parent.blood_is_appear = false;
         imitate_choose = false;
         无限阳光 = false;
         无冷却 = false;
         是否选择了咖啡豆 = 0;
+        plant_sleep_num = 0;
+        tombstone_num = 0;
         plantwillset = null;
         longcard = null;
 
@@ -221,6 +247,24 @@ public class global : MonoBehaviour
             viewportPos.y > 1 + width)
         {
             Destroy(obj.gameObject);
+        }
+    }
+
+    //子弹出界：不销毁，归还对象池（直接传子弹，不在里面 GetComponent）
+    public static void out_view_to_pool(bulletparent bullet, float width = 0.2f)
+    {
+        if (bullet == null)
+            return;
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null)
+            return;
+        Vector3 viewportPos = mainCamera.WorldToViewportPoint(bullet.transform.position);
+        if (viewportPos.x < -width ||
+            viewportPos.x > 1 + width ||
+            viewportPos.y < -width ||
+            viewportPos.y > 1 + width)
+        {
+            bullet.Despawn();
         }
     }
     public static void show_prompt(string text)
@@ -264,7 +308,7 @@ public class global : MonoBehaviour
                 }
                 else
                 {
-                    zhanwei_zheng_id[zhanwei_select] += 1;
+                    zhanwei_zheng_id[zhanwei_select] += 2;
                     value = zhanwei_zheng_id[zhanwei_select];
                 }
                 break;
@@ -275,7 +319,7 @@ public class global : MonoBehaviour
                 }
                 else
                 {
-                    zhanwei_fu_id[-zhanwei_select - 1] -= 1;
+                    zhanwei_fu_id[-zhanwei_select - 1] -= 2;
                     value = zhanwei_fu_id[-zhanwei_select - 1];
                 }
                 break;

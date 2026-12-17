@@ -44,7 +44,7 @@ Animator:
   m_GameObject: {fileID: 123732445002951731}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -120,8 +120,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.58
 --- !u!1 &797141595690005895
 GameObject:
@@ -167,7 +165,7 @@ Animator:
   m_GameObject: {fileID: 797141595690005895}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -243,8 +241,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.34
 --- !u!1 &908900390359566747
 GameObject:
@@ -290,7 +286,7 @@ Animator:
   m_GameObject: {fileID: 908900390359566747}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -366,8 +362,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.46
 --- !u!1 &958307637385085503
 GameObject:
@@ -413,7 +407,7 @@ Animator:
   m_GameObject: {fileID: 958307637385085503}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -489,8 +483,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.73
 --- !u!1 &1918752231857837841
 GameObject:
@@ -550,7 +542,7 @@ SortingGroup:
   m_GameObject: {fileID: 1918752231857837841}
   m_Enabled: 1
   m_SortingLayerID: 2114240357
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!1 &2766396452682842458
@@ -597,7 +589,7 @@ Animator:
   m_GameObject: {fileID: 2766396452682842458}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -673,8 +665,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.43
 --- !u!1 &2998361102340641396
 GameObject:
@@ -720,7 +710,7 @@ Animator:
   m_GameObject: {fileID: 2998361102340641396}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -796,8 +786,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.31
 --- !u!1 &3120733616050959699
 GameObject:
@@ -843,7 +831,7 @@ Animator:
   m_GameObject: {fileID: 3120733616050959699}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -919,8 +907,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.28
 --- !u!1 &4259230231705770573
 GameObject:
@@ -966,7 +952,7 @@ Animator:
   m_GameObject: {fileID: 4259230231705770573}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1042,8 +1028,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.4
 --- !u!1 &4652727036730992109
 GameObject:
@@ -1089,7 +1073,7 @@ Animator:
   m_GameObject: {fileID: 4652727036730992109}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1165,8 +1149,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.55
 --- !u!1 &5070191625908926343
 GameObject:
@@ -1212,7 +1194,7 @@ Animator:
   m_GameObject: {fileID: 5070191625908926343}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1288,8 +1270,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.25
 --- !u!1 &5076332836495829184
 GameObject:
@@ -1335,7 +1315,7 @@ Animator:
   m_GameObject: {fileID: 5076332836495829184}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1411,8 +1391,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.67
 --- !u!1 &5775987777026821043
 GameObject:
@@ -1458,7 +1436,7 @@ Animator:
   m_GameObject: {fileID: 5775987777026821043}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1534,8 +1512,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.64
 --- !u!1 &6330503764596605659
 GameObject:
@@ -1581,7 +1557,7 @@ Animator:
   m_GameObject: {fileID: 6330503764596605659}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1657,8 +1633,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.49
 --- !u!1 &6619019007607606910
 GameObject:
@@ -1704,7 +1678,7 @@ Animator:
   m_GameObject: {fileID: 6619019007607606910}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1780,8 +1754,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.7
 --- !u!1 &7656966420712099449
 GameObject:
@@ -1827,7 +1799,7 @@ Animator:
   m_GameObject: {fileID: 7656966420712099449}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1903,8 +1875,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.37
 --- !u!1 &8020400912916688558
 GameObject:
@@ -1950,7 +1920,7 @@ Animator:
   m_GameObject: {fileID: 8020400912916688558}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -2026,8 +1996,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.61
 --- !u!1 &8971850209147498044
 GameObject:
@@ -2073,7 +2041,7 @@ Animator:
   m_GameObject: {fileID: 8971850209147498044}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: bccf28821885f0743a174ff6ce1838a4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1c2493d6380d2384d8d19eb03cd4d72e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -2149,6 +2117,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim_name: "\u706B\u7206\u8FA3\u6912\u706B"
-  animationClip: {fileID: 0}
-  anim_frame: 0
   burn_time: 0.52

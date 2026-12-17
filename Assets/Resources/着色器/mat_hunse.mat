@@ -70,7 +70,6 @@ Material:
     - _EnableClip: 0
     - _EnableEffect: 0
     - _EnableExternalAlpha: 0
-    - _Fade: 1
     - _Feather: 0
     - _GValue: 0.7
     - _Grayscale: 1
@@ -101,7 +100,7 @@ Material:
     - _Center: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
-    - _GrayColor: {r: 0.81960785, g: 0.4117647, b: 0.81960785, a: 1}
+    - _GrayColor: {r: 1, g: 1, b: 1, a: 1}
     - _MaskCenter: {r: 0, g: -2.9, b: 0, a: 0}
     - _MaskSetting: {r: 4, g: -3, b: 10, a: 6}
     - _MaskSize: {r: 25, g: 1, b: 0, a: 0}

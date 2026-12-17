@@ -33,13 +33,10 @@ public class Event_boss1_zhenxie : MonoBehaviour
     [Header("释放间隔")]
     public float set_time = 0.1f;
     private float temp_time;
-    // Start is called before the first frame update
     private void Awake()
     {
         global.boss1_zhenxie = true;
-    }
-    void Start()
-    {
+
         jianxi = transform.Find("obj_boss1_lieche");
         animator = jianxi.GetComponent<Animator>();
         animator.Play("出现");
@@ -53,9 +50,9 @@ public class Event_boss1_zhenxie : MonoBehaviour
         transform.position += terrain;
 
         main.localPosition = new Vector3(0,2.4f);
-        GameWorld.Instance.sound_play(wupu);
-    }
+        GameWorld.sound_play(wupu, 0);
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -104,7 +101,7 @@ public class Event_boss1_zhenxie : MonoBehaviour
                         }
                         if (plants.Count > 0)
                         {
-                            GameWorld.Instance.sound_play(ren);
+                            GameWorld.sound_play(ren, 0);
                             plants[Random.Range(0, plants.Count)].boss_zhenxie(15);
                         }
                         plants.Clear();

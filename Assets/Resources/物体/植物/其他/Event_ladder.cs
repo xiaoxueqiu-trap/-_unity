@@ -15,18 +15,26 @@ public class Event_ladder : MonoBehaviour
     public bool is_use = true;
 
     public static Dictionary<Collider, Event_ladder> ladder_all = new();
-    private Transform main;
+    [SerializeField] private Transform main;
     public SpriteRenderer main_child;
-    protected Collider this_collider;
-    public Transform self_transform;
+    [SerializeField] private Collider this_collider;
+    [SerializeField] private Transform self_transform;
     public LayerMask layer_mask;
     public plantparent plant;
-    private void Start()
+    private bool is_inited;
+
+    //创建者赋值完字段后立刻调用；Start 作为兜底（漏调时仍能初始化）
+    public void Event_Init_Set()
     {
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0).GetComponent<SpriteRenderer>();
-        main.localPosition = plant.terrain;
+        if (is_inited)
+            return;
+        is_inited = true;
+        
+        if (plant != null)
+            main.localPosition = plant.terrain;
     }
+
+
     // Update is called once per frame
     void Update()
     {
@@ -104,9 +112,8 @@ public class Event_ladder : MonoBehaviour
 
     private void Awake()
     {
-        this_collider = GetComponent<Collider>();
         ladder_all[this_collider] = this;
-        self_transform = transform;
+        Event_Init_Set();
     }
 
     private void OnDestroy()

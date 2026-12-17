@@ -1,0 +1,120 @@
+{
+  "冰车": {
+    "Zombie_zamboni_1": [
+      "Zombie_zamboni_1",
+      "Zombie_zamboni_1_damage1",
+      "Zombie_zamboni_1_damage2"
+    ],
+    "Zombie_zamboni_2": [
+      "Zombie_zamboni_2",
+      "Zombie_zamboni_2_damage1",
+      "Zombie_zamboni_2_damage2"
+    ]
+  },
+  "小丑": {
+    "Zombie_jackbox_outerarm_lower": [
+      "Zombie_jackbox_outerarm_lower",
+      "Zombie_jackbox_outerarm_lower2"
+    ]
+  },
+  "小鬼": {
+    "Zombie_imp_arm1": [
+      "Zombie_imp_arm1",
+      "Zombie_imp_arm1_bone"
+    ]
+  },
+  "巨人": {
+    "Zombie_gargantuar_outerarm_lower": [
+      "Zombie_gargantuar_outerarm_lower",
+      "Zombie_gargantuar_outerarm_lower2"
+    ],
+    "anim_head1": [
+      "Zombie_gargantuar_head",
+      "Zombie_gargantuar_head2",
+      "Zombie_gargantuar_head2_redeye",
+      "Zombie_gargantuar_head_redeye"
+    ]
+  },
+  "扶梯": {
+    "Zombie_ladder_outerarm_upper": [
+      "Zombie_ladder_outerarm_upper",
+      "Zombie_ladder_outerarm_upper2"
+    ]
+  },
+  "投篮": {
+    "Zombie_catapult_siding": [
+      "Zombie_catapult_siding",
+      "Zombie_catapult_siding_damage"
+    ],
+    "Zombie_catapult_pole": [
+      "Zombie_catapult_pole_withball",
+      "Zombie_catapult_pole2",
+      "Zombie_catapult_pole_damage2",
+      "Zombie_catapult_pole_damage_withball"
+    ],
+    "Zombie_catapult_pole2": [
+      "Zombie_catapult_pole",
+      "Zombie_catapult_pole_damage"
+    ]
+  },
+  "撑杆": {
+    "Zombie_polevaulter_outerarm_upper": [
+      "Zombie_polevaulter_outerarm_upper",
+      "Zombie_polevaulter_outerarm_upper2"
+    ]
+  },
+  "普僵": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "橄榄球": {
+    "zombie_football_leftarm_upper": [
+      "Zombie_football_leftarm_upper",
+      "zombie_football_leftarm_upper2"
+    ]
+  },
+  "气球": {
+    "Zombie_balloon_outerarm_upper": [
+      "Zombie_balloon_outerarm_upper",
+      "Zombie_balloon_outerarm_upper2"
+    ]
+  },
+  "海豚": {
+    "Zombie_dolphinrider_outerarm_upper": [
+      "Zombie_dolphinrider_outerarm_upper",
+      "Zombie_dolphinrider_outerarm_upper2"
+    ]
+  },
+  "潜水": {
+    "Zombie_snorkle_outerarm_upper": [
+      "Zombie_snorkle_outerarm_upper",
+      "Zombie_snorkle_outerarm_upper2"
+    ]
+  },
+  "矿工": {
+    "Zombie_digger_outerarm_upper": [
+      "Zombie_digger_outerarm_upper",
+      "Zombie_digger_outerarm_upper2"
+    ]
+  },
+  "舞王": {
+    "Zombie_Jackson_outerarm_upper": [
+      "Zombie_Jackson_outerarm_upper",
+      "Zombie_Jackson_outerarm_upper2"
+    ]
+  },
+  "读报": {
+    "Zombie_paper_leftarm_upper": [
+      "Zombie_paper_leftarm_upper",
+      "Zombie_paper_leftarm_upper2"
+    ]
+  },
+  "跳跳": {
+    "Zombie_pogo_outerarm_upper": [
+      "Zombie_pogo_outerarm_upper",
+      "Zombie_pogo_outerarm_upper2"
+    ]
+  }
+}

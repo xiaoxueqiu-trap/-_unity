@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_dirt_zombiemake : MonoBehaviour
+public class Event_dirt_zombiemake : UnitScript
 {
     public Zombie_data zombie_data;
     public Heterotactic_data hete_data;
@@ -46,16 +46,19 @@ public class Event_dirt_zombiemake : MonoBehaviour
         zhanwei_id = global.zhanwei_add(zhanwei_select);
         zhanwei_set();
     }
-    void Start()
+    protected override void On_Start_Init()
     {
-        global.instance_create(zombie_data.土特效类型, transform.position, Quaternion.identity, global.scr_layer_change_update(real_pos, "bullet"), layer_num);
+
+        global.instance_create<UnitScript>(zombie_data.土特效类型, transform.position, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(real_pos, "bullet"), layer_num); });
         main = transform.GetChild(0);
         main_org_pos = -new Vector3(0, zombie_data.僵尸入土深度);
         main_change_pos =  Vector3.zero;
         main_change_pos_time = 0;
         main_change_pos_alltime = rise_time;
         main.localPosition = main_org_pos;
+    
     }
+
 
     // Update is called once per frame
     void Update()

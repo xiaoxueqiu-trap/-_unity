@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_scene_windowsblack_change : MonoBehaviour
+public class Event_scene_windowsblack_change : UnitScript
 {
     [Header("ÊÇ·ñ³öÏÖ")]
     public bool is_appear = true;
@@ -24,7 +24,7 @@ public class Event_scene_windowsblack_change : MonoBehaviour
     private bool is_black = false;
     private bool is_unblack = false;
     // Start is called before the first frame update
-    private void Start()
+    protected override void On_Start_Init()
     {
         change_pos_time = change_pos_alltime;
         change_pos_time2 = 0;

@@ -24,12 +24,12 @@ public class Event_huimiegu : plantparent
     [SpineAnimation]
     public string ani_sleep;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -42,13 +42,8 @@ public class Event_huimiegu : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -61,6 +56,39 @@ public class Event_huimiegu : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+        if (carddata != null)
+        {
+            //动画变量
+            if (sleep && !no_sleep)
+            {
+                sleeping.gameObject.SetActive(true);
+                ani_action = 1;
+                animation_script.animation_play(spineAnimationState, 0, ani_sleep, true, anim_speed[ani_action]);
+            }
+            else
+            {
+                GameWorld.sound_play(launch_sound);
+                temp_unbeatable = true;
+                unbeatable = true;
+                sleeping.gameObject.SetActive(false);
+                ani_action = 0;
+                animation_script.animation_play(spineAnimationState, 0, ani_idle, false, anim_speed[ani_action]);
+            }
+
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         anim_speed = new float[] { 1f, 0.7f };
 
         //动画变量
@@ -72,7 +100,7 @@ public class Event_huimiegu : plantparent
         }
         else
         {
-            GameWorld.Instance.sound_play(launch_sound);
+            GameWorld.sound_play(launch_sound);
             temp_unbeatable = true;
             unbeatable = true;
             sleeping.gameObject.SetActive(false);
@@ -88,6 +116,7 @@ public class Event_huimiegu : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -112,7 +141,7 @@ public class Event_huimiegu : plantparent
         {
             if (ani_action == 1)
             {
-                GameWorld.Instance.sound_play(launch_sound);
+                GameWorld.sound_play(launch_sound);
                 temp_unbeatable = true;
                 unbeatable = true;
                 ani_action = 0;
@@ -144,10 +173,10 @@ public class Event_huimiegu : plantparent
     }
     private void Boom()
     {
-        GameWorld.Instance.sound_play(fight_sound);
+        GameWorld.sound_play(fight_sound);
         global.main_camera.light_camera(1f, new Color(0.63f, 0.27f, 0.9f,1));
-        global.instance_create(obj_huimieguexplosion, view_pos, Quaternion.identity, global.scr_layer_change_update(transform.position, "bullet"), -1);
-        global.instance_create(obj_danken, self_transform.position, Quaternion.identity, "layer_shadow", -2);
+        global.instance_create<UnitScript>(obj_huimieguexplosion, view_pos, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "bullet"), -1); });
+        global.instance_create<Event_danken>(obj_danken, self_transform.position, Quaternion.identity, null, o => { global.sorting_set(o, "layer_shadow", -2); });
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.unhit_rank <= 2);
         collision_script.scr_collision_area_justify(transform.position, new Vector3(global.grass_dx, global.grass_dy) * 2.5f, _buffer, layer_mask, funcp, funcz,"", gameObject,

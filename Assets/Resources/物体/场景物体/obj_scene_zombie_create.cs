@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class obj_scene_zombie_create : MonoBehaviour
+public class obj_scene_zombie_create : UnitScript
 {
     [Header("½©Ê¬")]
     public Zombie_data zombie_data;
@@ -23,7 +23,7 @@ public class obj_scene_zombie_create : MonoBehaviour
     private string layer_id;
 
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         transform.position = new Vector3(grass_script.scr_grass(dx,0,false).x,grass_script.scr_grass(0, grass_pos_y).y);
         main = transform.GetChild(0);

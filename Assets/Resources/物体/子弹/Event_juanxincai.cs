@@ -6,6 +6,8 @@ using UnityEngine.Rendering;
 
 public class Event_juanxincai : throwbulletparent
 {
+    //打中的目标：命中特效按目标的图层/排序显示在目标前面
+    private gongyuan_parent hit_obj;
     [Header("预制体引用")]
     [SerializeField] private  GameObject obj_bullet_effect;
     [SerializeField] private AudioClip[] snd_splat;
@@ -15,20 +17,18 @@ public class Event_juanxincai : throwbulletparent
     private float image_angle_real_speed;
 
     private float new_angle;
-    private bool is_co = false;
 
     // Start is called before the first frame update
     protected override void Awake()
     {
-        main = transform.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
-        shadow_transform = transform.Find("obj_shadow");
-        image_angle_real_speed = UnityEngine.Random.Range(image_angle_speed.x, image_angle_speed.y);
+
         base.Awake();
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
+        hit_obj = null;
+        image_angle_real_speed = UnityEngine.Random.Range(image_angle_speed.x, image_angle_speed.y);
         new_angle = -90;
     }
 
@@ -36,19 +36,25 @@ public class Event_juanxincai : throwbulletparent
     protected override void Update()
     {
         base.Update();
+
         
-        new_angle -= image_angle_real_speed * Time.deltaTime;
-        main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+        //时停：只冻结旋转，碰撞/伤害照常
+        if (global.is_shiting <= 0)
+        {
+            new_angle -= image_angle_real_speed * Time.deltaTime;
+            main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+        }
 
         if (is_tankai)
         {
             if (tankai_time <= 0)
             {
-                main_sprite.color -= new Color(0, 0, 0, 2f) * Time.deltaTime;
+                if (global.is_shiting <= 0)   //时停：淡出动画暂停
+                    main_sprite.color -= new Color(0, 0, 0, 2f) * Time.deltaTime;
                 if (main_sprite.color.a < 0)
-                    Destroy(gameObject);
+                    Despawn();
             }
-            else
+            else if (global.is_shiting <= 0)
                 tankai_time -= Time.deltaTime;
         }
         else
@@ -85,18 +91,34 @@ public class Event_juanxincai : throwbulletparent
 
                 }
                 (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, obj, obj_self, 2, 0, 1);
-                Destroy(transform.gameObject);
+                hit_obj = obj;
+                Despawn();
             }
         }
     }
-    private void OnDestroy()
+    protected override void On_Despawn()
     {
         if (!gameObject.scene.isLoaded || global.process != 6 || is_tankai)
             return;
         if (is_no_sound)
         {
-            GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+            GameWorld.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
         }
-        global.instance_create(obj_bullet_effect, transform.GetChild(0).position, Quaternion.identity, layer_id, 0);
+        var _layer_id = layer_id;
+        var _layer_num = 0;
+        if (hit_obj != null)
+        {
+            _layer_id = hit_obj.layer_id;
+            _layer_num = hit_obj.zhanwei_nowid + 1;
+        }
+        global.instance_create<UnitScript>(obj_bullet_effect, transform.GetChild(0).position, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, _layer_num); });
+    }
+
+    private void OnDestroy()
+    {
+        // 对象池：归还时已由 Despawn 触发过表现，这里只在被真正销毁（清场）时兜底
+        if (in_pool)
+            return;
+        On_Despawn();
     }
 }

@@ -43,7 +43,7 @@ public class Event_boss4 : bossparent
     private bool no_moon = false;
     private Event_boss4pressmoon[] pressmoons;
     
-    private Event_boss5 qufang_obj;
+    private Event_boss4qufang qufang_obj;
     [Header("眩晕时长")]
     public float dizzy_alltime = 3;
     public bool is_make_skill_qufang = false;
@@ -60,17 +60,13 @@ public class Event_boss4 : bossparent
     protected override void Awake()
     {
         base.Awake();
-        GameWorld.Instance.sound_play(chuxian);
+        GameWorld.sound_play(chuxian, 0);
         spriteRenderer.color = new Color(1, 1, 1, 0);
-        //立刻把初始透明写进属性块，避免第一帧用材质默认的 _Color（不透明）渲染
-        spriteRenderer.GetPropertyBlock(_propBlock);
-        _propBlock.SetColor("_Color", spriteRenderer.color);
-        spriteRenderer.SetPropertyBlock(_propBlock);
     }
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         pressmoons = new Event_boss4pressmoon[moon_pressure_num];
     }
 
@@ -86,8 +82,10 @@ public class Event_boss4 : bossparent
         if (now_rank == 1)
             if (global.flag >= flag + 20)
             {
-                qufang_obj = global.instance_create(obj_boss5, new Vector3(global.main_camera_pos.x - 5 + 0.7f, grass_script.scr_grass(0, 3).y), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss5>();
-                qufang_obj.main = this;
+                qufang_obj = global.instance_create<Event_boss4qufang>(obj_boss5, new Vector3(global.main_camera_pos.x - 5 + 0.7f, grass_script.scr_grass(0, 3).y), Quaternion.identity, item =>
+                {
+                    item.main = this;
+                }, o => { global.sorting_set(o, "layer_boss", 0); }).return_t;
                 is_make_skill_qufang = true;
                 now_rank = 2;
             }
@@ -116,7 +114,7 @@ public class Event_boss4 : bossparent
                     switch (skill_rank)
                     {
                         case 0:
-                            spark_create(0, 1, 1);
+                            spark_create("狱炎「烈焰弹」", 1, 1);
                             skill_rank = 1;
                             event_num = 0;
                             animator.Play("发射火弹");
@@ -155,7 +153,7 @@ public class Event_boss4 : bossparent
                     switch (skill_rank)
                     {
                         case 0:
-                            spark_create(1, 1, 1);
+                            spark_create("狱炎「地狱星火」", 1, 1);
                             skill_rank = 1;
                             event_num = 1;
                             animator.Play("发射火弹");
@@ -192,7 +190,7 @@ public class Event_boss4 : bossparent
                     switch (skill_rank)
                     {
                         case 0:
-                            spark_create(2, 1, 1);
+                            spark_create("狱炎「地涌熔岩」", 1, 1);
                             skill_rank = 1;
                             event_num = 2;
                             temp_pos = boss_script.boss_grass_get(new Vector2Int(4, 1), new Vector2Int(9, global.本关行数), 1)[0];
@@ -262,7 +260,6 @@ public class Event_boss4 : bossparent
                         {
                             if(_throwmoon != null)
                             {
-                                Debug.Log(temp_time);
                                 _throwmoon.jump = 5;
                                 _throwmoon.is_throw = false;
                                 _throwmoon.change_pos_time = 0;
@@ -281,8 +278,8 @@ public class Event_boss4 : bossparent
                         case 0:
                             if (scr_boss_picture_create(0))
                             {
-                                spark_create(3, 1, 1);
-                                GameWorld.Instance.sound_play(buy);
+                                spark_create("狱炎「地狱月食」", 1, 1);
+                                GameWorld.sound_play(buy, 0);
                                 skill_rank = 1;
                             }
 
@@ -316,7 +313,7 @@ public class Event_boss4 : bossparent
                         case 2:
                             if (moon_wait_sou_time <= 0)
                             {
-                                GameWorld.Instance.sound_play(break_boli);
+                                GameWorld.sound_play(break_boli, 0);
                                 global.main_camera.shake_camera(0.1f, new Vector4(0.04f, 0.07f, 0f, 0.02f));
                                 skill_rank = 3;
                             }
@@ -326,12 +323,14 @@ public class Event_boss4 : bossparent
                         case 3:
                             if (moon_wait_time <= 0)
                             {
-                                GameWorld.Instance.sound_play(down_sou);
-                                _throwmoon = global.instance_create(obj_boss4throwmoon, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, global.scr_layer_change_update(temp_pos, "boss"), 0).GetComponent<Event_boss4throwmoon>();
-                                _throwmoon.goal_pos = temp_pos;
-                                _throwmoon.change_pos_speed = gravity;
-                                _throwmoon.top = 0;
-                                _throwmoon.style = 1;
+                                GameWorld.sound_play(down_sou, 0);
+                                _throwmoon = global.instance_create<Event_boss4throwmoon>(obj_boss4throwmoon, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                                {
+                                    item.goal_pos = temp_pos;
+                                    item.change_pos_speed = gravity;
+                                    item.top = 0;
+                                    item.style = 1;
+                                }, o => { global.sorting_set(o, global.scr_layer_change_update(temp_pos, "boss"), 0); }).return_t;
                                 skill_rank = 4;
                             }
                             else
@@ -379,7 +378,7 @@ public class Event_boss4 : bossparent
                         case 0:
                             if (scr_boss_picture_create(1))
                             {
-                                spark_create(4, 1, 1);
+                                spark_create("月梦「月食深渊」", 1, 1);
                                 skill_rank = 1;
                                 animator.Play("举火把");
                             }
@@ -405,7 +404,7 @@ public class Event_boss4 : bossparent
                             }
                             if (moon_new_pos)
                             {
-                                GameWorld.Instance.sound_play(chuxian);
+                                GameWorld.sound_play(chuxian, 0);
                                 moon_new_pos = false;
                                 List<Vector3> pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), pressmoons.Length);
                                 for (int i = 0; i < pressmoons.Length; i++)
@@ -453,7 +452,7 @@ public class Event_boss4 : bossparent
                         case 0:
                             if (scr_boss_picture_create(1))
                             {
-                                spark_create(5, 1, 1);
+                                spark_create("「阿波罗捏造说」", 1, 1);
                                 skill_rank = 1;
                                 animator.Play("召唤环绕三月亮");
                             }
@@ -597,33 +596,39 @@ public class Event_boss4 : bossparent
         {
             case 0:
                 List<Vector3> pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), 3);
-                GameWorld.Instance.sound_play(bui);
+                GameWorld.sound_play(bui, 0);
                 for (int i = 0; i < pos.Count; i++)
                 { 
-                    var a = global.instance_create(obj_boss4huodan, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss4huodan>();
-                    a.change_pos_speed = 10f;
-                    a.goal_pos = pos[i] + global.terrian_set(pos[i]);
-                    a.real_pos = pos[i];
-                    a.style = 1;
+                    global.instance_create<Event_boss4huodan>(obj_boss4huodan, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                    {
+                        item.change_pos_speed = 10f;
+                        item.goal_pos = pos[i] + global.terrian_set(pos[i]);
+                        item.real_pos = pos[i];
+                        item.style = 1;
+                    }, o => { global.sorting_set(o, "layer_boss", 0); });
                 }
                 break;
             case 1:
-                GameWorld.Instance.sound_play(fashe);
+                GameWorld.sound_play(fashe, 0);
                 List<Vector3> pos1 = boss_script.boss_grass_get(new Vector2Int(2, 2), new Vector2Int(8, global.本关行数-1), 1);
-                var a1 = global.instance_create(obj_boss4chahuo, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss4chahuo>();
-                a1.goal_pos = pos1[0] + global.terrian_set(pos1[0]);
-                a1.real_pos = pos1[0];
-                a1.change_pos_speed = 10f;
-                a1.style = 1;
+                global.instance_create<Event_boss4chahuo>(obj_boss4chahuo, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                {
+                    item.goal_pos = pos1[0] + global.terrian_set(pos1[0]);
+                    item.real_pos = pos1[0];
+                    item.change_pos_speed = 10f;
+                    item.style = 1;
+                }, o => { global.sorting_set(o, "layer_boss", 0); });
 
                 break;
             case 2:
-                var a2 = global.instance_create(global.obj_partical, transform.position - new Vector3(global.grass_dx,0), Quaternion.identity, "layer_partical", 0).GetComponent<Event_partical>();
-                a2.anim_name = "放火";
-                GameWorld.Instance.sound_play(bui);
-                GameWorld.Instance.sound_play(shao);
+                global.instance_create<Event_partical>(global.obj_partical, transform.position - new Vector3(global.grass_dx,0), Quaternion.identity, item =>
+                {
+                    item.Play("放火");
+                }, o => { global.sorting_set(o, "layer_partical", 0); });
+                GameWorld.sound_play(bui, 0);
+                GameWorld.sound_play(shao, 0);
                 for(int i = 0; i < 4; i++)
-                    global.instance_create(obj_boss4huomiao, transform.position - new Vector3(global.grass_dx, 0) * (i+2), Quaternion.identity, global.scr_layer_change_update(transform.position, "boss"), 0);
+                    global.instance_create<Event_boss4huomiao>(obj_boss4huomiao, transform.position - new Vector3(global.grass_dx, 0) * (i+2), Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "boss"), 0); });
                 if (qufang_obj != null)
                     if (qufang_obj.boss_now_rank == 1)
                     {
@@ -631,19 +636,21 @@ public class Event_boss4 : bossparent
                     }
                 break;
             case 3:
-                GameWorld.Instance.sound_play(zizi);
+                GameWorld.sound_play(zizi, 0);
                 var camera_pos = global.main_camera_pos + new Vector3(7, 0);
                 animator.Play("一直举");
                 List<Vector3> pos2 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), pressmoons.Length);
                 for (int i = 0; i < pressmoons.Length; i++)
                 {
-                    pressmoons[i] = global.instance_create(obj_boss4pressmoon, camera_pos, Quaternion.identity, global.scr_layer_change_update(transform.position, "boss"), 0).GetComponent<Event_boss4pressmoon>();
-                    pressmoons[i].goal_pos = pos2[i];
-                    pressmoons[i].change_pos_time_ = 1.5f;
-                    pressmoons[i].style = 0;
-                    pressmoons[i].moon_alltimes = moon_pressure_alltimes;
-                    if (i == 0)
-                        pressmoons[i].is_shenying = true;
+                    pressmoons[i] = global.instance_create<Event_boss4pressmoon>(obj_boss4pressmoon, camera_pos, Quaternion.identity, item =>
+                    {
+                        item.goal_pos = pos2[i];
+                        item.change_pos_time_ = 1.5f;
+                        item.style = 0;
+                        item.moon_alltimes = moon_pressure_alltimes;
+                        if (i == 0)
+                            item.is_shenying = true;
+                    }, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "boss"), 0); }).return_t;
                 }
                 moon_new_pos = false;
                 if (qufang_obj)
@@ -658,29 +665,35 @@ public class Event_boss4 : bossparent
                 skill_rank = 2;
                 break;
             case 4:
-                GameWorld.Instance.sound_play(chuxian);
+                GameWorld.sound_play(chuxian, 0);
                 var camera_min_pos = global.main_camera_pos + new Vector3(-5, 4);
                 var camera_max_pos = global.main_camera_pos + new Vector3(5, -4);
                 var pos3 = grass_script.scr_grass(1, global.本关行数);
-                var a3 = global.instance_create(obj_boss4movemoon, new Vector3(camera_max_pos.x,pos3.y), Quaternion.identity, global.scr_layer_change_update(transform.position, "boss"), 0).GetComponent<Event_boss4movemoon>();
-                a3.goal_pos = pos3;
-                a3.change_pos_time_ = 1f;
-                a3.style = 0;
-                a3.rank = 0;
-                a3.flag_persistent = flag_persistent - 1;
-                a3 = global.instance_create(obj_boss4movemoon, new Vector3(pos3.x, camera_max_pos.y), Quaternion.identity, global.scr_layer_change_update(transform.position, "boss"), 0).GetComponent<Event_boss4movemoon>();
-                a3.goal_pos = grass_script.scr_grass(1, 1);
-                a3.change_pos_time_ = 1f;
-                a3.style = 0;
-                a3.rank = 1;
-                a3.flag_persistent = flag_persistent - 1;
+                var (a3, _) = global.instance_create<Event_boss4movemoon>(obj_boss4movemoon, new Vector3(camera_max_pos.x,pos3.y), Quaternion.identity, item =>
+                {
+                    item.goal_pos = pos3;
+                    item.change_pos_time_ = 1f;
+                    item.style = 0;
+                    item.rank = 0;
+                    item.flag_persistent = flag_persistent - 1;
+                }, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "boss"), 0); });
+                a3 = global.instance_create<Event_boss4movemoon>(obj_boss4movemoon, new Vector3(pos3.x, camera_max_pos.y), Quaternion.identity, item =>
+                {
+                    item.goal_pos = grass_script.scr_grass(1, 1);
+                    item.change_pos_time_ = 1f;
+                    item.style = 0;
+                    item.rank = 1;
+                    item.flag_persistent = flag_persistent - 1;
+                }, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "boss"), 0); }).return_t;
                 pos3 = grass_script.scr_grass(9, 1);
-                a3 = global.instance_create(obj_boss4movemoon, new Vector3(camera_min_pos.x, pos3.y), Quaternion.identity, global.scr_layer_change_update(transform.position, "boss"), 0).GetComponent<Event_boss4movemoon>();
-                a3.goal_pos = pos3;
-                a3.change_pos_time_ = 1f;
-                a3.style = 0;
-                a3.rank = 2;
-                a3.flag_persistent = flag_persistent - 1;
+                a3 = global.instance_create<Event_boss4movemoon>(obj_boss4movemoon, new Vector3(camera_min_pos.x, pos3.y), Quaternion.identity, item =>
+                {
+                    item.goal_pos = pos3;
+                    item.change_pos_time_ = 1f;
+                    item.style = 0;
+                    item.rank = 2;
+                    item.flag_persistent = flag_persistent - 1;
+                }, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "boss"), 0); }).return_t;
                 break;
             case 5:
                 if(moon_wait_time > 0)
@@ -700,10 +713,8 @@ public class Event_boss4 : bossparent
                 {
                     if (qufang_obj.boss_now_rank == 1)
                     {
-                        var a = global.instance_create(obj_boss4bigfire, transform.position + new Vector3(-1f, 0.3f),
-                            Quaternion.identity, "layer_boss", 10);
+                        global.instance_create<UnitScript>(obj_boss4bigfire, transform.position + new Vector3(-1f, 0.3f), Quaternion.identity, null, o => { o.GetComponent<Event_boss4bigfire>().qufang = qufang_obj;; global.sorting_set(o, "layer_boss", 10); });
                         is_make_skill_qufang = true;
-                        a.GetComponent<Event_boss4bigfire>().qufang = qufang_obj;
                     }
                 }
                 break;
@@ -720,7 +731,7 @@ public class Event_boss4 : bossparent
         switch (now_rank)
         {
             case 0:
-                if (skill_pool_num == 0)
+                if (skill_pool_num <= 0)
                 {
                     skill_pool_num = 1;
                     var _skill_pool = new List<int> { 0, 1,2 }; //初始顺序
@@ -745,7 +756,7 @@ public class Event_boss4 : bossparent
 
                 break;
             case 1:
-                if (skill_pool_num == 1)
+                if (skill_pool_num <= 1)
                 {
                     skill_pool_num = 2;
                     var _skill_pool = new List<int> { 3,4 };//初始顺序
@@ -782,7 +793,7 @@ public class Event_boss4 : bossparent
                 }
                 break;
             case 2:
-                if (skill_pool_num == 2)
+                if (skill_pool_num <= 2)
                 {
                     skill_pool_num = 3;
                     currentIndex = 0;

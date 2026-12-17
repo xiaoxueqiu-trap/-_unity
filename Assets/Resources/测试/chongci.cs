@@ -9,7 +9,7 @@ public class PlayerDash : MonoBehaviour
     private Rigidbody2D rb;
     private bool isDashing = false;
 
-    void Start()
+    void Awake()
     {
         blurController = GetComponent<SimpleMotionBlurController>();
         rb = GetComponent<Rigidbody2D>();

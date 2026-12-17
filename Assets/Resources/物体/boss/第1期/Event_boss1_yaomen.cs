@@ -38,10 +38,7 @@ public class Event_boss1_yaomen : MonoBehaviour
     private void Awake()
     {
         global.boss1_yaomeng = true;
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
+
         parent = transform.parent;
         jianxi = parent.Find("obj_boss1_lieche");
         animator = jianxi.GetComponent<Animator>();
@@ -59,9 +56,9 @@ public class Event_boss1_yaomen : MonoBehaviour
         real_pos = transform.position;
         terrain = global.terrian_set(transform.position);
         parent.localPosition = terrain + new Vector3(-global.grass_dx,0);
-        GameWorld.Instance.sound_play(wupu);
-    }
+        GameWorld.sound_play(wupu, 0);
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -149,7 +146,7 @@ public class Event_boss1_yaomen : MonoBehaviour
                     }
                     break;
             }
-            
+
         }
     }
     public void anim_event(int event_num)
@@ -160,12 +157,12 @@ public class Event_boss1_yaomen : MonoBehaviour
                 re.maskInteraction = SpriteMaskInteraction.None;
                 break;
             case 1:
-                GameWorld.Instance.sound_play(kan);
+                GameWorld.sound_play(kan, 0);
                 boss_script.plant_kill(real_pos + new Vector3(0, global.grass_dy), real_pos + new Vector3(global.grass_dx, global.grass_dy));
                 boss_script.plant_kill(real_pos + new Vector3(global.grass_dx, 0), real_pos + new Vector3(global.grass_dx, 0));
                 break;
             case 2:
-                GameWorld.Instance.sound_play(kan);
+                GameWorld.sound_play(kan, 0);
                 boss_script.plant_kill(real_pos + new Vector3(0, -global.grass_dy), real_pos + new Vector3(global.grass_dx, -global.grass_dy));
                 boss_script.plant_kill(real_pos, real_pos);
                 break;

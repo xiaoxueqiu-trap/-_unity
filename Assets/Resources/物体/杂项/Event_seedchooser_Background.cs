@@ -14,6 +14,7 @@ public class Event_seedchooser_Background : MonoBehaviour
 
     private float time;
     private float alltime = 0.25f;
+    public Transform normal_dialog;
     public GameObject imitate_dialog;
     public GameObject imitate_zombie_dialog;
     public GameObject ex_card_bac;
@@ -23,7 +24,6 @@ public class Event_seedchooser_Background : MonoBehaviour
     public Event_seed_arrow imitate_right_arrow;
     public Event_seed_arrow imitate_zombie_left_arrow;
     public Event_seed_arrow imitate_zombie_right_arrow;
-    private Transform seed_bank;
     public int all_page = 0;
     public int now_page = 0;
     public int imitate_all_page = 0;
@@ -47,15 +47,13 @@ public class Event_seedchooser_Background : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        seed_bank = global.instance_create(obj_seedbank, new Vector3(6, 0.87f, 0), Quaternion.identity, "layer_longcard", 0).transform;
+        global.instance_create<UnitScript>(obj_seedbank, new Vector3(6, 0.87f, 0), Quaternion.identity, null, o => { global.sorting_set(o, "layer_longcard", 0); });
         time = alltime;
-        var all_card = transform.Find("page");
+        var all_card = normal_dialog.Find("page");
         normal_card_child = all_card.Find("normal_card");
         pink_card_child = all_card.Find("purple_card");
         imitate_card_child = imitate_dialog.transform.Find("normal_card");
         imitate_zombiecard_child = imitate_zombie_dialog.transform.Find("normal_card");
-        var button = transform.Find("obj_SeedChooser_Button").GetComponent<Event_seedchooser_button>();
-        button.seedbank = seed_bank.gameObject;
 
         var all_use = global.fight_data.所有卡牌是否可用;
         var card = carddata.normal_card;
@@ -130,7 +128,6 @@ public class Event_seedchooser_Background : MonoBehaviour
                         }
                         c.card_data.Add(card[ii]);
                         c.is_unlock.Add(is_unlock || all_use);
-                        c.seed_bank = seed_bank;
                         c.seed_bac = this;
                         c.main_init();
                     }
@@ -147,7 +144,6 @@ public class Event_seedchooser_Background : MonoBehaviour
 
                     c.card_data.Add(card[ii]);
                     c.is_unlock.Add(is_unlock || all_use);
-                    c.seed_bank = seed_bank;
                     c.is_imitate = true;
                     c.seed_bac = this;
                     c.imitate_dialog = imitate_dialog;
@@ -197,7 +193,6 @@ public class Event_seedchooser_Background : MonoBehaviour
 
                     c.card_data.Add(card2[ii2]);
                     c.is_unlock.Add(unlock || all_use);
-                    c.seed_bank = seed_bank;
                     c.seed_bac = this;
                     c.main_init();
 
@@ -227,7 +222,6 @@ public class Event_seedchooser_Background : MonoBehaviour
                     var c = white_card;
                     c.card_data.Add(card3[ii3]);
                     c.is_unlock.Add(unlock || all_use);
-                    c.seed_bank = seed_bank;
                     c.seed_bac = this;
                     c.main_init();
                 }
@@ -270,7 +264,6 @@ public class Event_seedchooser_Background : MonoBehaviour
                         this_page4 = all_page;
 
                     c.zombie_data.Add(card4[ii4]);
-                    c.seed_bank = seed_bank;
                     c.is_imitate = true;
                     c.seed_bac = this;
                     c.imitate_dialog = imitate_zombie_dialog;

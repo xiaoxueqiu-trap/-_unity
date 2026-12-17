@@ -37,6 +37,8 @@ public class Card_data : ScriptableObject
     public bool 夜间植物;
     public bool 水上植物;
     public bool 瓦片上植物;
+    [Header("占格偏移（相对种植格，如加农炮填 (1,0) 表示占本格 + 右格）")]
+    public Vector2Int[] 占用格偏移 = new Vector2Int[0];
     public bool 生产阳光的植物;
     public enum plant_zhonglei
     {

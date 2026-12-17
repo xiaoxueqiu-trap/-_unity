@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 854244043403624270}
   - component: {fileID: 8093983069269887232}
   - component: {fileID: 7047787378036255935}
+  - component: {fileID: 1532840747276681941}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_dancer)
   m_TagString: Untagged
@@ -127,6 +128,20 @@ MonoBehaviour:
   _animationName: 
   loop: 1
   timeScale: 1
+--- !u!114 &1532840747276681941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3713459953238584176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 7047787378036255935}
+  parts: []
 --- !u!1 &7884037824554986303
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,6 +320,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b78026957bc3b5941a41aa12253e026f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 3802339114275982195}
+  boxcollider: {fileID: 3802339114275982195}
+  sorting_group: {fileID: 8537856161490055095}
+  main: {fileID: 7684609624791945324}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
@@ -314,8 +333,9 @@ MonoBehaviour:
   zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: -0.2, y: 0.7}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
   unbeatable: 0
   temp_unbeatable: 0
@@ -329,7 +349,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -351,9 +372,7 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
   will_meihuo: 0
   zhanwei_id: 0
   no_set_zhanwei: 0
@@ -364,6 +383,9 @@ MonoBehaviour:
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
+  skinSwapper: {fileID: 1532840747276681941}
   zombie_prefab_use: {fileID: 11400000, guid: f3fe0dea5255e834a8bab445910a63e1, type: 2}
   defence_onhit: []
   hat_onhit: []
@@ -373,14 +395,15 @@ MonoBehaviour:
   eat_data: {x: 0, y: 0.15}
   die_sprite:
   - {fileID: 21300000, guid: d5a89f5d5a3ba1d46b898a0a278750b1, type: 3}
+  die_sprite_rank: 0
   die_time: 1
   gameover_dx: 2
   gameover_pos: {x: 2.31, y: -3.7}
+  is_gameover_walk: 0
   is_big_unit: 0
   ladder_height: 1
   water_depth: 0.3
   is_water_animation: 0
-  main_dirt_depth: 1
   shoot_height: 0
   is_use_ladder: 1
   fly_hp: 0
@@ -399,7 +422,11 @@ MonoBehaviour:
   change_line_y: 0
   change_line: 0
   zombiedata: {fileID: 0}
+  is_in_waterline: 0
+  tuxi: 0
   now_speed: 0
+  butter_hat: {fileID: 0}
+  ice_shadow: {fileID: 0}
   ciligu_fangju: []
   is_car_death: 0
   tempcolor: {r: 0, g: 0, b: 0, a: 0}
@@ -407,10 +434,14 @@ MonoBehaviour:
   imitate: 0
   "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
+  main_child: {fileID: 0}
   is_mask: 1
+  is_water: 0
+  dead_in_water: 0
   hete_data: {fileID: 0}
   hete_parent: {fileID: 0}
-  skeletonAnimation: {fileID: 0}
+  hete_sanxian: 0
+  skeletonAnimation: {fileID: 7047787378036255935}
   spr_ZombieBackupDancerHead: {fileID: 21300000, guid: 2d4afcb8dd8364c42be2c9a16587994b, type: 3}
   spr_Zombie_dancer_outerarm_hand: {fileID: 21300000, guid: 9b385a23e0e50ee48bd7cc75d49da50f, type: 3}
   phy_throw_sound:
@@ -419,6 +450,7 @@ MonoBehaviour:
   phy_down_sound:
   - {fileID: 8300000, guid: b932dcfe54c497a4c89e914a75e5616c, type: 3}
   - {fileID: 8300000, guid: 8c885aee66ea2f048953704d984592e4, type: 3}
+  _renderer: {fileID: 0}
   ani_action: 0
   atk: 100
   wuwang_temp_time: 0

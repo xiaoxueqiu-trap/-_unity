@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8193139331961829487}
   - component: {fileID: -1951881705139479516}
   - component: {fileID: 8698526205357427875}
+  - component: {fileID: 3083939658476682}
   m_Layer: 0
   m_Name: obj_bigwave
   m_TagString: Untagged
@@ -71,8 +72,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1048089107
+  m_SortingLayer: 42
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 11beb62f45ba443418acc05c48c85d31, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -97,3 +98,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fc54ebaf81d76b4db042c5dff2cd69a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!210 &3083939658476682
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298315478571866386}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

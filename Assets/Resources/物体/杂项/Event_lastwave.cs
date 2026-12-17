@@ -9,11 +9,6 @@ public class Event_lastwave : MonoBehaviour
     private float image_alpha = 1;
     private float time = 7.5f - 0.85f;
     private bool die = false;
-    // Start is called before the first frame update
-    void Start()
-    {
-        //scr_sound_play(sou_hugewave, 10, false);
-    }
 
     // Update is called once per frame
     void Update()

@@ -34,9 +34,9 @@ public class Event_boss4movemoon : boss_bullet_paret
         main.localPosition = terrian + pic_offset;
     }
 
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         move_pos = new Vector3[] { grass_script.scr_grass(1, global.本关行数), grass_script.scr_grass(1, 1) , grass_script.scr_grass(9, 1), grass_script.scr_grass(9, global.本关行数) };
         t = allt;
     }

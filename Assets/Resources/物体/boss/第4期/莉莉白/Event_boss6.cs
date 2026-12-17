@@ -35,9 +35,9 @@ public class Event_boss6 : bossparent
     private bool is_effect_done = false;
 
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         is_appear_done = false;
         appear_timer = 0f;
         spriteRenderer.color = Color.white;
@@ -239,6 +239,8 @@ public class Event_boss6 : bossparent
                 continue;
 
             var data = change_card[UnityEngine.Random.Range(0, change_card.Length)];
+            //一次性卡换卡：把旧卡占的补位名额还回去，再按新卡扣（咖啡豆 / 墓碑吞噬者）
+            card.card_data_change_count(card.card_data, data);
             card.default_carddata(data, null);
             //同步费用/冷却，否则还按原卡的数值来
             card.setting(card.is_no_count, card.is_no_cd);
@@ -276,9 +278,7 @@ public class Event_boss6 : bossparent
             var layer = plant.layer_id;
             // 先用调好的 plant_kill 销毁原植物，再放新的
             boss_script.plant_kill(list[i], list[i]);
-            global.instance_create(
-                change_plant[UnityEngine.Random.Range(0, change_plant.Length)],
-                list[i], Quaternion.identity, layer, 0);
+            global.instance_create<plantparent>(change_plant[UnityEngine.Random.Range(0, change_plant.Length)], list[i], Quaternion.identity, null, o => { global.sorting_set(o, layer, 0); });
             spawn_flower(list[i]);
         }
     }
@@ -289,7 +289,7 @@ public class Event_boss6 : bossparent
         if (obj_boss6fx_flower == null)
             return;
 
-        var go = global.instance_create(obj_boss6fx_flower, pos, Quaternion.identity, "layer_partical", 1);
+        global.instance_create<UnitScript>(obj_boss6fx_flower, pos, Quaternion.identity, null, o => { global.sorting_set(o, "layer_partical", 1); });
         //var fx = go.GetComponent<Event_boss7fx>();
         //if (fx != null)
             //fx.setup("变花", 0f, false, 0f, true);

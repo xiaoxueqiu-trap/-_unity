@@ -40,9 +40,9 @@ public class Event_boss1 : bossparent
     [HideInInspector] public Event_boss1 other_boss1;
     private int death_rank = 0;
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         animator.Play("appear");
         if (!infinity_hp)
         {
@@ -88,16 +88,18 @@ public class Event_boss1 : bossparent
                 alltime -= Time.deltaTime;
                 if (alltime <= 0)
                 {
-                    other_boss1 = global.instance_create(boss1, new Vector3(transform.position.x, grass_script.scr_grass(0, 2).y), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss1>();
-                    other_boss1.flag_persistent = -1;
-                    other_boss1.time_persistent = -1;
-                    other_boss1.hp = -1;
-                    other_boss1.allhp = -1;
-                    other_boss1.flag = -1;
-                    other_boss1.now_rank = 3;
-                    other_boss1.other_boss1 = this;
-                    other_boss1.no_zhanwei_set = true;
-                    other_boss1.temp_sortingOrder = 0;
+                    other_boss1 = global.instance_create<Event_boss1>(boss1, new Vector3(transform.position.x, grass_script.scr_grass(0, 2).y), Quaternion.identity, item =>
+                    {
+                        item.flag_persistent = -1;
+                        item.time_persistent = -1;
+                        item.hp = -1;
+                        item.allhp = -1;
+                        item.flag = -1;
+                        item.now_rank = 3;
+                        item.other_boss1 = this;
+                        item.no_zhanwei_set = true;
+                        item.temp_sortingOrder = 0;
+                    }, o => { global.sorting_set(o, "layer_boss", 0); }).return_t;
                 }
             }
         
@@ -110,11 +112,13 @@ public class Event_boss1 : bossparent
                     if (!is_chuansong)
                     {
                         is_chuansong = true;
-                        var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 10).GetComponent<Event_boss1_chuansong>();
-                        GameWorld.Instance.sound_play(mirror);
-                        a.boss1 = this;
-                        a.des_pos = self_transform.position;
-                        a.is_zhenchuan = false;
+                        global.instance_create<Event_boss1_chuansong>(obj_boss1chuansong, main_pos, Quaternion.identity, item =>
+                        {
+                            item.boss1 = this;
+                            item.des_pos = self_transform.position;
+                            item.is_zhenchuan = false;
+                        }, o => { global.sorting_set(o, "layer_boss", 10); });
+                        GameWorld.sound_play(mirror, 0);
                     }
                 }
             }
@@ -126,11 +130,13 @@ public class Event_boss1 : bossparent
                     {
                         is_chuansong = true;
                         var pos_list = boss_script.boss_grass_get(new Vector2Int(3, 1), new Vector2Int(7, global.本关行数), 1);
-                        var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 10).GetComponent<Event_boss1_chuansong>();
-                        GameWorld.Instance.sound_play(mirror);
-                        a.boss1 = this;
-                        a.des_pos = pos_list[0];
-                        a.is_zhenchuan = true;
+                        global.instance_create<Event_boss1_chuansong>(obj_boss1chuansong, main_pos, Quaternion.identity, item =>
+                        {
+                            item.boss1 = this;
+                            item.des_pos = pos_list[0];
+                            item.is_zhenchuan = true;
+                        }, o => { global.sorting_set(o, "layer_boss", 10); });
+                        GameWorld.sound_play(mirror, 0);
                     }
                 }
             }
@@ -382,9 +388,9 @@ public class Event_boss1 : bossparent
                 {
                     var _layer_num = grass_script.scr_grass_reversal(0, pos_list[i].y).y;
                     var _layer_id = "layer_fight_line_boss_" + _layer_num.ToString();
-                    global.instance_create(obj_boss1jinzhitongxing, pos_list[i], Quaternion.identity, _layer_id, -zhanwei_nowid);
+                    global.instance_create<UnitScript>(obj_boss1jinzhitongxing, pos_list[i], Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, -zhanwei_nowid); });
                 }
-                GameWorld.Instance.sound_play(wupu);
+                GameWorld.sound_play(wupu, 0);
                 break;
             case 1:
                 pos_list = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), 6);
@@ -394,11 +400,13 @@ public class Event_boss1 : bossparent
                 {
                     var _layer_num = grass_script.scr_grass_reversal(0, pos_list[i].y).y;
                     var _layer_id = "layer_fight_line_boss_" + _layer_num.ToString();
-                    var a = global.instance_create(obj_boss1huanwei, pos_list[i], Quaternion.identity, _layer_id, -zhanwei_nowid).GetComponent<Event_boss1_huanwei>();
-                    a.des_pos = pos_list[i + half_all];
-                    a.layer_num = -zhanwei_nowid;
+                    global.instance_create<Event_boss1_huanwei>(obj_boss1huanwei, pos_list[i], Quaternion.identity, item =>
+                    {
+                        item.des_pos = pos_list[i + half_all];
+                        item.layer_num = -zhanwei_nowid;
+                    }, o => { global.sorting_set(o, _layer_id, -zhanwei_nowid); });
                 }
-                GameWorld.Instance.sound_play(mirror);
+                GameWorld.sound_play(mirror, 0);
                 break;
             case 2:
                 pos_list = boss_script.boss_grass_get(new Vector2Int(5, 1), new Vector2Int(8, global.本关行数), 3, 2);
@@ -407,9 +415,9 @@ public class Event_boss1 : bossparent
                 {
                     var _layer_num = grass_script.scr_grass_reversal(0, pos_list[i].y).y;
                     var _layer_id = "layer_fight_line_boss_" + _layer_num.ToString();
-                    global.instance_create(obj_boss1zhaohuan, pos_list[i], Quaternion.identity, _layer_id, -zhanwei_nowid);
+                    global.instance_create<UnitScript>(obj_boss1zhaohuan, pos_list[i], Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, -zhanwei_nowid); });
                 }
-                GameWorld.Instance.sound_play(wupu);
+                GameWorld.sound_play(wupu, 0);
                 break;
             case 3:
                 var card_list = boss_script.boss_cards_get(3);
@@ -418,17 +426,21 @@ public class Event_boss1 : bossparent
                 {
                     var card = card_list[i];
                     var tra = card.transform;
-                    var a = global.instance_create(obj_boss1changecard, tra.position, Quaternion.identity, "layer_background", 0, tra).GetComponent<Event_boss1cardchange>();
-                    a.card = card;
+                    global.instance_create<Event_boss1cardchange>(obj_boss1changecard, tra.position, Quaternion.identity, item =>
+                    {
+                        item.card = card;
+                    }, o => { o.transform.SetParent(tra); global.sorting_set(o, "layer_background", 0); });
                 }
-                GameWorld.Instance.sound_play(mirror);
+                GameWorld.sound_play(mirror, 0);
                 break;
             case 4:
-                GameWorld.Instance.sound_play(ren);
-                var a2 = global.instance_create(obj_boss1nosun, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_startcard", 1).GetComponent<Event_boss1nosun>();
-                a2.goal_pos = global.main_camera_pos + new Vector3(-4 + 0.39f, 3 - 0.34f, 10);
-                a2.change_pos_speed = 20f;
-                a2.style = 0;
+                GameWorld.sound_play(ren, 0);
+                global.instance_create<Event_boss1nosun>(obj_boss1nosun, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                {
+                    item.goal_pos = global.main_camera_pos + new Vector3(-4 + 0.39f, 3 - 0.34f, 10);
+                    item.change_pos_speed = 20f;
+                    item.style = 0;
+                }, o => { global.sorting_set(o, "layer_startcard", 1); });
                 break;
             case 5:
                 pos_list = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(4, global.本关行数), 1);
@@ -437,10 +449,12 @@ public class Event_boss1 : bossparent
                 {
                     var _layer_num = grass_script.scr_grass_reversal(pos_list[i].x, pos_list[i].y);
                     var _layer_id = "layer_fight_line_boss_" + _layer_num.y.ToString();
-                    var a3 = global.instance_create(obj_boss1lieche, pos_list[i], Quaternion.identity, _layer_id, -zhanwei_nowid).GetComponent<Event_boss1_lieche>();
-                    a3.des = 1 + Random.Range(5, Mathf.Min(7, 9 - _layer_num.x) + 1);
+                    global.instance_create<Event_boss1_lieche>(obj_boss1lieche, pos_list[i], Quaternion.identity, item =>
+                    {
+                        item.des = 1 + Random.Range(5, Mathf.Min(7, 9 - _layer_num.x) + 1);
+                    }, o => { global.sorting_set(o, _layer_id, -zhanwei_nowid); });
                 }
-                GameWorld.Instance.sound_play(wupu);
+                GameWorld.sound_play(wupu, 0);
                 break;
             case 6:
                 pos_list = boss_script.boss_grass_get(new Vector2Int(1, 2), new Vector2Int(7, global.本关行数), 1);
@@ -450,7 +464,7 @@ public class Event_boss1 : bossparent
                     var pos10 = pos_list[i] + new Vector3(global.grass_dx, 0);
                     var _layer_num = grass_script.scr_grass_reversal(0, pos10.y);
                     var _layer_id = "layer_fight_line_boss_" + _layer_num.y.ToString();
-                    var a = global.instance_create(obj_boss1zhenxie, pos10, Quaternion.identity, _layer_id, -zhanwei_nowid).GetComponent<Event_boss1_zhenxie>();
+                    global.instance_create<UnitScript>(obj_boss1zhenxie, pos10, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, -zhanwei_nowid); });
                 }
                 break;
             case 7:
@@ -460,20 +474,20 @@ public class Event_boss1 : bossparent
                 break;
             case 8:
                 var pos2 = global.main_camera_pos + new Vector3(-4.1f, 1f, 10);
-                var b = global.instance_create(obj_boss1fenshouji, pos2, Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss1_fenshouji>();
+                global.instance_create<UnitScript>(obj_boss1fenshouji, pos2, Quaternion.identity, null, o => { global.sorting_set(o, "layer_boss", 0); });
                 break;
             case 9:
                 var pos3 = global.main_camera_pos + new Vector3(-4.1f, -0.55f, 10);
-                var b2 = global.instance_create(obj_boss1bayunlan, pos3, Quaternion.identity, "layer_boss", 0).transform.Find("main").GetComponent<Event_boss1_bayunlan>();
+                global.instance_create<UnitScript>(obj_boss1bayunlan, pos3, Quaternion.identity, null, o => { global.sorting_set(o, "layer_boss", 0); });
                 break;
             case 10:
                 var pos4 = global.main_camera_pos + new Vector3(-4.1f, -0.55f, 10);
-                var b3 = global.instance_create(obj_youyouzi, pos4, Quaternion.identity, "layer_boss", 0).transform.Find("main").GetComponent<Event_boss1_youyouzi>();
+                global.instance_create<UnitScript>(obj_youyouzi, pos4, Quaternion.identity, null, o => { global.sorting_set(o, "layer_boss", 0); });
                 break;
             case 11:
                 pos_list = boss_script.boss_grass_get(new Vector2Int(3, 2), new Vector2Int(7, global.本关行数 - 1), 1);
                 var pos = pos_list[0];
-                var b4 = global.instance_create(obj_yaomen, pos, Quaternion.identity, "layer_boss", -1).transform.GetChild(0).Find("main").GetComponent<Event_boss1_yaomen>();
+                global.instance_create<UnitScript>(obj_yaomen, pos, Quaternion.identity, null, o => { global.sorting_set(o, "layer_boss", -1); });
                 break;
         }
     }
@@ -491,7 +505,7 @@ public class Event_boss1 : bossparent
                 switch (now_rank)
                 {
                     case 0:
-                        if (skill_pool_num == 0)
+                        if (skill_pool_num <= 0)
                         {
                             skill_pool_num = 1;
                             var _skill_pool = new List<int> { 0, 1, 2, 9 };//初始顺序
@@ -515,7 +529,7 @@ public class Event_boss1 : bossparent
                         }
                         break;
                     case 1:
-                        if (skill_pool_num == 1)
+                        if (skill_pool_num <= 1)
                         {
                             skill_pool_num = 2;
                             var _skill_pool = new List<int> { 3, 4, 5, 6, 7, 8, 10, 11 };//初始顺序
@@ -544,7 +558,7 @@ public class Event_boss1 : bossparent
                         break;
                     case 2:
                     case 3:
-                        if (skill_pool_num == 0)
+                        if (skill_pool_num <= 0)
                         {
                             skill_pool_num = 1;
                             main_skill_pool = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };//默认顺序
@@ -605,10 +619,12 @@ public class Event_boss1 : bossparent
                 if (!is_chuansong)
                 {
                     is_chuansong = true;
-                    var a = global.instance_create(obj_boss1chuansong, main_pos, Quaternion.identity, "layer_boss", 1).GetComponent<Event_boss1_chuansong>();
-                    a.boss1 = this;
-                    a.des_pos = self_transform.position;
-                    a.is_zhenchuan = false;
+                    global.instance_create<Event_boss1_chuansong>(obj_boss1chuansong, main_pos, Quaternion.identity, item =>
+                    {
+                        item.boss1 = this;
+                        item.des_pos = self_transform.position;
+                        item.is_zhenchuan = false;
+                    }, o => { global.sorting_set(o, "layer_boss", 1); });
                 }
             }
             else
@@ -653,15 +669,16 @@ public class Event_boss1 : bossparent
                                 }
                             if(black)
                             {
-                                if (obj_scene_bac)
-                                    obj_scene_bac.SetActive(true);
-                                if (obj_scene_windowbla)
-                                    obj_scene_windowbla.SetActive(true);
+                                if (obj_scene_bac.Length>0)
+                                    obj_scene_bac[0].SetActive(true);
+                                if (obj_scene_windowbla.Length>0)
+                                    obj_scene_windowbla[0].SetActive(true);
                             }
                             if(obj_blood)
                                 Destroy(obj_blood);
                             global.infinity_flag = 0;
                             global.no_win -= 1;
+                            global.ui.fightcontrol.is_last_wave_active = true;
                             Destroy(gameObject);
                         }
                         break;

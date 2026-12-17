@@ -10,8 +10,7 @@ public class Event_boss1_throwsun : MonoBehaviour
     public GameObject obj_sun;
     private Animator animator;
 
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
         animator.Play("appear");
@@ -28,10 +27,12 @@ public class Event_boss1_throwsun : MonoBehaviour
 
     public void event_set()
     {
-        var sun = global.instance_create(obj_sun, transform.position, Quaternion.identity, "layer_sun", 0).GetComponent<Event_sun>();
-        sun.sun_count = 75;
-        sun.self_transform.localScale = Vector3.one * 1.1f;
-        sun.sun_is_click = true;
-        sun.suntime = 5;
+        global.instance_create<Event_sun>(obj_sun, transform.position, Quaternion.identity, item =>
+        {
+            item.sun_count = 75;
+            item.self_transform.localScale = Vector3.one * 1.1f;
+            item.sun_is_click = true;
+            item.suntime = 5;
+        }, o => { global.sorting_set(o, "layer_sun", 0); });
     }
 }

@@ -79,7 +79,7 @@ public class Event_title : MonoBehaviour
                 text.color = new Color(1, 1, 1, 0.75f + Mathf.Sin(time * 1.75f) * 0.25f);
                 if (Input.GetMouseButtonDown(0))
                 {
-                    GameWorld.Instance.sound_play(start_sound);
+                    GameWorld.sound_play(start_sound);
                     light_camera(0.2f, Color.white);
                     time2 = 0.2f;
                     is_start = 1;

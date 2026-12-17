@@ -187,7 +187,7 @@ public class Event_load_door : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
     {
         if(Save_Level == -1)
         {
-            GameWorld.Instance.sound_play(chuan_sound);
+            GameWorld.sound_play(chuan_sound);
             open.SetActive(true);
             close.SetActive(false);
             fire = 2;
@@ -203,7 +203,7 @@ public class Event_load_door : MonoBehaviour, GameWorld.IClickable, GameWorld.IH
     {
         if (Save_Level == -1)
         {
-            GameWorld.Instance.sound_play(open_sound);
+            GameWorld.sound_play(open_sound);
             open.SetActive(true);
             close.SetActive(false);
         }

@@ -4,24 +4,29 @@ using UnityEngine;
 
 public class Event_jala_fire : MonoBehaviour
 {
-    Animator animator;
     public string anim_name = "火爆辣椒火";
-    private SpriteRenderer spriteRenderer;
     [Header("火焰存在时间")]
     public float burn_time;
     private bool is_over = false;
     // Start is called before the first frame update
     private void Awake()
     {
-        animator = GetComponent<Animator>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        if (animator == null)
+            animator = GetComponent<Animator>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
         var terrain = global.terrian_set(transform.position);
         transform.localPosition += terrain;
-    }
-    void Start()
-    {
+    
         animator.Play(anim_name);
     }
+    [Header("预制体引用")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+
+
+
 
     // Update is called once per frame
     void Update()

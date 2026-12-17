@@ -22,7 +22,7 @@ public class Event_fog_tilemap : MonoBehaviour
     [Header("alpha降低速度")]
     public float alphaDecreaseSpeed = 5f; // alpha降低速度
 
-    void Start()
+    void Awake()
     {
         GenerateFog();
     }

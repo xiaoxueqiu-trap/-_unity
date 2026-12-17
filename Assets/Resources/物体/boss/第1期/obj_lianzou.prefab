@@ -678,6 +678,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fa96090f2095c24dbdb13224f2612b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 652949841528658663}
+  boxcollider: {fileID: 652949841528658663}
+  sorting_group: {fileID: 8335242413881852181}
+  main: {fileID: 7684609624791945324}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
@@ -689,7 +693,7 @@ MonoBehaviour:
   bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
   hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.9}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
   unbeatable: 0
   temp_unbeatable: 0
@@ -703,7 +707,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -725,9 +730,7 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
   will_meihuo: 0
   zhanwei_id: 0
   no_set_zhanwei: 0
@@ -738,6 +741,8 @@ MonoBehaviour:
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
   zombie_prefab_use: {fileID: 11400000, guid: f3fe0dea5255e834a8bab445910a63e1, type: 2}
   defence_onhit: []
   hat_onhit: []
@@ -746,9 +751,11 @@ MonoBehaviour:
   ciligu_sprite: []
   eat_data: {x: 0.2, y: 0.3}
   die_sprite: []
+  die_sprite_rank: 0
   die_time: 1
   gameover_dx: 2
   gameover_pos: {x: 2.31, y: -3.7}
+  is_gameover_walk: 0
   is_big_unit: 0
   ladder_height: 1
   water_depth: 0.3

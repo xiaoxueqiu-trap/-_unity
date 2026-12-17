@@ -12,8 +12,8 @@ public class UnitManager : MonoBehaviour
     {
         for (var i = 0; i < 1; i++)
         {
-            var a = Instantiate(New_Prefab, new Vector3(4.11f, -3.28f), Quaternion.identity);
-            a.transform.SetParent(transform.parent, false);
+            global.instance_create<UnitScript>(New_Prefab, new Vector3(4.11f, -3.28f), Quaternion.identity, null,
+                o => { o.transform.SetParent(transform.parent, false); });
         }
     }
 }

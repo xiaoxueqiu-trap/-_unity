@@ -10,7 +10,7 @@ using UnityEngine.Rendering;
 /// 蕾拉的音符：随机一个编号(1~3)，先播 出现音符N，再循环 在场音符N，
 /// 持续时间到了播 消失音符N，播完销毁。
 /// </summary>
-public class Event_boss7_4changdi : MonoBehaviour
+public class Event_boss7_4changdi : UnitScript
 {
     private Animator animator;
     public int rank = -1;

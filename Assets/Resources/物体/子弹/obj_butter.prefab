@@ -52,7 +52,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -70,8 +70,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2114240357
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 67575417, guid: 44a623f2334e21e4a842f62a10aa6102, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -137,7 +137,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -227,17 +227,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 556a5d67044260c4ba0ff0e2cb1e9ddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layer_id: 
+  self_transform: {fileID: 0}
   y_position_offset: {x: 0, y: 0, z: 0}
   atk: 0
   is_fly: 0
+  obj_self: {fileID: 0}
   is_plant: 1
-  main: {fileID: 0}
+  main: {fileID: 5946950945233951979}
   hsp: 0
   vsp: 0
+  vsp_shuiping: 0
   gravity: 12
+  zombie_layer_num: -1
   layer_num: 0
-  layer_id: 
-  self_transform: {fileID: 0}
   obj_butter_part: {fileID: 3825517278355632276, guid: 12fa358f50d79b2499d1062cc571cb50, type: 3}
   snd_splat: {fileID: 8300000, guid: bb21641342daef14288507074e092362, type: 3}
   image_angle_speed: {x: 90, y: 150}
+  sorting_group: {fileID: 6433174712141172851}
+  main_sprite: {fileID: 6177024619648341980}
+  shadow_transform: {fileID: 1863009739857299828}
+  _shiting_ps: []
+  _shiting_animators: []
+  _shiting_srs:
+  - {fileID: 6177024619648341980}
+  - {fileID: 6379959140365031563}
+  _pool_transforms:
+  - {fileID: 6865951784865964242}
+  - {fileID: 5946950945233951979}
+  - {fileID: 1863009739857299828}
+  _pool_srs:
+  - {fileID: 6177024619648341980}
+  - {fileID: 6379959140365031563}
+  _pool_sgs:
+  - {fileID: 6433174712141172851}

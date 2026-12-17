@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss8qiehoupai : MonoBehaviour
+public class Event_boss8qiehoupai : UnitScript
 {
     [Header("预制体引用")]
     
@@ -12,13 +12,15 @@ public class Event_boss8qiehoupai : MonoBehaviour
 
     protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         rb = GetComponent<Rigidbody2D>();
         var angle2 = angle * Mathf.Deg2Rad;
         //rigid2d.velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 3.6f;
         rb.velocity = new Vector2(Mathf.Cos(angle2), Mathf.Sin(angle2)) * 3.6f;
+    
     }
+
 
     // Update is called once per frame
     void Update()
@@ -32,8 +34,10 @@ public class Event_boss8qiehoupai : MonoBehaviour
         var pos = grass_script.scr_grass_setup(transform.position.x, transform.position.y);
         if (boss_script.plant_kill(pos, pos))
         {
-            var part = global.instance_create(global.obj_partical, pos, Quaternion.Euler(new Vector3(0, 0, 90)), "layer_partical", 0).GetComponent<Event_partical>();
-            part.anim_name = "魔理沙星星";
+            global.instance_create<Event_partical>(global.obj_partical, pos, Quaternion.Euler(new Vector3(0, 0, 90)), item =>
+            {
+                item.Play("魔理沙星星");
+            }, o => { global.sorting_set(o, "layer_partical", 0); });
             Destroy(gameObject);
         }
 

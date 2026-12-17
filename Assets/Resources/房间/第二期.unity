@@ -139,9 +139,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 1
@@ -739,9 +736,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 1
@@ -821,9 +815,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 1
@@ -1331,9 +1322,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 2
@@ -1413,9 +1401,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 2
@@ -1572,9 +1557,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 8
@@ -1751,9 +1733,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 2
@@ -1833,9 +1812,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 8
@@ -1915,9 +1891,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 9
@@ -2081,9 +2054,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 9
@@ -2163,9 +2133,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 8
@@ -2754,9 +2721,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 9
@@ -2836,9 +2800,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 9
@@ -2918,9 +2879,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 1
@@ -3000,9 +2958,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 2
@@ -3155,9 +3110,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 8
@@ -3385,9 +3337,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 8
@@ -3645,9 +3594,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 2
@@ -3727,9 +3673,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 1
@@ -3809,9 +3752,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
-      propertyPath: is_imitate
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1664553380641615594, guid: 468a435d1054fad42bdbb791f7302dff, type: 3}
       propertyPath: grass_pos.x
       value: 9

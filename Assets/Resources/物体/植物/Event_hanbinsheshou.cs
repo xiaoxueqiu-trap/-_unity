@@ -26,13 +26,13 @@ public class Event_hanbinsheshou : plantparent
     [SpineAnimation]
     public string ani_fight;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
 
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -48,7 +48,6 @@ public class Event_hanbinsheshou : plantparent
 
     private bool is_fight;
 
-    private float bullet_dx;
 
     Spine.EventData eventData;
     [SpineEvent(dataField: "skeletonAnimation", fallbackToTextField: true)]
@@ -57,13 +56,8 @@ public class Event_hanbinsheshou : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -78,6 +72,23 @@ public class Event_hanbinsheshou : plantparent
     {
         base.OnEnable();
 
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
+
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f };
 
         //动画变量
@@ -91,8 +102,6 @@ public class Event_hanbinsheshou : plantparent
         atk = 20;
         is_fight = false;
 
-        bullet_dx = 0.05f;
-
         //绘制
         color_calculate();
         if (_renderer != null)
@@ -101,6 +110,7 @@ public class Event_hanbinsheshou : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -142,7 +152,7 @@ public class Event_hanbinsheshou : plantparent
                 }
                 else
                 {
-                    ani_time_now -= Time.deltaTime;
+                    ani_time_now -= Time.deltaTime * now_speed;
                 }
                 break;
             case 1:
@@ -174,14 +184,15 @@ public class Event_hanbinsheshou : plantparent
     }
     private void Play()
     {
-        GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
-        GameWorld.Instance.sound_play(icebean_sound);
-        var bullet = global.instance_create(obj_bean, transform.position + new Vector3(0.3f,0,0), Quaternion.identity, "layer_shadow", 0);
-        var bulletmask = bullet.transform.GetComponent<Event_bean>();
-        bulletmask.bullet_rank = -1;
-        bulletmask.moveSpeed = 3.6f;
-        bulletmask.atk = atk;
-        bulletmask.obj_self = this;
-        bulletmask.dy = bullet_dy + main.localPosition.y;
+        GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+        GameWorld.sound_play(icebean_sound);
+        bullet_pool.create<Event_bean>(obj_bean, transform.position + new Vector3(0.3f,0,0), Quaternion.identity, item =>
+        {
+            item.bullet_rank = -1;
+            item.moveSpeed = 3.6f;
+            item.atk = atk;
+            item.obj_self = this;
+            item.dy = bullet_dy + main.localPosition.y;
+        }, null);
     }
 }

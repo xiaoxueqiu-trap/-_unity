@@ -26,12 +26,12 @@ public class Event_dapengu : plantparent
     [SpineAnimation]
     public string ani_sleep;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -55,13 +55,8 @@ public class Event_dapengu : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -75,6 +70,23 @@ public class Event_dapengu : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         ani_time_now = UnityEngine.Random.Range(0, ani_time);
         //动画变量
         if (sleep && !no_sleep)
@@ -97,14 +109,10 @@ public class Event_dapengu : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
-    }
-
-    protected override void Start()
-    {
-        base.Start();
         
         eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
         skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -154,7 +162,7 @@ public class Event_dapengu : plantparent
                     }
                     else
                     {
-                        ani_time_now -= Time.deltaTime;
+                        ani_time_now -= Time.deltaTime * now_speed;
                     }
                     break;
                 case 1:
@@ -191,15 +199,15 @@ public class Event_dapengu : plantparent
     }
     private void Play()
     {
-        GameWorld.Instance.sound_play(peng_sound);
+        GameWorld.sound_play(peng_sound);
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 0);
         var a = collision_script.scr_collision_line_justify(transform.position, transform.position + new Vector3(global.grass_dx * 4.5f, 0),false, _buffer, layer_mask, funcp, funcz, -2, gameObject, 
             c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,0,2), c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0, 0, 2))[0];
         if (a)
         {
-            GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+            GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
         }
-        global.instance_create(obj_pao_part, main.position + new Vector3(0.05f, 0.46f), Quaternion.identity, "layer_partical", 0);
+        global.instance_create<UnitScript>(obj_pao_part, main.position + new Vector3(0.05f, 0.46f), Quaternion.identity, null, o => { global.sorting_set(o, "layer_partical", 0); });
     }
 }

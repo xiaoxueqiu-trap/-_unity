@@ -14,11 +14,9 @@ public class Event_boss7_3fenyin_card : MonoBehaviour
         animator = GetComponent<Animator>();
         animator.Play("锁链");
         global.卡牌信息.Hide();
-    }
 
-    private void Start()
-    {
         global.boss_7_3_bancard += 1;
+
     }
 
     private void Update()

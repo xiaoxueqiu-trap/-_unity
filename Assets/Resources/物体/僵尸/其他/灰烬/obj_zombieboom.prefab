@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6031727328665364969}
   - component: {fileID: 7216228119830102307}
   - component: {fileID: 7586285649271238826}
+  - component: {fileID: 1481102019563814}
   - component: {fileID: -5650795727701221850}
   m_Layer: 0
   m_Name: obj_zombieboom
@@ -122,3 +123,15 @@ MonoBehaviour:
   zhanwei_select: 0
   zhanwei_id: 0
   anim_name: 
+--- !u!210 &1481102019563814
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7487865750917233998}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

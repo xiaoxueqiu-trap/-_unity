@@ -121,39 +121,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591aede2153423c4aae5bd448d96dc6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 903277162572722093}
+  boxcollider: {fileID: 903277162572722093}
+  sorting_group: {fileID: 3781949052766350734}
+  main: {fileID: 0}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
-  boss_prefab: {fileID: 11400000, guid: efd7cbdab966233459105a88b5926a42, type: 2}
-  allhp: 0
-  hp: 0
-  is_meihuo_buff: 1
+  eat_sound: []
   is_fly: 0
   eat_change_line: 0
-  is_plant: 0
+  can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
+  bullet_dy: 0.45
+  bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.93}
-  normal_hsp: 0
-  layer_num: 0
-  layer_id: 
-  flag: 0
-  kill: 0
-  unhit_rank: 0
-  byboom: 0
-  hit_kind: 
+  mask_depth: 0.1
+  zhanwei_select: 0
   unbeatable: 0
-  temp_phyhp: 0
+  temp_unbeatable: 0
+  allhp: 0
+  hp: 0
   hit: 0
   white_alpha: 0
-  is_leimogu_buff: 0
-  is_dazui_buff: 1
+  view_pos: {x: 0, y: 0, z: 0}
+  real_throw_vec: {x: 0, y: 0, z: 0}
+  is_plant: 0
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
   yinxing: 0
   is_ice: 0
   is_butter: 0
+  is_meihuo_buff2: 0
   no_cool: 0
   no_green: 0
   no_butter: 0
@@ -161,16 +166,52 @@ MonoBehaviour:
   no_ice: 0
   no_dizzy: 0
   no_rampage: 0
+  is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
+  normal_hsp: 0
+  layer_num: 0
+  layer_id: 
+  self_transform: {fileID: 0}
+  terrain: {x: 0, y: 0, z: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
+  zhanwei_nowid: 0
+  flag: 0
+  kill: 0
+  byboom: 0
+  unhit_rank: 0
+  is_leimogu_buff: 0
+  is_dazui_buff: 1
+  animator: {fileID: 0}
   spriteRenderer: {fileID: 0}
+  boss_prefab: {fileID: 11400000, guid: efd7cbdab966233459105a88b5926a42, type: 2}
+  obj_scene_bac: []
+  obj_scene_windowbla: []
+  obj_scene_mus: []
+  obj_blood: {fileID: 0}
   skill_time: 2
+  skill: 0
+  is_set_skill: 0
   is_make_skill: 0
+  skill_rank: 0
+  event_num: 0
+  last_skill: -1
+  temp_sortingOrder: 0
+  no_zhanwei_set: 0
+  now_speed: 0
   allstage: 1
+  now_stage: 0
+  is_in_war: 0
   boss_now_rank: 0
   flag_persistent: -1
   time_persistent: -1
   main_pos: {x: 0, y: 0, z: 0}
   boss_picture_spr:
   - {fileID: 21300000, guid: 618bc089bcf7fd24ca584c9a1bce1231, type: 3}
+  is_win_to_disappear: 1
+  is_two_line: 0
 --- !u!210 &3781949052766350734
 SortingGroup:
   m_ObjectHideFlags: 0

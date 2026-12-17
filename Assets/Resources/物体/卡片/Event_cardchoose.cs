@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.IHoverable
+public class Event_cardchoose : UnitScript, GameWorld.IClickable, GameWorld.IHoverable
 {
     [Header("预制体引用")]
     [SerializeField] private GameObject obj_cardfight;
@@ -37,7 +37,6 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
     public bool is_imitate = false;
     private MaterialPropertyBlock _propBlock;
     private string desc;
-    public Transform seed_bank;
     public Event_seedchooser_Background seed_bac;
     public int now_page;
 
@@ -47,7 +46,7 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
     public int priority => _priority;
     public bool isClickable => is_click;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         _propBlock = new MaterialPropertyBlock();
         var t = transform.GetChild(1).GetComponent<TMP_Text>();
@@ -107,7 +106,9 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
         }
         sqr = transform.GetChild(2).gameObject;
         sqr.GetComponent<SpriteRenderer>().color = new Vector4(0, 0, 0, alpha);
+    
     }
+
     // Update is called once per frame
     void Update()
     {
@@ -178,9 +179,9 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
             }
         }
 
-        if(global.process == 2)
+        if(global.process == 2 && global.longcard)
         {
-            transform.SetParent(seed_bank);
+            transform.SetParent(global.longcard.transform);
         }
 
         if(global.process == 3)
@@ -196,15 +197,17 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
             sqr.GetComponent<SpriteRenderer>().color = new Vector4(0,0,0, 0.5f * alpha1);
         }
 
-        if (global.process == 6)
+        if (global.process == 6 && global.longcard)
         {
-            var c = global.instance_create(obj_cardfight, transform.position, Quaternion.identity, "layer_card", 0, seed_bank).GetComponent<Event_cardfight>();
-            c.card_data = card_data;
-            c.zombie_data = zombie_data;
-            c.zombie_data = zombie_data;
-            c.is_imitate = is_imitate;
-            c.serial_choose_num = serial_choose_num;
-            c.is_longcard_card = true;
+            global.instance_create<Event_cardfight>(obj_cardfight, transform.position, Quaternion.identity, item =>
+            {
+                item.card_data = card_data;
+                item.zombie_data = zombie_data;
+                item.zombie_data = zombie_data;
+                item.is_imitate = is_imitate;
+                item.serial_choose_num = serial_choose_num;
+                item.is_longcard_card = true;
+            }, o => { o.transform.SetParent(global.longcard.transform); global.sorting_set(o, "layer_card", 0); });
             Destroy(gameObject);
         }
 
@@ -260,7 +263,7 @@ public class Event_cardchoose : MonoBehaviour, GameWorld.IClickable, GameWorld.I
             endpos = startpos;
             choose_rank = 2;
 			global.choose_nownum -= 1;
-            GameWorld.Instance.sound_play(snd_tap[UnityEngine.Random.Range(0, snd_tap.Length)]);
+            GameWorld.sound_play(snd_tap[UnityEngine.Random.Range(0, snd_tap.Length)]);
         }
     }
     public void OnHoverEnter()

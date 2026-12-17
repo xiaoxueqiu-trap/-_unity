@@ -25,7 +25,7 @@ public class Event_imitate_zombie_card : MonoBehaviour, GameWorld.IClickable, Ga
     private string desc;
 
     // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         sqr = transform.GetChild(0).gameObject;
         isblack = false;
@@ -49,6 +49,8 @@ public class Event_imitate_zombie_card : MonoBehaviour, GameWorld.IClickable, Ga
 
         sqr.SetActive(false);
         desc = GameWorld.Instance.GetDescription(card_data.Ö²ÎïÃû×Ö);
+    
+    
     }
 
     // Update is called once per frame
@@ -75,7 +77,7 @@ public class Event_imitate_zombie_card : MonoBehaviour, GameWorld.IClickable, Ga
             imitate_zombie_dialog.SetActive(true);
             imitate_zombie_dialog.transform.position = global.main_camera_pos + new Vector3(-5.05f/2,5.79f/2,10);
             var _sound = click_sound;
-            GameWorld.Instance.sound_play( _sound[Random.Range(0,_sound.Length)]);
+            GameWorld.sound_play( _sound[Random.Range(0,_sound.Length)]);
         }
     }
     public void OnHoverEnter()

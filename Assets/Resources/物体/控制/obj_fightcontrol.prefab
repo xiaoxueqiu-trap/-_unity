@@ -946,13 +946,14 @@ MonoBehaviour:
   obj_bigwave: {fileID: 3298315478571866386, guid: 8843d3f6d75747b45b6bc8d01f58e38c, type: 3}
   obj_lastwave: {fileID: 3298315478571866386, guid: 823f4c13e7ec72a41a5df898a3c76e32, type: 3}
   obj_win: {fileID: 2280846336657185907, guid: 275432cbc75246c47a59319c11f42341, type: 3}
+  obj_sun: {fileID: 3170554544421463988, guid: d8a5ca07f5a1b924b8283dd18e4768cd, type: 3}
   awooga_sound: {fileID: 8300000, guid: 7883c10a01557cb4daad447361b5491a, type: 3}
   wave_sound: {fileID: 8300000, guid: 16c4b0939bceede42b54d7c838e47c80, type: 3}
   wave_set_sound: {fileID: 8300000, guid: 61857e8f1def183429d758927f7c09c6, type: 3}
   lastwave_sound: {fileID: 8300000, guid: 47d0cd46a3cedac458c3ebab182786f2, type: 3}
   binche_sound: {fileID: 8300000, guid: 4c518d0ec7d1ab5428bc310963399a58, type: 3}
   qiqiu_sound: {fileID: 8300000, guid: c33a0b7271c4e2741b4c9a5b0bfba384, type: 3}
-  haitun_sound: {fileID: 0}
+  haitun_sound: {fileID: 8300000, guid: 22f47c8706b759d43a4865c6d94168fa, type: 3}
   groan_sound:
   - {fileID: 8300000, guid: 1a5d45ee0238f8d45a1fd46f0f0d62b1, type: 3}
   - {fileID: 8300000, guid: 753d08eff5f56a148b3e9f4f127b4bc1, type: 3}
@@ -963,10 +964,14 @@ MonoBehaviour:
   jurengroan_sound:
   - {fileID: 8300000, guid: 1bbf93f711c431d44b1272c10041dcff, type: 3}
   - {fileID: 8300000, guid: fea6b15e68d006841880503f1e57a4cb, type: 3}
-  xiaochou_audio: {fileID: 0}
-  kuanggong_audio: {fileID: 0}
+  "\u65D7\u5E1C\u50F5\u5C38\u6570\u636E": {fileID: 11400000, guid: 8195fdf8f75e4134c8b6c9079291c4fe, type: 2}
+  "\u6C34\u7A81\u88AD\u5EF6\u8FDF": 1.5
+  xiaochou_audio: {fileID: 6870567598757463279}
+  kuanggong_audio: {fileID: 1837016331709222332}
   is_kuanggong_soundplay: 0
   is_xiaochou_soundplay: 0
+  is_last_wave_active: 0
+  water_start_wave: 7
 --- !u!210 &4045665065125949815
 SortingGroup:
   m_ObjectHideFlags: 0

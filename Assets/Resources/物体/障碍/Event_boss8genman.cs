@@ -9,9 +9,9 @@ public class Event_boss8genman : zombie_obstancle
     public Zombie_data zombie_data;
     public Heterotactic_data heterotactic_data;
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         transform.GetComponent<SortingGroup>().sortingLayerName = layer_id;
     }
 

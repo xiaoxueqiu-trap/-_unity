@@ -5,8 +5,7 @@ using UnityEngine;
 public class Event_boss8yixing : MonoBehaviour
 {
     private Rigidbody2D rb;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.velocity = new Vector3(-10, 0);

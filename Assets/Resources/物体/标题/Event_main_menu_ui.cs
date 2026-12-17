@@ -71,7 +71,7 @@ public class Event_main_menu_ui : MonoBehaviour
     public void sound_volumn_set()
     {
         GameWorld.Instance.globalsound_volumn = sound_volumn_setobj.value;
-        GameWorld.Instance.globalsound_audiosource.volume = GameWorld.Instance.globalsound_volumn;
+        GameWorld.Instance.sound_volume_apply();
         soundvolumntext.text = ((int)(sound_volumn_setobj.value * 100)).ToString() + "%";
     }
 

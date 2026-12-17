@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 using UnityEngine.Rendering;
 
 public class Event_boss10_leimi : bossparent
@@ -9,10 +10,18 @@ public class Event_boss10_leimi : bossparent
     public GameObject obj_boss10_leimi_qiang;
 
     public int kaida = 0;
+    [SerializeField] private AudioClip bui;
+    [SerializeField] private AudioClip chuxian;
+    [SerializeField] private AudioClip qiang;
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
+        GameWorld.sound_play(chuxian, 0);
+        spriteRenderer.color = new Color(1, 1, 1, 0);
+
+        if (boxcollider != null)
+            boxcollider.enabled = true;
     }
 
     // Update is called once per frame
@@ -29,6 +38,7 @@ public class Event_boss10_leimi : bossparent
                     break;
             }
         }
+        
         if (boss_now_rank != 1)
             return;
 
@@ -38,14 +48,8 @@ public class Event_boss10_leimi : bossparent
                 skill_time -= Time.deltaTime;
             else
             {
-                is_make_skill=true;
-                skill = 0;
-                skill_rank = 0;
-                switch (skill)
-                {
-                    case 0:skill_time = 3; break;
-                    default: skill_time = 3; break;
-                }
+                is_set_skill = 1;
+                idle_anim_set();
             }
         }
         else
@@ -57,15 +61,18 @@ public class Event_boss10_leimi : bossparent
                     switch(skill_rank)
                     {
                         case 0:
-                            if (scr_boss_picture_create(0))
+                            if (scr_boss_picture_create(0,1,false))
                             {
+                                spark_create("神枪「冈格尼尔之枪」", 1, -1);//"「」"
                                 skill_rank = 1;
-                                temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 },new Vector2Int(1,9), 1)[0], 0);
+                                temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(),new Vector2Int(1,9), 1)[0]);
                             }
                             break;
                         case 1:
                             if(base.scr_change_pos(1.2f,temp_pos))
                             {
+                                main_pos = temp_pos;
+                                GameWorld.sound_play(qiang, 0);
                                 animator.Play("扔枪");
                                 skill_rank = 2;
                             }  
@@ -74,30 +81,47 @@ public class Event_boss10_leimi : bossparent
                             if(animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1)
                             {
                                 animator.Play("idle");
-                                skill_rank = 3;
-                            }      
-                            break;
-                        case 3:
-                            if (base.scr_change_pos(1.2f, main_pos))
                                 is_make_skill = false;
+                            }      
                             break;
                     }
                     break;
             }
         }
     }
-    public void anim_event(int _event)
+
+    public override void anim_event()
     {
-        switch (_event)
+        switch (event_num)
         {
             case 0:
+                GameWorld.sound_play(bui, 0);
                 var str = global.scr_layer_change_update(transform.position, "boss");
-                var a = global.instance_create(obj_boss10_leimi_qiang, transform.position, Quaternion.identity, str, 0);
-                a.transform.localScale = new Vector3(Mathf.Sign(transform.localScale.x), 1, 1);
+                global.instance_create<boss10_leimi_qiang>(obj_boss10_leimi_qiang, transform.position, Quaternion.identity, null,o => global.sorting_set(o,str,0));
                 break;
             case 1:
-                animator.Play("开大", 0, animation_script.scr_frame_to_time(3, animator.GetCurrentAnimatorClipInfo(0)[0].clip));
+                animator.Play("开大", 0, animation_script.scr_frame_to_time(5, animator.GetCurrentAnimatorClipInfo(0)[0].clip));
                 break;
         }
+    }
+    public override void idle_anim_set()
+    {
+        if (is_set_skill == 0)
+            return;
+
+        //技能选取
+        is_make_skill = true;
+        skill = 0;
+        skill_rank = 0;
+        switch (skill)
+        {
+            case 0:skill_time = Random.Range(30f,40f); break;
+            default: skill_time = Random.Range(30f,40f); break;
+        }
+        is_set_skill = 0;
+    }
+
+    protected override void is_disaappear()
+    {
     }
 }

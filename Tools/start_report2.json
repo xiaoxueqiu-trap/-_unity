@@ -1,0 +1,1738 @@
+[
+ {
+  "file": "Assets\\Resources\\测试\\CameraPostEffect.cs",
+  "cls": "LensEffectManager",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 26
+ },
+ {
+  "file": "Assets\\Resources\\测试\\card.cs",
+  "cls": "MaskAllChildren",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\测试\\chongci.cs",
+  "cls": "PlayerDash",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 6
+ },
+ {
+  "file": "Assets\\Resources\\测试\\daoying.cs",
+  "cls": "daoying",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "skeletonRenderTexture"
+  ],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\测试\\gaosi_set.cs",
+  "cls": "RadialBlurDemo",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\测试\\picture_set.cs",
+  "cls": "PSBLayerController",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\测试\\unit.cs",
+  "cls": "UnitAttackSystem",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 39
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\bossparent.cs",
+  "cls": "bossparent",
+  "base": "zombieparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "boss_now_rank",
+   "temp_sortingOrder"
+  ],
+  "lines": 32
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\boss_bullet_paret.cs",
+  "cls": "boss_bullet_paret",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 4
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\Event_boss_image.cs",
+  "cls": "Event_boss_image",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1.cs",
+  "cls": "Event_boss1",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "now_rank",
+   "onplace_temp_time"
+  ],
+  "lines": 15
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1noyangguang.cs",
+  "cls": "Event_boss1noyangguang",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_bayunchen.cs",
+  "cls": "Event_boss1_bayunchen",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 6
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_bayunlan.cs",
+  "cls": "Event_boss1_bayunlan",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 12
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_chuansong.cs",
+  "cls": "Event_boss1_chuansong",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 6
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_fenshouji.cs",
+  "cls": "Event_boss1_fenshouji",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 12
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_huanwei.cs",
+  "cls": "Event_boss1_huanwei",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 14
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_jinzhitongxing.cs",
+  "cls": "Event_boss1_jinzhitongxing",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_lieche.cs",
+  "cls": "Event_boss1_lieche",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 19
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_throwsun.cs",
+  "cls": "Event_boss1_throwsun",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_yaomen.cs",
+  "cls": "Event_boss1_yaomen",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 16
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_youyouzi.cs",
+  "cls": "Event_boss1_youyouzi",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 12
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_zhenxie.cs",
+  "cls": "Event_boss1_zhenxie",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 13
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_lianzou.cs",
+  "cls": "Event_lianzou",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 13
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4.cs",
+  "cls": "Event_boss4",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4movemoon.cs",
+  "cls": "Event_boss4movemoon",
+  "base": "boss_bullet_paret",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第2期\\雾雨魔理沙\\Event_boss3.cs",
+  "cls": "Event_boss3",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\咲夜\\Event_boss9feidao.cs",
+  "cls": "Event_boss9feidao",
+  "base": "boss_bullet_paret",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\咲夜\\Event_boss9shiting.cs",
+  "cls": "Event_boss9shiting",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "shiting_time"
+  ],
+  "lines": 6
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10.cs",
+  "cls": "Event_boss10",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 6
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10hongmeiling.cs",
+  "cls": "Event_boss10hongmeiling",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 6
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10huomiao.cs",
+  "cls": "Event_boss10huomiao",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10paqiuli.cs",
+  "cls": "Event_boss10paqiuli",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_laiwanting.cs",
+  "cls": "Event_boss10_laiwanting",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_leimi_qiang.cs",
+  "cls": "boss10_leimi_qiang",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_qiang.cs",
+  "cls": "Event_boss10_qiang",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_relang.cs",
+  "cls": "Event_boss10_relang",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8.cs",
+  "cls": "Event_boss8",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8butterfly.cs",
+  "cls": "Event_boss8butterfly",
+  "base": "boss_bullet_paret",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8dangkacao.cs",
+  "cls": "Event_boss8dangkacao",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8fuhuo.cs",
+  "cls": "Event_boss8fuhuo",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8qiehoupai.cs",
+  "cls": "Event_boss8qiehoupai",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 4
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8yixing.cs",
+  "cls": "Event_boss8yixing",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_fuhuopartical.cs",
+  "cls": "Event_boss8fuhuopartical",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\莉莉白\\Event_boss6.cs",
+  "cls": "Event_boss6",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_1.cs",
+  "cls": "Event_boss7_1",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 4
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_1fashe.cs",
+  "cls": "Event_boss7_1fashe",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "layer_id"
+  ],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_1wave.cs",
+  "cls": "Event_boss7_1wave",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 30
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_2.cs",
+  "cls": "Event_boss7_2",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_2changdi.cs",
+  "cls": "Event_boss7_2changdi",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 11
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_3.cs",
+  "cls": "Event_boss7_3",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_3bullet.cs",
+  "cls": "boss7_3bullet",
+  "base": "boss_bullet_paret",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_3fenyin_card.cs",
+  "cls": "Event_boss7_3fenyin_card",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_4.cs",
+  "cls": "Event_boss7_4",
+  "base": "bossparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\world\\Event_terrain.cs",
+  "cls": "Event_terrain",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "_time",
+   "picture_obj",
+   "picture_spr"
+  ],
+  "lines": 27
+ },
+ {
+  "file": "Assets\\Resources\\物体\\world\\GameWorld.cs",
+  "cls": "GameWorld",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\gongyuan_parent.cs",
+  "cls": "gongyuan_parent",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "layer_num",
+   "terrain",
+   "view_pos",
+   "zhanwei_id"
+  ],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\zombie_normal.cs",
+  "cls": "zombie_normal",
+  "base": "zombieparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "change_line",
+   "change_line_y",
+   "defence_allhp",
+   "defence_hit",
+   "defence_rank",
+   "hat_allhp",
+   "hat_rank",
+   "head_is_throw",
+   "is_water",
+   "now_speed",
+   "phy_allhp"
+  ],
+  "lines": 68
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\伴舞\\Event_banwu.cs",
+  "cls": "Event_banwu",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "ani_action",
+   "wuwang_temp_time"
+  ],
+  "lines": 43
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\其他\\Event_stuff_throw.cs",
+  "cls": "Event_stuff_throw",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 44
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\其他\\Event_zombie_death.cs",
+  "cls": "Event_zombie_death",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\其他\\灰烬\\Event_zombieboom.cs",
+  "cls": "Event_zombieboom",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\冰车\\Event_binche.cs",
+  "cls": "Event_binche",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 60
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\冰车\\Event_zaboni_ice_mask.cs",
+  "cls": "Event_zaboni_ice_mask",
+  "base": "obstancleparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [
+   "temp_time"
+  ],
+  "lines": 11
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\小丑\\Event_xiaochou.cs",
+  "cls": "Event_xiaochou",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 50
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\小鬼\\Event_xiaogui.cs",
+  "cls": "Event_xiaogui",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "throw_speed"
+  ],
+  "lines": 56
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\巨人\\Event_juren.cs",
+  "cls": "Event_juren",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 51
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\扶梯\\Event_futi.cs",
+  "cls": "Event_futi",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 52
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\投篮\\Event_toulan.cs",
+  "cls": "Event_toulan",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 50
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\撑杆\\Event_chengan.cs",
+  "cls": "Event_chengan",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 45
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_luzhang.cs",
+  "cls": "Event_luzhang",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 57
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_pujiang.cs",
+  "cls": "Event_pujiang",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 56
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_qizhi.cs",
+  "cls": "Event_qizhi",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 57
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tiemen.cs",
+  "cls": "Event_tiemen",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 66
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tiemenluzhang.cs",
+  "cls": "Event_tiemenluzhang",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 65
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tietong.cs",
+  "cls": "Event_tietong",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 63
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tietongtiemen.cs",
+  "cls": "Event_tietongtiemen",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 70
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\橄榄球\\Event_ganlanqiu.cs",
+  "cls": "Event_ganlanqiu",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 50
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\气球\\Event_qiqiu.cs",
+  "cls": "Event_qiqiu",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 44
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\海豚\\Event_haitun.cs",
+  "cls": "Event_haitun",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 46
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\潜水\\Event_qianshui.cs",
+  "cls": "qianshui",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 44
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\矿工\\Event_kuanggong.cs",
+  "cls": "Event_kuanggong",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 51
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\矿工\\Event_kuanggong_dirt.cs",
+  "cls": "Event_kuanggong_dirt",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 4
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_dirt_zombiemake.cs",
+  "cls": "Event_dirt_zombiemake",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 7
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_wuwang.cs",
+  "cls": "Event_wuwang",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 44
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_wuwanglight.cs",
+  "cls": "Event_wuwang_light",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 15
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\读报\\Event_dubao.cs",
+  "cls": "Event_dubao",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 48
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\跳跳\\Event_tiaotiao.cs",
+  "cls": "Event_tiaotiao",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "ani_action"
+  ],
+  "lines": 55
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\蹦极\\Event_bengji.cs",
+  "cls": "Event_bengji",
+  "base": "zombie_normal",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 16
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\cardfightparent.cs",
+  "cls": "cardfightparent",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "firstcd"
+  ],
+  "lines": 56
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\Event_cardchoose.cs",
+  "cls": "Event_cardchoose",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 56
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\Event_imitate_card.cs",
+  "cls": "Event_imitate_card",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "isblack",
+   "sqr"
+  ],
+  "lines": 4
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\Event_imitate_zombie_card.cs",
+  "cls": "Event_imitate_zombie_card",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "isblack",
+   "sqr"
+  ],
+  "lines": 20
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\Event_scene_background_change.cs",
+  "cls": "Event_scene_background_change",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\Event_scene_boss_create.cs",
+  "cls": "Event_scene_boss_create",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\Event_scene_windowsblack_change.cs",
+  "cls": "Event_scene_windowsblack_change",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\obj_scene_plant_create.cs",
+  "cls": "obj_scene_plant_create",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 36
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\obj_scene_zombie_create.cs",
+  "cls": "obj_scene_zombie_create",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 13
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_baozi.cs",
+  "cls": "Event_baozi",
+  "base": "shootbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_basketball.cs",
+  "cls": "Event_basketball",
+  "base": "throwbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_bean.cs",
+  "cls": "Event_bean",
+  "base": "shootbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_boss_bean.cs",
+  "cls": "Event_boss_bean",
+  "base": "shootbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_butter.cs",
+  "cls": "Event_butter",
+  "base": "throwbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_corn.cs",
+  "cls": "Event_corn",
+  "base": "throwbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_jianci_bullet.cs",
+  "cls": "Event_jianci_bullet",
+  "base": "shootbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_juanxincai.cs",
+  "cls": "Event_juanxincai",
+  "base": "throwbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_melom.cs",
+  "cls": "Event_melom",
+  "base": "throwbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_star.cs",
+  "cls": "Event_star",
+  "base": "shootbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 9
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_wintermelom.cs",
+  "cls": "Event_wintermelom",
+  "base": "throwbulletparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\shootbulletparent.cs",
+  "cls": "shootbulletparent",
+  "base": "bulletparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [
+   "target"
+  ],
+  "lines": 41
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\throwbulletparent.cs",
+  "cls": "throwbulletparent",
+  "base": "bulletparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [
+   "layer_num"
+  ],
+  "lines": 11
+ },
+ {
+  "file": "Assets\\Resources\\物体\\异变\\Event_hete_jianguo.cs",
+  "cls": "Event_hete_jianguo",
+  "base": "heterotacticparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\战场物体\\Event_fog.cs",
+  "cls": "Event_fog",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "end_pos"
+  ],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\战场物体\\Event_fog_tilemap.cs",
+  "cls": "Event_fog_tilemap",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\战场物体\\Event_portal.cs",
+  "cls": "Event_portal",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 11
+ },
+ {
+  "file": "Assets\\Resources\\物体\\控制\\Event_background_controller.cs",
+  "cls": "Event_background_controller",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\控制\\Event_controller.cs",
+  "cls": "Event_controller",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\控制\\Event_fightcontrol.cs",
+  "cls": "Event_fightcontrol",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 40
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_afterimage.cs",
+  "cls": "Event_afterimage",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_bigwave.cs",
+  "cls": "Event_bigwave",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_fight_start.cs",
+  "cls": "Event_fight_start",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_lastwave.cs",
+  "cls": "Event_lastwave",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_lawncar.cs",
+  "cls": "Event_lawncar",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "spineAnimationState"
+  ],
+  "lines": 8
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_lawncarcreate.cs",
+  "cls": "Event_lawncarcreate",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_prompt.cs",
+  "cls": "Event_prompt",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_seedbank.cs",
+  "cls": "Event_seedbank",
+  "base": "longcardparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [],
+  "lines": 12
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_seedchooser_button.cs",
+  "cls": "Event_seedchooser_button",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 7
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_shovel.cs",
+  "cls": "Event_shovel",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_sun.cs",
+  "cls": "Event_sun",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 4
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_tombstone.cs",
+  "cls": "Event_tombstone",
+  "base": "obstancleparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [
+   "dirt_time"
+  ],
+  "lines": 13
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_wenhao.cs",
+  "cls": "Event_wenhao",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_zombiestart_idle.cs",
+  "cls": "Event_zombiestart_idle",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 132
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu.cs",
+  "cls": "Event_main_menu",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 20
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_choose1.cs",
+  "cls": "Event_main_menu_choose1",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 12
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_choose2.cs",
+  "cls": "Event_main_menu_choose2",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_choose3.cs",
+  "cls": "Event_main_menu_choose3",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_ui.cs",
+  "cls": "Event_main_menu_ui",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_title.cs",
+  "cls": "Event_title",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 11
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_dapengu.cs",
+  "cls": "Event_dapengu",
+  "base": "plantparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_hulu.cs",
+  "cls": "Event_hulu",
+  "base": "plantparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_mofangzhe.cs",
+  "cls": "Event_mofangzhe",
+  "base": "plantparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_mubeitunshizhe.cs",
+  "cls": "Event_mubeitunshizhe",
+  "base": "plantparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_shuangfasheshou.cs",
+  "cls": "Event_shuangfasheshou",
+  "base": "plantparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 20
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\plantparent.cs",
+  "cls": "plantparent",
+  "base": "gongyuan_parent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [
+   "end_pos"
+  ],
+  "lines": 8
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_ciligu_fangju.cs",
+  "cls": "Event_ciligu_fangju",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_danken.cs",
+  "cls": "Event_danken",
+  "base": "obstancleparent",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_ladder.cs",
+  "cls": "Event_ladder",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "main_child"
+  ],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_plant_squash.cs",
+  "cls": "Event_plant_squash",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [
+   "sprite"
+  ],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\加农炮\\Event_jianengpao_bullet.cs",
+  "cls": "Event_jianengpao_bullet",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\加农炮\\Event_jianongpao.cs",
+  "cls": "Event_jianongpao",
+  "base": "plantparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 18
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\加农炮\\Event_jianongpao_mubiao.cs",
+  "cls": "Event_jianongpao_mubiao",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\加农炮爆炸\\Event_jianongpao_boom.cs",
+  "cls": "jianongpao_boom",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\土豆爆炸\\Event_potato_boom.cs",
+  "cls": "Event_potato_boom",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 5
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\毁灭菇爆炸\\Event_huimieguexplosion.cs",
+  "cls": "Event_huimieguexplosion",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\火爆辣椒爆炸\\Event_jala_fire.cs",
+  "cls": "Event_jala_fire",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\火爆辣椒爆炸\\Event_jala_fire_over.cs",
+  "cls": "Event_jala_fire_over",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\特效\\Event_bullet_effect.cs",
+  "cls": "Event_bullet_effect",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\特效\\Event_partical_dirt.cs",
+  "cls": "ParticlePlaneEmitter",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 8
+ },
+ {
+  "file": "Assets\\Resources\\物体\\特效\\Event_shuicaochanrao.cs",
+  "cls": "Event_shuicaochanrao",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\菜单\\AudioSpectrumSidebars.cs",
+  "cls": "AudioSpectrumSidebars",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 19
+ },
+ {
+  "file": "Assets\\Resources\\物体\\菜单\\pause_menu.cs",
+  "cls": "pause_menu",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\菜单\\TooltipBox.cs",
+  "cls": "TooltipBox",
+  "base": "MonoBehaviour",
+  "mounted": true,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\物体\\输与赢\\Event_win.cs",
+  "cls": "Event_win",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 1
+ },
+ {
+  "file": "Assets\\Resources\\物体\\输与赢\\Event_winarrow.cs",
+  "cls": "Event_winarrow",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\障碍\\Event_boss8genman.cs",
+  "cls": "Event_boss8genman",
+  "base": "zombie_obstancle",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 2
+ },
+ {
+  "file": "Assets\\Resources\\物体\\障碍\\zombie_obstancle.cs",
+  "cls": "zombie_obstancle",
+  "base": "zombieparent",
+  "mounted": false,
+  "base_start": true,
+  "custom_base": true,
+  "pub": [],
+  "lines": 3
+ },
+ {
+  "file": "Assets\\Resources\\着色器\\NewBehaviourScript.cs",
+  "cls": "SimpleMotionBlurController",
+  "base": "MonoBehaviour",
+  "mounted": false,
+  "base_start": false,
+  "custom_base": false,
+  "pub": [],
+  "lines": 19
+ }
+]

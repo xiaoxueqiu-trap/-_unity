@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class pause_menu : MonoBehaviour
+public class pause_menu : UnitScript
 {
     [Header("预制体引用")]
     [SerializeField] private GameObject pause_button_obj;
@@ -42,11 +42,11 @@ public class pause_menu : MonoBehaviour
         soundvolumntext = sound_text.GetComponent<TextMeshProUGUI>();
     }
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         pausemanu_ui.SetActive(false);
-        pause_button = global.instance_create(pause_button_obj, global.main_camera_pos + new Vector3(-4, 3, 10), Quaternion.identity, "layer_menu", 0);
-        pause_button.GetComponent<Event_pause_button>().main = GetComponent<pause_menu>();
+        pause_button = global.instance_create<UnitScript>(pause_button_obj, global.main_camera_pos + new Vector3(-4, 3, 10), Quaternion.identity, null,o => { global.sorting_set(o, "layer_menu", 0); }).return_obj;
+        pause_button.GetComponent<Event_pause_button>().main = this;
     }
 
     // Update is called once per frame
@@ -92,7 +92,8 @@ public class pause_menu : MonoBehaviour
     public void Resume()
     {
         pausemanu_ui.SetActive(false);
-        GameWorld.Instance.globalmusic_audiosource.UnPause();
+        if(Event_boss9shiting.pause_num == 0)
+            GameWorld.Instance.globalmusic_audiosource.UnPause();
         mainResume();
     }
 
@@ -153,12 +154,7 @@ public class pause_menu : MonoBehaviour
     public void sound_volumn_set()
     {
         GameWorld.Instance.globalsound_volumn = sound_volumn_setobj.value;
-        GameWorld.Instance.globalsound_audiosource.volume = GameWorld.Instance.globalsound_volumn;
-        if (fightcontrol)
-        {
-            fightcontrol.xiaochou_audio.volume = GameWorld.Instance.globalsound_volumn;
-            fightcontrol.xiaochou_audio.volume = GameWorld.Instance.globalsound_volumn;
-        }
+        GameWorld.Instance.sound_volume_apply();
         soundvolumntext.text = ((int)(sound_volumn_setobj.value * 100)).ToString() + "%";
     }
 
@@ -223,7 +219,8 @@ public class pause_menu : MonoBehaviour
         pause_setting.SetActive(false);
         pause_restart.SetActive(false);
         pause_menuback.SetActive(false);
-        GameWorld.Instance.globalmusic_audiosource.Pause();
+        if(Event_boss9shiting.pause_num == 0)
+            GameWorld.Instance.globalmusic_audiosource.Pause();
         if (fightcontrol)
         {
             if (fightcontrol.is_kuanggong_soundplay)

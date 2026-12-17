@@ -22,12 +22,12 @@ public class Event_mubeitunshizhe : plantparent
     [SpineAnimation]
     public string ani_idle;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -39,13 +39,8 @@ public class Event_mubeitunshizhe : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -55,9 +50,28 @@ public class Event_mubeitunshizhe : plantparent
         part.SetActive(false);
     }
 
+
+
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         anim_speed = new float[] { 0.5f, 0.5f };
 
         //动画变量
@@ -75,6 +89,10 @@ public class Event_mubeitunshizhe : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+    
+        main_pos[3][1] = new Vector3(0, 0.6f, 0);
+        main_end_pos[3][1] = new Vector3(0, 0.6f, 0);
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -97,7 +115,7 @@ public class Event_mubeitunshizhe : plantparent
                     animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
                     main_end_pos[3][1] = new Vector3(0, 0.35f);
                     main_change_pos_speed[3][1] = -3f;
-                    GameWorld.Instance.sound_play(fight_sound);
+                    GameWorld.sound_play(fight_sound);
                 }
                 break;
             case 1:
@@ -114,7 +132,7 @@ public class Event_mubeitunshizhe : plantparent
                             }
                         }
                     }
-                    global.instance_create(obj_dirt, view_pos, Quaternion.identity, layer_id, zhanwei_nowid);
+                    global.instance_create<UnitScript>(obj_dirt, view_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                     Destroy(gameObject);
                 }
                 break;

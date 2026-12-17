@@ -2,23 +2,29 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_zombieboom : MonoBehaviour
+public class Event_zombieboom : UnitScript
 {
     public int zhanwei_select;
     public int zhanwei_id;
 
-    Animator animator;
     public string anim_name;
     // Start is called before the first frame update
     private void Awake()
     {
-        animator = GetComponent<Animator>();
+        if (animator == null)
+            animator = GetComponent<Animator>();
 
     }
-    void Start()
+    [Header("预制体引用")]
+    [SerializeField] private Animator animator;
+
+    protected override void On_Start_Init()
     {
+
         animator.Play(anim_name);
+    
     }
+
 
     void OnDestroy()
     {

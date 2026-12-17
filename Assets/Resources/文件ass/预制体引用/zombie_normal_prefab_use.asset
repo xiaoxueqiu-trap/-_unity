@@ -21,4 +21,6 @@ MonoBehaviour:
   la_sound:
   - {fileID: 8300000, guid: 77e30df9a5e92934f9b8fe9593821f3e, type: 3}
   - {fileID: 8300000, guid: 383d5b9a684572747823261ef2e17d05, type: 3}
-  inwater_sound: {fileID: 8300000, guid: be4fd223f4c165f43b5b45e583dc45fe, type: 3}
+  inwater_sound:
+  - {fileID: 8300000, guid: be4fd223f4c165f43b5b45e583dc45fe, type: 3}
+  - {fileID: 8300000, guid: 95a719284316d0740938aa4397960128, type: 3}

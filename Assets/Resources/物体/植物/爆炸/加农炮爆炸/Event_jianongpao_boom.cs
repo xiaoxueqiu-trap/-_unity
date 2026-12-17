@@ -7,8 +7,7 @@ public class jianongpao_boom : MonoBehaviour
     private SpriteRenderer re;
     [Header("×ÜÊ±¼ä")]
     public float alltime = 0.75f;
-    // Start is called before the first frame update
-    private void Start()
+    private void Awake()
     {
         re = transform.GetChild(0).GetComponent<SpriteRenderer>();
     }

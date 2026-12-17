@@ -5,8 +5,21 @@ using Unity.Entities.UniversalDelegates;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_lawncar : MonoBehaviour
+public class Event_lawncar : xiaotuiche_parent
 {
+    private void Awake()
+    {
+        main = transform.GetChild(0);
+        cc = GetComponent<CharacterController>();
+        var terrain = global.terrian_set(transform.position);
+        main.localPosition = terrain;
+        skeletonAnimation = main.GetChild(0).GetComponent<SkeletonAnimation>();
+        spineAnimationState = skeletonAnimation.AnimationState;
+
+        GameWorld.sound_play(launch_sound);
+        animation_script.animation_play(spineAnimationState,0, ani_idle, true, 0.5f);
+    }
+
     [Header("预制体引用")]
     [SerializeField] private AudioClip launch_sound;
     [Header("速度")]
@@ -27,25 +40,14 @@ public class Event_lawncar : MonoBehaviour
 
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
-    public Spine.Skeleton skeleton;
     // Start is called before the first frame update
-    void Start()
-    {
-        main = transform.GetChild(0);
-        cc = GetComponent<CharacterController>();
-        var terrain = global.terrian_set(transform.position);
-        main.localPosition = terrain;
-        skeletonAnimation = main.GetChild(0).GetComponent<SkeletonAnimation>();
-        spineAnimationState = skeletonAnimation.AnimationState;
-        skeleton = skeletonAnimation.Skeleton;
-
-        GameWorld.Instance.sound_play(launch_sound);
-        animation_script.animation_play(spineAnimationState,0, ani_idle, true, 0.5f);
-    }
-
+    
     // Update is called once per frame
     void Update()
     {
+        //水面检查：草地/屋顶小推车进水会水花 + 音效 + 销毁
+        update_water_state();
+
         if (temp_time > 0)
         {
             temp_time -= Time.deltaTime;

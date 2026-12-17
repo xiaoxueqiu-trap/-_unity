@@ -34,12 +34,12 @@ public class Event_yangguanggu : plantparent
     [SpineAnimation]
     public string ani_bigsleep;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -59,13 +59,8 @@ public class Event_yangguanggu : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -78,6 +73,23 @@ public class Event_yangguanggu : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         float random_num = UnityEngine.Random.Range(0.45f, 0.55f);
         //                        idle, sleep, grow, bigidle, bigsleep
         anim_speed = new float[] { random_num, 0.5f ,0.75f,random_num,0.5f};
@@ -131,6 +143,7 @@ public class Event_yangguanggu : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -207,14 +220,16 @@ public class Event_yangguanggu : plantparent
                         {
                             create_sun_alpha = 1;
                             create_sun_alpha_change = -1;
-                            GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+                            GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
                             if (grow_rank == 2)
-                                global.instance_create(obj_sun, main.position + new Vector3(0, 0.2f), Quaternion.identity, "layer_sun", 0);
+                                global.instance_create<Event_sun>(obj_sun, main.position + new Vector3(0, 0.2f), Quaternion.identity);
                             else
                             {
-                                var sun = global.instance_create(obj_sun, main.position + new Vector3(0, 0.1f), Quaternion.identity, "layer_sun", 0).GetComponent<Event_sun>();
-                                sun.sun_count = 25;
-                                sun.self_transform.localScale = Vector3.one * 0.3f;
+                                global.instance_create<Event_sun>(obj_sun, main.position + new Vector3(0, 0.1f), Quaternion.identity, item =>
+                                {
+                                    item.sun_count = 25;
+                                    item.self_transform.localScale = Vector3.one * 0.3f;
+                                });
                             }
                             
                         }
@@ -244,7 +259,7 @@ public class Event_yangguanggu : plantparent
                             grow_rank = 1;
                             ani_action = 2;
                             animation_script.animation_play(spineAnimationState, 0, ani_grow, false, anim_speed[ani_action]);
-                            GameWorld.Instance.sound_play(grow_sound);
+                            GameWorld.sound_play(grow_sound);
                             return;
                         }
                         break;
@@ -266,7 +281,7 @@ public class Event_yangguanggu : plantparent
                         create_sun_alpha_change = 1;
                     }
                     else
-                        create_time -= 1 * Time.deltaTime;
+                        create_time -= Time.deltaTime * now_speed;
                 }
             }
         }
@@ -288,8 +303,19 @@ public class Event_yangguanggu : plantparent
         _propBlock.SetFloat("GreenMult", tempcolor.g);
         _propBlock.SetFloat("BlueMult", tempcolor.b);
 
+        //时停：所有植物降饱和（灰度），优先级最高
+        if (global.is_shiting > 0)
+        {
+            _propBlock.SetFloat("_isGray", 1);
+            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+            _propBlock.SetFloat("_Grayscale", 1);
+            _propBlock.SetFloat("GrayIntensity", 1);
+            _propBlock.SetFloat("_RValue", 0.299f);
+            _propBlock.SetFloat("_GValue", 0.587f);
+            _propBlock.SetFloat("_BValue", 0.114f);
+        }
         //梦幻
-        if (imitate)
+        else if (imitate)
         {
             _propBlock.SetFloat("_isGray", 1);
             _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));

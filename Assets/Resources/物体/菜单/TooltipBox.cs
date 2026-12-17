@@ -2,7 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-public class TooltipBox : MonoBehaviour
+public class TooltipBox : UnitScript
 {
     [Header("拖入UI组件")]
     public TextMeshProUGUI nameText;        // 拖入NameText
@@ -20,7 +20,7 @@ public class TooltipBox : MonoBehaviour
     private float width;
     private float height;
 
-    void Start()
+    protected override void On_Start_Init()
     {
         global.卡牌信息 = this;
         gameObject.SetActive(false); // 一开始隐藏

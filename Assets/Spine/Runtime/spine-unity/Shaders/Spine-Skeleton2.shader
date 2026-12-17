@@ -37,7 +37,6 @@ Shader "Spine/Skeleton2" {
 		[Header(World Space Clip)]
 		[Toggle] _EnableClip ("Enable Clip", Float) = 0
 		_ClipBottomY ("xiabian_y", Float) = 0
-		[Toggle] _ClipBelow ("is_xiabian", Float) = 1
 	}
 
 	SubShader {
@@ -81,7 +80,6 @@ Shader "Spine/Skeleton2" {
 
 			float _EnableClip;
 			float _ClipBottomY;
-			float _ClipBelow;
 
 			struct VertexInput {
 				float4 vertex : POSITION;
@@ -111,18 +109,9 @@ Shader "Spine/Skeleton2" {
 				// ===== 世界空间裁剪 =====
 				if (_EnableClip > 0.5)
 				{
-					if (_ClipBelow > 0.5)
-					{
-						// 低于下边界的不显示
-						if (i.worldPos.y < _ClipBottomY)
-							discard;
-					}
-					else
-					{
-						// 高于下边界的不显示（裁剪上方）
-						if (i.worldPos.y > _ClipBottomY)
-							discard;
-					}
+					// 低于下边界的不显示
+					if (i.worldPos.y < _ClipBottomY)
+						discard;
 				}
 
 				float4 rawColor = tex2D(_MainTex, i.uv);
@@ -182,7 +171,6 @@ Shader "Spine/Skeleton2" {
 
 			float _EnableClip;
 			float _ClipBottomY;
-			float _ClipBelow;
 
 			struct VertexOutput {
 				V2F_SHADOW_CASTER;
@@ -202,16 +190,8 @@ Shader "Spine/Skeleton2" {
 			float4 frag (VertexOutput i) : SV_Target {
 				if (_EnableClip > 0.5)
 				{
-					if (_ClipBelow > 0.5)
-					{
-						if (i.worldPos.y < _ClipBottomY)
-							discard;
-					}
-					else
-					{
-						if (i.worldPos.y > _ClipBottomY)
-							discard;
-					}
+					if (i.worldPos.y < _ClipBottomY)
+						discard;
 				}
 
 				fixed4 texcol = tex2D(_MainTex, i.uvAndAlpha.xy);

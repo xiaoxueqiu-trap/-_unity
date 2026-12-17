@@ -11,5 +11,5 @@ public class zombie_normal_prefab_use : ScriptableObject
     public GameObject gameover_screen;
     public GameObject obj_stuff_throw;
     public AudioClip[] la_sound;
-    public AudioClip inwater_sound;
+    public AudioClip[] inwater_sound;
 }

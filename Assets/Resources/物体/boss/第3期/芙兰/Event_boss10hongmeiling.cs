@@ -2,8 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss10hongmeiling : MonoBehaviour
+public class Event_boss10hongmeiling : UnitScript
 {
+    [SerializeField] private GameObject obj_boss10bianfu;
     private Animator animator;
     public string _animation;
     private int rank = 0;
@@ -12,19 +13,31 @@ public class Event_boss10hongmeiling : MonoBehaviour
     public float tick_time = 0f;
     [Header("飞踢次数")]
     public int all_rank = 3;
-
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
+    private Transform main;
+    [SerializeField] private AudioClip bui;
+    [SerializeField] private AudioClip ti;
+    [SerializeField] private AudioClip qi;
+    [SerializeField] private AudioClip bianfu;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
-        animator = GetComponent<Animator>();
-        animator.Play(_animation);
+
         _time = tick_time;
+        main = transform.GetChild(0);
+        var terrain = global.terrian_set(transform.position);
+        main.localPosition = terrain;
+        animator = main.GetComponent<Animator>();
+        animator.Play(_animation);
+    
     }
+
 
     // Update is called once per frame
     void Update()
     {
+        var terrain = global.terrian_set(transform.position);
+        main.localPosition = terrain;
+        
         if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1)
         {
             switch (_animation) 
@@ -59,25 +72,61 @@ public class Event_boss10hongmeiling : MonoBehaviour
             }
         }
     }
+    //指定格子被清空后，在该格生成一只蝙蝠
+    void kill_cell_spawn_bat(Vector3Int cell)
+    {
+        var cell_pos = grass_script.scr_grass(cell.x, cell.y);
+        var _layer_id = global.scr_layer_change_update(cell_pos, "bullet");
+        global.instance_create<UnitScript>(obj_boss10bianfu, cell_pos, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, 0); });
+    }
+
     public void anim_event(int _event)
     {
+        var _layer_id = global.scr_layer_change_update(transform.position, "bullet");
+        var is_plant = false;
         switch (_event)
         {
             case 0:
-                boss_script.plant_kill(transform.position, transform.position);
+                GameWorld.sound_play(ti, 0);
+                if(boss_script.plant_kill(transform.position, transform.position))
+                {
+                    GameWorld.sound_play(bui, 0);
+                    GameWorld.sound_play(bianfu, 0);
+                    global.instance_create<UnitScript>(obj_boss10bianfu, transform.position, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, 0); });
+                }
                 break;
             case 1:
-                var part = global.instance_create(global.obj_partical, transform.position, Quaternion.identity, "layer_partical", 0).GetComponent<Event_partical>();
-                part.anim_name = "气";
-                part.transform.localScale = new Vector3(-1,1, 1);
+                GameWorld.sound_play(qi, 0);
+                global.instance_create<Event_partical>(global.obj_partical, transform.position, Quaternion.identity, item =>
+                {
+                    item.Play("气");
+                    item.transform.localScale = new Vector3(-1,1, 1);
+                }, o => { global.sorting_set(o, "layer_partical", 0); });
 
-                boss_script.plant_kill(transform.position, transform.position);
-                boss_script.plant_kill(transform.position + new Vector3(-global.grass_dx,global.grass_dy), transform.position + new Vector3(-global.grass_dx, -global.grass_dy));
+                //每个有植物的格子：清掉该格植物后生成一只蝙蝠（一格一只，不管格子里有几棵植物）
+                if(boss_script.plant_kill_cell(transform.position, transform.position, kill_cell_spawn_bat))
+                    is_plant = true;
+                if(boss_script.plant_kill_cell(transform.position + new Vector3(-global.grass_dx,global.grass_dy), transform.position + new Vector3(-global.grass_dx, -global.grass_dy), kill_cell_spawn_bat))
+                    is_plant = true;
+                if (is_plant)
+                {
+                    GameWorld.sound_play(bui, 0);
+                    GameWorld.sound_play(bianfu, 0);
+                }
                 break;
             case 2:
-                boss_script.plant_kill(transform.position + new Vector3(global.grass_dx, 0), transform.position + new Vector3(global.grass_dx, 0));
-                boss_script.plant_kill(transform.position + new Vector3(-global.grass_dx, 0), transform.position + new Vector3(-global.grass_dx, 0));
-                boss_script.plant_kill(transform.position + new Vector3(0, global.grass_dy), transform.position + new Vector3(0, -global.grass_dy));
+                GameWorld.sound_play(ti, 0);
+                if(boss_script.plant_kill_cell(transform.position + new Vector3(global.grass_dx, 0), transform.position + new Vector3(global.grass_dx, 0), kill_cell_spawn_bat))
+                    is_plant = true;
+                if(boss_script.plant_kill_cell(transform.position + new Vector3(-global.grass_dx, 0), transform.position + new Vector3(-global.grass_dx, 0), kill_cell_spawn_bat))
+                    is_plant = true;
+                if(boss_script.plant_kill_cell(transform.position + new Vector3(0, global.grass_dy), transform.position + new Vector3(0, -global.grass_dy), kill_cell_spawn_bat))
+                    is_plant = true;
+                if (is_plant)
+                {
+                    GameWorld.sound_play(bui, 0);
+                    GameWorld.sound_play(bianfu, 0);
+                }
                 break;
         }
     }

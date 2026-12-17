@@ -1,9 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class Event_seedbank : MonoBehaviour
+public class Event_seedbank : longcardparent
 {
     [Header("预制体引用")]
     [SerializeField] private GameObject obj_cardshadow;
@@ -13,21 +14,18 @@ public class Event_seedbank : MonoBehaviour
     private TMP_Text objtext;
     private Transform exseedbank;
     // Start is called before the first frame update
-    void Start()
+    protected override void Awake()
     {
-        if (!global.longcard)
-            global.longcard = gameObject;
-
-        time = alltime;
+        base.Awake();
         objtext = transform.GetChild(0).GetComponent<TMP_Text>();
         exseedbank = transform.GetChild(1);
-
+    
+        time = alltime;
         for (int i = 0;i<global.fight_data.可选择卡片的最大数;i++)
         {
             var pos = transform.position + new Vector3(0.8f + global.choose_space * i, -0.075f, 0);
-            global.instance_create(obj_cardshadow, pos, Quaternion.identity, "layer_card", 0,transform).GetComponent<Event_cardchoose>();
+            global.instance_create<UnitScript>(obj_cardshadow, pos, Quaternion.identity, null, o => { o.transform.SetParent(transform);; global.sorting_set(o, "layer_card", 0); });
         }
-
         if(global.fight_data.可选择卡片的最大数 > 7)
         {
             exseedbank.position = transform.position + new Vector3(4.46f + (0.5f - 0.05f) * (global.fight_data.可选择卡片的最大数 - 7) , 0, 0);
@@ -35,10 +33,11 @@ public class Event_seedbank : MonoBehaviour
         else
             exseedbank.gameObject.SetActive(false);
     }
-
+    
     // Update is called once per frame
-    void Update()
+    protected override void Update()
     {
+        base.Update();
         switch (global.process)
         {
             case 0:

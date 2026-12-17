@@ -1,0 +1,17 @@
+Assets\Resources\物体\boss\第3期\芙兰\Event_daozhong_star.cs
+Assets\Resources\物体\world\Event_terrain.cs
+Assets\Resources\物体\场景物体\Event_anjianchangjian.cs
+Assets\Resources\物体\场景物体\Event_portal_create.cs
+Assets\Resources\物体\场景物体\Event_scene_background_change.cs
+Assets\Resources\物体\场景物体\Event_scene_boss_create.cs
+Assets\Resources\物体\场景物体\Event_scene_music_change.cs
+Assets\Resources\物体\场景物体\Event_scene_windowsblack_change.cs
+Assets\Resources\物体\场景物体\obj_scene_plant_create.cs
+Assets\Resources\物体\场景物体\obj_scene_zombie_create.cs
+Assets\Resources\物体\控制\Event_background_controller.cs
+Assets\Resources\物体\控制\Event_controller.cs
+Assets\Resources\物体\控制\Event_plantwillset.cs
+Assets\Resources\物体\控制\Event_plantwillset2 - Copy.cs
+Assets\Resources\物体\菜单\AudioSpectrumSidebars.cs
+Assets\Resources\物体\菜单\TooltipBox.cs
+Assets\Resources\物体\菜单\pause_menu.cs

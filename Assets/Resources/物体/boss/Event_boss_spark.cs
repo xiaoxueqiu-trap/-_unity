@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Event_boss_spark : MonoBehaviour
 {
-    public SpriteRenderer spriteRenderer;
+    public TMP_Text tmp;
     private int rank;
     public float _time;
     
@@ -23,7 +24,7 @@ public class Event_boss_spark : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        spriteRenderer.color = new Color(1,1,1,0);
+        tmp.color = new Color(1,1,1,0);
     }
 
     // Update is called once per frame
@@ -39,11 +40,11 @@ public class Event_boss_spark : MonoBehaviour
         switch(rank)
         {
             case 0:
-                if (spriteRenderer.color.a < 1)
-                    spriteRenderer.color += new Color(0, 0, 0, 2 * Time.deltaTime);
+                if (tmp.color.a < 1)
+                    tmp.color += new Color(0, 0, 0, 2 * Time.deltaTime);
                 else
                 {
-                    spriteRenderer.color = Color.white;
+                    tmp.color = Color.white;
                     rank = 1;
                 }
                 break;
@@ -54,8 +55,8 @@ public class Event_boss_spark : MonoBehaviour
                     _time -= Time.deltaTime;
                 break;
             case 2:
-                if (spriteRenderer.color.a > 0)
-                    spriteRenderer.color -= new Color(0, 0, 0, 2 * Time.deltaTime);
+                if (tmp.color.a > 0)
+                    tmp.color -= new Color(0, 0, 0, 2 * Time.deltaTime);
                 else
                 {
                     list.Remove(this);
@@ -76,11 +77,13 @@ public class Event_boss_spark : MonoBehaviour
                         youshang_list.Add(this);
                         list = youshang_list;
                         style = 0;
+                        tmp.alignment = TextAlignmentOptions.Right;
                         break;
                     default:
                         zuoshang_list.Add(this);
                         list = zuoshang_list;
                         style = 1;
+                        tmp.alignment = TextAlignmentOptions.Left;
                         break;
                 }
                 break;
@@ -91,11 +94,13 @@ public class Event_boss_spark : MonoBehaviour
                         youxia_list.Add(this);
                         list = youxia_list;
                         style = 2;
+                        tmp.alignment = TextAlignmentOptions.Right;
                         break;
                     default:
                         zuoxia_list.Add(this);
                         list = zuoxia_list;
                         style = 3;
+                        tmp.alignment = TextAlignmentOptions.Left;
                         break;
                 }
                 break;

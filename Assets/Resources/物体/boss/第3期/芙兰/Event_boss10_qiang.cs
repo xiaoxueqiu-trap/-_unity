@@ -7,14 +7,17 @@ using UnityEngine;
 public class Event_boss10_qiang : MonoBehaviour
 {
     private Animator animator;
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
-    // Start is called before the first frame update
-    void Start()
+    private Vector3 real_pos;
+    private void Awake()
     {
+        real_pos = transform.position;
+        var terrain = global.terrian_set(real_pos);
+        transform.position += terrain;
+
         animator = GetComponent<Animator>();
         animator.Play("枪轨迹");
-    }
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -29,16 +32,17 @@ public class Event_boss10_qiang : MonoBehaviour
         switch (_event)
         {
             case 0:
-                boss_script.plant_kill(transform.position,transform.position);
+                boss_script.plant_kill(real_pos,real_pos);
                 break;
             case 1:
-                boss_script.plant_kill(transform.position - new Vector3(global.grass_dx * 2, 0),transform.position - new Vector3(global.grass_dx, 0));
+                boss_script.plant_kill(real_pos - new Vector3(global.grass_dx * 2, 0),real_pos - new Vector3(global.grass_dx, 0));
                 break;
             case 2:
-                boss_script.plant_kill(transform.position - new Vector3(global.grass_dx * 4, 0),transform.position - new Vector3(global.grass_dx * 3, 0));
+                boss_script.plant_kill(real_pos - new Vector3(global.grass_dx * 3, 0),real_pos - new Vector3(global.grass_dx * 3, 0));
                 break;
             case 3:
-                boss_script.plant_kill(transform.position - new Vector3(global.grass_dx * 4, global.grass_dy), transform.position - new Vector3(global.grass_dx * 4, -global.grass_dy));
+                //竖排三格：行号与世界 y 反向，第一个点取上面一格（世界 y 大），否则 y 循环起止颠倒
+                boss_script.plant_kill(real_pos - new Vector3(global.grass_dx * 3, -global.grass_dy), real_pos - new Vector3(global.grass_dx * 3, global.grass_dy));
                 break;
         }
     }

@@ -13,8 +13,7 @@ public class Event_potato_boom : MonoBehaviour
     public float alltime = 2f;
     [Header("×ÖÌåÊ±¼ä")]
     public float font_alltime = 0.5f;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         font = transform.GetChild(2);
         light_t = transform.GetChild(1);

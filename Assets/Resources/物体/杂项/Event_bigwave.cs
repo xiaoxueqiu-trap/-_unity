@@ -8,8 +8,7 @@ public class Event_bigwave : MonoBehaviour
     private float image_alpha = 1;
     private float time = 7.5f - 0.85f;
     private bool die = false;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         //scr_sound_play(sou_hugewave, 10, false);
     }

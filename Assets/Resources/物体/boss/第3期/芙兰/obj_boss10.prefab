@@ -9,9 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8103919308637445675}
-  - component: {fileID: 8298353946990611529}
-  - component: {fileID: 4065564100587526894}
-  - component: {fileID: -574994001061515571}
   - component: {fileID: 9013454336718689409}
   - component: {fileID: 1074243257746162067}
   - component: {fileID: 839570371732894508}
@@ -32,18 +29,254 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 376358957405591273}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &8298353946990611529
-SpriteRenderer:
+--- !u!114 &9013454336718689409
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4296238105011733408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e5b31d2b491e1a4b9541c0302e76dff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  this_collider: {fileID: 839570371732894508}
+  boxcollider: {fileID: 839570371732894508}
+  sorting_group: {fileID: 1074243257746162067}
+  main: {fileID: 376358957405591273}
+  prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
+  eat_sound: []
+  is_fly: 0
+  eat_change_line: 0
+  can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
+  bullet_dy: 0.45
+  bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  hbullet_height: 0.7
+  be_throw_setting: {x: 0, y: 0.93}
+  mask_depth: 0.1
+  zhanwei_select: 0
+  unbeatable: 0
+  temp_unbeatable: 0
+  allhp: 0
+  hp: 0
+  hit: 0
+  white_alpha: 0
+  view_pos: {x: 0, y: 0, z: 0}
+  real_throw_vec: {x: 0, y: 0, z: 0}
+  is_plant: 0
+  cool: 0
+  green: 0
+  butter: 0
+  _sleep: 0
+  sleep_count_removed: 0
+  ice: 0
+  dizzy: 0
+  rampage: 0
+  yinxing: 0
+  is_ice: 0
+  is_butter: 0
+  is_meihuo_buff2: 0
+  no_cool: 1
+  no_green: 1
+  no_butter: 1
+  no_sleep: 1
+  no_ice: 1
+  no_dizzy: 1
+  no_rampage: 1
+  is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
+  normal_hsp: 0
+  layer_num: 0
+  layer_id: 
+  self_transform: {fileID: 0}
+  terrain: {x: 0, y: 0, z: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
+  zhanwei_nowid: 0
+  flag: 0
+  kill: 0
+  byboom: 0
+  unhit_rank: 0
+  is_leimogu_buff: 0
+  is_dazui_buff: 1
+  animator: {fileID: 6440447216144756625}
+  spriteRenderer: {fileID: 955050356924649314}
+  boss_prefab: {fileID: 11400000, guid: efd7cbdab966233459105a88b5926a42, type: 2}
+  obj_scene_bac:
+  - {fileID: 0}
+  obj_scene_windowbla:
+  - {fileID: 0}
+  obj_scene_mus: []
+  obj_blood: {fileID: 0}
+  skill_time: 2
+  skill: 0
+  is_set_skill: 0
+  is_make_skill: 0
+  skill_rank: 0
+  event_num: 0
+  last_skill: -1
+  temp_sortingOrder: 0
+  no_zhanwei_set: 0
+  now_speed: 0
+  allstage: 3
+  now_stage: 0
+  is_in_war: 0
+  boss_now_rank: 0
+  flag_persistent: -1
+  time_persistent: -1
+  main_pos: {x: 0, y: 0, z: 0}
+  boss_picture_spr:
+  - {fileID: 21300000, guid: 423ce1437cf1db64e805e1060b3feea5, type: 3}
+  - {fileID: 21300000, guid: 67306991b21a4a8468580e94476441e4, type: 3}
+  - {fileID: 21300000, guid: 5af05f198e8beef488347b9818c4607a, type: 3}
+  - {fileID: 21300000, guid: 2c3309fb98c97e24a88e67b0fd528985, type: 3}
+  - {fileID: 21300000, guid: e32092ad9a5a75e4cb769703ae7e93f2, type: 3}
+  - {fileID: 21300000, guid: 288c3b8742ef06b4bb768166ef69e806, type: 3}
+  is_win_to_disappear: 1
+  is_two_line: 0
+  obj_boss_font: {fileID: 8323401464796256146, guid: b7daa2c1514ae6642b9dead5303904d3, type: 3}
+  obj_boss3star: {fileID: 9126072948635328735, guid: e1ba82f9f2320384d81b089ee42d5e29, type: 3}
+  obj_bos10paqiuli: {fileID: 4130770435819717494, guid: 4612c264444e535468c2bb9ca46fc246, type: 3}
+  obj_boss10_buyechen: {fileID: 7212444606100656460, guid: 6f1bb1c8afb7e6544a8aec63fda8514a, type: 3}
+  obj_boss10_fenshen: {fileID: 4130770435819717494, guid: 301d7dac363ca6e45895c5fb5c5571e8, type: 3}
+  obj_boss10_heidong: {fileID: 4130770435819717494, guid: 3379496aa58474c46b390a1809479f49, type: 3}
+  obj_boss10_laiwanting: {fileID: 4130770435819717494, guid: a138aefa3dd766e4da0c7dada3a6403e, type: 3}
+  obj_boss10_leimi: {fileID: 4296238105011733408, guid: b1e061ecc29ae474290c816ed72d0b5a, type: 3}
+  obj_boss10_qiang: {fileID: 4130770435819717494, guid: 328bbd46a4f0b234798bf288f1e35e4a, type: 3}
+  obj_boss10_relang: {fileID: 4130770435819717494, guid: 19e79351f3bad1741a74fbea019db954, type: 3}
+  obj_boss10_zhongbiao: {fileID: 4130770435819717494, guid: e23c99d1452e3fd40985239d220683b4, type: 3}
+  obj_boss10hongmeiling: {fileID: 7931161849424807703, guid: 46a7ed7bc740dce4eb27ba3571ce909b, type: 3}
+  obj_boss10guang: {fileID: 5054366286768141108, guid: 5e06039f4b5e6654694f30471ab462c6, type: 3}
+  bui: {fileID: 8300000, guid: 312bd46085ae7734095e98d0e205820b, type: 3}
+  diaoluo: {fileID: 8300000, guid: 026668d64a5bf1744b54388c86581e16, type: 3}
+  kan: {fileID: 8300000, guid: 6076ac2f66ee0444bbce78663b831058, type: 3}
+  lazha: {fileID: 8300000, guid: 92ec96f3465c40340bcaffe6cd3ed729, type: 3}
+  jian: {fileID: 8300000, guid: b56812e101c59f746bc31def2f45f3da, type: 3}
+  shao: {fileID: 8300000, guid: 93771efee8c4e684992c49d8d7985e67, type: 3}
+  zhuanqiang: {fileID: 8300000, guid: a5c4b9d5f7db6874287b11fe975b74de, type: 3}
+  heidong: {fileID: 8300000, guid: 8be8789e15d2cc54ebb4d8fb2e081312, type: 3}
+  "spr_\u857E\u54AA\u5E94\u6218": {fileID: 21300000, guid: 540a27fdf208e5b48ad4d7e121f24870, type: 3}
+  "clip_\u706B\u7206\u70B8": {fileID: 7400000, guid: 1104f8161f34bc949be2122194b25a89, type: 2}
+  blood: {fileID: 0}
+  is_change_music: 1
+  move_alltime: {x: 8, y: 10}
+  move_firsttime: 20
+  stage_change_time:
+  - 25
+  - 5
+  heidong_time: 8
+  fenshen_speed: 5
+  fenshen_time: 0.25
+  meteor_angle: 30
+  meteor_spawn_height: 3.5
+  leimi_time: 5
+  death_alltime: 3
+--- !u!210 &1074243257746162067
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4296238105011733408}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+--- !u!65 &839570371732894508
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4296238105011733408}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.64, y: 0.33, z: 0}
+  m_Center: {x: 0, y: -0.04, z: 0}
+--- !u!1 &6559996401086820889
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 376358957405591273}
+  - component: {fileID: 6440447216144756625}
+  - component: {fileID: 955050356924649314}
+  - component: {fileID: 193233118907706652}
+  m_Layer: 0
+  m_Name: animation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &376358957405591273
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6559996401086820889}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8103919308637445675}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &6440447216144756625
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6559996401086820889}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b9fc0bbc387b1a445bd144492907faf5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!212 &955050356924649314
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6559996401086820889}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -89,180 +322,16 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &4065564100587526894
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4296238105011733408}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b9fc0bbc387b1a445bd144492907faf5, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!61 &-574994001061515571
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4296238105011733408}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.0029525459, y: 0.11212121}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4596383, y: 0.2266651}
-    oldSize: {x: 1.74, y: 1.93}
-    newSize: {x: 1.1, y: 2.23}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.56411964, y: 0.28277227}
-  m_EdgeRadius: 0
---- !u!114 &9013454336718689409
+--- !u!114 &193233118907706652
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4296238105011733408}
+  m_GameObject: {fileID: 6559996401086820889}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e5b31d2b491e1a4b9541c0302e76dff, type: 3}
+  m_Script: {fileID: 11500000, guid: d17b3fee026557e4c9b13bbad9dc2626, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
-  boss_prefab: {fileID: 11400000, guid: efd7cbdab966233459105a88b5926a42, type: 2}
-  allhp: 0
-  hp: 0
-  is_meihuo_buff: 1
-  is_fly: 0
-  eat_change_line: 0
-  is_plant: 0
-  be_throw_setting: {x: 0, y: 0.93}
-  normal_hsp: 0
-  layer_num: 0
-  layer_id: 
-  flag: 0
-  kill: 0
-  unhit_rank: 0
-  byboom: 0
-  hit_kind: 
-  unbeatable: 0
-  temp_phyhp: 0
-  hit: 0
-  white_alpha: 0
-  is_leimogu_buff: 0
-  is_dazui_buff: 1
-  cool: 0
-  green: 0
-  butter: 0
-  sleep: 0
-  ice: 0
-  dizzy: 0
-  rampage: 0
-  yinxing: 0
-  is_ice: 0
-  is_butter: 0
-  no_cool: 0
-  no_green: 0
-  no_butter: 0
-  no_sleep: 0
-  no_ice: 0
-  no_dizzy: 0
-  no_rampage: 0
-  spriteRenderer: {fileID: 0}
-  skill_time: 2
-  is_make_skill: 0
-  allstage: 3
-  boss_now_rank: 0
-  flag_persistent: -1
-  time_persistent: -1
-  main_pos: {x: 0, y: 0, z: 0}
-  boss_picture_spr:
-  - {fileID: 21300000, guid: 423ce1437cf1db64e805e1060b3feea5, type: 3}
-  - {fileID: 21300000, guid: 67306991b21a4a8468580e94476441e4, type: 3}
-  - {fileID: 21300000, guid: 5af05f198e8beef488347b9818c4607a, type: 3}
-  - {fileID: 21300000, guid: 2c3309fb98c97e24a88e67b0fd528985, type: 3}
-  - {fileID: 21300000, guid: e32092ad9a5a75e4cb769703ae7e93f2, type: 3}
-  - {fileID: 21300000, guid: 288c3b8742ef06b4bb768166ef69e806, type: 3}
-  _01stage_alltime: 3
-  stage_change_time:
-  - 5
-  - 3
-  heidong_time: 6.5
-  fenshen_speed: 5
-  fenshen_time: 0.25
-  leimi_time: 5
-  death_alltime: 3
-  endstage_alltime: 10
-  white_speed: 0.5
---- !u!210 &1074243257746162067
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4296238105011733408}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_SortAtRoot: 0
---- !u!65 &839570371732894508
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4296238105011733408}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.64, y: 0.33, z: 0}
-  m_Center: {x: 0, y: -0.04, z: 0}
+  bossparent: {fileID: 9013454336718689409}

@@ -46,8 +46,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 641a83431ae2b8645924bdd1d3dc9f96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  obj_lawncar: {fileID: 6665230200866993236, guid: 13b3df061bb839d48bb46ece0f472db3, type: 3}
-  layername: 
+  obj_lawncar:
+  - {fileID: 6665230200866993236, guid: 13b3df061bb839d48bb46ece0f472db3, type: 3}
+  - {fileID: 6665230200866993236, guid: 8f1f576d89e922a4bb16a9a025877f94, type: 3}
+  - {fileID: 6665230200866993236, guid: 00645fc1d011bf94a980ab5a3064bc36, type: 3}
+  re: {fileID: 2812455434410932943}
+  sprites:
+  - {fileID: 21300000, guid: 721556c0bc88f4841944b7f56ea963ca, type: 3}
+  - {fileID: 21300000, guid: 5ca248659fa5a4b4ba438681e58833e4, type: 3}
+  - {fileID: 21300000, guid: 3992a56650b3c5f42a583cd94eb171ba, type: 3}
+  style: 0
   i: 0
 --- !u!143 &1099056047767834014
 CharacterController:

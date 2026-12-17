@@ -15,7 +15,7 @@ MonoBehaviour:
   "\u690D\u7269\u540D\u5B57": "\u7F20\u7ED5\u6C34\u8349"
   "\u690D\u7269\u7C7B\u578B": 3
   "\u56FE\u6848": {fileID: 21300000, guid: 2f5a416ecaa3c534cabf7d2160c9eb3e, type: 3}
-  "\u8D39\u7528": 150
+  "\u8D39\u7528": 25
   "\u5361\u5E95\u6B3E\u5F0F": {fileID: -1536011343, guid: ef2cb8a23580ad84dab33a04d57af3b4, type: 3}
   "\u603B\u51B7\u5374\u65F6\u95F4": 30
   "\u521D\u59CB\u51B7\u5374\u65F6\u95F4": 15
@@ -34,4 +34,5 @@ MonoBehaviour:
   "\u591C\u95F4\u690D\u7269": 0
   "\u6C34\u4E0A\u690D\u7269": 1
   "\u74E6\u7247\u4E0A\u690D\u7269": 0
+  "\u5360\u7528\u683C\u504F\u79FB": []
   "\u751F\u4EA7\u9633\u5149\u7684\u690D\u7269": 0

@@ -9,17 +9,8 @@ EditorBuildSettings:
     path: "Assets/Resources/\u623F\u95F4/r_world.unity"
     guid: 03e6533fe131a3e40a7a5247f15d8262
   - enabled: 1
-    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E00\u671F.unity"
-    guid: dc3104705f044fa43b7669850d6001c7
-  - enabled: 1
     path: "Assets/Resources/\u623F\u95F4/r_roof.unity"
     guid: 18cc4faba2d743242a963f5d09d44593
-  - enabled: 0
-    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u56DB\u671F.unity"
-    guid: 52e0f6070062ffa4892a05a3e1a206fe
-  - enabled: 1
-    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E8C\u671F.unity"
-    guid: 9083b216522f119478b5eca63d39408c
   - enabled: 1
     path: "Assets/Resources/\u6D4B\u8BD5/\u6D4B\u8BD5.unity"
     guid: 52c5852702858eb4f812a840d36c37ab
@@ -30,6 +21,18 @@ EditorBuildSettings:
     path: "Assets/Resources/\u623F\u95F4/\u4E3B\u83DC\u5355.unity"
     guid: c1fa286efb25c3746839eb0095952e3c
   - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E00\u671F.unity"
+    guid: dc3104705f044fa43b7669850d6001c7
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E8C\u671F.unity"
+    guid: 9083b216522f119478b5eca63d39408c
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E09\u671F.unity"
+    guid: 1a8073deb27720a40b97b179affdd3e8
+  - enabled: 1
+    path: "Assets/Resources/\u623F\u95F4/\u7B2C\u4E09\u671F_\u7ED3\u5C3E.unity"
+    guid: f921e89c12bd2294ab3d873420627931
+  - enabled: 1
     path: "Assets/Resources/\u623F\u95F4/r_shenshe.unity"
     guid: 2cd2ef60e32422d4894ee2c57a5ba0f9
   - enabled: 1
@@ -39,9 +42,12 @@ EditorBuildSettings:
     path: "Assets/Resources/\u623F\u95F4/r_square.unity"
     guid: b5e18bb8362fca042922325cfa4a5664
   - enabled: 1
+    path: "Assets/Resources/\u6D4B\u8BD5/New Scene.unity"
+    guid: cc6c5db928572614488e15c822250ca6
+  - enabled: 1
     path: "Assets/Resources/\u623F\u95F4/r_\u6D4B\u8BD5.unity"
     guid: c636d02f6bc5d0b40832621ad6e92af7
   - enabled: 1
-    path: "Assets/Resources/\u6D4B\u8BD5/New Scene.unity"
-    guid: cc6c5db928572614488e15c822250ca6
+    path: "Assets/Resources/\u623F\u95F4/\u6CF3\u6C60\u8299\u5170.unity"
+    guid: 7d2ed636d90232e478c5d1379d469113
   m_configObjects: {}

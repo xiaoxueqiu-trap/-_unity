@@ -13,6 +13,7 @@ public class Event_cardfight_conveyor_belt : cardfightparent
     // Update is called once per frame
     protected override void Awake()
     {
+        base.Awake();
         is_longcard_card = true;
     }
     protected override void Update()

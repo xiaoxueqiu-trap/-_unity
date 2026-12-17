@@ -2,18 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_plant_squash : MonoBehaviour
+public class Event_plant_squash : UnitScript
 {
     public Sprite sprite;
-    private SpriteRenderer spriteRenderer;
     [Header("存在时间")]
     public float alltime;
     // Start is called before the first frame update
-    void Start()
+    [Header("预制体引用")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    protected override void On_Start_Init()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+
         spriteRenderer.sprite = sprite;
+    
     }
+
 
     // Update is called once per frame
     void Update()

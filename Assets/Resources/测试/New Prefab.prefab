@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2116842124251496943}
+  - component: {fileID: 3501877017942809408}
   m_Layer: 6
   m_Name: New Prefab
   m_TagString: Untagged
@@ -32,6 +33,18 @@ Transform:
   - {fileID: 4321361716477654269}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &3501877017942809408
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5630812545755649876}
+  m_Enabled: 1
+  m_SortingLayerID: 669835685
+  m_SortingLayer: 12
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &6089575911235416069
 GameObject:
   m_ObjectHideFlags: 0
@@ -46,6 +59,7 @@ GameObject:
   - component: {fileID: 673725415003522090}
   - component: {fileID: 5376078886422665423}
   - component: {fileID: 7723968341424677819}
+  - component: {fileID: 5524966206177081401}
   m_Layer: 7
   m_Name: Spine GameObject (zombie)
   m_TagString: Untagged
@@ -185,4 +199,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78a0266f5ed74a6418d40af28d2ad301, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skinSwapper: {fileID: 5524966206177081401}
   yibian: 1
+--- !u!114 &5524966206177081401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6089575911235416069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 673725415003522090}
+  parts:
+  - slotName: Zombie_outerarm_upper
+    sourceSkinName: default
+    attachmentNames:
+    - Zombie_outerarm_upper
+    - Zombie_outerarm_upper2
+    slotIndex: 0
+    currentState: 0
+  - slotName: gaojianguo/Tallnut_body
+    sourceSkinName: gaojianguo
+    attachmentNames:
+    - Tallnut_body
+    - Tallnut_cracked1
+    - Tallnut_cracked2
+    slotIndex: 0
+    currentState: 0

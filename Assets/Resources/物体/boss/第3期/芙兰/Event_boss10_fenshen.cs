@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.Entities.UniversalDelegates;
 using UnityEngine;
 
-public class Event_boss10_fenshen : MonoBehaviour
+public class Event_boss10_fenshen : UnitScript
 {
     [Header("Ô¤ÖÆÌåÒýÓÃ")]
     public GameObject obj_boss10_heidong;
@@ -29,7 +29,6 @@ public class Event_boss10_fenshen : MonoBehaviour
 
     public int is_move_over = 0;
     public bool is_heidong_over = false;
-    protected Collider[] _buffer = new Collider[1000]; // Ô¤·ÖÅä»º³åÇø
 
     // Update is called once per frame
     void Update()
@@ -77,10 +76,11 @@ public class Event_boss10_fenshen : MonoBehaviour
                             for (int j = 1; j < 4 + global.±¾¹ØÐÐÊý; j++)
                             {
                                 pos = grass_script.scr_grass(9 - i, 1 + j);
-                                var part = global.instance_create(global.obj_partical, pos, Quaternion.identity, global.scr_layer_change_update(pos, "boss"), 0).GetComponent<Event_partical>();
-                                part.anim_name = "»ð±¬Õ¨";
-                                part.anim_frame = 11;
-                                part.animationClip = clip_»ð±¬Õ¨;
+                                global.instance_create<Event_partical>(global.obj_partical, pos+ global.terrian_set(pos), Quaternion.identity, item =>
+                                {
+                                    item.Play("»ð±¬Õ¨", 11, clip_»ð±¬Õ¨);
+                                    item.transform.localScale = Vector3.one * 0.5f;
+                                }, o => { global.sorting_set(o, global.scr_layer_change_update(pos, "boss"), 0); });
                                 boss_script.plant_kill(pos, pos);
                             }
                             break;
@@ -88,10 +88,11 @@ public class Event_boss10_fenshen : MonoBehaviour
                             for (int j = 2; j < 3 + global.±¾¹ØÐÐÊý; j++)
                             {
                                 pos = grass_script.scr_grass(9 - i, 1 + j);
-                                var part = global.instance_create(global.obj_partical, pos, Quaternion.identity, global.scr_layer_change_update(pos, "boss"), 0).GetComponent<Event_partical>();
-                                part.anim_name = "»ð±¬Õ¨";
-                                part.anim_frame = 11;
-                                part.animationClip = clip_»ð±¬Õ¨;
+                                global.instance_create<Event_partical>(global.obj_partical, pos+ global.terrian_set(pos), Quaternion.identity, item =>
+                                {
+                                    item.Play("»ð±¬Õ¨", 11, clip_»ð±¬Õ¨);
+                                    item.transform.localScale = Vector3.one * 0.5f;
+                                }, o => { global.sorting_set(o, global.scr_layer_change_update(pos, "boss"), 0); });
                                 boss_script.plant_kill(pos,pos);
                             }
                             break;
@@ -99,10 +100,11 @@ public class Event_boss10_fenshen : MonoBehaviour
                             for (int j = 0; j < global.±¾¹ØÐÐÊý; j++)
                             {
                                 pos = grass_script.scr_grass(9 - i, 1 + j);
-                                var part = global.instance_create(global.obj_partical, pos, Quaternion.identity, global.scr_layer_change_update(pos, "boss"), 0).GetComponent<Event_partical>();
-                                part.anim_name = "»ð±¬Õ¨";
-                                part.anim_frame = 11;
-                                part.animationClip = clip_»ð±¬Õ¨;
+                                global.instance_create<Event_partical>(global.obj_partical, pos+ global.terrian_set(pos), Quaternion.identity, item =>
+                                {
+                                    item.Play("»ð±¬Õ¨", 11, clip_»ð±¬Õ¨);
+                                    item.transform.localScale = Vector3.one * 0.5f;
+                                }, o => { global.sorting_set(o, global.scr_layer_change_update(pos, "boss"), 0); });
                                 boss_script.plant_kill(pos, pos);
                             }
                             break;
@@ -112,33 +114,38 @@ public class Event_boss10_fenshen : MonoBehaviour
                 break;
             case 2:
                 var pos2 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.±¾¹ØÐÐÊý), 1);
-                global.instance_create(obj_boss10_laiwanting, pos2[0], Quaternion.identity, global.scr_layer_change_update(pos2[0], "boss"), 0);
+                global.instance_create<UnitScript>(obj_boss10_laiwanting, pos2[0], Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(pos2[0], "boss"), 0); });
                 break;
             case 3:
                 Vector3 pos3;
                 pos3 = grass_script.scr_grass_setup(transform.position.x, transform.position.y);
-                boss_script.plant_kill(pos3 - new Vector3(global.grass_dx * 3, 0),pos3);
-                global.instance_create(obj_boss10_relang, pos3, Quaternion.identity, global.scr_layer_change_update(pos3, "boss"), 0);
+                boss_script.plant_kill(pos3 - new Vector3(global.grass_dx * 4, 0),pos3);
+                global.instance_create<UnitScript>(obj_boss10_relang, pos3, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(pos3, "boss"), 0); });
+                global.instance_create<Event_partical>(global.obj_partical, pos3, Quaternion.identity, item =>
+                {
+                    item.Play("ÁÑºÛ");
+                }, o => { global.sorting_set(o, "layer_shadow", 0); });
                 break;
             case 4:
                 var pos4 = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.±¾¹ØÐÐÊý), 5);
                 foreach (var temp_pos in pos4)
                 {
-                    var part2 = global.instance_create(global.obj_partical, temp_pos, Quaternion.identity, global.scr_layer_change_update(temp_pos, "boss"), 0).GetComponent<Event_partical>();
-                    part2.anim_name = "»ð±¬Õ¨";
-                    part2.anim_frame = 11;
-                    part2.animationClip = clip_»ð±¬Õ¨;
+                    global.instance_create<Event_partical>(global.obj_partical, temp_pos+ global.terrian_set(temp_pos), Quaternion.identity, item =>
+                    {
+                        item.Play("»ð±¬Õ¨", 11, clip_»ð±¬Õ¨);
+                        item.transform.localScale = Vector3.one * 0.5f;
+                    }, o => { global.sorting_set(o, global.scr_layer_change_update(temp_pos, "boss"), 0); });
                     boss_script.plant_kill(temp_pos, temp_pos);
                 }
                 break;
             case 5:
                 Vector3 pos5;
                 pos5 = grass_script.scr_grass_setup(transform.position.x, transform.position.y);
-                global.instance_create(obj_boss10_qiang, pos5, Quaternion.identity, global.scr_layer_change_update(pos5, "boss"), 0);
+                global.instance_create<UnitScript>(obj_boss10_qiang, pos5, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(pos5, "boss"), 0); });
                 break;
             case 6:
                 var pos6 = boss_script.boss_grass_get(new Vector2Int(2, 2), new Vector2Int(8, 4 + global.±¾¹ØÐÐÊý), 1);
-                global.instance_create(obj_boss10_heidong, pos6[0], Quaternion.identity, "layer_shadow", 0);
+                global.instance_create<Event_boss10_heidong_obs>(obj_boss10_heidong, pos6[0], Quaternion.identity, null, o => { global.sorting_set(o, "layer_shadow", 0); });
                 break;
             case 7:
                 if (!is_heidong_over)

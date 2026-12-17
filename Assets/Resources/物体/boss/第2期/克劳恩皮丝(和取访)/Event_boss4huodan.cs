@@ -7,7 +7,6 @@ public class Event_boss4huodan : boss_bullet_paret
     [Header("预制体引用")]
     public GameObject obj_boss4huomiao;
     [SerializeField] private AudioClip shao;
-    private float new_angle = 0;
     // Update is called once per frame
     protected override void Update()
     {
@@ -19,9 +18,9 @@ public class Event_boss4huodan : boss_bullet_paret
         }
         if(is_throw)
         {
-            GameWorld.Instance.sound_play(shao);
+            GameWorld.sound_play(shao, 0);
             boss_script.plant_kill(real_pos, real_pos);
-            global.instance_create(obj_boss4huomiao, real_pos, Quaternion.identity, global.scr_layer_change_update(real_pos, "boss"), 0);
+            global.instance_create<Event_boss4huomiao>(obj_boss4huomiao, real_pos, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(real_pos, "boss"), 0); });
             Destroy(gameObject);
         }
     }

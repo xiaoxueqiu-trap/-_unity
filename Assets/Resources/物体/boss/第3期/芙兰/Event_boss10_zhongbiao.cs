@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class Event_boss10_zhongbiao : MonoBehaviour
 {
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
+    [SerializeField] private AudioClip bui;
     private Transform obstancle;
     private Transform sprite;
     private int rank = 0;
@@ -33,18 +33,22 @@ public class Event_boss10_zhongbiao : MonoBehaviour
     private float change_big_alltime = 0.5f;
     private float change_big_time = 0;
     private Vector3 main_scale = Vector3.zero;
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         sprite = transform.GetChild(0);
         obstancle = transform.GetChild(1);
         sprite.localScale = Vector3.zero;
         end_pos = transform.position;
+        var terrain = global.terrian_set(transform.position);
+        sprite.localPosition = terrain;
     }
 
     // Update is called once per frame
     void Update()
     {
+        var terrain = global.terrian_set(transform.position);
+        sprite.localPosition = terrain;
+        
         new_angle += image_angle_speed * Time.deltaTime;
         sprite.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
 
@@ -53,6 +57,7 @@ public class Event_boss10_zhongbiao : MonoBehaviour
             wait_time -= Time.deltaTime;
             if(wait_time <=0)
             {
+                GameWorld.sound_play(bui, 0);
                 end_pos = transform.position - new Vector3(global.grass_dx * 3,0,0);
                 real_rank = 1;
             }
@@ -86,6 +91,7 @@ public class Event_boss10_zhongbiao : MonoBehaviour
                         real_rank = 2;
                         break;
                     case 2:
+                        GameWorld.sound_play(bui, 0);
                         end_pos = transform.position - new Vector3(global.grass_dx * 3, 0, 0);
                         real_rank = 3;
                         break;
@@ -131,6 +137,8 @@ public class Event_boss10_zhongbiao : MonoBehaviour
         {
             if(rank == 0)
             {
+                if(is_big)
+                    GameWorld.sound_play(bui, 0);
                 rank = 1;
                 obstancle.localScale = new Vector3(2.7f, 3f, 1f);
             }
@@ -151,7 +159,8 @@ public class Event_boss10_zhongbiao : MonoBehaviour
                 boss_script.plant_kill(pos, pos);
                 break;
             case 1:
-                boss_script.plant_kill(pos - new Vector3(global.grass_dx, global.grass_dy), pos + new Vector3(global.grass_dx, global.grass_dy));
+                //九宫格：行号与世界 y 反向，第一个点取左上角（x 小、世界 y 大），否则 y 循环起止颠倒
+                boss_script.plant_kill(pos + new Vector3(-global.grass_dx, global.grass_dy), pos + new Vector3(global.grass_dx, -global.grass_dy));
                 break;
         }
     }

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class heterotacticparent : MonoBehaviour
+public class heterotacticparent : UnitScript
 {
     public zombie_normal main;
     public bool is_fight = false;
@@ -10,7 +10,7 @@ public class heterotacticparent : MonoBehaviour
     [Header("±¾Ìå¼ÓÑª")]
     public float addhp = 0;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         
     }

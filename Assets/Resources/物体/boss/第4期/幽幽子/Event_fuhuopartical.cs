@@ -2,12 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss8fuhuopartical : MonoBehaviour
+public class Event_boss8fuhuopartical : UnitScript
 {
     [Header("预制体引用")]
     public GameObject obj_boss8fuhuo;
 
-    Animator animator;
     public string anim_name;
     public int layer_num = 1;
 
@@ -15,18 +14,24 @@ public class Event_boss8fuhuopartical : MonoBehaviour
     public Sprite fuhuo_spr;
     public Heterotactic_data hete_data;
 
-    private SpriteRenderer spriterenderer;
     // Start is called before the first frame update
     private void Awake()
     {
-        animator = GetComponent<Animator>();
-        spriterenderer = GetComponent<SpriteRenderer>();
+        if (animator == null)
+            animator = GetComponent<Animator>();
+        if (spriterenderer == null)
+            spriterenderer = GetComponent<SpriteRenderer>();
 
     }
-    void Start()
+        [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriterenderer;
+
+    protected override void On_Start_Init()
     {
         animator.Play(anim_name);
+    
     }
+
 
     // Update is called once per frame
     void Update()
@@ -37,10 +42,12 @@ public class Event_boss8fuhuopartical : MonoBehaviour
 
     public void scr_fuhuo()
     {
-        var a=global.instance_create(obj_boss8fuhuo, transform.position, Quaternion.identity, spriterenderer.sortingLayerName, 0).GetComponent<Event_boss8fuhuo>();
-        a.zombie_Data = zombie_Data;
-        a.fuhuo_spr = fuhuo_spr;
-        a.hete_data = hete_data;
-        a.layer_num = layer_num;
+        global.instance_create<Event_boss8fuhuo>(obj_boss8fuhuo, transform.position, Quaternion.identity, item =>
+        {
+            item.zombie_Data = zombie_Data;
+            item.fuhuo_spr = fuhuo_spr;
+            item.hete_data = hete_data;
+            item.layer_num = layer_num;
+        }, o => { global.sorting_set(o, spriterenderer.sortingLayerName, 0); });
     }
 }

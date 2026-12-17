@@ -20,7 +20,7 @@ public class Event_banwu : zombie_normal
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     private MaterialPropertyBlock _propBlock;
    
     SkeletonAnimation skeletonAnimation2;
@@ -32,7 +32,6 @@ public class Event_banwu : zombie_normal
     private float[] anim_speed;
 
     public int ani_action;
-    private bool ani_is_fight;
 
     [Header("伤害")]
     public float atk = 50;
@@ -56,20 +55,9 @@ public class Event_banwu : zombie_normal
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
-
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
-
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
         
         walk_time_slot = new float[] { 0f, 4f, 10f, 14f};
         walk_dis_slot = new float[] { 9.9f, 0.2f, 0.2f, -16.3f};
@@ -84,45 +72,57 @@ public class Event_banwu : zombie_normal
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState,0, ani_walk, true, anim_speed[0]);
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
 
+        var characterSkin = new Skin("yibian");
+        var skeletonData = skeleton.Data;
+        if (hete_sanxian)
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("sanxian"));
+            animation_script.animation_play(spineAnimationState, 2, "异变/sanxian_shooting", true, 0.8f);
+        }
+        
         if (hete_data != null)
         {
-            if (hete_data.皮肤 != "")
+            if(hete_data.皮肤 != "")
             {
-                Skin baseSkin = skeleton.Data.FindSkin(hete_data.皮肤); // 例如 "hero_base"
-                if (baseSkin != null)
-                {
-                    skeleton.SetSkin(baseSkin);
-                }
-                skeleton.SetSlotsToSetupPose();
-                skeletonAnimation.AnimationState.Apply(skeleton);
-
+                characterSkin.AddSkin(skeletonData.FindSkin(hete_data.皮肤));
                 if (hete_data.动画 != "")
                 {
-                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.动画, true, hete_data.动画速度);
+                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.插槽图, true, hete_data.动画速度);
                     hete_Entry = spineAnimationState.GetCurrent(1);
                 }
             }
             else
             {
-                if (hete_data.插槽图 != null)
+                characterSkin.AddSkin(skeletonData.FindSkin("main"));
+                if(hete_data.插槽图 != null)
                 {
                     animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_head", hete_data.插槽图, hete_data.位置.x, hete_data.位置.y);
-                    skeleton.FindSlot("Zombie_hair").Attachment = null;
-                    skeleton.FindSlot("Zombie_tongue").Attachment = null;
-                    skeleton.FindSlot("Zombie_jaw").Attachment = null;
+                    skeleton.FindSlot("Zombie_head").A = 0;
+                    skeleton.FindSlot("Zombie_hair").A = 0;
+                    skeleton.FindSlot("Zombie_tongue").A = 0;
+                    skeleton.FindSlot("Zombie_jaw").A = 0;
+                }
+                else
+                {
+                    Debug.LogWarning("皮肤和插槽图都不存在");
                 }
             }
         }
+        else
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("main"));
+        }
+        skeleton.SetSkin(characterSkin);
+        skinSwapper.Init();
         
         wuwang_temp_time = arm_raise_alltime;
 
         //动画变量
         ani_action = 0;
-        ani_is_fight = false;
 
         eat_plant = null;
         eventeatData = skeletonAnimation.Skeleton.Data.FindEvent(eventeatName);
@@ -155,12 +155,14 @@ public class Event_banwu : zombie_normal
                 var pos = Vector3.zero;
                 if (is_water)
                     pos = main_org_pos[0][1];
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "普僵";
-                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                global.instance_create<Event_zombieboom>(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, item =>
+                {
+                    item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                    item.zhanwei_select = zhanwei_select;
+                    item.zhanwei_id = zhanwei_id;
+                    item.anim_name = "普僵";
+                    item.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -182,7 +184,7 @@ public class Event_banwu : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 
@@ -350,7 +352,7 @@ public class Event_banwu : zombie_normal
                 {
                     currentEntry.TimeScale = 0;
                     is_die_stop = true;
-                    GameWorld.Instance.sound_play(phy_down_sound[UnityEngine.Random.Range(0, phy_down_sound.Length)]);
+                    GameWorld.sound_play(phy_down_sound[UnityEngine.Random.Range(0, phy_down_sound.Length)]);
                 }
             }
             if (is_die_stop)
@@ -360,20 +362,32 @@ public class Event_banwu : zombie_normal
                 {
                     if (is_fuhuo)
                     {
-                        var a = global.instance_create(zombie_prefab_use.obj_boss8fuhuopartical, transform.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_boss8fuhuopartical>();
-                        a.zombie_Data = zombiedata;
-                        a.hete_data = hete_data;
-                        a.layer_num = layer_num;
+                        //水中死亡：复活粒子也要下沉 water_depth
+                        var fuhuo_pos = transform.position;
+                        if (is_water || dead_in_water)
+                            fuhuo_pos.y = grass_script.scr_grass(0, layer_num).y - water_depth;
+                        global.instance_create<Event_boss8fuhuopartical>(zombie_prefab_use.obj_boss8fuhuopartical, fuhuo_pos, Quaternion.identity, item =>
+                        {
+                            item.zombie_Data = zombiedata;
+                            item.hete_data = hete_data;
+                            item.layer_num = layer_num;
+                        }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                     }
                     if (is_noyinxing == 1)
                     {
-                        var b = global.instance_create(zombie_prefab_use.zombie_death, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombie_death>();
-                        b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                        b.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
-                        b.is_fuhuo = is_fuhuo;
-                        b.zhanwei_select = zhanwei_select;
-                        b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
+                        //水中死亡：尸体也要下沉 water_depth
+                        var corpse_pos = main_child.position;
+                        if (is_water || dead_in_water)
+                            corpse_pos.y = grass_script.scr_grass(0, layer_num).y - water_depth;
+                        global.instance_create<Event_zombie_death>(zombie_prefab_use.zombie_death, corpse_pos, Quaternion.identity, item =>
+                        {
+                            item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                            item.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
+                            item.is_fuhuo = is_fuhuo;
+                            item.zhanwei_select = zhanwei_select;
+                            item.zhanwei_id = zhanwei_id;
+                            item.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask || is_water || dead_in_water, view_pos.y - mask_depth, is_fuhuo, imitate, 模仿灰色倍率);
+                        }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -397,11 +411,11 @@ public class Event_banwu : zombie_normal
 
         if (!hand_is_throw)
         {
-            GameWorld.Instance.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
+            GameWorld.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
             Spine.Bone bone = skeleton.FindBone("Zombie_dancer_outerarm_lowerthrow");
             Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
             var bone_ag = bone.WorldRotationY - 90;
-            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_Zombie_dancer_outerarm_hand, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f),transform.localScale), 1);
+            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid + 1, spr_Zombie_dancer_outerarm_hand, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f),transform.localScale), 1);
             hand_is_throw = true;
         }
     }
@@ -410,7 +424,7 @@ public class Event_banwu : zombie_normal
     {
         if (!head_is_throw)
         {
-            GameWorld.Instance.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
+            GameWorld.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
             if (hete_data != null)
             {
                 Spine.Bone rootBone = skeleton.FindBone("Zombie_allhead");
@@ -439,7 +453,7 @@ public class Event_banwu : zombie_normal
             Spine.Bone bone = skeleton.FindSlot("Zombie_dancer_head").Bone;
             Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
             var bone_ag = bone.WorldRotationY - 90f;
-            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_ZombieBackupDancerHead, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 0);
+            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid + 1, spr_ZombieBackupDancerHead, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 0);
             head_is_throw = true;
         }
     }

@@ -20,7 +20,7 @@ public class SimpleMotionBlurController : MonoBehaviour
     private float blurTimer = 0f;
     private Vector2 moveDirection;
 
-    void Start()
+    void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer == null)

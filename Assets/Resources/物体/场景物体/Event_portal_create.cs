@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class Event_portal_create : MonoBehaviour
 {
-    public Event_portal obj;
-    public Event_portal obj2;
+    [Header("预制体引用")]
+    public GameObject portal_obj;
 
     public Vector2Int pos;
     public Vector2Int pos2;
@@ -16,12 +16,18 @@ public class Event_portal_create : MonoBehaviour
     {
         var post = grass_script.scr_grass(pos.x,pos.y,false);
         var post2 = grass_script.scr_grass(pos2.x, pos2.y,false);
-        var a = Instantiate(obj, post - new Vector3(global.grass_dx / 2,0), Quaternion.identity);
-        var b = Instantiate(obj, post2 - new Vector3(global.grass_dx / 2, 0), Quaternion.identity);
-        b.other_portal = a;
-        a.other_portal = b;
-        a.portal_style = style;
-        b.portal_style = style;
+        global.instance_create<Event_portal>(portal_obj, post - new Vector3(global.grass_dx / 2,0), Quaternion.identity,
+            a =>
+            {
+                a.other_portal = global.instance_create<Event_portal>(portal_obj, post2 - new Vector3(global.grass_dx / 2, 0), Quaternion.identity,
+                    o =>
+                    {
+                        o.other_portal = a;
+                        o.portal_style = style;
+                    }).return_t;
+                a.portal_style = style;
+            });
+
         Destroy(gameObject);
     }
 }

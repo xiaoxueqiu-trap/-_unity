@@ -301,5 +301,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3615497a0b825449fb940bf2adb5be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  is_down: 0
+  sortingGroup: {fileID: 1137745488058837802}
   obj_cardfight_conveyor_belt: {fileID: 1980089070076035401, guid: 1c03b1cd239c52442b433fcb4350467f, type: 3}
-  alltime: 0.25
+  kafeidou_card: {fileID: 11400000, guid: 38dbb7401f939ba4593b9acff0896db2, type: 2}
+  mubei_card: {fileID: 11400000, guid: c4c289131df0245409b75e835c82d6da, type: 2}
+  fix_card_chance: 0.3
+  card_create_time_set: {x: 3.5, y: 4}
+  Cardfight_Conveyor_Belts: []
+  is_down2: 0
+  alltime2: 0.25

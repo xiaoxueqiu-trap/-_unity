@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss1_bayunchen : MonoBehaviour
+public class Event_boss1_bayunchen : UnitScript
 {
     [Header("预制体引用")]
     [SerializeField] private AudioClip biu;
@@ -21,7 +21,7 @@ public class Event_boss1_bayunchen : MonoBehaviour
 
     protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         animator = GetComponent<Animator>();
         animator.Play(_animation);
@@ -29,7 +29,9 @@ public class Event_boss1_bayunchen : MonoBehaviour
         real_pos = transform.position;
         terrain = global.terrian_set(real_pos);
         transform.position += terrain;
+    
     }
+
 
     // Update is called once per frame
     void Update()
@@ -60,7 +62,7 @@ public class Event_boss1_bayunchen : MonoBehaviour
     }
     public void anim_event()
     {
-        GameWorld.Instance.sound_play(biu);
+        GameWorld.sound_play(biu, 0);
         boss_script.plant_kill(real_pos, real_pos);
     }
     private void OnDestroy()

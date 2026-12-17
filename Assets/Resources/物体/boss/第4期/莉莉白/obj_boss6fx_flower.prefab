@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2018558272108286459}
   - component: {fileID: 255919151014488068}
   - component: {fileID: 3883423250600803640}
+  - component: {fileID: 7327626596197111}
   m_Layer: 0
   m_Name: obj_boss6fx_flower
   m_TagString: Untagged
@@ -126,3 +127,15 @@ MonoBehaviour:
   destroy_at_end: 1
   use_terrain: 1
   alpha_in_time: 0
+--- !u!210 &7327626596197111
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507006894147653259}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

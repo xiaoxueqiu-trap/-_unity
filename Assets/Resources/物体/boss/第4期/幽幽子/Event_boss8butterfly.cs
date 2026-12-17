@@ -12,9 +12,9 @@ public class Event_boss8butterfly : boss_bullet_paret
 
     protected Collider[] _buffer = new Collider[1000]; // ‘§∑÷≈‰ª∫≥Â«¯
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         is_pink = UnityEngine.Random.Range(0, 2);
     }
 
@@ -29,8 +29,10 @@ public class Event_boss8butterfly : boss_bullet_paret
             if (is_pink == 0)
             {
                 boss_script.plant_kill(goal_pos, goal_pos);
-                var part = global.instance_create(global.obj_partical, goal_pos, Quaternion.Euler(new Vector3(0, 0, 90)), "layer_partical", 0).GetComponent<Event_partical>();
-                part.anim_name = "ƒß¿Ì…≥–«–«";
+                global.instance_create<Event_partical>(global.obj_partical, goal_pos, Quaternion.Euler(new Vector3(0, 0, 90)), item =>
+                {
+                    item.Play("ƒß¿Ì…≥–«–«");
+                }, o => { global.sorting_set(o, "layer_partical", 0); });
                 Destroy(gameObject);
             }
             else

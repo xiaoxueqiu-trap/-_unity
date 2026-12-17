@@ -9,7 +9,6 @@ public class Event_boss1hudie : boss_bullet_paret
 
     private SpriteRenderer re;
     private bool is_ok = false;
-    bool is_change = false;
     public bool is_sound;
     private void Awake()
     {
@@ -29,7 +28,7 @@ public class Event_boss1hudie : boss_bullet_paret
                 is_ok = true;
                 if (is_sound)
                 {
-                    GameWorld.Instance.sound_play(bue);
+                    GameWorld.sound_play(bue, 0);
                 }
                 boss_script.plant_kill(real_pos, real_pos);
             }

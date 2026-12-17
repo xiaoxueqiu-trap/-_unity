@@ -34,13 +34,16 @@ public class Event_boss7_1fashe : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         animator.Play(state_name);
         sorting_group = all.GetComponent<SortingGroup>();
-    }
-
-    private void Start()
-    {
+        if (zidan != null)
+            zidan.Start_Init();
+    
         layer_id = global.scr_layer_change_update(all.transform.position, "bullet");
         sorting_group.sortingLayerName = layer_id;
     }
+
+
+
+
 
     // 动画事件：播到这一帧才产生子弹
     public void anim_even()

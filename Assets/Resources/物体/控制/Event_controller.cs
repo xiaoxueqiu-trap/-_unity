@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_controller : MonoBehaviour
+public class Event_controller : UnitScript
 {
     [Header("预制体引用")]
     [SerializeField] private GameObject obj_tombstone;
@@ -34,15 +34,13 @@ public class Event_controller : MonoBehaviour
     public float shake_time = 0.1f;
     [Header("颜色时间")]
     public float light_time = 0.1f;
+
     private void Awake()
     {
         global.main_camera_pos = transform.position;
         global.main_camera = this;
         spriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
         global.background = background;
-    }
-    void Start()
-    {
         camera_pos_set(new Vector3(10, -3, -10));
         wait_time = wait_alltime;
     }
@@ -85,7 +83,7 @@ public class Event_controller : MonoBehaviour
                             global.process = 3;
                             break;
                         case Fight_data.mood.自选:
-                            global.instance_create(obj_seedchooser_Background, new Vector3(6, -6, 0), Quaternion.identity, "layer_longcard", 1);
+                            global.instance_create<UnitScript>(obj_seedchooser_Background, new Vector3(6, -6, 0), Quaternion.identity);
                             break;
                     }
                     is_view_end = 1;
@@ -94,13 +92,13 @@ public class Event_controller : MonoBehaviour
                     switch (global.fight_data.本关模式)
                     {
                         case Fight_data.mood.传送带:
-                            global.instance_create(obj_conveyorbelt, global.main_camera_pos +  new Vector3(-4f+1.2f,3+ 0.87f, 10),Quaternion.identity, "layer_longcard2", 0);
+                            global.instance_create<UnitScript>(obj_conveyorbelt, global.main_camera_pos +  new Vector3(-4f+1.2f,3+ 0.87f, 10), Quaternion.identity, null, o => { global.sorting_set(o, "layer_longcard2", 0); });
                             break;
                     }
                     is_view_end = 3;
                     global.process = 4;
                     if(global.fight_data.是否有小推车)
-                        global.instance_create(obj_setcar, global.main_camera_pos, Quaternion.identity, "layer_ui", 0);
+                        global.instance_create<UnitScript>(obj_setcar, global.main_camera_pos, Quaternion.identity);
                     //雾气
                     if (global.fog != null)
                     {
@@ -116,8 +114,10 @@ public class Event_controller : MonoBehaviour
                         for (int i = 0; i < pos.Count; i++)
                         {
                             var pos2 = grass_script.scr_grass_reversal(pos[i].x, pos[i].y);
-                            var tombstone = Instantiate(obj_tombstone, pos[i], Quaternion.identity).GetComponent<Event_tombstone>();
-                            tombstone.pos = new Vector2Int(pos2.x, pos2.y);
+                            global.instance_create<Event_tombstone>(obj_tombstone, pos[i], Quaternion.identity,
+                                item => { item.pos = new Vector2Int(pos2.x, pos2.y); });
+                            //墓碑生成：需要吞噬者的数量 +1
+                            global.tombstone_num += 1;
                         }
                     }
                     break;
@@ -127,19 +127,19 @@ public class Event_controller : MonoBehaviour
                         gameovertime -= Time.unscaledDeltaTime;   //冻结时死亡倒计时照常走
                         if (gameovertime < 1 && chomp == 0)
                         {
-                            GameWorld.Instance.sound_play(chomp_sound[UnityEngine.Random.Range(0, chomp_sound.Length)]);
+                            GameWorld.sound_play(chomp_sound[UnityEngine.Random.Range(0, chomp_sound.Length)]);
                             chomp++;
                         }
                         if (gameovertime < 0.5f && chomp == 1)
                         {
-                            GameWorld.Instance.sound_play(chomp_sound[UnityEngine.Random.Range(0, chomp_sound.Length)]);
+                            GameWorld.sound_play(chomp_sound[UnityEngine.Random.Range(0, chomp_sound.Length)]);
                             chomp++;
                         }
                     }
                     else
                     {
                         is_view_end = 5;
-                        global.instance_create(obj_gameover_ui, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0);
+                        global.instance_create<UnitScript>(obj_gameover_ui, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, null, o => { global.sorting_set(o, "layer_ui", 0); });
                     }
                        
                     break;
@@ -159,7 +159,7 @@ public class Event_controller : MonoBehaviour
                 if (cartime > 0.5f)
                 {
                     global.process = 5;
-                    global.instance_create(obj_fightstart, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0);
+                    global.instance_create<UnitScript>(obj_fightstart, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, null, o => { global.sorting_set(o, "layer_ui", 0); });
                 }
                 else
                     cartime += Time.deltaTime;

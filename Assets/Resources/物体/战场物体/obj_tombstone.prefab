@@ -388,10 +388,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6168a833ddc444542b05a1a9d1f3b2f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 7952629146958092785}
   self_transform: {fileID: 0}
+  main: {fileID: 3611924399146850628}
+  is_set_main_ter: 1
   tempt_text: "\u4F60\u4E0D\u80FD\u628A\u690D\u7269\u79CD\u5728\u5893\u7891\u4E0A"
   "\u540D\u79F0": "\u5893\u7891"
   obj_dirt_rise: {fileID: 2659448986678923140, guid: 44f5cfacf1536e748a2806bc5040e60a, type: 3}
+  SortingGroup: {fileID: 5162544910742345429}
   dirt_time: 0.5
   pos: {x: 0, y: 0}
   main_child_depth:

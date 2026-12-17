@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Event_endwin : MonoBehaviour
 {
     [Header("Ô¤ÖÆÌåÒýÓÃ")]
     [SerializeField] private GameObject °×ÆÁ;
+    [SerializeField] private AudioClip next_room_sound;
 
     private Transform light1;
     private Event_whitescreen white;
@@ -16,10 +18,6 @@ public class Event_endwin : MonoBehaviour
     {
         light1 = transform.GetChild(0);
     }
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     void Update()
@@ -28,8 +26,10 @@ public class Event_endwin : MonoBehaviour
         {
             if (transform.localScale.x > 20)
             {
-                white = global.instance_create(°×ÆÁ, global.main_camera_pos + new Vector3(-5.5f,3f,2), Quaternion.identity, "layer_win", 0).GetComponent<Event_whitescreen>();
-                white.d_alpha = 1;
+                white = global.instance_create<Event_whitescreen>(°×ÆÁ, global.main_camera_pos + new Vector3(-5.5f,3f,2), Quaternion.identity, item =>
+                {
+                    item.d_alpha = 1;
+                }, o => { global.sorting_set(o, "layer_win", 0); }).return_t;
             }
             else
             {
@@ -43,9 +43,8 @@ public class Event_endwin : MonoBehaviour
         {
             if (white.white_is_ok)
             {
-                Destroy(white.gameObject);
-                Destroy(main);
-                Destroy(gameObject);
+                SceneManager.LoadScene(global.fight_data.next_room);
+                GameWorld.sound_play(next_room_sound);
             }
         }
     }

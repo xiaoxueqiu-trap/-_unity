@@ -9,8 +9,7 @@ public class Event_kuanggong_dirt : MonoBehaviour
 
     [Header("Ê±¼ä")]
     public float alltime = 1;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();

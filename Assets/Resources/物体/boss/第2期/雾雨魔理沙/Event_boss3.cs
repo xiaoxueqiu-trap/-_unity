@@ -45,9 +45,9 @@ public class Event_boss3 : bossparent
         now_rotation_speed = rotation_speed;
     }
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         fly_pos = new Vector2(global.main_camera_pos.x - 5, global.main_camera_pos.x + 5);
     }
 
@@ -113,7 +113,7 @@ public class Event_boss3 : bossparent
                         case 0:
                             if (scr_boss_picture_create(0))
                             {
-                                spark_create(0, 1, 1);
+                                spark_create("仪符「二重衡星火花」", 1, 1);
                                 skill_rank = 1;
                             }
                             break;
@@ -137,13 +137,13 @@ public class Event_boss3 : bossparent
                         case 0:
                             if (scr_boss_picture_create(0))
                             {
-                                spark_create(1, 1, 1);
+                                spark_create("魔符「星屑幻想」", 1, 1);
                                 skill_rank = 1;
                             }
                             break;
                         case 1:
                             skill_rank = 2;
-                            temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 }, new Vector2Int(1, 9), 1)[0], 0);
+                            temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(), new Vector2Int(1, 9), 1)[0], 0);
                             break;
                         case 2:
                             if (base.scr_change_pos(1.2f, temp_pos))
@@ -167,8 +167,10 @@ public class Event_boss3 : bossparent
                             {
                                 part_pos = pos;
                                 boss_script.plant_kill(pos,pos);
-                                var part = global.instance_create(global.obj_partical, pos + terrain, Quaternion.Euler(new Vector3(0, 0, 90)), "layer_partical", 0).GetComponent<Event_partical>();
-                                part.anim_name = "魔理沙星星";
+                                global.instance_create<Event_partical>(global.obj_partical, pos + terrain, Quaternion.Euler(new Vector3(0, 0, 90)), item =>
+                                {
+                                    item.Play("魔理沙星星");
+                                }, o => { global.sorting_set(o, "layer_partical", 0); });
                             }
                             if(wait_time < 0)
                             {
@@ -179,22 +181,22 @@ public class Event_boss3 : bossparent
                                         fly_rot = false;
                                         _now_speed = fly_speed;
                                         if (fly_now_cishu != 0)
-                                            transform.position = new Vector3(fly_pos.x, boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 }, new Vector2Int(1, 9), 1)[0]);
+                                            transform.position = new Vector3(fly_pos.x, boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(), new Vector2Int(1, 9), 1)[0]);
                                         transform.localScale = new Vector3(-1, 1, 1);
                                         wait_time = wait_alltime;
-                                        GameWorld.Instance.sound_play(fly_sound);
-                                        GameWorld.Instance.sound_play(sou);
+                                        GameWorld.sound_play(fly_sound, 0);
+                                        GameWorld.sound_play(sou, 0);
                                     }
                                     else
                                     {
                                         fly_rot = true;
                                         _now_speed = -fly_speed;
                                         if (fly_now_cishu != 0)
-                                            transform.position = new Vector3(fly_pos.y, boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 }, new Vector2Int(1, 9), 1)[0]);
+                                            transform.position = new Vector3(fly_pos.y, boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(), new Vector2Int(1, 9), 1)[0]);
                                         transform.localScale = new Vector3(1, 1, 1);
                                         wait_time = wait_alltime;
-                                        GameWorld.Instance.sound_play(fly_sound);
-                                        GameWorld.Instance.sound_play(sou);
+                                        GameWorld.sound_play(fly_sound, 0);
+                                        GameWorld.sound_play(sou, 0);
                                     }
                                     fly_now_cishu += 1;
                                 }
@@ -217,7 +219,7 @@ public class Event_boss3 : bossparent
                             {
                                 animator.Play("冲3");
                                 skill_rank = 6;
-                                GameWorld.Instance.sound_play(shache);
+                                GameWorld.sound_play(shache, 0);
                             }
                             break;
                         case 6:
@@ -256,24 +258,28 @@ public class Event_boss3 : bossparent
         {
             case 0:
                 List<Vector3> pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), 2);
-                GameWorld.Instance.sound_play(fashe);
+                GameWorld.sound_play(fashe, 0);
                 for (int i = 0; i < pos.Count; i++)
                 { 
-                    var a = global.instance_create(obj_boss3star, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss3star>();
-                    a.goal_pos = pos[i] + global.terrian_set(pos[i]);
-                    a.real_pos = pos[i];
-                    a.change_pos_speed = 10f;
-                    a.style = 0;
+                    global.instance_create<Event_boss3star>(obj_boss3star, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                    {
+                        item.goal_pos = pos[i] + global.terrian_set(pos[i]);
+                        item.real_pos = pos[i];
+                        item.change_pos_speed = 10f;
+                        item.style = 0;
+                    }, o => { global.sorting_set(o, "layer_boss", 0); });
                 }
                 break;
             case 1:
-                GameWorld.Instance.sound_play(fashe);
+                GameWorld.sound_play(fashe, 0);
                 var pos1 = boss_script.boss_grass_get(new Vector2Int(2, 2), new Vector2Int(8, global.本关行数-1), 1)[0];
-                var a1 = global.instance_create(obj_boss3bottle, transform.position + new Vector3(-0.3f,0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss3bottle>();
-                a1.goal_pos = pos1 + global.terrian_set(pos1);
-                a1.real_pos = pos1;
-                a1.change_pos_speed = 10f;
-                a1.style = 1;
+                global.instance_create<Event_boss3bottle>(obj_boss3bottle, transform.position + new Vector3(-0.3f,0.3f), Quaternion.identity, item =>
+                {
+                    item.goal_pos = pos1 + global.terrian_set(pos1);
+                    item.real_pos = pos1;
+                    item.change_pos_speed = 10f;
+                    item.style = 1;
+                }, o => { global.sorting_set(o, "layer_boss", 0); });
                 break;
             case 2:
                 var camera_min_pos = global.main_camera_pos + new Vector3(-4, 3);
@@ -282,7 +288,7 @@ public class Event_boss3 : bossparent
                 Vector3[]posarray = new Vector3[]{ new Vector3(pos2[0], camera_min_pos.y), new Vector3(pos2[1], camera_max_pos.y)};
                 for (int i = 0; i < pos2.Count; i++)
                 {
-                    global.instance_create(obj_mopao, posarray[i], Quaternion.Euler(new Vector3(0, 0,90 - 180 * i)), "layer_boss", 0);
+                    global.instance_create<UnitScript>(obj_mopao, posarray[i], Quaternion.Euler(new Vector3(0, 0,90 - 180 * i)), null, o => { global.sorting_set(o, "layer_boss", 0); });
                 }
                 break;
         }
@@ -295,7 +301,7 @@ public class Event_boss3 : bossparent
         //技能选取
         is_make_skill = true;
         
-        if (skill_pool_num == 0)
+        if (skill_pool_num <= 0)
         {
             skill_pool_num = 1;
             var _skill_pool = new List<int> { 0, 1 };//初始顺序
@@ -369,7 +375,10 @@ public class Event_boss3 : bossparent
             {
                 fly_now_cishu = 1;
                 spriteRenderer.maskInteraction = SpriteMaskInteraction.None;
-                global.instance_create(obj_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_boss_font>().spriteRenderer.sprite = font_spr;
+                global.instance_create<Event_boss_font>(obj_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, item =>
+                {
+                    item.spriteRenderer.sprite = font_spr;
+                }, o => { global.sorting_set(o, "layer_ui", 0); });
             }
         }
 

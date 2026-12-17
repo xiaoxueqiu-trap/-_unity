@@ -138,8 +138,9 @@ MonoBehaviour:
   totalTime: 3
   startPoint: {x: 0, y: 0, z: 0}
   click: 0
-  _rigidbody2D: {fileID: 0}
-  boxcollider: {fileID: 0}
+  _rigidbody2D: {fileID: 3015098586984958115}
+  boxcollider: {fileID: 2748119590121364625}
+  re: {fileID: 6493307338821908320}
 --- !u!210 &-3865275437813020509
 SortingGroup:
   m_ObjectHideFlags: 0

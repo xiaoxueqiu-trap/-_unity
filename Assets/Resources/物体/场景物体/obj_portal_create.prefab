@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2531e479e558f1c43aef0d1ef92a1ebd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  obj: {fileID: 5939998402105177573, guid: 744f33ef7c950a144afd8cb5f69bd75a, type: 3}
-  obj2: {fileID: 5939998402105177573, guid: 744f33ef7c950a144afd8cb5f69bd75a, type: 3}
-  pos: {x: 0, y: 0, z: 0}
-  pos2: {x: 0, y: 0, z: 0}
+  portal_obj: {fileID: 7764392939921198245, guid: 744f33ef7c950a144afd8cb5f69bd75a, type: 3}
+  pos: {x: 0, y: 0}
+  pos2: {x: 0, y: 0}
+  style: 0

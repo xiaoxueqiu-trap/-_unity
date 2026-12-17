@@ -18,6 +18,8 @@ public class SwapPart
 
     [HideInInspector] public int slotIndex = -1;
     [HideInInspector] public int currentState;
+    //注意：用 disabled 表达，老数据里没有这个字段时默认 false（= 启用）
+    [HideInInspector] public bool disabled = false;
 }
 
 [RequireComponent(typeof(SkeletonAnimation))]
@@ -72,7 +74,7 @@ public class SpineSkinSwapper : MonoBehaviour
         if (!initialized) return;
 
         var part = FindPart(slotName);
-        if (part == null) return;
+        if (part == null || part.disabled) return;
         if (stateIndex < 0 || stateIndex >= part.attachmentNames.Length) return;
         if (part.currentState == stateIndex) return;
 
@@ -90,6 +92,14 @@ public class SpineSkinSwapper : MonoBehaviour
         RefreshSlot(part);
     }
 
+    //开关某个部位（比如没加 shuicao 皮肤时关掉水草部位）
+    public void SetPartActive(string slotName, bool on)
+    {
+        var part = FindPart(slotName);
+        if (part == null) return;
+        part.disabled = !on;
+    }
+
     public int GetPartState(string slotName)
     {
         var part = FindPart(slotName);
@@ -105,6 +115,13 @@ public class SpineSkinSwapper : MonoBehaviour
 
     private void OverwritePartOnSkin(Skin skin, SwapPart part)
     {
+        //部位所属的皮肤没被 AddSkin 到当前皮肤时直接跳过（属于正常情况，例如普通僵尸没叠加 shuicao）
+        bool is_base_skin = string.IsNullOrEmpty(part.sourceSkinName)
+                            || part.sourceSkinName == "main"
+                            || part.sourceSkinName == "default";
+        if (!is_base_skin && skin.GetAttachment(part.slotIndex, part.attachmentNames[0]) == null)
+            return;
+
         var skeleton = skeletonAnimation.Skeleton;
 
         Skin sourceSkin = string.IsNullOrEmpty(part.sourceSkinName)
@@ -113,6 +130,14 @@ public class SpineSkinSwapper : MonoBehaviour
 
         string targetName = part.attachmentNames[part.currentState];
         Attachment target = sourceSkin.GetAttachment(part.slotIndex, targetName);
+
+        //状态图在当前皮肤里不存在时退回状态 0，避免报错并保持显示
+        if (target == null && part.currentState != 0)
+        {
+            part.currentState = 0;
+            targetName = part.attachmentNames[0];
+            target = sourceSkin.GetAttachment(part.slotIndex, targetName);
+        }
 
         if (target == null)
         {
@@ -145,7 +170,7 @@ public class SpineSkinSwapper : MonoBehaviour
 
         foreach (var part in parts)
         {
-            if (part.slotIndex < 0) continue;
+            if (part.slotIndex < 0 || part.disabled) continue;
             OverwritePartOnSkin(newSkin, part);
         }
 

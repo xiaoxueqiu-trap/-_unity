@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class Event_boss8dangkacao : MonoBehaviour
 {
+    private void Awake()
+    {
+       endpos = transform.position;
+        rank = allrank;
+    }
+
     public float alltime;
     private float time = 0;
     public float movealltime;
@@ -18,11 +24,8 @@ public class Event_boss8dangkacao : MonoBehaviour
     public int allrank = 9;
     private int rank;
     // Start is called before the first frame update
-    void Start()
-    {
-       endpos = transform.position;
-        rank = allrank;
-    }
+
+
 
     // Update is called once per frame
     void Update()

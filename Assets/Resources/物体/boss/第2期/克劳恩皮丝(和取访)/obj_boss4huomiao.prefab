@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 8567796840734101766}
   - component: {fileID: 1180727699245748369}
   - component: {fileID: 6420722369060985608}
+  - component: {fileID: 4252261231379125}
   m_Layer: 10
   m_Name: obj_boss4huomiao
   m_TagString: obstacle
@@ -174,7 +175,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.21, y: 0.17224923, z: 1}
+  m_Size: {x: 0.3, y: 0.17224923, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6420722369060985608
 MonoBehaviour:
@@ -188,7 +189,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f241b4845b0db544291a0cd5f89e93e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 1180727699245748369}
   self_transform: {fileID: 0}
+  main: {fileID: 8018033513171296160}
+  is_set_main_ter: 1
   tempt_text: "\u4F60\u4E0D\u80FD\u628A\u690D\u7269\u79CD\u5728\u706B\u82D7\u4E0A"
   "\u540D\u79F0": "\u706B"
   re: {fileID: 7731932287610210551}
+--- !u!210 &4252261231379125
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5795028589165715182}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

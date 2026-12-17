@@ -1,0 +1,34 @@
+RoofCleaner.png
+	size: 232, 142
+	filter: Linear, Linear
+	pma: true
+RoofCleaner_body1
+	bounds: 2, 2, 67, 59
+RoofCleaner_body2
+	bounds: 2, 63, 77, 54
+	rotate: 90
+RoofCleaner_body3
+	bounds: 187, 46, 25, 21
+	rotate: 90
+RoofCleaner_body4
+	bounds: 187, 26, 18, 17
+	rotate: 90
+RoofCleaner_brush1
+	bounds: 58, 73, 67, 56
+	rotate: 90
+RoofCleaner_brush2
+	bounds: 71, 4, 67, 56
+	rotate: 90
+RoofCleaner_brush3
+	bounds: 116, 73, 67, 56
+	rotate: 90
+RoofCleaner_brush4
+	bounds: 129, 4, 67, 56
+	rotate: 90
+RoofCleaner_brush5
+	bounds: 174, 73, 67, 56
+	rotate: 90
+RoofCleaner_hubcap
+	bounds: 187, 6, 17, 18
+RoofCleaner_wheel
+	bounds: 206, 26, 17, 18

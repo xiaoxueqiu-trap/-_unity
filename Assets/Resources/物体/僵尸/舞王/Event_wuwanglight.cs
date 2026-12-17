@@ -15,7 +15,7 @@ public class Event_wuwang_light : MonoBehaviour
     public float change_alltime = 2;
     public float change_time = 0;
     // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         main = transform.GetChild(0);
         main.localPosition = event_wuwang.view_pos;
@@ -33,6 +33,8 @@ public class Event_wuwang_light : MonoBehaviour
         }
         SpriteRenderer.sortingLayerName = event_wuwang.layer_id;
         SpriteRenderer.sortingOrder = event_wuwang.zhanwei_nowid + 1;
+    
+    
     }
 
     // Update is called once per frame

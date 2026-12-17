@@ -1,0 +1,558 @@
+[
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_languatou.cs",
+  "remove": [
+   30,
+   75
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_shuicao.cs",
+  "remove": [
+   33,
+   65
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1nosun.cs",
+  "remove": [
+   11
+  ],
+  "member": "is_change",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\海豚\\Event_haitun.cs",
+  "remove": [
+   43,
+   153
+  ],
+  "member": "ani_is_fight",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\子弹\\Event_butter.cs",
+  "remove": [
+   17
+  ],
+  "member": "is_co",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_ludenhua.cs",
+  "remove": [
+   31,
+   62
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\控制\\Event_fightcontrol.cs",
+  "remove": [
+   40
+  ],
+  "member": "nowflag",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_sanxiansheshou.cs",
+  "remove": [
+   49
+  ],
+  "member": "temp_object",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_huojushuzhuang.cs",
+  "remove": [
+   27,
+   54
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_wuwang.cs",
+  "remove": [
+   39,
+   146
+  ],
+  "member": "ani_is_fight",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_shuangxiangsheshou.cs",
+  "remove": [
+   48,
+   101
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_xianrenzhang.cs",
+  "remove": [
+   58,
+   101
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_dasuan.cs",
+  "remove": [
+   29,
+   60
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_yintaozhadan.cs",
+  "remove": [
+   32,
+   61
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4chahuo.cs",
+  "remove": [
+   8
+  ],
+  "member": "new_angle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\读报\\Event_dubao.cs",
+  "remove": [
+   33,
+   90
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_jinzhanhua.cs",
+  "remove": [
+   31,
+   67
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\撑杆\\Event_chengan.cs",
+  "remove": [
+   34,
+   98
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_xiaopengu.cs",
+  "remove": [
+   47,
+   102
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_youyugu.cs",
+  "remove": [
+   49
+  ],
+  "member": "temp_object",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\测试\\unit.cs",
+  "remove": [
+   18,
+   60
+  ],
+  "member": "ani_fight",
+  "enc": "utf-8-sig",
+  "bom": true
+ },
+ {
+  "path": "Assets\\Resources\\物体\\子弹\\Event_wintermelom.cs",
+  "remove": [
+   21
+  ],
+  "member": "is_co",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_haimogu.cs",
+  "remove": [
+   49,
+   103
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\控制\\Event_fightcontrol.cs",
+  "remove": [
+   31
+  ],
+  "member": "add",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\读报\\Event_dubao.cs",
+  "remove": [
+   42,
+   145
+  ],
+  "member": "ani_is_fight",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_xijingu.cs",
+  "remove": [
+   27,
+   54
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_shuangfasheshou.cs",
+  "remove": [
+   49,
+   92
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\子弹\\Event_juanxincai.cs",
+  "remove": [
+   17
+  ],
+  "member": "is_co",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_hanbinsheshou.cs",
+  "remove": [
+   50,
+   93
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\海豚\\Event_haitun.cs",
+  "remove": [
+   31,
+   103
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\测试\\unit.cs",
+  "remove": [
+   21,
+   62
+  ],
+  "member": "ani_la",
+  "enc": "utf-8-sig",
+  "bom": true
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_jianguoqiang.cs",
+  "remove": [
+   27,
+   58
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\橄榄球\\Event_ganlanqiu.cs",
+  "remove": [
+   27,
+   68
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\潜水\\Event_qianshui.cs",
+  "remove": [
+   29,
+   84
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_xiangrikui.cs",
+  "remove": [
+   32,
+   68
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\子弹\\Event_melom.cs",
+  "remove": [
+   22
+  ],
+  "member": "is_co",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4throwmoon.cs",
+  "remove": [
+   15
+  ],
+  "member": "is_move",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\撑杆\\Event_chengan.cs",
+  "remove": [
+   43,
+   145
+  ],
+  "member": "ani_is_fight",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\控制\\Event_fightcontrol.cs",
+  "remove": [
+   58,
+   120
+  ],
+  "member": "is_endless_flag",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1hudie.cs",
+  "remove": [
+   11
+  ],
+  "member": "is_change",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\伴舞\\Event_banwu.cs",
+  "remove": [
+   34,
+   124
+  ],
+  "member": "ani_is_fight",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_huobaolajiao.cs",
+  "remove": [
+   33,
+   61
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\扶梯\\Event_futi.cs",
+  "remove": [
+   28,
+   78
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\SlimUI\\Modern Menu 1\\Scripts\\Managers\\UIMenuManager.cs",
+  "remove": [
+   26,
+   101,
+   106,
+   111
+  ],
+  "member": "themeIndex",
+  "enc": "utf-8-sig",
+  "bom": true
+ },
+ {
+  "path": "Assets\\Resources\\物体\\杂项\\Event_sun.cs",
+  "remove": [
+   17,
+   67
+  ],
+  "member": "unget",
+  "enc": "utf-8-sig",
+  "bom": true
+ },
+ {
+  "path": "Assets\\SlimUI\\Modern Menu 1\\Scripts\\Managers\\UISettingsManager.cs",
+  "remove": [
+   52
+  ],
+  "member": "sliderValue",
+  "enc": "utf-8-sig",
+  "bom": true
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_danxiaogu.cs",
+  "remove": [
+   62,
+   116
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\蹦极\\Event_bengji.cs",
+  "remove": [
+   27,
+   74
+  ],
+  "member": "anim_raise",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\其他\\Event_stuff_throw.cs",
+  "remove": [
+   10,
+   46
+  ],
+  "member": "_is_throw_stuff_on_the_button",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4qufangfire.cs",
+  "remove": [
+   6
+  ],
+  "member": "new_angle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第1期\\Event_lianzou.cs",
+  "remove": [
+   36
+  ],
+  "member": "alpha",
+  "enc": "utf-8-sig",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4huodan.cs",
+  "remove": [
+   8,
+   9
+  ],
+  "member": "new_angle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\跳跳\\Event_tiaotiao.cs",
+  "remove": [
+   31,
+   91
+  ],
+  "member": "ani_idle",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_gaojianguo.cs",
+  "remove": [
+   27,
+   58
+  ],
+  "member": "ani_action",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\僵尸\\扶梯\\Event_futi.cs",
+  "remove": [
+   36,
+   128
+  ],
+  "member": "ani_is_fight",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\植物\\Event_sanxiansheshou.cs",
+  "remove": [
+   51,
+   111
+  ],
+  "member": "bullet_dx",
+  "enc": "gb18030",
+  "bom": false
+ },
+ {
+  "path": "Assets\\Resources\\物体\\子弹\\Event_corn.cs",
+  "remove": [
+   16
+  ],
+  "member": "is_co",
+  "enc": "gb18030",
+  "bom": false
+ }
+]

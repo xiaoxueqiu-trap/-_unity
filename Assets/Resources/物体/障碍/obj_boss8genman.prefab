@@ -47,16 +47,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f80ad58ec37a8994d9e1444367f2cd63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 2880346781595065913}
+  boxcollider: {fileID: 2880346781595065913}
+  sorting_group: {fileID: -2014275171312807108}
+  main: {fileID: 0}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
   eat_change_line: 0
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: 0, y: 0, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.93}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
+  unbeatable: 0
+  temp_unbeatable: 0
   allhp: 300
   hp: 300
   hit: 0
@@ -67,7 +76,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -82,18 +92,21 @@ MonoBehaviour:
   no_ice: 1
   no_dizzy: 1
   no_rampage: 1
+  is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0
   byboom: 0
-  unbeatable: 0
-  temp_phyhp: 0
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1

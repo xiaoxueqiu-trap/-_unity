@@ -6,17 +6,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_sun : MonoBehaviour, GameWorld.IHoverable,GameWorld.IClickable
+public class Event_sun : UnitScript, GameWorld.IHoverable,GameWorld.IClickable
 {
     [Header("预制体引用")]
     [SerializeField] private AudioClip sun_sound;
-
-    private Animator animator;
-    private SpriteRenderer spriteRenderer;
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private BoxCollider boxcollider;
+    [SerializeField] private SortingGroup sortingGroup;
     public Transform self_transform;
     private bool get;
-    private bool unget;
-    private float alpha;
     [Header("阳光价值")]
     public int sun_count;
     [Header("阳光是否要点击")]
@@ -37,7 +36,6 @@ public class Event_sun : MonoBehaviour, GameWorld.IHoverable,GameWorld.IClickabl
     public float traveledDistance = 0.3f;
     private bool isMoving = false;
     private Vector3 moveDirection;
-    private BoxCollider boxcollider;
 
     [Header("消失时间")]
     public float suntime = 8;
@@ -50,30 +48,22 @@ public class Event_sun : MonoBehaviour, GameWorld.IHoverable,GameWorld.IClickabl
     private bool _is_click = true;
     public int priority => _priority;
     public bool isClickable => _is_click;
-    // Start is called before the first frame update
     void Awake()
     {
-        animator = transform.GetComponent<Animator>();
-        spriteRenderer = transform.GetComponent<SpriteRenderer>();
-        boxcollider = transform.GetComponent<BoxCollider>();
         animator.Play("sun");
         self_transform = transform;
 
         zhanwei_id = global.zhanwei_add(0);
-        GetComponent<SortingGroup>().sortingOrder = zhanwei_id;
-    }
-    void Start()
-    {
+        sortingGroup.sortingOrder = zhanwei_id;
+
         get = false;
-        unget = false;
-        alpha = 1;
 
         targetPosition = global.main_camera_pos + new Vector3(-4 + 0.39f, 3 - 0.34f, 10);
 
         hsp = 0.3f - UnityEngine.Random.Range(0f, 0.6f);
         vsp = 2.4f;
-    }
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -133,13 +123,13 @@ public class Event_sun : MonoBehaviour, GameWorld.IHoverable,GameWorld.IClickabl
         if (sun_is_click || get || suntime <= 0)
             return;
 
-        GameWorld.Instance.sound_play(sun_sound);
+        GameWorld.sound_play(sun_sound);
         get = true;
         is_down = false;
         if(boxcollider != null)
             Destroy(boxcollider);;
         global.总阳光 += sun_count;
-            
+
         isMoving = true;
 
     }
@@ -152,7 +142,7 @@ public class Event_sun : MonoBehaviour, GameWorld.IHoverable,GameWorld.IClickabl
         if (!sun_is_click || get || suntime <= 0)
             return;
 
-        GameWorld.Instance.sound_play(sun_sound);
+        GameWorld.sound_play(sun_sound);
         get = true;
         is_down = false;
         if (boxcollider != null)

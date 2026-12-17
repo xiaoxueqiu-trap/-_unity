@@ -5,7 +5,7 @@ public class ParticlePlaneEmitter : MonoBehaviour
     private ParticleSystem ps;
     private ParticleSystem.Particle[] particles;
 
-    void Start()
+    void Awake()
     {
         ps = GetComponent<ParticleSystem>();
 

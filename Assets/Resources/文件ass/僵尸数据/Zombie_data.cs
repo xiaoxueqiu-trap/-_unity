@@ -27,6 +27,11 @@ public class Zombie_data : ScriptableObject
 	public bool 是否受异变影响;
 	public GameObject 僵尸实例;
 
+	[Header("出怪路线")]
+	//两个值互相独立：水陆两栖的僵尸两个都勾上
+	public bool 是否从正常路出现 = true;
+	public bool 是否从水路出现 = false;
+
 	[Header("初始idle设置")]
 	public Vector2Int 初始存在数量 = new Vector2Int(1,1);
 	public SkeletonDataAsset spineanimation;

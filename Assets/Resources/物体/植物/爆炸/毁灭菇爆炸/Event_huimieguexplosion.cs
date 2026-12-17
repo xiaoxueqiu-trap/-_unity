@@ -8,8 +8,7 @@ public class Event_huimieguexplosion : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();

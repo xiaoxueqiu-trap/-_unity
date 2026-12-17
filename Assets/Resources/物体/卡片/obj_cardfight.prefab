@@ -187,16 +187,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa272ce402d682b4cb1c306ee86657b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  car: []
+  card_image: {fileID: 8429322344505572705}
   snd_seedlift: {fileID: 8300000, guid: b41c6a6103e7c344a9e6d9f6967ff64e, type: 3}
   card_data: {fileID: 0}
+  zombie_data: {fileID: 0}
+  is_longcard_card: 0
+  serial_choose_num: 0
   is_click: 0
   is_imitate: 0
-  sorting_group: {fileID: 0}
+  sprre: {fileID: 7183617375160116483}
+  cardre: {fileID: -2971902116178338854}
+  count_text: {fileID: 7320877922934060119}
+  sqr: {fileID: 7598275783328135258}
+  sqr2: {fileID: 6540116535587169126}
   firstcd: 0
   cd: 0
   cost: 0
-  tb: {fileID: 0}
+  disappear_time: -1
   is_no_count: 0
   is_no_cd: 0
   is_once: 0

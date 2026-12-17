@@ -1,0 +1,149 @@
+﻿using Spine;
+using Spine.Unity;
+using Spine.Unity.Examples;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class Event_sun_down : UnitScript, GameWorld.IHoverable,GameWorld.IClickable
+{
+    [Header("预制体引用")]
+    [SerializeField] private AudioClip sun_sound;
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private BoxCollider boxcollider;
+    [SerializeField] private SortingGroup sortingGroup;
+    private bool get;
+    [Header("阳光价值")]
+    public int sun_count;
+    [Header("阳光是否要点击")]
+    public bool sun_is_click = false;
+    private bool is_down = true;
+    private int zhanwei_id;
+
+    //移动
+    [Header("移动总时间")]
+    public float movetime = 0.5f;
+    private Vector3 targetPosition;
+    private float acceleration;
+    private float currentSpeed;
+    private float totalDistance;
+    [Header("距离终点多少消失")]
+    public float traveledDistance = 0.3f;
+    private bool isMoving = false;
+    private Vector3 moveDirection;
+
+    [Header("消失时间")]
+    public float suntime = 8;
+    private bool is_sun_disappear;
+    
+    [Header("下降速度")]
+    public float down_speed = 4f;
+    [Header("鼠标优先级")]
+    [SerializeField] private int _priority = 1;
+    private bool _is_click = true;
+    public int priority => _priority;
+    public bool isClickable => _is_click;
+    void Awake()
+    {
+        animator.Play("sun");
+
+        zhanwei_id = global.zhanwei_add(0);
+        sortingGroup.sortingOrder = zhanwei_id;
+
+        get = false;
+
+        targetPosition = global.main_camera_pos + new Vector3(-4 + 0.39f, 3 - 0.34f, 10);
+    }
+    // Update is called once per frame
+    void Update()
+    {
+        if (is_down)
+        {
+            if (transform.position.y <= global.main_camera_pos.y - 2)
+            {
+                is_sun_disappear = true;
+                is_down = false;
+            }
+            else
+            {
+                transform.position -= new Vector3(0,down_speed) * Time.deltaTime;
+            }
+        }
+
+        float alpha;
+        if (is_sun_disappear)
+        {
+            if(!get)
+                suntime -= Time.deltaTime;
+            if (suntime <= 0)
+            {
+                alpha = spriteRenderer.color.a;
+                if (alpha <= 0)
+                {
+                    spriteRenderer.color = new Color(0,0,0,0);
+                    Destroy(gameObject);
+                }
+                else
+                    spriteRenderer.color -= new Color(0, 0, 0, 5) * Time.deltaTime;
+            }
+        }
+
+        if (isMoving)
+        {
+            // 计算移动方向
+            moveDirection = (targetPosition - transform.position).normalized;
+            totalDistance = Vector3.Distance(transform.position, targetPosition);
+            // 更新速度
+            currentSpeed = totalDistance / movetime;
+
+            // 更新位置
+            transform.position +=  moveDirection * currentSpeed * Time.deltaTime;
+
+            // 检查是否到达目标
+            if ((traveledDistance >= totalDistance) && suntime > 0)
+            {
+                is_sun_disappear = true;
+                suntime = 0;
+            }
+        }
+    }
+    public void OnHoverEnter()
+    {
+        if (sun_is_click || get || suntime <= 0)
+            return;
+
+        GameWorld.sound_play(sun_sound);
+        get = true;
+        is_down = false;
+        if(boxcollider != null)
+            Destroy(boxcollider);;
+        global.总阳光 += sun_count;
+
+        isMoving = true;
+
+    }
+    public void OnHoverExit()
+    {
+
+    }
+    public void OnClick()
+    {
+        if (!sun_is_click || get || suntime <= 0)
+            return;
+
+        GameWorld.sound_play(sun_sound);
+        get = true;
+        is_down = false;
+        if (boxcollider != null)
+            Destroy(boxcollider); ;
+        global.总阳光 += sun_count;
+
+        isMoving = true;
+    }
+    private void OnDestroy()
+    {
+        global.zhanwei_remove(0, zhanwei_id);
+    }
+}

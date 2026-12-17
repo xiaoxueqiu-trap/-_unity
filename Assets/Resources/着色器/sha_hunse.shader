@@ -1,8 +1,7 @@
-Shader "Custom/sha_hunse_spine_style" {
+ï»¿Shader "Custom/sha_hunse_spine_style" {
     Properties {
         _MainTex ("Main Texture", 2D) = "white" {}
         _Color ("Color ", Color) = (1,1,1,1)
-        _Fade ("Fade ", Range(0,1)) = 1.0
 
         Intensity ("Intensity", Range(0, 3)) = 1
         RedMult ("Red Multiply", Range(0, 2)) = 1
@@ -12,7 +11,6 @@ Shader "Custom/sha_hunse_spine_style" {
         [Header(World Space Clip)]
         [Toggle] _EnableClip ("Enable Clip", Float) = 0
         _ClipBottomY ("xiabian_y", Float) = 0
-        [Toggle] _ClipBelow ("is_xiabian", Float) = 1
 
         [Toggle] _IsEnable ("Is Enable", Float) = 1
         [Toggle] _IsWhite ("Is White", Float) = 0
@@ -25,7 +23,7 @@ Shader "Custom/sha_hunse_spine_style" {
         _GValue ("Green Weight", Range(0, 1)) = 0.2
         _BValue ("Blue Weight", Range(0, 1)) = 0.16
 
-        // ===== ¿ÉÑ¡ NeonGlow£¨¶ÔÓ¦ Spine RT quad µÄĞ§¹û£©=====
+        // ===== å¯é€‰ NeonGlowï¼ˆå¯¹åº” Spine RT quad çš„æ•ˆæœï¼‰=====
         [Header(Neon Glow (Spine RT style))]
         _EnableEffect ("Enable Neon Effect (0/1)", Float) = 0.0
         _TintColor ("Tint Color", Color) = (1.0, 0.2, 0.8, 1.0)
@@ -48,7 +46,7 @@ Shader "Custom/sha_hunse_spine_style" {
         Tags { "RenderType"="Transparent" "Queue"="Transparent" "PreviewType"="Plane" }
         Cull Off
         ZWrite Off
-        // Óë Spine ÏàÍ¬µÄ PMA »ìºÏ
+        // ä¸ Spine ç›¸åŒçš„ PMA æ··åˆ
         Blend One OneMinusSrcAlpha
 
         Pass {
@@ -61,20 +59,21 @@ Shader "Custom/sha_hunse_spine_style" {
             struct appdata {
                 float4 vertex : POSITION;
                 float2 uv : TEXCOORD0;
+                float4 color : COLOR;      // SpriteRenderer.colorï¼ˆå« alphaï¼‰ï¼Œå¿…é¡»æ¥è¿›æ¥æ‰ä¼šç”Ÿæ•ˆ
             };
             struct v2f {
                 float2 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
                 float3 worldPos : TEXCOORD1;
+                fixed4 color : COLOR;
             };
 
             sampler2D _MainTex;
             float4 _MainTex_ST;
             float4 _MainTex_TexelSize;
             fixed4 _Color;
-            float _Fade;
 
-            float _EnableClip, _ClipBottomY, _ClipBelow;
+            float _EnableClip, _ClipBottomY;
             float _IsEnable, _IsWhite, _isGray;
             fixed4 _GrayColor;
             float _Grayscale, GrayIntensity;
@@ -94,6 +93,7 @@ Shader "Custom/sha_hunse_spine_style" {
                 o.vertex = UnityObjectToClipPos(v.vertex);
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
+                o.color = v.color;
                 return o;
             }
 
@@ -109,7 +109,7 @@ Shader "Custom/sha_hunse_spine_style" {
                     float ang = 0.7853982 * t;
                     float2 dir = float2(cos(ang), sin(ang));
                     float4 c = tex2D(_MainTex, uv + dir * texel * radius);
-                    // Óë Spine µÄ RT ÄÚÈİ±£³ÖÒ»ÖÂ£ºÏÈÔ¤³Ë alpha ÔÙÈ¡ÁÁ¶È
+                    // ä¸ Spine çš„ RT å†…å®¹ä¿æŒä¸€è‡´ï¼šå…ˆé¢„ä¹˜ alpha å†å–äº®åº¦
                     float3 pm = c.rgb * c.a;
                     float w = BrightWeight(pm, c.a) * levelWeight;
                     rgbAcc += pm * w;
@@ -118,20 +118,19 @@ Shader "Custom/sha_hunse_spine_style" {
             }
 
             fixed4 frag (v2f i) : SV_Target {
-                // ===== ÊÀ½ç×ø±êYÖá²Ã¼ô =====
-                if (_EnableClip > 0.5) {
-                    if (_ClipBelow > 0.5) {
-                        if (i.worldPos.y < _ClipBottomY) discard;
-                    } else {
-                        if (i.worldPos.y > _ClipBottomY) discard;
-                    }
+                // ===== ä¸–ç•Œåæ ‡Yè½´è£å‰ª =====
+                if (_EnableClip > 0.5) 
+                {
+                    if (i.worldPos.y < _ClipBottomY) discard;
                 }
 
                 fixed4 col = tex2D(_MainTex, i.uv);
+                // SpriteRenderer.colorï¼šRGB å’Œ A ä¸€èµ·ä¹˜ï¼Œalpha æ‰èƒ½çœŸæ­£æ·¡å‡º
+                col *= i.color;
 
-                // ===== Í¸Ã÷¶È£º_Color.a ºÍ _Fade£¬RGB Óë A ±ØĞëÍ¬²½³Ë =====
-                float fade = _Color.a * _Fade;
-                // ÆÕÍ¨(Ö±Í¨alpha)ÌùÍ¼ ¡ú Ô¤³Ë
+                // ===== é€æ˜åº¦ï¼š_Color.aï¼ˆSpriteRenderer.color çš„ alpha å·²åœ¨ä¸Šæ–¹ä¹˜è¿› colï¼‰ï¼ŒRGB ä¸ A å¿…é¡»åŒæ­¥ä¹˜ =====
+                float fade = _Color.a;
+                // æ™®é€š(ç›´é€šalpha)è´´å›¾ â†’ é¢„ä¹˜
                 col.rgb *= col.a;
                 col.rgb *= _Color.rgb;
                 float finalAlpha = col.a;
@@ -149,7 +148,7 @@ Shader "Custom/sha_hunse_spine_style" {
                         adjusted = min(adjusted, finalAlpha);
                         col.rgb = adjusted;
                     } else {
-                        // °×É«£ºPMA ÏÂ rgb = alpha£¬²Å»á¸ú×ÅÒ»Æğµ­³ö
+                        // ç™½è‰²ï¼šPMA ä¸‹ rgb = alphaï¼Œæ‰ä¼šè·Ÿç€ä¸€èµ·æ·¡å‡º
                         col.rgb = finalAlpha;
                         if (_isGray > 0.5) col.rgb *= _GrayColor.rgb;
                     }
@@ -158,7 +157,7 @@ Shader "Custom/sha_hunse_spine_style" {
                     finalAlpha = 0;
                 }
 
-                // ===== ¿ÉÑ¡ NeonGlow Ğ§¹û£¨Óë Spine µÄ RT quad Ò»ÖÂ£¬ÓÃÊôĞÔ¿ª¹Ø£¬Ö§³Ö MaterialPropertyBlock£©=====
+                // ===== å¯é€‰ NeonGlow æ•ˆæœï¼ˆä¸ Spine çš„ RT quad ä¸€è‡´ï¼Œç”¨å±æ€§å¼€å…³ï¼Œæ”¯æŒ MaterialPropertyBlockï¼‰=====
                 if (_EnableEffect > 0.5) {
                 float2 texel = _MainTex_TexelSize.xy;
                 float3 rgbAcc = 0; float wAcc = 0;
@@ -177,7 +176,7 @@ Shader "Custom/sha_hunse_spine_style" {
                 finalAlpha = saturate(finalAlpha + saturate(bloomStrength));
                 }
 
-                // ===== ¹Ø¼ü£ºfade Í¬Ê±×÷ÓÃÓÚ RGB ºÍ A =====
+                // ===== å…³é”®ï¼šfade åŒæ—¶ä½œç”¨äº RGB å’Œ A =====
                 col.rgb *= fade;
                 finalAlpha *= fade;
 

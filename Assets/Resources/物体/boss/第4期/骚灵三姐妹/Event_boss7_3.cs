@@ -16,9 +16,9 @@ public class Event_boss7_3 : bossparent
 		main = transform.GetChild(0);
 	}
 	// Start is called before the first frame update
-	protected override void Start()
+	protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         animator.Play("登场");
         main_skill_pool = new List<int> { 0, 1 };//默认顺序
     }
@@ -96,16 +96,18 @@ public class Event_boss7_3 : bossparent
         {
             case 0:
                 var pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), 1)[0];
-                var a = global.instance_create(obj_boss7bullet, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<boss7_3bullet>();
-                a.goal_pos = pos + global.terrian_set(pos);
-                a.real_pos = pos;
-                a.change_pos_speed = 10f;
-                a.style = 0;
+                global.instance_create<boss7_3bullet>(obj_boss7bullet, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                {
+                    item.goal_pos = pos + global.terrian_set(pos);
+                    item.real_pos = pos;
+                    item.change_pos_speed = 10f;
+                    item.style = 0;
+                }, o => { global.sorting_set(o, "layer_boss", 0); });
                 break;
             case 1:
                 if (global.longcard)
                 {
-                    global.instance_create(obj_boss7fenyincard, global.longcard.transform.position + new Vector3(-0.5f,0.6f), Quaternion.identity, "Default", 20,global.longcard.transform);
+                    global.instance_create<UnitScript>(obj_boss7fenyincard, global.longcard.transform.position + new Vector3(-0.5f,0.6f), Quaternion.identity, null, o => { o.transform.SetParent(global.longcard.transform);; global.sorting_set(o, "Default", 20); });
                 }
                 break;
 
@@ -119,7 +121,7 @@ public class Event_boss7_3 : bossparent
 
 		//技能选取
 		is_make_skill = true;
-		if (skill_pool_num == 0)
+		if (skill_pool_num <= 0)
 		{
 			skill_pool_num = 1;
 			var _skill_pool = new List<int> { 0, 1 };//初始顺序

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1376515088797933534}
   - component: {fileID: 7153975501497504569}
   - component: {fileID: 2574476791794084446}
+  - component: {fileID: 5024968738361218}
   - component: {fileID: -698258166087105301}
   m_Layer: 0
   m_Name: obj_boss10_relang
@@ -119,3 +120,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd06d78ce2d357f4eb49ff855081ec28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!210 &5024968738361218
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130770435819717494}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

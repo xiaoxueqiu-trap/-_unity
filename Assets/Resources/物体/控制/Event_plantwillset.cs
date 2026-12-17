@@ -24,6 +24,8 @@ public class Event_plantwillset : MonoBehaviour
     private bool inscope = false;
     public bool is_imitate = false;
     private Vector3Int temp_grasspos;
+    //本次升级要替换掉的植物（多格升级卡，比如玉米加农炮要吃两棵玉米投手）
+    private List<plantparent> replace_plants = new List<plantparent>();
     private Vector3 real_temp_pos;
     private MaterialPropertyBlock _propBlock;
     private Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
@@ -49,8 +51,7 @@ public class Event_plantwillset : MonoBehaviour
 
         if (Input.GetMouseButtonDown(1) && main2 == null)
         {
-            sr.enabled = false;
-            gameObject.SetActive(false);
+            unplant();
             return;
         }
         
@@ -61,15 +62,13 @@ public class Event_plantwillset : MonoBehaviour
             {
                 if (main.firstcd > 0 || (global.总阳光 < main.cost && !global.无限阳光))
                 {
-                    sr.enabled = false;
-                    gameObject.SetActive(false);
+                    unplant();
                     return;
                 }
             }
             else if (main2 == null)
             {
-                sr.enabled = false;
-                gameObject.SetActive(false);
+                unplant();
                 return;
             }
 
@@ -113,13 +112,22 @@ public class Event_plantwillset : MonoBehaviour
                     {
                         //梦魂
                         var fuhuoplant = info.fuhuo_obj[temp_grasspos.x - 1];
-                        for (var i = 0; i < fuhuoplant.Count; i++)
+                        for (var i = 0; i < fuhuoplant.Length; i++)
                         {
                             if(fuhuoplant[i])
                                 if (fuhuoplant[i].longqiujun_skill)
                                 {
                                     if (fuhuoplant[i].carddata.植物类型 == card_data.植物类型)
                                     {
+                                        //紫卡（有前提更换的植物）不能种在复活状态的植物上升级
+                                        if (!string.IsNullOrEmpty(card_data.前提更换的植物) &&
+                                            fuhuoplant[i].carddata.植物名字 != card_data.植物名字)
+                                            continue;
+
+                                        //多格梦魂（如玉米加农炮）种植复活只认主格，副格不能种
+                                        if (fuhuoplant[i].fuhuo_pos != temp_grasspos)
+                                            continue;
+
                                         longqiujun_plant = fuhuoplant[i];
                                         haveplant = -1;
                                         break;
@@ -303,6 +311,33 @@ public class Event_plantwillset : MonoBehaviour
 
                         if (haveplant != 0)
                             break;
+                        //多格卡（非升级卡）：其余占格必须空着
+                        if (card_data.占用格偏移 != null && card_data.占用格偏移.Length > 0 &&
+                            card_data.前提更换的类型 == Card_data.plant_zhonglei.无)
+                        {
+                            var _cells2 = occupy_cells(temp_grasspos);
+                            for (int _ci = 1; _ci < _cells2.Count; _ci++)
+                            {
+                                var _cell = _cells2[_ci];
+                                if (!cell_valid(_cell))
+                                {
+                                    obstancle_text = "这里放不下";
+                                    haveplant = 1;
+                                    break;
+                                }
+                                var _cinfo = global.terrain.terrain_infos[_cell.y - 1];
+                                if (_cinfo.plants[_cell.x - 1].Count > 0 || _cinfo.teshu_plant[_cell.x - 1].Count > 0 ||
+                                    _cinfo.heye[_cell.x - 1].Count > 0 || _cinfo.huapen[_cell.x - 1].Count > 0)
+                                {
+                                    obstancle_text = "旁边那格已经有植物了";
+                                    haveplant = 1;
+                                    break;
+                                }
+                            }
+                            if (haveplant != 0)
+                                break;
+                        }
+
                         //透明
                         var toumin_obj = info.toumin_obj[temp_grasspos.x - 1];
                         if (toumin_obj != null)
@@ -317,7 +352,8 @@ public class Event_plantwillset : MonoBehaviour
                         if (haveplant != 0)
                             break;
                         //植物
-                        var plants = info.plants[temp_grasspos.x - 1];
+                        var plants = new HashSet<plantparent>(info.plants[temp_grasspos.x - 1]);
+                        plants.UnionWith(info.teshu_plant[temp_grasspos.x - 1]);
                         if (plants.Count > 0)
                         {
                             // 1) 咖啡豆：只能种在睡觉中的一类植物上；同格已有咖啡豆则不能种
@@ -352,23 +388,57 @@ public class Event_plantwillset : MonoBehaviour
                                     }
                                 }
                             }
-                            // 2) 升级卡：找目标，找到算成功，找不到才算失败
+                            // 2) 升级卡：按"占格"逐格找目标，每一格都要有才能升级（如玉米加农炮要两格都是玉米投手）
                             else if (card_data.前提更换的类型 != Card_data.plant_zhonglei.无)
                             {
                                 haveplant = 1;
-                                foreach (var plant in plants)
+                                replace_plants.Clear();
+
+                                var _cells = occupy_cells(temp_grasspos);
+                                bool _all_ok = true;
+                                for (int _ci = 0; _ci < _cells.Count; _ci++)
                                 {
-                                    if (plant == null)
-                                        continue;
-                                    if (card_data.前提更换的植物 == plant.carddata.植物名字 ||
-                                        card_data.前提更换的类型 == plant.carddata.植物类型)
+                                    var _cell = _cells[_ci];
+                                    if (!cell_valid(_cell))
                                     {
-                                        if (plant is Event_yumitoushou y && !y.other_yumi)
-                                            continue;
-                                        haveplant = -1;
-                                        mainplant = plant;
+                                        _all_ok = false;
                                         break;
                                     }
+
+                                    var _cell_list = new List<plantparent>();
+                                    cell_plants(_cell, _cell_list);
+
+                                    plantparent _found = null;
+                                    for (int _pi = 0; _pi < _cell_list.Count; _pi++)
+                                    {
+                                        //紫卡（有前提更换的植物）不能把复活状态的植物当作升级目标
+                                        if (!string.IsNullOrEmpty(card_data.前提更换的植物) &&
+                                            _cell_list[_pi].longqiujun_skill)
+                                            continue;
+                                        if (plant_match(_cell_list[_pi], card_data.前提更换的植物, card_data.前提更换的类型))
+                                        {
+                                            _found = _cell_list[_pi];
+                                            break;
+                                        }
+                                    }
+
+                                    if (_found == null)
+                                    {
+                                        _all_ok = false;
+                                        break;
+                                    }
+                                    replace_plants.Add(_found);
+                                }
+
+                                if (_all_ok && replace_plants.Count > 0)
+                                {
+                                    haveplant = -1;
+                                    mainplant = replace_plants[0];
+                                }
+                                else
+                                {
+                                    replace_plants.Clear();
+                                    obstancle_text = "需要占的每一格都有" + (string.IsNullOrEmpty(card_data.前提更换的植物) ? "对应植物" : card_data.前提更换的植物);
                                 }
                             }
                             // 3) 普通卡：只看卡面的不能种在某种植物/类型上
@@ -474,15 +544,18 @@ public class Event_plantwillset : MonoBehaviour
 
                                 if (card_data.更换的植物是否消失)
                                 {
-                                    if (mainplant is Event_yumitoushou y)
+                                    //多格升级卡：把每一格里匹配到的植物都清掉（如两棵玉米投手一起消失）
+                                    if (replace_plants.Count > 0)
                                     {
-                                        if (y.other_yumi)
+                                        for (int _ri = 0; _ri < replace_plants.Count; _ri++)
                                         {
-                                            Destroy(y.other_yumi);
+                                            if (replace_plants[_ri] != null)
+                                                Destroy(replace_plants[_ri].gameObject);
                                         }
+                                        replace_plants.Clear();
                                     }
-
-                                    Destroy(mainplant.gameObject);
+                                    else if (mainplant != null)
+                                        Destroy(mainplant.gameObject);
                                 }
                             }
                             else
@@ -510,7 +583,7 @@ public class Event_plantwillset : MonoBehaviour
                                                         fuhuo_list[i].partRenderTextures[k].enabled = false;
                                             }
                                             fuhuo_list[i].is_fuhuo = true;
-                                            fuhuo_list[i].rampage = 5f;
+                                            fuhuo_list[i].unbeatable_time = 3f;
                                             global.terrain.dis_fuhuo(fuhuo_list[i]);
                                             var number = Mathf.Clamp(
                                                 grass_script.scr_grass_reversal(0,
@@ -519,24 +592,22 @@ public class Event_plantwillset : MonoBehaviour
 
                                             if (is_in_water)
                                             {
-                                                global.instance_create(obj_water, real_temp_pos,
-                                                    Quaternion.identity, layer_id, 0);
+                                                global.instance_create<UnitScript>(obj_water, fuhuo_list[i].self_transform.position, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
                                             }
                                             else
                                             {
-                                                global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity,
-                                                    layer_id, 0);
+                                                global.instance_create<UnitScript>(obj_dirt, fuhuo_list[i].self_transform.position, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
                                             }
                                         }
                                 }
 
                                 if (is_in_water)
                                 {
-                                    GameWorld.Instance.sound_play(snd_plant[2]);
+                                    GameWorld.sound_play(snd_plant[2]);
                                 }
                                 else
                                 {
-                                    GameWorld.Instance.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
+                                    GameWorld.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
                                 }
 
                                 if (!global.无限阳光)
@@ -559,15 +630,18 @@ public class Event_plantwillset : MonoBehaviour
 
                                     if (card_data.更换的植物是否消失)
                                     {
-                                        if (mainplant is Event_yumitoushou y)
+                                        //多格升级卡：把每一格里匹配到的植物都清掉（如两棵玉米投手一起消失）
+                                        if (replace_plants.Count > 0)
                                         {
-                                            if (y.other_yumi)
+                                            for (int _ri = 0; _ri < replace_plants.Count; _ri++)
                                             {
-                                                Destroy(y.other_yumi);
+                                                if (replace_plants[_ri] != null)
+                                                    Destroy(replace_plants[_ri].gameObject);
                                             }
+                                            replace_plants.Clear();
                                         }
-
-                                        Destroy(mainplant.gameObject);
+                                        else if (mainplant != null)
+                                            Destroy(mainplant.gameObject);
                                     }
                                 }
                                 else
@@ -587,22 +661,19 @@ public class Event_plantwillset : MonoBehaviour
                             mainplant.scr_die(mainplant.is_fuhuo, mainplant.is_toumin);
                             if (is_in_water)
                             {
-                                global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id,
-                                    0);
-                                GameWorld.Instance.sound_play(snd_plant[2]);
+                                global.instance_create<UnitScript>(obj_water, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+                                GameWorld.sound_play(snd_plant[2]);
                             }
                             else
                             {
-                                global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id,
-                                    0);
-                                GameWorld.Instance.sound_play(snd_plant[1]);
+                                global.instance_create<UnitScript>(obj_dirt, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+                                GameWorld.sound_play(snd_plant[1]);
                             }
                         }
                     }
                 }
 
-                sr.enabled = false;
-                gameObject.SetActive(false);
+                unplant();
             }
             else
                 global.show_prompt(obstancle_text);
@@ -620,21 +691,70 @@ public class Event_plantwillset : MonoBehaviour
                         mainplant2.scr_die(mainplant2.is_fuhuo, mainplant2.is_toumin);
                         if (is_in_water)
                         {
-                            global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id, 0);
-                            GameWorld.Instance.sound_play(snd_plant[2]);
+                            global.instance_create<UnitScript>(obj_water, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+                            GameWorld.sound_play(snd_plant[2]);
                         }
                         else
                         {
-                            global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id, 0);
-                            GameWorld.Instance.sound_play(snd_plant[1]);
+                            global.instance_create<UnitScript>(obj_dirt, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+                            GameWorld.sound_play(snd_plant[1]);
                         }
                     }
                 }
             }
-            sr.enabled = false;
-            gameObject.SetActive(false);
+
+            unplant();
         }
     }
+    //卡牌占的格子：主格 + 偏移
+    private List<Vector3Int> occupy_cells(Vector3Int main_pos)
+    {
+        var cells = new List<Vector3Int>();
+        cells.Add(main_pos);
+        if (card_data != null && card_data.占用格偏移 != null)
+        {
+            for (int i = 0; i < card_data.占用格偏移.Length; i++)
+                cells.Add(new Vector3Int(main_pos.x + card_data.占用格偏移[i].x,
+                                         main_pos.y + card_data.占用格偏移[i].y, 0));
+        }
+        return cells;
+    }
+
+    private static bool cell_valid(Vector3Int p)
+    {
+        return p.x >= 1 && p.x <= 9 && p.y >= 1 && p.y <= global.本关行数;
+    }
+
+    //某格里的植物（普通 + 水上/瓦片），过滤空
+    private static void cell_plants(Vector3Int p, List<plantparent> out_list)
+    {
+        if (!cell_valid(p))
+            return;
+        var info = global.terrain.terrain_infos[p.y - 1];
+        for (int i = 0; i < info.plants[p.x - 1].Count; i++)
+        {
+            var plant = info.plants[p.x - 1][i];
+            if (plant != null)
+                out_list.Add(plant);
+        }
+        for (int i = 0; i < info.teshu_plant[p.x - 1].Count; i++)
+        {
+            var plant = info.teshu_plant[p.x - 1][i];
+            if (plant != null)
+                out_list.Add(plant);
+        }
+    }
+
+    private bool plant_match(plantparent plant, string name, Card_data.plant_zhonglei type)
+    {
+        if (plant == null || plant.carddata == null)
+            return false;
+        //填了名字就只认名字（避免"类型"匹配把别的植物也算进来），没填名字才按类型
+        if (!string.IsNullOrEmpty(name))
+            return plant.carddata.植物名字 == name;
+        return type != Card_data.plant_zhonglei.无 && plant.carddata.植物类型 == type;
+    }
+
     private plantparent set_plant(Vector3 real_pos, bool is_in_water, bool is_sleep = false, bool use_sleep = false)
     {
         var number = Mathf.Clamp(grass_script.scr_grass_reversal(0, real_pos.y).y, 1, global.本关行数);
@@ -645,31 +765,35 @@ public class Event_plantwillset : MonoBehaviour
         plantparent a = null;
         if (is_imitate)
         {
-            var b = Instantiate(global.imitate_plant, real_pos, Quaternion.identity).GetComponent<Event_mofangzhe>();
-            b.carddata = card_data;
-            b.use_sleep = use_sleep;
-            b.is_sleep = is_sleep;
+            var b = global.instance_create<Event_mofangzhe>(global.imitate_plant, real_pos, Quaternion.identity, item =>
+            {
+                item.carddata = card_data;
+                item.use_sleep = use_sleep;
+                item.is_sleep = is_sleep;
+            }).return_t;
         }
         else
         {
-            a = Instantiate(card_data.对应实例, real_pos, Quaternion.identity).GetComponent<plantparent>();
-            a.plant_self_card = card_data.图案;
-            a.plant_self_obj = card_data.对应实例;
-            a.carddata =  card_data;
-            if (use_sleep)
+            a = global.instance_create<plantparent>(card_data.对应实例, real_pos, Quaternion.identity, item =>
             {
-                a.set_sleep(is_sleep);
-            }
+                item.plant_self_card = card_data.图案;
+                item.plant_self_obj = card_data.对应实例;
+                item.carddata = card_data;
+                if (use_sleep)
+                {
+                    item.set_sleep(is_sleep);
+                }
+            }).return_t;
         }
         if (is_in_water)
         {
-            global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id, 0);
-            GameWorld.Instance.sound_play(snd_plant[2]);
+            global.instance_create<UnitScript>(obj_water, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+            GameWorld.sound_play(snd_plant[2]);
         }
         else
         {
-            global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id, 0);
-            GameWorld.Instance.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
+            global.instance_create<UnitScript>(obj_dirt, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+            GameWorld.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
         }
 
         if (main.is_once)
@@ -690,9 +814,11 @@ public class Event_plantwillset : MonoBehaviour
         zombie_normal a = null;
         if (is_imitate)
         {
-            var b = Instantiate(global.imitate_zombie, real_pos, Quaternion.identity).GetComponent<Event_hulu>();
-            b.carddata = global.hulu_card;
-            b.zombie_data = zombie_data;
+            var b = global.instance_create<Event_hulu>(global.imitate_zombie, real_pos, Quaternion.identity, item =>
+            {
+                item.carddata = global.hulu_card;
+                item.zombie_data = zombie_data;
+            }).return_t;
         }
         else
         {
@@ -700,14 +826,14 @@ public class Event_plantwillset : MonoBehaviour
         }
         if (is_in_water)
         {
-            global.instance_create(obj_water, real_temp_pos, Quaternion.identity, layer_id, 0);
-            GameWorld.Instance.sound_play(snd_plant[2]);
+            global.instance_create<UnitScript>(obj_water, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+            GameWorld.sound_play(snd_plant[2]);
         }
         else
         {
             if (is_imitate)
-                global.instance_create(obj_dirt, real_temp_pos, Quaternion.identity, layer_id, 0);
-            GameWorld.Instance.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
+                global.instance_create<UnitScript>(obj_dirt, real_temp_pos, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, 0); });
+            GameWorld.sound_play(snd_plant[UnityEngine.Random.Range(0, 2)]);
         }
 
         if (main.is_once)
@@ -831,5 +957,10 @@ public class Event_plantwillset : MonoBehaviour
             sppr.SetPropertyBlock(_propBlock);
         }
 
+    }
+    public void unplant()
+    {
+        sr.enabled = false;
+        gameObject.SetActive(false);
     }
 }

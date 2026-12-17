@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5304018517217607293}
   - component: {fileID: 6692465453659515802}
   - component: {fileID: 5193179778464560564}
+  - component: {fileID: 4509446471467020}
   m_Layer: 0
   m_Name: obj_boss8fuhuo
   m_TagString: Untagged
@@ -103,3 +104,15 @@ MonoBehaviour:
   alltime: 1
   white_alltime: 0.1
   white_time: 0
+--- !u!210 &4509446471467020
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4151290966836433292}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

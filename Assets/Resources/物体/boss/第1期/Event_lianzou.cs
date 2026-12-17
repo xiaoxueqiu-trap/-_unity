@@ -34,12 +34,10 @@ public class Event_lianzou : zombie_normal
     private int rank = 0;
     private Vector3 jianxi_now_pos;
     private Vector3 mask_now_pos;
-    private float alpha = 1;
     private bool can_hit = false;
     private Transform zhuan;
     private Transform mask;
     private Transform shadow_mask;
-    private List<plantparent> plant_list = new List<plantparent>();
 
     // Start is called before the first frame update
     protected override void Awake()
@@ -68,9 +66,9 @@ public class Event_lianzou : zombie_normal
 
         global.boss1_lian = true;
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         animator2.Play("出现");
         anim_speed = 1;
         jianxi_now_pos = jianxi.position;
@@ -98,12 +96,14 @@ public class Event_lianzou : zombie_normal
         {
             if (is_noyinxing == 1)
             {
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "普僵";
-                b.draw_event(is_mask, view_pos.y - mask_depth);
+                global.instance_create<Event_zombieboom>(zombie_prefab_use.obj_zombieboom, main_child.position, Quaternion.identity, item =>
+                {
+                    item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                    item.zhanwei_select = zhanwei_select;
+                    item.zhanwei_id = zhanwei_id;
+                    item.anim_name = "普僵";
+                    item.draw_event(is_mask, view_pos.y - mask_depth);
+                }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -125,7 +125,7 @@ public class Event_lianzou : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0, 0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0, 0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 
@@ -208,17 +208,10 @@ public class Event_lianzou : zombie_normal
                     if (temp_time <= 0)
                     {
                         temp_time = zhuan_time;
-                        var real_pos = grass_script.scr_grass(temp_grasspos.x, temp_grasspos.y);
-                        boss_script.plant_place_set(plant_list,temp_grasspos + new Vector3Int(0, -1), temp_grasspos + new Vector3Int(1, -1),new Vector3(-global.grass_dx, 0), global.grass_dx * 2);
-                        boss_script.plant_place_set(plant_list, temp_grasspos + new Vector3Int(-1, -1), temp_grasspos + new Vector3Int(-1, 0),new Vector3(0, -global.grass_dy), global.grass_dx * 2);
-                        boss_script.plant_place_set(plant_list, temp_grasspos + new Vector3Int(-1, 1), temp_grasspos + new Vector3Int(0, 1),new Vector3(global.grass_dx, 0), global.grass_dx * 2);
-                        boss_script.plant_place_set(plant_list, temp_grasspos + new Vector3Int(1, 0), temp_grasspos + new Vector3Int(1, 1),new Vector3(0, global.grass_dy), global.grass_dx * 2);
-                        //这里防止移动后的物体的endpos在另一格子上然后又被移动造成循环，所以用huge_no_move打断令移动过的不参与二次计算
-                        var num = plant_list.Count;
-                        if (num > 0)
-                            for (var i = 0; i < num; i++)
-                                plant_list[i].huge_no_move = false;
-                        plant_list.Clear();
+                        boss_script.plant_place_set(temp_grasspos + new Vector3Int(0, -1), temp_grasspos + new Vector3Int(1, -1),new Vector3(-global.grass_dx, 0), global.grass_dx * 2);
+                        boss_script.plant_place_set(temp_grasspos + new Vector3Int(-1, -1), temp_grasspos + new Vector3Int(-1, 0),new Vector3(0, -global.grass_dy), global.grass_dx * 2);
+                        boss_script.plant_place_set(temp_grasspos + new Vector3Int(-1, 1), temp_grasspos + new Vector3Int(0, 1),new Vector3(global.grass_dx, 0), global.grass_dx * 2);
+                        boss_script.plant_place_set(temp_grasspos + new Vector3Int(1, 0), temp_grasspos + new Vector3Int(1, 1),new Vector3(0, global.grass_dy), global.grass_dx * 2);
                     }
                 }
             }
@@ -226,8 +219,8 @@ public class Event_lianzou : zombie_normal
 
         if (phy_hp <= 0)
         {
-            GameWorld.Instance.sound_play(die_sound[0]);
-            GameWorld.Instance.sound_play(die_sound[UnityEngine.Random.Range(1, die_sound.Length)]);
+            GameWorld.sound_play(die_sound[0]);
+            GameWorld.sound_play(die_sound[UnityEngine.Random.Range(1, die_sound.Length)]);
             Destroy(gameObject);
         }
 

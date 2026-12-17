@@ -100,6 +100,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e12e7fd85c33c574b9786b33ea4d3e34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  is_down: 0
+  sortingGroup: {fileID: 5190537885700225855}
   obj_cardshadow: {fileID: 2326068862406189292, guid: a98bb7fd34d163b4eab2546e3bb1aae0, type: 3}
 --- !u!210 &5190537885700225855
 SortingGroup:
@@ -109,8 +111,8 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 176963518873538521}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1651641257
+  m_SortingLayer: 40
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!1 &8331922823416872339

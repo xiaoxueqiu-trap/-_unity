@@ -35,7 +35,7 @@ public class Event_main_menu_choose3 : MonoBehaviour, GameWorld.IClickable, Game
     public void OnHoverEnter()
     {
         skeleton.SetAttachment("SelectorScreen_WoodSign2", "SelectorScreen_WoodSign2_press");
-        GameWorld.Instance.sound_play(open_sound);
+        GameWorld.sound_play(open_sound);
     }
 
     public void OnHoverExit()

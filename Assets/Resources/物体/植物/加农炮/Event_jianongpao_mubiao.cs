@@ -2,11 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_jianongpao_mubiao : MonoBehaviour
+public class Event_jianongpao_mubiao : UnitScript
 {
     private bool use = false;
     public Event_jianongpao obj;
-    private void Start()
+    private void Awake()
     {
         Vector3 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition) + new Vector3(0, 0, 10);
         transform.position = pos;

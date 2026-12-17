@@ -3,14 +3,24 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 using static UnityEngine.Rendering.DebugUI.Table;
 
 public class Event_boss8 : bossparent
 {
+    [Header("预制体引用")]
+    public GameObject obj_boss8butterfly;
+    public GameObject obj_boss8yixing;
+    public GameObject obj_boss8genman;
+    public GameObject obj_boss8qiehoupai;
+    public GameObject obj_boss8dangkacao;
+    public GameObject obj_boss8huabao;
+
+
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
     }
 
     // Update is called once per frame
@@ -235,18 +245,20 @@ public class Event_boss8 : bossparent
 
                 for (int i = 0; i < pos.Count; i++)
                 {
-                    var a = global.instance_create(Resources.Load<GameObject>("物体/boss/第4期/幽幽子/obj_boss8butterfly"), transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss8butterfly>();
-                    a.goal_pos = pos[i];
-                    a.change_pos_speed = 10f;
-                    a.style = 0;
+                    global.instance_create<Event_boss8butterfly>(obj_boss8butterfly, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                    {
+                        item.goal_pos = pos[i];
+                        item.change_pos_speed = 10f;
+                        item.style = 0;
+                    }, o => { global.sorting_set(o, "layer_boss", 0); });
                 }
                 break;
             case 1:
                 
-                List<float> pos2 = boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 },new Vector2Int(1,9), 3);
+                List<float> pos2 = boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(),new Vector2Int(1,9), 3);
                 for (int i = 0; i < pos2.Count; i++)
                 {
-                    global.instance_create(Resources.Load<GameObject>("物体/boss/第4期/幽幽子/obj_boss8yixing"), new Vector3(camera_max_pos.x, pos2[i]), Quaternion.identity, "layer_boss", 0);
+                    global.instance_create<UnitScript>(obj_boss8yixing, new Vector3(camera_max_pos.x, pos2[i]), Quaternion.identity, null, o => { global.sorting_set(o, "layer_boss", 0); });
                 }
                 break;
             case 2:
@@ -254,7 +266,7 @@ public class Event_boss8 : bossparent
 
                 for (int i = 0; i < pos3.Count; i++)
                 {
-                    var a = global.instance_create(Resources.Load<GameObject>("物体/可被打障碍/obj_boss8genman"), pos3[i], Quaternion.identity, global.scr_layer_change_update(pos3[i], "bossskill"), 0).GetComponent<Event_boss8genman>();
+                    var a = global.instance_create<Event_boss8genman>(obj_boss8genman, pos3[i], Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(pos3[i], "bossskill"), 0); }).return_t;
                     Func<plantparent, bool> funcp = c => (c.is_plant && !c.tuopan_xuwu);
                     Func<zombieparent, bool> funcz = _ => false;
                     collision_script.scr_collision_point_justify(pos3[i], _buffer, LayerMask.GetMask("plant", "plant2"), funcp, funcz, -2, gameObject,
@@ -283,8 +295,10 @@ public class Event_boss8 : bossparent
                 for (int i = 0; i < global.本关行数; i++)
                 {
                     var pos5 = grass_script.scr_grass(0, i + 1).y;
-                    var a = global.instance_create(Resources.Load<GameObject>("物体/boss/第4期/幽幽子/obj_boss8qiehoupai"), new Vector3(camera_min_pos.x, pos5), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss8qiehoupai>();
-                    a.angle = 0;
+                    global.instance_create<Event_boss8qiehoupai>(obj_boss8qiehoupai, new Vector3(camera_min_pos.x, pos5), Quaternion.identity, item =>
+                    {
+                        item.angle = 0;
+                    }, o => { global.sorting_set(o, "layer_boss", 0); });
                 }
                 break;
             case 5:
@@ -311,13 +325,13 @@ public class Event_boss8 : bossparent
             case 6:
                 Event_conveyorbelt longcard = FindObjectOfType<Event_conveyorbelt>();
                 if (longcard != null)
-                    global.instance_create(Resources.Load<GameObject>("物体/boss/第4期/幽幽子/obj_boss8dangkacao"), longcard.transform.position + new Vector3(5.16f, 0), Quaternion.identity, "layer_longcard2", 1);
+                    global.instance_create<UnitScript>(obj_boss8dangkacao, longcard.transform.position + new Vector3(5.16f, 0), Quaternion.identity, null, o => { global.sorting_set(o, "layer_longcard2", 1); });
                 break;
             case 7:
                 Vector3[] pos6s = new Vector3[] { grass_script.scr_grass(3, 2), grass_script.scr_grass(3, 4 + global.本关行数) , grass_script.scr_grass(7, 2) , grass_script.scr_grass(7, 4 + global.本关行数) };
                 foreach(Vector3 pos6 in pos6s)
                 {
-                    global.instance_create(Resources.Load<GameObject>("物体/boss/第4期/幽幽子/obj_boss8huabao"), pos6, Quaternion.identity, global.scr_layer_change_update(pos6, "bossskill"), 0);
+                    global.instance_create<UnitScript>(obj_boss8huabao, pos6, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(pos6, "bossskill"), 0); });
                     boss_script.plant_kill(pos6, pos6);
                 }
                     

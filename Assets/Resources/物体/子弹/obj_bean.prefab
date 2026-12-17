@@ -52,7 +52,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -137,7 +137,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158,15 +158,15 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: c2a9ed3bec162054284ee7de28b25f36, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.7, y: 1.08}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!95 &7563371917691842598
@@ -5079,7 +5079,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5546cdc3f600d744bb86d72a65dbcdca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  layer_id: 
+  self_transform: {fileID: 0}
+  sorting_group: {fileID: 261112767844346861}
+  in_pool: 0
+  _pool_transforms:
+  - {fileID: 6865951784865964242}
+  - {fileID: 1822739647597819594}
+  - {fileID: 339764447573853282}
+  - {fileID: 2210001473971995481}
+  - {fileID: 5946950945233951979}
+  - {fileID: 7302667767651165962}
+  - {fileID: 795345406803832751}
+  _pool_srs:
+  - {fileID: 5072846292035574371}
+  - {fileID: 6177024619648341980}
+  - {fileID: 6774601609990623194}
+  - {fileID: 3538113236956650666}
+  _pool_sgs:
+  - {fileID: 261112767844346861}
+  - {fileID: 8387503667086717630}
   shoot_Bullet_Prefab_Use: {fileID: 11400000, guid: 80cf02621849c054ab3c97434d153bab, type: 2}
+  main: {fileID: 1822739647597819594}
+  shadow_transform: {fileID: 795345406803832751}
+  obj_self: {fileID: 0}
   terrian: 0
   is_plant: 1
   is_fly: 0
@@ -5088,6 +5111,7 @@ MonoBehaviour:
   move_accelerate: 0
   move_dir: 1
   atk: 20
+  scope_atk: 10
   penetrate: 0
   dy: 0.2
   is_track: 0
@@ -5096,9 +5120,17 @@ MonoBehaviour:
   moveSpeed: 10
   moveRotation: {x: 1, y: 0, z: 0}
   rotateSpeed: 5
+  spriteRenderer: {fileID: 6774601609990623194}
   target: {fileID: 0}
-  layer_id: 
-  self_transform: {fileID: 0}
+  _shiting_srs:
+  - {fileID: 5072846292035574371}
+  - {fileID: 6177024619648341980}
+  - {fileID: 6774601609990623194}
+  - {fileID: 3538113236956650666}
+  _shiting_animators:
+  - {fileID: 7563371917691842598}
+  _shiting_ps:
+  - {fileID: 5965680437506547974}
   obj_bullet_effect: {fileID: 7966180116306710681, guid: f515462f7a787424a9c46e59d3866f9e, type: 3}
   obj_ice_bullet_effect: {fileID: 7966180116306710681, guid: 5c8369c0e48ac57499cfcf09cb226336, type: 3}
   snd_splat:
@@ -5106,8 +5138,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6a7a514506acbc345994b48cdbc144df, type: 3}
   - {fileID: 8300000, guid: d26aa6b7caa759e4982fe877ae32d297, type: 3}
   snd_frozen: {fileID: 8300000, guid: 608f47e0b5e599043b2e8f813dfcc3d9, type: 3}
+  animator: {fileID: 7563371917691842598}
   color: {r: 0.8726415, g: 0.10702207, b: 0.10702207, a: 1}
   bullet_rank: 0
+  bullet_list:
+  - {fileID: 7563043936533837860}
+  - {fileID: 662535631065903260}
+  - {fileID: 3896619369590473595}
+  bullet_part: {fileID: 2210001473971995481}
 --- !u!1 &7563043936533837860
 GameObject:
   m_ObjectHideFlags: 0
@@ -5161,7 +5199,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5245,7 +5283,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: b60396f948e65bc4ab6ac1506de124ae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5263,8 +5301,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2114240357
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 67575417, guid: 44a623f2334e21e4a842f62a10aa6102, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

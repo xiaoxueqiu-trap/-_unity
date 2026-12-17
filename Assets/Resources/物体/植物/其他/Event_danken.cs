@@ -15,8 +15,9 @@ public class Event_danken : obstancleparent
 
     protected Collider[] _buffer = new Collider[1000]; // Ô¤·ÖÅä»º³åÇø
     // Start is called before the first frame update
-    void Start()
+    protected override void Awake()
     {
+        base.Awake();
         spriteRenderer = main.GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = danken_spr1[danken_number];
         time = alltime;

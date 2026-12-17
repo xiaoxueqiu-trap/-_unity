@@ -77,7 +77,7 @@ public class Event_main_menu_choose1 : MonoBehaviour, GameWorld.IClickable, Game
                 sound_time -= Time.deltaTime;
                 if (sound_time <= 0)
                 {
-                    GameWorld.Instance.sound_play(laugh_sound);
+                    GameWorld.sound_play(laugh_sound);
                     is_sound = false;
                     sound_time = 1f;
                 }
@@ -105,7 +105,7 @@ public class Event_main_menu_choose1 : MonoBehaviour, GameWorld.IClickable, Game
                 hand_obj.SetActive(true);
                 pause_menu.game_is_pause = 2;
                 animation_script.animation_play(hand_spineAnimationState, 0, "anim_idle", false, 1);
-                GameWorld.Instance.sound_play(over_sound);
+                GameWorld.sound_play(over_sound);
                 break;
             case 1:
                 LoadSceneWithLoading("r_²âÊÔ");
@@ -137,7 +137,7 @@ public class Event_main_menu_choose1 : MonoBehaviour, GameWorld.IClickable, Game
         if (open == null || close == null || is_black)
             return;
 
-        GameWorld.Instance.sound_play(open_sound);
+        GameWorld.sound_play(open_sound);
         open.SetActive(true);
         close.SetActive(false);
     }

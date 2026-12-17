@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_zombiestart_idle : MonoBehaviour,Event_mouseonhover.normalobject_onhover
+public class Event_zombiestart_idle : UnitScript,Event_mouseonhover.normalobject_onhover
 {
     public Zombie_data zombie_data;
     SkeletonAnimation skeletonAnimation;
@@ -16,8 +16,9 @@ public class Event_zombiestart_idle : MonoBehaviour,Event_mouseonhover.normalobj
     private float jump_a = 6f;
     private Transform spinetra;
     private float nomal_speed = 3;
+    private bool is_set_skin = false;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         skeletonAnimation = SkeletonAnimation.NewSkeletonAnimationGameObject(zombie_data.spineanimation);
         spinetra = skeletonAnimation.transform;
@@ -44,18 +45,12 @@ public class Event_zombiestart_idle : MonoBehaviour,Event_mouseonhover.normalobj
         {
             Destroy(shadow.gameObject);
         }
-        //Æ¤·ô
-        Skin baseSkin = skeleton.Data.FindSkin("main"); // ÀýÈç "hero_base"
-        if (baseSkin != null)
-        {
-            skeleton.SetSkin(baseSkin);
-            skeleton.SetSlotsToSetupPose();
-            skeletonAnimation.AnimationState.Apply(skeleton);
-        }
 
         bool[] is_tongue = { false, true };
         string[] _idle = { "anim_idle", "anim_idle2" };
         var ani_idle = _idle[UnityEngine.Random.Range(0, _idle.Length)];
+        var characterSkin = new Skin("yibian");
+        var skeletonData = skeleton.Data;
         switch (zombie_data.½©Ê¬Ãû³Æ)
         {
             case "ÆÕÍ¨½©Ê¬":
@@ -68,6 +63,23 @@ public class Event_zombiestart_idle : MonoBehaviour,Event_mouseonhover.normalobj
                 skeleton.FindSlot("Zombie_innerarm_screendoor").A = 0;
                 skeleton.FindSlot("Zombie_duckytube_whole").A = 0;
                 skeleton.FindSlot("Zombie_flaghand").Attachment = null;
+                if (is_tongue[UnityEngine.Random.Range(0, is_tongue.Length)])
+                    skeleton.FindSlot("Zombie_tongue").A = 0;
+                break;
+            case "ÆìÖÄ½©Ê¬":
+                characterSkin.AddSkin(skeletonData.FindSkin("flag"));
+                is_set_skin = true;
+                animation_script.animation_play(spineAnimationState, 3, "anim_flag", true, 1f);
+                animation_script.animation_play(spineAnimationState, 0, "anim_idle2", true, Random.Range(zombie_data.idle_speed_scope.x, zombie_data.idle_speed_scope.y));
+                skeleton.FindSlot("Zombie_cone1").Attachment = null;
+                skeleton.FindSlot("Zombie_bucket1").Attachment = null;
+                skeleton.FindSlot("Zombie_outerarm_screendoor").A = 0;
+                skeleton.FindSlot("Zombie_innerarm_screendoor_hand").A = 0;
+                skeleton.FindSlot("Zombie_screendoor1").A = 0;
+                skeleton.FindSlot("Zombie_innerarm_upper").A = 0;
+                skeleton.FindSlot("Zombie_innerarm_lower").A = 0;
+                skeleton.FindSlot("Zombie_innerarm_hand").A = 0;
+                skeleton.FindSlot("Zombie_duckytube_whole").A = 0;
                 if (is_tongue[UnityEngine.Random.Range(0, is_tongue.Length)])
                     skeleton.FindSlot("Zombie_tongue").A = 0;
                 break;
@@ -154,7 +166,17 @@ public class Event_zombiestart_idle : MonoBehaviour,Event_mouseonhover.normalobj
                 animation_script.animation_play(spineAnimationState, 0, "anim_idle", true, Random.Range(zombie_data.idle_speed_scope.x, zombie_data.idle_speed_scope.y));
                 break;
         }
+        //Æ¤·ô
+        Skin baseSkin = skeleton.Data.FindSkin("main"); // ÀýÈç "hero_base"
+        if (baseSkin != null)
+        {
+            characterSkin.AddSkin(baseSkin);
+            is_set_skin = true;
+        }
+        if(is_set_skin)
+            skeleton.SetSkin(characterSkin);
     }
+
 
     // Update is called once per frame
     void Update()

@@ -7,7 +7,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_portal : MonoBehaviour
+public class Event_portal : UnitScript
 {
     public Event_portal other_portal;
 
@@ -46,7 +46,7 @@ public class Event_portal : MonoBehaviour
         sorting_group = GetComponent<SortingGroup>();
     }
 
-    private void Start()
+    protected override void On_Start_Init()
     {
         switch(portal_style)
         {
@@ -59,7 +59,9 @@ public class Event_portal : MonoBehaviour
         }
         layer_id = global.scr_layer_change_update(transform.position, "bullet");
         sorting_group.sortingLayerName = layer_id;
+    
     }
+
 
     void Update()
     {

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8836436252535052362}
   - component: {fileID: 1378349249660326427}
   - component: {fileID: 7955335537083119605}
+  - component: {fileID: 4911977996296121778}
   m_Layer: 0
   m_Name: obj_dirt_rise
   m_TagString: Untagged
@@ -5015,3 +5016,15 @@ MonoBehaviour:
     perlinColor: 0
     perlinColorSpeed: 1
   fadeOutReference: {fileID: 0}
+--- !u!210 &4911977996296121778
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2659448986678923140}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

@@ -19,9 +19,19 @@ public class Event_setcar : MonoBehaviour
         if(time < 0)
         {
             var grassy = grass_script.scr_grass(0,i).y;
-            var obj = Instantiate(obj_lawncarcreate, new Vector3(2f, grassy), Quaternion.identity);
-            obj.transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>().sortingLayerName = "layer_fight_line_plant_" + i.ToString();
-            obj.transform.GetComponent<Event_lawncarcreate>().i = i;
+            //按这条路的 line_style 决定小推车类型：0草地 / 1屋顶 / 2水路
+            var style = 0;
+            if (global.terrain != null && global.terrain.terrain_infos != null &&
+                i - 1 >= 0 && i - 1 < global.terrain.terrain_infos.Length)
+                style = global.terrain.terrain_infos[i - 1].line_style;
+
+            global.instance_create<Event_lawncarcreate>(obj_lawncarcreate, new Vector3(2f, grassy), Quaternion.identity, null, o =>
+            {
+                o.transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>().sortingLayerName = "layer_fight_line_plant_" + i.ToString();
+                var create = o.transform.GetComponent<Event_lawncarcreate>();
+                create.i = i;
+                create.style = style;
+            });
             i += 1;
             if (i <= global.本关行数)
                 time = 0.1f;

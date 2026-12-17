@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7153975501497504569}
   - component: {fileID: 2574476791794084446}
   - component: {fileID: 6686989886236064470}
+  - component: {fileID: 4515886989600927}
   m_Layer: 0
   m_Name: obj_boss10_fenshen
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -119,5 +120,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c02a5ca417551cd488d8b1614ffbdb13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  obj_boss10_heidong: {fileID: 4130770435819717494, guid: 3379496aa58474c46b390a1809479f49, type: 3}
+  obj_boss10_laiwanting: {fileID: 4130770435819717494, guid: a138aefa3dd766e4da0c7dada3a6403e, type: 3}
+  obj_boss10_qiang: {fileID: 4130770435819717494, guid: 328bbd46a4f0b234798bf288f1e35e4a, type: 3}
+  obj_boss10_relang: {fileID: 4130770435819717494, guid: 19e79351f3bad1741a74fbea019db954, type: 3}
+  "clip_\u706B\u7206\u70B8": {fileID: 7400000, guid: 1104f8161f34bc949be2122194b25a89, type: 2}
   animator: {fileID: 2574476791794084446}
+  end_pos: {x: 0, y: 0, z: 0}
   change_pos_speed: 2
+  is_move_over: 0
+  is_heidong_over: 0
+--- !u!210 &4515886989600927
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130770435819717494}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

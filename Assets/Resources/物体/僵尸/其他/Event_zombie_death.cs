@@ -7,7 +7,7 @@ using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Event_zombie_death : MonoBehaviour
+public class Event_zombie_death : UnitScript
 {
     public bool is_fuhuo;
     private MaterialPropertyBlock _propBlock;
@@ -17,18 +17,15 @@ public class Event_zombie_death : MonoBehaviour
 
     public int zhanwei_select;
     public int zhanwei_id;
-    // Start is called before the first frame update
     void Awake()
     {
         _propBlock = new MaterialPropertyBlock();
         alpha = 1;
         SpriteRenderer = GetComponent<SpriteRenderer>();
-    }
-    void Start()
-    {
-        scale = transform.localScale;
-    }
 
+        scale = transform.localScale;
+
+    }
     // Update is called once per frame
     void Update()
     {

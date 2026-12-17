@@ -7,4 +7,5 @@ public class boss_prefab_use : ScriptableObject
     public GameObject obj_boss_image;
     public GameObject obj_afterimage;
     public GameObject obj_spark_obj;
+    public AudioClip dazhao;
 }

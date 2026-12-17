@@ -1,0 +1,31 @@
+PoolCleaner.png
+	size: 122, 141
+	filter: Linear, Linear
+	pma: true
+PoolCleaner_body1
+	bounds: 2, 72, 62, 67
+PoolCleaner_body2
+	bounds: 40, 28, 42, 26
+	rotate: 90
+PoolCleaner_bubble
+	bounds: 2, 2, 23, 29
+	rotate: 90
+PoolCleaner_funnel
+	bounds: 2, 27, 36, 43
+PoolCleaner_funnel_overlay
+	bounds: 68, 40, 31, 42
+PoolCleaner_tube
+	bounds: 66, 84, 15, 34
+	rotate: 90
+PoolCleaner_tubeend
+	bounds: 85, 6, 19, 20
+	rotate: 90
+PoolCleaner_wheel
+	bounds: 66, 101, 38, 38
+PoolCleaner_whitewater1
+	bounds: 68, 27, 47, 11
+PoolCleaner_whitewater2
+	bounds: 106, 87, 52, 14
+	rotate: 90
+PoolCleaner_whitewater3
+	bounds: 33, 11, 50, 14

@@ -32,10 +32,7 @@ public class Event_boss1_bayunlan : MonoBehaviour
     private void Awake()
     {
         global.boss1_bayunlan = true;
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
+
         parent = transform.parent;
         jianxi = parent.Find("obj_boss1_lieche");
         animator = jianxi.GetComponent<Animator>();
@@ -48,9 +45,9 @@ public class Event_boss1_bayunlan : MonoBehaviour
         re = GetComponent<SpriteRenderer>();
 
         transform.localPosition = new Vector3(0,2.4f);
-        GameWorld.Instance.sound_play(wupu);
-    }
+        GameWorld.sound_play(wupu, 0);
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -139,8 +136,10 @@ public class Event_boss1_bayunlan : MonoBehaviour
     public void anim_event()
     {
         var pos = boss_script.boss_grass_get(new Vector2Int(2, 1), new Vector2Int(8, global.本关行数), 1);
-        var a = global.instance_create(bayunchen, pos[0], Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss1_bayunchen>();
-        a.main = this;
+        global.instance_create<Event_boss1_bayunchen>(bayunchen, pos[0], Quaternion.identity, item =>
+        {
+            item.main = this;
+        }, o => { global.sorting_set(o, "layer_boss", 0); });
     }
     private void OnDestroy()
     {

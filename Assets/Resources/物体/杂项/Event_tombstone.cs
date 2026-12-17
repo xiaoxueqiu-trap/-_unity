@@ -9,7 +9,7 @@ public class Event_tombstone : obstancleparent
 {
     [Header("预制体引用")]
     public GameObject obj_dirt_rise;
-
+    public SortingGroup SortingGroup;
     public float dirt_time;
 
     public Vector2Int pos;
@@ -17,23 +17,23 @@ public class Event_tombstone : obstancleparent
 
     private int layer_num;
     private string layer_id;
-
-    protected Transform[] main_child;
+    
+    private Transform[] main_child;
     [Header("main_child下移距离")]
     public float[] main_child_depth;
-    protected Vector3[] main_child_org_pos;
-    protected Vector3[] main_child_change_pos;
-    protected float []main_child_change_pos_speed;
-    protected float[] main_child_change_pos_time;
-    protected float[] main_child_change_pos_alltime;
+    private Vector3[] main_child_org_pos;
+    private Vector3[] main_child_change_pos;
+    private float []main_child_change_pos_speed;
+    private float[] main_child_change_pos_time;
+    private float[] main_child_change_pos_alltime;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         layer_num = grass_script.scr_grass_reversal(0, transform.position.y).y;
         layer_id = "layer_fight_line_mubei_" + layer_num.ToString();
-        GetComponent<SortingGroup>().sortingLayerName = layer_id;
+        SortingGroup.sortingLayerName = layer_id;
 
-        global.instance_create(obj_dirt_rise, main.position, Quaternion.identity, layer_id, 50);
+        global.instance_create<UnitScript>(obj_dirt_rise, main.position, Quaternion.identity, null,o => global.sorting_set(o,"layer_fight_line_bullet_" + layer_num.ToString(),0));
         main_child = new Transform[] { main.transform.GetChild(0).GetChild(0), main.transform.GetChild(1).GetChild(0) };
         main_child_org_pos = new Vector3[] { -new Vector3(0, main_child_depth[0]), -new Vector3(0, main_child_depth[1]) };
         main_child_change_pos_speed = new float[]{global.grass_dy * 2 , global.grass_dy };
@@ -51,7 +51,7 @@ public class Event_tombstone : obstancleparent
         base.Update();
         layer_num = grass_script.scr_grass_reversal(0, transform.position.y).y;
         layer_id = "layer_fight_line_mubei_" + layer_num.ToString();
-        GetComponent<SortingGroup>().sortingLayerName = layer_id;
+        SortingGroup.sortingLayerName = layer_id;
 
         switch (is_ok)
         {
@@ -83,5 +83,12 @@ public class Event_tombstone : obstancleparent
                     is_ok = 2;
                 break;
         }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        //墓碑被吞噬者吃掉 / 被清掉：需求 -1（计数允许为负，不能 clamp，否则会像咖啡豆那样漂移）
+        global.tombstone_num -= 1;
     }
 }

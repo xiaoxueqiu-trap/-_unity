@@ -262,7 +262,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7a2d23677c3fb7439e747cd065c0a1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 2250026109341713723}
   self_transform: {fileID: 0}
+  main: {fileID: 5653096306571568325}
+  is_set_main_ter: 0
   tempt_text: "\u4F60\u4E0D\u80FD\u628A\u690D\u7269\u79CD\u5728\u51B0\u9053\u4E0A"
   "\u540D\u79F0": "\u51B0\u9053"
   spr_ice:

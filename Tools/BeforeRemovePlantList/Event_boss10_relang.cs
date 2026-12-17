@@ -1,0 +1,40 @@
+using Spine;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Entities.UniversalDelegates;
+using UnityEngine;
+
+public class Event_boss10_relang : MonoBehaviour
+{
+    private Animator animator;
+    private Vector3 real_pos;
+    private List<plantparent> plant_list = new List<plantparent>();
+
+    private void Awake()
+    {
+        real_pos = transform.position;
+        var terrain = global.terrian_set(real_pos);
+        transform.position += terrain;
+
+        animator = GetComponent<Animator>();
+        animator.Play("»ð²¨ÀË");
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void event_set()
+    {
+        var _y = grass_script.scr_grass_reversal(0, real_pos.y).y;
+        boss_script.plant_place_set(plant_list, new Vector3Int(1,_y), new Vector3Int(9,_y), new Vector3(global.grass_dx, 0),global.grass_dx * 2);
+        plant_list.Clear();
+    }
+}

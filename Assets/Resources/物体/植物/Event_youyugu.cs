@@ -25,12 +25,12 @@ public class Event_youyugu : plantparent
     [SpineAnimation]
     public string ani_sleep;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -47,7 +47,6 @@ public class Event_youyugu : plantparent
 
     private bool is_fight;
 
-    private GameObject temp_object = null;
 
     Spine.EventData eventData;
     [SpineEvent(dataField: "skeletonAnimation", fallbackToTextField: true)]
@@ -56,13 +55,8 @@ public class Event_youyugu : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -78,6 +72,23 @@ public class Event_youyugu : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //»æÖÆ
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.5f ,0.5f};
 
@@ -104,6 +115,7 @@ public class Event_youyugu : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -153,7 +165,7 @@ public class Event_youyugu : plantparent
                     }
                     else
                     {
-                        ani_time_now -= Time.deltaTime;
+                        ani_time_now -= Time.deltaTime * now_speed;
                     }
                     break;
                 case 1:
@@ -196,8 +208,8 @@ public class Event_youyugu : plantparent
             c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,0,2), c => p_and_z_script.scr_hurt_calculate(atk, c,this, 0,0,2));
         if (a)
         {
-            GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+            GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
         }
-        global.instance_create(obj_pao_part2, transform.GetChild(0).position+new Vector3(0,0.3f), Quaternion.identity, "layer_partical", 0);
+        global.instance_create<UnitScript>(obj_pao_part2, transform.GetChild(0).position+new Vector3(0,0.3f), Quaternion.identity, null, o => { global.sorting_set(o, "layer_partical", 0); });
     }
 }

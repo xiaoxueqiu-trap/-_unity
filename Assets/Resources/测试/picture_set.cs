@@ -3,7 +3,7 @@ using UnityEngine;
 public class PSBLayerController : MonoBehaviour
 {
 
-    private void Start()
+    private void Awake()
     {
         // 示例：隐藏名为"Layer1"的图层
         SetLayerVisible("困惑", false);

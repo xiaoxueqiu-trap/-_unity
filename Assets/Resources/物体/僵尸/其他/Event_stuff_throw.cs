@@ -2,13 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_stuff_throw : MonoBehaviour
+public class Event_stuff_throw : UnitScript
 {
     // Start is called before the first frame update
     public int style = 3;
     //操作scr_stuff_create的必须值
     private bool _is_throw_stuff = true;
-    private bool _is_throw_stuff_on_the_button = true;
     private bool _is_throw_stuff_jump = true;
     private bool _is_throw_stuff_unjump = false;
     private float _is_throw_stuff_unjump_time;
@@ -40,11 +39,11 @@ public class Event_stuff_throw : MonoBehaviour
         _propBlock = new MaterialPropertyBlock();
     }
 
-    void Start()
+    protected override void On_Start_Init()
     {
+
         //操作scr_stuff_create的必须值
         _is_throw_stuff = true;
-        _is_throw_stuff_on_the_button = true;
         _is_throw_stuff_jump = true;
         _is_throw_stuff_unjump = false;
         _is_throw_stuff_unjump_time = 0;
@@ -92,7 +91,9 @@ public class Event_stuff_throw : MonoBehaviour
             // 应用修改
             SpriteRenderer.SetPropertyBlock(_propBlock);
         }
+    
     }
+
     // Update is called once per frame
     void Update()
     {

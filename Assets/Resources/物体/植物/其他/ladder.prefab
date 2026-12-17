@@ -68,11 +68,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   is_use: 1
-  self_transform: {fileID: 0}
+  main: {fileID: 1621330160957690385}
+  main_child: {fileID: 9040888798598406323}
+  this_collider: {fileID: -5546528279545965271}
+  self_transform: {fileID: 5837860284288477502}
   layer_mask:
     serializedVersion: 2
     m_Bits: 62144
-  main: {fileID: 0}
+  plant: {fileID: 0}
 --- !u!1 &3424398733471209808
 GameObject:
   m_ObjectHideFlags: 0

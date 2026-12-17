@@ -131,7 +131,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcdcaff64488bac4583800eab37f412b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 2955803693585616509}
   self_transform: {fileID: 0}
+  main: {fileID: 4023080267681239241}
+  is_set_main_ter: 1
   tempt_text: "\u4F60\u4E0D\u80FD\u628A\u690D\u7269\u79CD\u5728\u5F39\u5751\u4E0A"
   "\u540D\u79F0": "\u5F39\u5751"
   alltime: 180

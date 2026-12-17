@@ -45,11 +45,13 @@ public class Event_boss2star : MonoBehaviour
 
     void destroy()
     {
-        GameWorld.Instance.sound_play(bui);
-        GameWorld.Instance.sound_play(kill);
-        var a = global.instance_create(global.obj_partical, transform.position + new Vector3(0,0.5f), Quaternion.Euler(new Vector3(0, 0, 180)), "layer_partical", 0).GetComponent<Event_partical>();
-        a.anim_name = "Ä§ÀíÉ³ÐÇÐÇ";
-        a.transform.localScale = Vector3.one * 2;
+        GameWorld.sound_play(bui, 0);
+        GameWorld.sound_play(kill, 0);
+        global.instance_create<Event_partical>(global.obj_partical, transform.position + new Vector3(0,0.5f), Quaternion.Euler(new Vector3(0, 0, 180)), item =>
+        {
+            item.Play("Ä§ÀíÉ³ÐÇÐÇ");
+            item.transform.localScale = Vector3.one * 2;
+        }, o => { global.sorting_set(o, "layer_partical", 0); });
         Destroy(gameObject);
     }
 }

@@ -9,6 +9,8 @@ public class Event_terrain : MonoBehaviour
 {
     [Header("预制体引用")]
     [SerializeField] private Zombie_data pujiang;
+    //大波额外僵尸用：普通僵尸数据
+    public Zombie_data 普通僵尸数据 => pujiang;
     [SerializeField] private GameObject obj_fog;
     [SerializeField] private Event_plantwillset plantwillset;
     [SerializeField] private GameObject zombiestartidle;
@@ -22,6 +24,8 @@ public class Event_terrain : MonoBehaviour
     public float[,] _time;
     private float[,] _timespeed;
     public List<plantparent> fuhuo_plants_now = new List<plantparent>();
+    //当前正在发动复活的植物（龙球菌）：判定它自己所在格时忽略它自身
+    [System.NonSerialized] public plantparent fuhuo_caster;
     public enum mood
     {
         无,
@@ -33,25 +37,28 @@ public class Event_terrain : MonoBehaviour
     [System.Serializable]
     public class terrain_info
     {
-        public HashSet<plantparent>[] plants = new HashSet<plantparent>[9]
-            .Select(_ => new HashSet<plantparent>())
+        public List<plantparent>[] plants = new List<plantparent>[9]
+            .Select(_ => new List<plantparent>())
             .ToArray();
-        public HashSet<Event_heye>[] heye = new HashSet<Event_heye>[9]
-            .Select(_ => new HashSet<Event_heye>())
+        public List<Event_heye>[] heye = new List<Event_heye>[9]
+            .Select(_ => new List<Event_heye>())
             .ToArray();
-        public HashSet<Event_huapen>[] huapen = new HashSet<Event_huapen>[9]
-            .Select(_ => new HashSet<Event_huapen>())
+        public List<Event_huapen>[] huapen = new List<Event_huapen>[9]
+            .Select(_ => new List<Event_huapen>())
             .ToArray();
-        public HashSet<plantparent>[] teshu_plant = new HashSet<plantparent>[9]
-            .Select(_ => new HashSet<plantparent>())
+        public List<plantparent>[] teshu_plant = new List<plantparent>[9]
+            .Select(_ => new List<plantparent>())
             .ToArray();
         public GameObject[] toumin_obj = new GameObject[9];
-        public List<plantparent>[] fuhuo_obj = new List<plantparent>[9]
-            .Select(_ => new List<plantparent>())
+        //梦魂：每格固定 5 层 —— 0 特殊地形植物 / 1 零类(底座) / 2 二类(外壳) / 3 一类(本体) / 4 三类
+        public plantparent[][] fuhuo_obj = Enumerable.Range(0, 9)
+            .Select(_ => new plantparent[5])
             .ToArray();
         [Header("地形")]
         public mood[] terrain;
 
+        [Header("该行是什么路：0正常路,1屋顶路,2水路")] 
+        public int line_style = 0;
         //格子上的buff
         public bool[] boss7_fenyin = Enumerable.Repeat(false, 9).ToArray();
     }
@@ -63,6 +70,7 @@ public class Event_terrain : MonoBehaviour
         global.FightDefault();
         global.terrain = this;
         global.本关行数 = terrain_infos.Length;
+        
         global.ui = ui;
         global.tomstone_num = new int[9][];
         for (int i = 0; i < 9; i++)
@@ -106,7 +114,7 @@ public class Event_terrain : MonoBehaviour
         global.fight_data.异变出现概率 = Mathf.Clamp(global.fight_data.异变出现概率, 0f, 100f);
         if (global.fight_data.是否有雾)
         {
-            global.fog = Instantiate(obj_fog, new Vector3(13.5f, -6, 0), Quaternion.identity).GetComponent<Event_fog>();
+            global.fog = global.instance_create<Event_fog>(obj_fog, new Vector3(13.5f, -6, 0), Quaternion.identity, null).return_t;
         }
         else
             global.fog = null;
@@ -170,6 +178,17 @@ public class Event_terrain : MonoBehaviour
             }
         }
         zombie_startidle_create(5, 5);
+
+        //场景里挂载的 UnitScript 统一初始化（Start 一定在所有 Awake 之后）
+        init_scene_units();
+    }
+
+    //obj_terrain 相当于所有场景物体的开端，由它批量调用场景内 UnitScript 的初始化
+    private void init_scene_units()
+    {
+        //场景里挂着的 UnitScript：激活的立即初始化，未激活的等它第一次被启用时由 OnEnable 初始化
+        foreach (var unit in FindObjectsByType<UnitScript>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            unit.mark_scene_object();
     }
     private void LateUpdate()
     {
@@ -200,12 +219,11 @@ public class Event_terrain : MonoBehaviour
                                         if (shuihua)
                                         {
                                             shuihua = false;
-                                            GameWorld.Instance.sound_play(inwater_sound);
+                                            GameWorld.sound_play(inwater_sound);
                                             var str = "layer_fight_line_bullet_" + (j + 1).ToString();
-                                            var part = global.instance_create(global.obj_partical, a.view_pos,
-                                                Quaternion.identity, str, 0).GetComponent<Event_partical>();
-                                            part.anim_name = "水花";
-                                            part.transform.localScale = Vector3.one * 0.6f;
+                                            global.instance_create<Event_partical>(global.obj_partical, a.view_pos, Quaternion.identity,
+                                                item => { item.Play("水花"); },
+                                                o => { global.sorting_set(o, str, 0); o.transform.localScale = Vector3.one * 0.6f; });
                                         }
 
                                         a.kill = true;
@@ -220,13 +238,11 @@ public class Event_terrain : MonoBehaviour
                                     if (shuihua)
                                     {
                                         shuihua = false;
-                                        GameWorld.Instance.sound_play(inwater_sound);
+                                        GameWorld.sound_play(inwater_sound);
                                         var str = "layer_fight_line_bullet_" + (j + 1).ToString();
-                                        var part = global
-                                            .instance_create(global.obj_partical, a.view_pos, Quaternion.identity, str,
-                                                0).GetComponent<Event_partical>();
-                                        part.anim_name = "水花";
-                                        part.transform.localScale = Vector3.one * 0.6f;
+                                        global.instance_create<Event_partical>(global.obj_partical, a.view_pos, Quaternion.identity,
+                                            item => { item.Play("水花"); },
+                                            o => { global.sorting_set(o, str, 0); o.transform.localScale = Vector3.one * 0.6f; });
                                     }
 
                                     a.kill = true;
@@ -300,6 +316,34 @@ public class Event_terrain : MonoBehaviour
         }
     }
 
+    //梦魂层级（固定 5 层）
+    public const int FUHUO_特殊地形 = 0;
+    public const int FUHUO_零类 = 1;
+    public const int FUHUO_二类 = 2;
+    public const int FUHUO_一类 = 3;
+    public const int FUHUO_三类 = 4;
+    public const int FUHUO_LAYER_NUM = 5;
+
+    //植物对应的梦魂层级
+    public static int fuhuo_layer(plantparent p)
+    {
+        if (p == null || p.carddata == null)
+            return FUHUO_一类;
+
+        var c = p.carddata;
+        //能种在特殊地形上的植物（水上）单独一层
+        if (c.水上植物 && c.植物类型 != Card_data.plant_zhonglei.零类)
+            return FUHUO_特殊地形;
+
+        switch (c.植物类型)
+        {
+            case Card_data.plant_zhonglei.零类: return FUHUO_零类;
+            case Card_data.plant_zhonglei.二类: return FUHUO_二类;
+            case Card_data.plant_zhonglei.三类: return FUHUO_三类;
+            default: return FUHUO_一类;
+        }
+    }
+
     public void scr_toumin(Vector3Int pos,Sprite spr,GameObject obj)
     {
         picture_obj[pos.x-1,pos.y-1].SetActive(true);
@@ -307,88 +351,101 @@ public class Event_terrain : MonoBehaviour
         terrain_infos[pos.y - 1].toumin_obj[pos.x - 1] = obj;
     }
 
+    //把一个梦魂记进它占据的每一格的对应层级（主格 + 副格）
+    private void set_fuhuo_slot(Vector3Int cell, int layer, plantparent obj)
+    {
+        if (cell.x < 1 || cell.x > 9 || cell.y < 1 || cell.y > global.本关行数)
+            return;
+        if (cell.y - 1 >= terrain_infos.Length)
+            return;
+
+        var slot = terrain_infos[cell.y - 1].fuhuo_obj[cell.x - 1];
+        var old = slot[layer];
+        if (old != null && old != obj)
+        {
+            if (old.gameObject != null && old.gameObject.activeSelf)
+            {
+                //同层已有“复活后还活着”的植物：只顶替这一格的梦魂记录，不销毁植物本身
+                //（比如龙球菌爆炸后自己死亡，登记进待复活名单，不能把刚复活的植物顶掉）
+            }
+            else
+            {
+                //同层替换：旧梦魂主副格的记录一起清掉
+                dis_fuhuo(old);
+                old.is_fuhuo = true;    // 让它的 OnDestroy 不再走 dis_fuhuo
+                if (old.gameObject != null)
+                    Destroy(old.gameObject);
+            }
+        }
+        slot[layer] = obj;
+    }
+
+    //找这一格里同层级、还活着的植物（找不到返回 null）
+    private plantparent find_live_layer(Vector3Int cell, int layer, plantparent exclude)
+    {
+        var info = terrain_infos[cell.y - 1];
+        var col = cell.x - 1;
+
+        for (int i = 0; i < info.plants[col].Count; i++)
+        {
+            var p = info.plants[col][i];
+            if (p != null && p != exclude && p.gameObject.activeSelf && fuhuo_layer(p) == layer)
+                return p;
+        }
+        for (int i = 0; i < info.teshu_plant[col].Count; i++)
+        {
+            var p = info.teshu_plant[col][i];
+            if (p != null && p != exclude && p.gameObject.activeSelf && fuhuo_layer(p) == layer)
+                return p;
+        }
+        for (int i = 0; i < info.heye[col].Count; i++)
+        {
+            var p = info.heye[col][i];
+            if (p != null && p != exclude && p.gameObject.activeSelf && fuhuo_layer(p) == layer)
+                return p;
+        }
+        for (int i = 0; i < info.huapen[col].Count; i++)
+        {
+            var p = info.huapen[col][i];
+            if (p != null && p != exclude && p.gameObject.activeSelf && fuhuo_layer(p) == layer)
+                return p;
+        }
+        return null;
+    }
+
     public void scr_fuhuo(Vector3Int pos, plantparent obj)
     {
-        var ter = terrain_infos[pos.y - 1].fuhuo_obj[pos.x - 1];
-        
-        if(ter.Count <= 0)
-            for(var i = 0; i < 3; i++)
-                ter.Add(null);
-        // 地形植物
-        if (obj.carddata.水上植物 && obj.carddata.植物类型 != Card_data.plant_zhonglei.零类)
-        {
-            var heye = ter[0];
-            ter[0] = obj;
-            if (heye != null)
-            {
-                heye.is_fuhuo = true; // 让它的 OnDestroy 不走 dis_fuhuo
-                Destroy(heye.gameObject);
-            }
-
-            obj.fuhuo_pos = pos;
+        if (obj == null || obj.carddata == null)
             return;
-        }
-        
-        // 零类：固定放索引 0，已有就替换
-        if (obj.carddata.植物类型 == Card_data.plant_zhonglei.零类)
+
+        var layer = fuhuo_layer(obj);
+
+        //当前格已有同层级、还活着的植物：自己不加入待复活名单（中间格的复活植物和周围一样保留复活状态）
+        foreach (var cell in obj.grasspos_all())
         {
-            var heye = ter[1];
-            ter[1] = obj;
-            if (heye != null)
-            {
-                heye.is_fuhuo = true;        // 让它的 OnDestroy 不走 dis_fuhuo
-                Destroy(heye.gameObject);
-            }
-            
-            obj.fuhuo_pos = pos;
-            return;
-        }
-        
-        if (obj.carddata.植物类型 == Card_data.plant_zhonglei.二类)
-        {
-            var heye = ter[2];
-            ter[2] = obj;
-            if (heye != null)
-            {
-                heye.is_fuhuo = true; // 让它的 OnDestroy 不走 dis_fuhuo
-                Destroy(heye.gameObject);
-            }
+            if (cell.x < 1 || cell.x > 9 || cell.y < 1 || cell.y > global.本关行数)
+                continue;
+            if (cell.y - 1 >= terrain_infos.Length)
+                continue;
 
-            obj.fuhuo_pos = pos;
-            return;
-        }
-
-// 从索引 1 开始找：空位 → 同类型替换 → 追加
-        for (int i = 3; i < ter.Count; i++)
-        {
-            var slot = ter[i];
-
-            if (slot == null)
+            if (find_live_layer(cell, layer, obj) != null)
             {
-                ter[i] = obj;
-                obj.fuhuo_pos = pos;
-                return;
-            }
-
-            if (slot.carddata.植物类型 == obj.carddata.植物类型)
-            {
-                if (slot.longqiujun_skill)
-                {
-                    obj.is_fuhuo = true;        // 让它的 OnDestroy 不走 dis_fuhuo
+                obj.is_fuhuo = true;
+                if (obj.gameObject != null)
                     Destroy(obj.gameObject);
-                }
-                else
-                {
-                    ter[i] = obj;
-                    Destroy(slot.gameObject);
-                    obj.fuhuo_pos = pos;
-                }
                 return;
             }
         }
 
-// 没找到：追加
-        ter.Add(obj);
+        obj.fuhuo_cells.Clear();
+
+        //主格 + 其它占格都写同一层（多格植物占多格梦魂）
+        foreach (var cell in obj.grasspos_all())
+        {
+            set_fuhuo_slot(cell, layer, obj);
+            obj.fuhuo_cells.Add(cell);
+        }
+
         obj.fuhuo_pos = pos;
     }
 
@@ -401,133 +458,295 @@ public class Event_terrain : MonoBehaviour
 
     public void dis_fuhuo(plantparent obj)
     {
-        var ter = terrain_infos[obj.fuhuo_pos.y - 1].fuhuo_obj[obj.fuhuo_pos.x - 1];
-        if(ter.Count <= 0)
+        if (obj == null)
             return;
-        
-        if (obj.carddata.水上植物 && obj.carddata.植物类型 != Card_data.plant_zhonglei.零类)
-            ter[0] = null;
-        else if (obj.carddata.植物类型 == Card_data.plant_zhonglei.零类)
-            ter[1] = null;
-        else if (obj.carddata.植物类型 == Card_data.plant_zhonglei.二类)
-            ter[2] = null;
-        else
-            ter.Remove(obj);
+
+        var cleared = false;
+
+        if (obj.fuhuo_cells != null)
+        {
+            for (int i = 0; i < obj.fuhuo_cells.Count; i++)
+            {
+                var cell = obj.fuhuo_cells[i];
+                if (cell.x < 1 || cell.x > 9 || cell.y < 1 || cell.y > global.本关行数)
+                    continue;
+                if (cell.y - 1 >= terrain_infos.Length)
+                    continue;
+
+                var slot = terrain_infos[cell.y - 1].fuhuo_obj[cell.x - 1];
+                for (int l = 0; l < FUHUO_LAYER_NUM; l++)
+                {
+                    if (slot[l] == obj)
+                    {
+                        slot[l] = null;
+                        cleared = true;
+                    }
+                }
+            }
+            obj.fuhuo_cells.Clear();
+        }
+
+        //兼容：没有记录占格时按主格清
+        if (!cleared && obj.fuhuo_pos.x >= 1 && obj.fuhuo_pos.x <= 9 &&
+            obj.fuhuo_pos.y >= 1 && obj.fuhuo_pos.y <= global.本关行数)
+        {
+            var slot = terrain_infos[obj.fuhuo_pos.y - 1].fuhuo_obj[obj.fuhuo_pos.x - 1];
+            for (int l = 0; l < FUHUO_LAYER_NUM; l++)
+            {
+                if (slot[l] == obj)
+                    slot[l] = null;
+            }
+        }
     }
+
+
 
     public void make_fuhuo(Vector3Int pos)
     {
-        if(pos.x < 1 || pos.x > 9 || pos.y < 1 || pos.y > global.本关行数)
+        if (pos.x < 1 || pos.x > 9 || pos.y < 1 || pos.y > global.本关行数)
             return;
-        var haveplant = 0;
-        var real_pos = grass_script.scr_grass(pos.x, pos.y);
-        var inf = terrain_infos[pos.y - 1];
-        var ter = inf.fuhuo_obj[pos.x - 1];
-        if(ter.Count <= 0)
+
+        var info = terrain_infos[pos.y - 1];
+        var slot = info.fuhuo_obj[pos.x - 1];
+
+        bool any = false;
+        for (int i = 0; i < FUHUO_LAYER_NUM; i++)
+            if (slot[i] != null) { any = true; break; }
+        if (!any)
             return;
-        //判断特殊地形
-        var info = global.terrain.terrain_infos[pos.y - 1];
+
         var obs = info.terrain[pos.x - 1];
+
         if (obs != mood.无)
         {
-            if(obs == mood.不可部署)
+            if (obs == mood.不可部署)
                 return;
+
+            if (info.heye[pos.x - 1].Count <= 0 && info.huapen[pos.x - 1].Count <= 0)
+            {
+                //特殊地形植物层
+                if (obs == mood.水 && slot[FUHUO_特殊地形] != null)
+                {
+                    try_fuhuo(slot[FUHUO_特殊地形]);
+                    if (slot[FUHUO_二类] != null && slot[FUHUO_特殊地形].carddata.植物名字 == "猫尾草")
+                        try_fuhuo(slot[FUHUO_二类]);
+                    return;
+                }
+
+                //底座层
+                if (slot[FUHUO_零类] == null)
+                    return;
+                try_fuhuo(slot[FUHUO_零类]);
+            }
+        }
+
+        //本体 / 外壳层：二类、一类、三类
+        for (int layer = FUHUO_二类; layer <= FUHUO_三类; layer++)
+        {
+            var plant = slot[layer];
+            if (plant == null)
+                continue;
+
+            try_fuhuo(plant);
+        }
+    }
+
+    //尝试复活一株梦魂：多格梦魂要求它占的每一格都能复活
+    private bool try_fuhuo(plantparent ghost)
+    {
+        if (ghost == null)
+            return false;
+
+        //同帧防重：一次爆炸 3×3 会对同一株多格梦魂多次触发
+        if (ghost.fuhuo_check_frame == Time.frameCount)
+            return false;
+        ghost.fuhuo_check_frame = Time.frameCount;
+
+        if (ghost.gameObject != null && ghost.gameObject.activeSelf)
+            return false;
+
+        var cells = ghost.fuhuo_cells;
+        if (cells != null && cells.Count > 0)
+        {
+            for (int i = 0; i < cells.Count; i++)
+                if (!cell_can_fuhuo(ghost, cells[i]))
+                    return false;
+        }
+        else
+        {
+            if (!cell_can_fuhuo(ghost, ghost.fuhuo_pos))
+                return false;
+        }
+
+        fuhuo_plant(ghost);
+        return true;
+    }
+
+    //这一格能不能让这株梦魂复活（条件与原 make_fuhuo 一致）
+    private bool cell_can_fuhuo(plantparent ghost, Vector3Int cell)
+    {
+        if (ghost == null || ghost.carddata == null)
+            return false;
+        if (cell.x < 1 || cell.x > 9 || cell.y < 1 || cell.y > global.本关行数)
+            return false;
+        if (cell.y - 1 >= terrain_infos.Length)
+            return false;
+
+        var info = terrain_infos[cell.y - 1];
+        int layer = fuhuo_layer(ghost);
+
+        //该格这一层里必须真的登记着这个梦魂
+        if (info.fuhuo_obj[cell.x - 1][layer] != ghost)
+            return false;
+
+        var obs = info.terrain[cell.x - 1];
+        if (obs == mood.不可部署)
+            return false;
+
+        bool has_base = info.heye[cell.x - 1].Count > 0 || info.huapen[cell.x - 1].Count > 0;
+
+        if (obs != mood.无)
+        {
+            if (layer == FUHUO_特殊地形)
+            {
+                if (has_base)
+                    return false;
+                //该格已有活着的特殊地形植物（同层）时，不能再复活一个
+                if (info.teshu_plant[cell.x - 1].Count > 0)
+                    return false;
+            }
+            else if (layer == FUHUO_零类)
+            {
+                if (has_base)
+                    return false;
+                //底座上面已有其他活着的植物（猫尾草等特殊地形植物、本体植物等）时，底座不能复活
+                if (info.plants[cell.x - 1].Count > 0 || info.teshu_plant[cell.x - 1].Count > 0)
+                    return false;
+                //水上若有特殊地形植物梦魂，先复活它而不是底座
+                if (obs == mood.水 && info.fuhuo_obj[cell.x - 1][FUHUO_特殊地形] != null)
+                    return false;
+            }
             else
             {
-                if (inf.heye[pos.x - 1].Count <= 0 && inf.huapen[pos.x - 1].Count <= 0)
+                //本体/外壳：特殊地形上要有底座。
+                //底座还是梦魂时，先把这一格的底座复活（try_fuhuo 同帧防重，不会复活多次），
+                //否则加农炮这类占多格的梦魂会因为副格底座还没活而判成不能复活。
+                if (!has_base)
                 {
-                    if (obs == mood.水 && ter[0] != null)
+                    var base_ghost = info.fuhuo_obj[cell.x - 1][FUHUO_零类];
+                    if (base_ghost != null)
+                        try_fuhuo(base_ghost);
+
+                    has_base = info.heye[cell.x - 1].Count > 0 || info.huapen[cell.x - 1].Count > 0;
+                }
+
+                //二类（南瓜头）只能种在猫尾草上（其它特殊地形植物如水草不行）
+                bool has_maoweicao = false;
+                var teshu = info.teshu_plant[cell.x - 1];
+                for (int ti = 0; ti < teshu.Count; ti++)
+                {
+                    var tp = teshu[ti];
+                    if (tp != null && tp.carddata != null && tp.carddata.植物名字 == "猫尾草")
                     {
-                        fuhuo_plant(ter[0]);
-                        if(ter[2] != null && ter[0].carddata.植物名字 == "猫尾草")
-                            fuhuo_plant(ter[2]);
-                        return;
+                        has_maoweicao = true;
+                        break;
                     }
-                
-                    if (ter[1] == null)
-                        return;
-                    else
-                    {
-                        fuhuo_plant(ter[1]);
-                    }
+                }
+                bool can_stand = has_base || (layer == FUHUO_二类 && has_maoweicao);
+                if (!can_stand)
+                    return false;
+            }
+        }
+        else
+        {
+            //普通地面：特殊地形植物层 / 底座层不参与复活
+            if (layer == FUHUO_特殊地形 || layer == FUHUO_零类)
+                return false;
+        }
+
+        var real_pos = grass_script.scr_grass(cell.x, cell.y);
+
+        //障碍物
+        var count = Physics.OverlapSphereNonAlloc(real_pos, 0.1f, _buffer, LayerMask.GetMask("obstancle", "zombie_obstancle", "bindao"));
+        for (var i = 0; i < count; i++)
+        {
+            if (collision_script.obstancle_all.TryGetValue(_buffer[i], out var component))
+            {
+                if (!(ghost.carddata.前提更换的类型 == Card_data.plant_zhonglei.障碍物 && ghost.carddata.前提更换的植物 == component.名称))
+                    return false;
+                return true;
+            }
+            else if (collision_script.collision_all.TryGetValue(_buffer[i], out var component2))
+            {
+                if (component2 is zombie_obstancle obs2)
+                {
+                    if (!(ghost.carddata.前提更换的类型 == Card_data.plant_zhonglei.障碍物 && ghost.carddata.前提更换的植物 == obs2.名称))
+                        return false;
+                    return true;
                 }
             }
         }
 
-        for (int fuhuo_num = 2; fuhuo_num < ter.Count; fuhuo_num++)
+        //透明体
+        var toumin_obj = info.toumin_obj[cell.x - 1];
+        if (toumin_obj != null)
         {
-            if(fuhuo_num == 2)
-                if(ter[2] == null)
+            if (toumin_obj != ghost.plant_self_obj)
+                return false;
+            info.toumin_obj[cell.x - 1] = null;
+            return true;
+        }
+
+        //已有植物
+        var plants = info.plants[cell.x - 1];
+        if (plants.Count > 0)
+        {
+            foreach (var plant in plants)
+            {
+                if (plant == null)
                     continue;
-            //判断障碍物
-            var count = Physics.OverlapSphereNonAlloc(real_pos, 0.1f, _buffer, LayerMask.GetMask("obstancle", "zombie_obstancle", "bindao"));
-            for (var i = 0; i < count; i++)
-            {
-                if (collision_script.obstancle_all.TryGetValue(_buffer[i], out var component))
-                {
-                    haveplant = 1;
-                    if (ter[fuhuo_num].carddata.前提更换的类型 == Card_data.plant_zhonglei.障碍物 && ter[fuhuo_num].carddata.前提更换的植物 == component.名称)
-                    {
-                        haveplant = -1;
-                        break;
-                    }
-                }
-                else if (collision_script.collision_all.TryGetValue(_buffer[i], out var component2))
-                {
-                    if (component2 is zombie_obstancle)
-                    {
-                        haveplant = 1;
-                        if (ter[fuhuo_num].carddata.前提更换的类型 == Card_data.plant_zhonglei.障碍物 && ter[fuhuo_num].carddata.前提更换的植物 == component.名称)
-                        {
-                            haveplant = -1;
-                            break;
-                        }
-                    }
-                }
+                //正在发动复活的龙球菌自身不算占位
+                if (plant == fuhuo_caster)
+                    continue;
+                if (ghost.carddata.不能种在某种植物上 == plant.carddata.植物名字)
+                    return false;
+                if (ghost.carddata.不能种在某种类型上 == plant.carddata.植物类型)
+                    return false;
             }
+        }
 
-            if (haveplant == 0)
+        return true;
+    }
+
+    //正常死亡时：清掉同层里残留的梦魂（多格梦魂主副格一起清）
+    public void clear_fuhuo_same_layer(plantparent obj)
+    {
+        if (obj == null || obj.carddata == null)
+            return;
+
+        var layer = fuhuo_layer(obj);
+        foreach (var cell in obj.grasspos_all())
+        {
+            if (cell.x < 1 || cell.x > 9 || cell.y < 1 || cell.y > global.本关行数)
+                continue;
+            if (cell.y - 1 >= terrain_infos.Length)
+                continue;
+
+            var slot = terrain_infos[cell.y - 1].fuhuo_obj[cell.x - 1];
+            var ghost = slot[layer];
+            if (ghost != null && ghost != obj)
             {
-                //透明
-                var toumin_obj = info.toumin_obj[pos.x - 1];
-                if (toumin_obj != null)
-                {
-                    if (toumin_obj != ter[fuhuo_num].plant_self_obj)
-                    {
-                        continue;
-                    }
-                    else
-                    {
-                        info.toumin_obj[pos.x - 1] = null;
-                        fuhuo_plant(ter[fuhuo_num]);
-                        break;
-                    }
-                }
-
-                //植物
-                var plants = info.plants[pos.x - 1];
-                if (plants.Count > 0)
-                {
-                    foreach (var plant in plants)
-                    {
-                        if (ter[fuhuo_num].carddata.不能种在某种植物上 == plant.carddata.植物名字)
-                        {
-                            haveplant = 1;
-                            break;
-                        }
-                        if (ter[fuhuo_num].carddata.不能种在某种类型上 == plant.carddata.植物类型)
-                        {
-                            haveplant = 1;
-                            break;
-                        }
-                    }
-                }
-
-                if (haveplant != 1)
-                    fuhuo_plant(ter[fuhuo_num]);
+                //复活后还活着的植物不是梦魂，不能清
+                if (ghost.gameObject != null && ghost.gameObject.activeSelf)
+                    continue;
+                dis_fuhuo(ghost);
+                ghost.is_fuhuo = true;
+                if (ghost.gameObject != null)
+                    Destroy(ghost.gameObject);
             }
         }
     }
+
     private void fuhuo_plant(plantparent plant)
     {
         if(plant.longqiujun_skill)
@@ -599,7 +818,11 @@ public class Event_terrain : MonoBehaviour
                     pos += new Vector3(Random.Range(-grass_smalloffset, grass_smalloffset), Random.Range(-grass_smalloffset, grass_smalloffset));
                     currentIndex++;
                 }
-                Instantiate(zombiestartidle, pos, Quaternion.identity).GetComponent<Event_zombiestart_idle>().zombie_data = zombie;
+                global.instance_create<Event_zombiestart_idle>(zombiestartidle, pos, Quaternion.identity,
+                    item =>
+                    {
+                        item.zombie_data = zombie;
+                    });
             }
         }
     }

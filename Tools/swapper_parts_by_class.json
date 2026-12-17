@@ -1,0 +1,160 @@
+{
+  "Event_binche": {
+    "Zombie_zamboni_1": [
+      "Zombie_zamboni_1",
+      "Zombie_zamboni_1_damage1",
+      "Zombie_zamboni_1_damage2"
+    ],
+    "Zombie_zamboni_2": [
+      "Zombie_zamboni_2",
+      "Zombie_zamboni_2_damage1",
+      "Zombie_zamboni_2_damage2"
+    ]
+  },
+  "Event_xiaochou": {
+    "Zombie_jackbox_outerarm_lower": [
+      "Zombie_jackbox_outerarm_lower",
+      "Zombie_jackbox_outerarm_lower2"
+    ]
+  },
+  "Event_xiaogui": {
+    "Zombie_imp_arm1": [
+      "Zombie_imp_arm1",
+      "Zombie_imp_arm1_bone"
+    ]
+  },
+  "Event_juren": {
+    "Zombie_gargantuar_outerarm_lower": [
+      "Zombie_gargantuar_outerarm_lower",
+      "Zombie_gargantuar_outerarm_lower2"
+    ],
+    "anim_head1": [
+      "Zombie_gargantuar_head",
+      "Zombie_gargantuar_head2",
+      "Zombie_gargantuar_head2_redeye",
+      "Zombie_gargantuar_head_redeye"
+    ]
+  },
+  "Event_futi": {
+    "Zombie_ladder_outerarm_upper": [
+      "Zombie_ladder_outerarm_upper",
+      "Zombie_ladder_outerarm_upper2"
+    ]
+  },
+  "Event_toulan": {
+    "Zombie_catapult_siding": [
+      "Zombie_catapult_siding",
+      "Zombie_catapult_siding_damage"
+    ],
+    "Zombie_catapult_pole": [
+      "Zombie_catapult_pole_withball",
+      "Zombie_catapult_pole2",
+      "Zombie_catapult_pole_damage2",
+      "Zombie_catapult_pole_damage_withball"
+    ],
+    "Zombie_catapult_pole2": [
+      "Zombie_catapult_pole",
+      "Zombie_catapult_pole_damage"
+    ]
+  },
+  "Event_chengan": {
+    "Zombie_polevaulter_outerarm_upper": [
+      "Zombie_polevaulter_outerarm_upper",
+      "Zombie_polevaulter_outerarm_upper2"
+    ]
+  },
+  "Event_luzhang": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "Event_pujiang": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "Event_qizhi": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ],
+    "Zombie_flag": [
+      "Zombie_flag3",
+      "Zombie_flag"
+    ]
+  },
+  "Event_tiemen": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "Event_tiemenluzhang": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "Event_tietong": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "Event_tietongtiemen": {
+    "Zombie_outerarm_upper": [
+      "Zombie_outerarm_upper",
+      "Zombie_outerarm_upper2"
+    ]
+  },
+  "Event_ganlanqiu": {
+    "zombie_football_leftarm_upper": [
+      "Zombie_football_leftarm_upper",
+      "zombie_football_leftarm_upper2"
+    ]
+  },
+  "Event_qiqiu": {
+    "Zombie_balloon_outerarm_upper": [
+      "Zombie_balloon_outerarm_upper",
+      "Zombie_balloon_outerarm_upper2"
+    ]
+  },
+  "Event_haitun": {
+    "Zombie_dolphinrider_outerarm_upper": [
+      "Zombie_dolphinrider_outerarm_upper",
+      "Zombie_dolphinrider_outerarm_upper2"
+    ]
+  },
+  "Event_qianshui": {
+    "Zombie_snorkle_outerarm_upper": [
+      "Zombie_snorkle_outerarm_upper",
+      "Zombie_snorkle_outerarm_upper2"
+    ]
+  },
+  "Event_kuanggong": {
+    "Zombie_digger_outerarm_upper": [
+      "Zombie_digger_outerarm_upper",
+      "Zombie_digger_outerarm_upper2"
+    ]
+  },
+  "Event_wuwang": {
+    "Zombie_Jackson_outerarm_upper": [
+      "Zombie_Jackson_outerarm_upper",
+      "Zombie_Jackson_outerarm_upper2"
+    ]
+  },
+  "Event_dubao": {
+    "Zombie_paper_leftarm_upper": [
+      "Zombie_paper_leftarm_upper",
+      "Zombie_paper_leftarm_upper2"
+    ]
+  },
+  "Event_tiaotiao": {
+    "Zombie_pogo_outerarm_upper": [
+      "Zombie_pogo_outerarm_upper",
+      "Zombie_pogo_outerarm_upper2"
+    ]
+  }
+}

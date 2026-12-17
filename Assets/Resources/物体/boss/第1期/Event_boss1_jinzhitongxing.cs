@@ -12,8 +12,7 @@ public class Event_boss1_jinzhitongxing : MonoBehaviour
     private Animator animator;
     private Vector3 real_pos;
     private Vector3 terrain;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
         animator.Play("½ûÖ¹Í¨ÐÐ");
@@ -33,7 +32,7 @@ public class Event_boss1_jinzhitongxing : MonoBehaviour
 
     public void event_set()
     {
-        GameWorld.Instance.sound_play(biu);
+        GameWorld.sound_play(biu, 0);
         boss_script.plant_kill(real_pos - new Vector3(global.grass_dx, 0), real_pos + new Vector3(global.grass_dx, 0));
     }
 }

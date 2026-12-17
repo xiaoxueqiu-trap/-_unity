@@ -82,7 +82,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_SpriteSortPoint: 0
 --- !u!1 &1980089070076035401
 GameObject:
@@ -173,7 +173,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_SpriteSortPoint: 0
 --- !u!210 &5129493825889344556
 SortingGroup:
@@ -185,7 +185,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_SortAtRoot: 0
 --- !u!114 &-2532464043000945071
 MonoBehaviour:
@@ -199,15 +199,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f0aaeac6193ea446a7eb8151c94d6cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  obj_plantwillset: {fileID: 4921363039519971109, guid: b79ab87ea3bf62341b28464ec0010257, type: 3}
+  card_image: {fileID: 8429322344505572705}
   snd_seedlift: {fileID: 8300000, guid: b41c6a6103e7c344a9e6d9f6967ff64e, type: 3}
   card_data: {fileID: 0}
+  zombie_data: {fileID: 0}
+  is_longcard_card: 0
+  serial_choose_num: 0
   is_click: 0
   is_imitate: 0
+  sprre: {fileID: 7183617375160116483}
+  cardre: {fileID: -2971902116178338854}
+  count_text: {fileID: 7320877922934060119}
+  sqr: {fileID: 7598275783328135258}
+  sqr2: {fileID: 6540116535587169126}
   firstcd: 0
   cd: 0
   cost: 0
-  tb: {fileID: 0}
+  disappear_time: -1
   is_no_count: 1
   is_no_cd: 1
   is_once: 1
@@ -316,7 +324,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_SpriteSortPoint: 0
 --- !u!1 &3282623797564262889
 GameObject:
@@ -400,7 +408,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_SpriteSortPoint: 0
 --- !u!1 &4707851729172220337
 GameObject:
@@ -459,7 +467,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 2100000, guid: 96080b63f07fab20e0c8d5c06ead2364, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -504,7 +512,7 @@ MonoBehaviour:
   m_text: 49
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 96080b63f07fab20e0c8d5c06ead2364, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

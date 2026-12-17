@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3299350119266461619}
   - component: {fileID: 8796353962610008895}
   - component: {fileID: 4878643263994721721}
+  - component: {fileID: 5472193078872136}
   m_Layer: 0
   m_Name: obj_boss1hudie
   m_TagString: Untagged
@@ -130,3 +131,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!210 &5472193078872136
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3770183561400963023}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

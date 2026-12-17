@@ -7,13 +7,18 @@ using UnityEngine;
 
 public class Event_boss10_relang : MonoBehaviour
 {
-    protected Collider[] _buffer = new Collider[1000]; // Ô¤·ÖÅä»º³åÇø
     private Animator animator;
-    // Start is called before the first frame update
-    void Start()
+    private Vector3 real_pos;
+
+    private void Awake()
     {
+        real_pos = transform.position;
+        var terrain = global.terrian_set(real_pos);
+        transform.position += terrain;
+
         animator = GetComponent<Animator>();
         animator.Play("»ð²¨ÀË");
+
     }
 
     // Update is called once per frame
@@ -27,9 +32,7 @@ public class Event_boss10_relang : MonoBehaviour
 
     public void event_set()
     {
-        Func<plantparent, bool> funcp = c => (!c.is_delete_this);
-        Func<zombieparent, bool> funcz = _ => true;
-        collision_script.scr_collision_line_justify(transform.position, transform.position + new Vector3(global.grass_dx * 4.5f, 0),false, _buffer, LayerMask.GetMask("plant", "plant2"), funcp, funcz, -2, gameObject,
-            c => {c.end_pos += new Vector3(global.grass_dx, 0, 0); });
+        var _y = grass_script.scr_grass_reversal(0, real_pos.y).y;
+        boss_script.plant_place_set(new Vector3Int(1,_y), new Vector3Int(9,_y), new Vector3(global.grass_dx, 0),global.grass_dx * 2);
     }
 }

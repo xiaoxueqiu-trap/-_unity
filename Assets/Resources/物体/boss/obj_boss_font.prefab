@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9067422727921854676}
   - component: {fileID: 4169387139990204831}
   - component: {fileID: 564051241668532242}
+  - component: {fileID: 2483876675265029}
   m_Layer: 0
   m_Name: obj_boss_font
   m_TagString: Untagged
@@ -99,3 +100,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spriteRenderer: {fileID: 4169387139990204831}
   _time: 2
+--- !u!210 &2483876675265029
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8323401464796256146}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

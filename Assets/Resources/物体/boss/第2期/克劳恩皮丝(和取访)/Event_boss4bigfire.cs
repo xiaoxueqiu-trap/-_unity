@@ -6,7 +6,7 @@ public class Event_boss4bigfire : MonoBehaviour
 {
     [Header("预制体引用")]
     public GameObject obj_boss4huodan;
-    public Event_boss5 qufang;
+    public Event_boss4qufang qufang;
     private bool is_ok = false;
     public float alltime = 0.5f;
 
@@ -31,10 +31,12 @@ public class Event_boss4bigfire : MonoBehaviour
             if (temp_time < 0)
             {
                 temp_time = jiange_time;
-                var a = global.instance_create(obj_boss4huodan, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, "layer_boss", 0).GetComponent<Event_boss4qufangfire>();
-                a.change_pos_speed = 10f;
-                a.goal_pos = qufang.transform.position + qufang.terrain;
-                a.style = 1;
+                global.instance_create<Event_boss4qufangfire>(obj_boss4huodan, transform.position + new Vector3(-0.3f, 0.3f), Quaternion.identity, item =>
+                {
+                    item.change_pos_speed = 10f;
+                    item.goal_pos = qufang.transform.position + qufang.terrain;
+                    item.style = 1;
+                }, o => { global.sorting_set(o, "layer_boss", 0); });
             }
         }
     }

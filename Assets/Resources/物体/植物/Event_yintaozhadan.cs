@@ -20,17 +20,16 @@ public class Event_yintaozhadan : plantparent
     [SpineAnimation]
     public string ani_idle;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
     private float anim_speed;
-    private int ani_action;
 
     [Header("…À∫¶")]
     public float atk = 1800;
@@ -38,31 +37,44 @@ public class Event_yintaozhadan : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
-
+        
+        unbeatable = true;
         init();
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
+        if (carddata != null)
+        {
+            animation_script.animation_play(spineAnimationState,0, ani_idle, true, anim_speed);
+            GameWorld.sound_play(launch_sound);
+
+            //ªÊ÷∆
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         anim_speed = 0.5f;
 
         //∂Øª≠±‰¡ø
-        ani_action = 0;
-
         animation_script.animation_play(spineAnimationState,0, ani_idle, true, anim_speed);
-        GameWorld.Instance.sound_play(launch_sound);
+        GameWorld.sound_play(launch_sound);
         //ªÊ÷∆
         color_calculate();
         if (_renderer != null)
@@ -71,6 +83,7 @@ public class Event_yintaozhadan : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -105,10 +118,12 @@ public class Event_yintaozhadan : plantparent
     }
     private void Boom()
     {
-        GameWorld.Instance.sound_play(fight_sound);
-        var a = global.instance_create(global.obj_partical, view_pos + new Vector3(0,0.3f), Quaternion.identity, "layer_partical", 1).GetComponent<Event_partical>();
-        a.anim_name = "”£Ã“±¨’®";
-        a.transform.localScale = new Vector3(0.8f, 0.8f);
+        GameWorld.sound_play(fight_sound);
+        global.instance_create<Event_partical>(global.obj_partical, view_pos + new Vector3(0,0.3f), Quaternion.identity, item =>
+        {
+            item.Play("”£Ã“±¨’®");
+            item.transform.localScale = new Vector3(0.8f, 0.8f);
+        }, o => { global.sorting_set(o, "layer_partical", 1); });
         global.main_camera.shake_camera(0.1f, new Vector4(0.04f, 0.07f, 0f, 0.02f));
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.unhit_rank <= 2);

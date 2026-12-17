@@ -28,31 +28,24 @@ public class Event_win : MonoBehaviour
 
     public bool click = false;
     private bool _is_throw_stuff = true;
-    [HideInInspector] public Rigidbody2D _rigidbody2D;
-    [HideInInspector] public BoxCollider boxcollider;
-    // Start is called before the first frame update
+    public Rigidbody2D _rigidbody2D;
+    public SpriteRenderer re;
     private void Awake()
     {
         win_stuff = transform.GetChild(0);
         win_back = transform.GetChild(1).gameObject;
-        boxcollider = GetComponent<BoxCollider>();
-    }
-    void Start()
-    {
+
         endPoint = global.main_camera_pos + new Vector3(0, 1, 10);
 
-        //操作scr_stuff_create的必须值
-        _rigidbody2D = GetComponent<Rigidbody2D>();
     }
-
     // Update is called once per frame
     void Update()
     {
         if (click)
         {
-            if (win_stuff.GetComponent<SpriteRenderer>().color != Color.white)
+            if (re.color != Color.white)
             {
-                win_stuff.GetComponent<SpriteRenderer>().color = Color.white;
+                re.color = Color.white;
             }
             if(win_back != null)
                 Destroy(win_back);
@@ -73,13 +66,13 @@ public class Event_win : MonoBehaviour
                     if (rank < 3)
                     {
                         rank += 1;
-                        global.instance_create(四向, transform.position, Quaternion.identity, "Default", 0, transform);
+                        global.instance_create<UnitScript>(四向, transform.position, Quaternion.identity, null, o => { o.transform.SetParent(transform);; global.sorting_set(o, "Default", 0); });
                         _time = alltime;
                     }
                     else
                     {
-                        endobj = global.instance_create(发光, transform.position, Quaternion.identity, "Default", 0, transform);
-                        global.instance_create(四向, transform.position, Quaternion.identity, "Default", 0, transform);
+                        endobj = global.instance_create<UnitScript>(发光, transform.position, Quaternion.identity, null, o => { o.transform.SetParent(transform);; global.sorting_set(o, "Default", 0); }).return_obj;
+                        global.instance_create<UnitScript>(四向, transform.position, Quaternion.identity, null, o => { o.transform.SetParent(transform);; global.sorting_set(o, "Default", 0); });
                         endobj.GetComponent<Event_endwin>().main = gameObject;
                     }
                 }
@@ -92,9 +85,9 @@ public class Event_win : MonoBehaviour
             black_time += Time.deltaTime * Mathf.PI * 2;
             float t = Mathf.Abs(Mathf.Sin(black_time));
             float smoothT = Mathf.Lerp(0.3f, 1f, t);
-            win_stuff.GetComponent<SpriteRenderer>().color = new Color(smoothT, smoothT, smoothT, 1);
+            re.color = new Color(smoothT, smoothT, smoothT, 1);
 
-            if (GetComponent<Rigidbody2D>())
+            if (_rigidbody2D)
             {
                 if (_is_throw_stuff)
                 {
@@ -105,7 +98,7 @@ public class Event_win : MonoBehaviour
 
                 if (_rigidbody2D.velocity.y <= -2.4f)
                 {
-                    Destroy(GetComponent<Rigidbody2D>());
+                    Destroy(_rigidbody2D);
                 }
             }
         }

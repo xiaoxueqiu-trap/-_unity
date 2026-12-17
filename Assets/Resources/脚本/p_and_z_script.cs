@@ -28,12 +28,24 @@ public class p_and_z_script : MonoBehaviour
         bool is_no_sound = false;
         var no_buff = false;
         float real_atk = 0;
-        if (self_obj is plantparent)
-            real_atk = _atk * (1 - _hurt_obj.plant_damage_reduction);
-        else if (self_obj is zombieparent)
-            real_atk = _atk * (1 - _hurt_obj.zombie_damage_reduction);
+        if (_atk > 0)
+        {
+            if (_hurt_obj is bossparent && die_style != 0)
+            {
+                _atk *= 0.3f;
+            }
+
+            if (self_obj is plantparent)
+                real_atk = _atk * (1 - _hurt_obj.plant_damage_reduction);
+            else if (self_obj is zombieparent)
+                real_atk = _atk * (1 - _hurt_obj.zombie_damage_reduction);
+            else
+                real_atk = _atk;
+        }
         else
+        {
             real_atk = _atk;
+        }
 
         if (_hurt_obj is zombie_normal _zombie_normal_obj)
         {
@@ -497,57 +509,53 @@ public class p_and_z_script : MonoBehaviour
                 _hurt_obj.hit = true;
         }
     }
-    public static zombie_normal scr_zombie_create(Zombie_data zombiedata, Heterotactic_data hete_data, float posx, int layer_num, bool is_meihuo = false,bool is_imitate = false,Vector2 color_multipal = default, int[] zhanwei_set = null)
+    public static zombie_normal scr_zombie_create(Zombie_data zombiedata, Heterotactic_data hete_data, float posx, int layer_num, bool is_meihuo = false,bool is_imitate = false,Vector2 color_multipal = default, int[] zhanwei_set = null, System.Action<zombie_normal> action = null)
     {
         var num = grass_script.scr_grass(0,layer_num).y;
-        var zombie1 = Instantiate(zombiedata.僵尸实例, new Vector3(posx,num), UnityEngine.Quaternion.identity).GetComponent<zombie_normal>();
-
-        zombie1.zombiedata = zombiedata;
-
-        if (hete_data != null)
+        var zombie1 = global.instance_create<zombie_normal>(zombiedata.僵尸实例, new Vector3(posx,num), UnityEngine.Quaternion.identity, item =>
         {
-            zombie1.hete_data = hete_data;
-            var a = Instantiate(hete_data.异变实例, new Vector3(posx, num), Quaternion.identity);
-            a.transform.SetParent(zombie1.transform);
-            var h = a.GetComponent<heterotacticparent>();
-            zombie1.hete_parent = h;
-            h.main = zombie1.GetComponent<zombie_normal>();
+            item.zombiedata = zombiedata;
 
-            var addhp = h.addhp;
-            zombie1.allhp += addhp;
-            zombie1.phy_hp += addhp;
-        }
-        if (is_meihuo)
-            zombie1.will_meihuo = true;
-        if(is_imitate)
-        {
-            zombie1.imitate = true;
-            zombie1.模仿灰色倍率 = color_multipal;
-        }
-        if(zhanwei_set != null)
-        {
-            zombie1.no_set_zhanwei = true;
-            zombie1.zhanwei_select = zhanwei_set[0];
-            zombie1.zhanwei_id = zhanwei_set[1];
-        }
+            if (hete_data != null)
+            {
+                item.hete_data = hete_data;
+                var h = global.instance_create<heterotacticparent>(hete_data.异变实例, new Vector3(posx, num), Quaternion.identity,
+                    item2 => { item2.main = item; },
+                    o => o.transform.SetParent(item.transform)).return_t;
+                item.hete_parent = h;
+
+                var addhp = h.addhp;
+                item.allhp += addhp;
+                item.phy_hp += addhp;
+            }
+            if (is_meihuo)
+                item.will_meihuo = true;
+            if(is_imitate)
+            {
+                item.imitate = true;
+                item.模仿灰色倍率 = color_multipal;
+            }
+            if(zhanwei_set != null)
+            {
+                item.no_set_zhanwei = true;
+                item.zhanwei_select = zhanwei_set[0];
+                item.zhanwei_id = zhanwei_set[1];
+            }
+            action?.Invoke(item);
+        }).return_t;
         return zombie1;
     }
 
-    public static void scr_plant_create(Card_data card_data,Vector3 pos,bool is_imitate)
+    public static void scr_plant_create(Card_data card_data,Vector3 pos,bool is_imitate, System.Action<plantparent> action = null)
     {
-        if (is_imitate)
+        global.instance_create<plantparent>(card_data.对应实例, pos, Quaternion.identity, item =>
         {
-            var b = Instantiate(global.imitate_plant, pos, Quaternion.identity).GetComponent<Event_mofangzhe>();
-            b.carddata = card_data;
-        }
-        else
-        {
-            plantparent a = null;
-            a = Instantiate(card_data.对应实例, pos, Quaternion.identity).GetComponent<plantparent>();
-            a.plant_self_card = card_data.图案;
-            a.plant_self_obj = card_data.对应实例;
-            a.carddata = card_data;
-        }
+            item.plant_self_card = card_data.图案;
+            item.plant_self_obj = card_data.对应实例;
+            item.carddata = card_data;
+            item.imitate = is_imitate;
+            action?.Invoke(item);
+        });
     }
 }
 

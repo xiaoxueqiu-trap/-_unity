@@ -24,11 +24,8 @@ public class Event_fight_start : MonoBehaviour
         skeletonAnimation = transform.GetChild(0).GetComponent<SkeletonAnimation>();
 
         spineAnimationState = skeletonAnimation.AnimationState;
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
-        GameWorld.Instance.sound_play( snd_readysetplant);
+    
+        GameWorld.sound_play( snd_readysetplant);
         animation_script.animation_play(spineAnimationState, 0, ani_idle, false, 0.33f);
     }
 
@@ -41,9 +38,8 @@ public class Event_fight_start : MonoBehaviour
         {
             Destroy(gameObject);
             global.process = 6;
-            var a = global.instance_create(obj_fightcontrol, global.main_camera_pos + new Vector3(4, -3, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_fightcontrol>();
             global.choose_nownum = 0;
-            global.ui.fightcontrol = a;
+            global.ui.fightcontrol = global.instance_create<Event_fightcontrol>(obj_fightcontrol, global.main_camera_pos + new Vector3(4, -3, 10), Quaternion.identity, null, o => { global.sorting_set(o, "layer_ui", 0); }).return_t;
 
             var pos = global.main_camera_pos + new Vector3(4 - 0.948f, 3 - 0.36f, 10);
             if (global.longcard)
@@ -61,7 +57,7 @@ public class Event_fight_start : MonoBehaviour
                     }
                 }
             }    
-            global.instance_create(obj_shovel_back, pos, Quaternion.identity, "layer_longcard2", -100);
+            global.instance_create<UnitScript>(obj_shovel_back, pos, Quaternion.identity, null, o => { global.sorting_set(o, "layer_longcard2", -100); });
         }
     }
 }

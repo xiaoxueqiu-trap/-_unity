@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.Entities.UniversalDelegates;
 using UnityEngine;
 
-public class Event_boss1_lieche : MonoBehaviour
+public class Event_boss1_lieche : UnitScript
 {
     [Header("预制体引用")]
     [SerializeField] private AudioClip dinnnn;
@@ -22,7 +22,7 @@ public class Event_boss1_lieche : MonoBehaviour
     private Transform mask;
     private int rank = 0;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         jianxi = transform.Find("obj_boss1_lieche");
         animator = jianxi.GetComponent<Animator>();
@@ -45,7 +45,9 @@ public class Event_boss1_lieche : MonoBehaviour
         mask.localScale = new Vector3((real_des - 0.016f) / 0.32f, 5,1);
         
         transform.rotation = Quaternion.AngleAxis( global.terrian_rot_get(real_pos) ,Vector3.forward);
+    
     }
+
 
     // Update is called once per frame
     void Update()
@@ -58,7 +60,7 @@ public class Event_boss1_lieche : MonoBehaviour
                     animator.Play("进行");
                     animator2.Play("进行");
                     rank = 1;
-                    GameWorld.Instance.sound_play(dinnnn);
+                    GameWorld.sound_play(dinnnn, 0);
                 }
                 break;
             case 1:

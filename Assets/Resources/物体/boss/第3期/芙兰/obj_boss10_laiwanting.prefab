@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7153975501497504569}
   - component: {fileID: 2574476791794084446}
   - component: {fileID: 1072819988162785232}
+  - component: {fileID: 3699597782776341}
   m_Layer: 0
   m_Name: obj_boss10_laiwanting
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.7, z: 1}
+  m_LocalScale: {x: 1.7, y: 1.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -119,4 +120,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 589ae2fa062fcfe4eaf617d3cb761af1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
+  "clip_\u706B\u7206\u70B8": {fileID: 7400000, guid: 1104f8161f34bc949be2122194b25a89, type: 2}
+  all_time: 0.75
+  bui: {fileID: 8300000, guid: 312bd46085ae7734095e98d0e205820b, type: 3}
+  jian: {fileID: 8300000, guid: b56812e101c59f746bc31def2f45f3da, type: 3}
+--- !u!210 &3699597782776341
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130770435819717494}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

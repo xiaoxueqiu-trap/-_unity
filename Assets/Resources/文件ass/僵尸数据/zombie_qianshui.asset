@@ -30,6 +30,8 @@ MonoBehaviour:
   "\u571F\u7279\u6548\u7C7B\u578B": {fileID: 5833685455206338559, guid: fdf3d7c516c81ce42b3c88221257407e, type: 3}
   "\u662F\u5426\u53D7\u5F02\u53D8\u5F71\u54CD": 1
   "\u50F5\u5C38\u5B9E\u4F8B": {fileID: 8534868803540549385, guid: d4e663477024f164b80c94c18e35a864, type: 3}
+  "\u662F\u5426\u4ECE\u6B63\u5E38\u8DEF\u51FA\u73B0": 0
+  "\u662F\u5426\u4ECE\u6C34\u8DEF\u51FA\u73B0": 1
   "\u521D\u59CB\u5B58\u5728\u6570\u91CF": {x: 1, y: 1}
   spineanimation: {fileID: 11400000, guid: 77c7180f07dd3a24ba6df0a69aa1cbab, type: 2}
   idle_speed_scope: {x: 0.3, y: 0.4}

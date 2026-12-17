@@ -30,13 +30,13 @@ public class Event_xianrenzhang : plantparent
     [SpineAnimation]
     public string ani_down;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
 
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
 
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
 
     private MaterialPropertyBlock _propBlock;
 
@@ -56,7 +56,6 @@ public class Event_xianrenzhang : plantparent
     private int rank;
     private bool is_rise;
 
-    private float bullet_dx;
 
     Spine.EventData eventData;
     [SpineEvent(dataField: "skeletonAnimation", fallbackToTextField: true)]
@@ -65,13 +64,8 @@ public class Event_xianrenzhang : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
 
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
 
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -84,6 +78,23 @@ public class Event_xianrenzhang : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //»æÖÆ
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         //                         idle,fight,rise,rise_idle,rise_fight,down
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f, 0.5f, UnityEngine.Random.Range(0.45f, 0.55f), 1f, 0.5f };
@@ -99,7 +110,6 @@ public class Event_xianrenzhang : plantparent
         atk = 20;
         is_fight = false;
         
-        bullet_dx = 0.05f;
 
         //»æÖÆ
         color_calculate();
@@ -109,6 +119,7 @@ public class Event_xianrenzhang : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -138,7 +149,7 @@ public class Event_xianrenzhang : plantparent
                 if (is_rise && ani_action == 0)
                 {
                     rank = 1;
-                    GameWorld.Instance.sound_play(grow_sound);
+                    GameWorld.sound_play(grow_sound);
                     ani_action = 2;
                     animation_script.animation_play(spineAnimationState, 0, ani_rise, false, anim_speed[ani_action]);
                 }
@@ -181,7 +192,7 @@ public class Event_xianrenzhang : plantparent
                     }
                     else
                     {
-                        ani_time_now -= Time.deltaTime;
+                        ani_time_now -= Time.deltaTime * now_speed;
                     }
                 }
                 break;
@@ -234,20 +245,21 @@ public class Event_xianrenzhang : plantparent
     }
     private void Play()
     {
-        GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
-        var bullet = global.instance_create(obj_jianci_bullet, transform.position + new Vector3(0.3f, 0, 0), Quaternion.identity, "layer_shadow", 0);
-        var bulletmask = bullet.transform.GetComponent<Event_jianci_bullet>();
-        bulletmask.moveSpeed = 3.6f;
-        bulletmask.atk = atk;
-        bulletmask.obj_self = this;
-        if (is_rise)
+        GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+        bullet_pool.create<Event_jianci_bullet>(obj_jianci_bullet, transform.position + new Vector3(0.3f, 0, 0), Quaternion.identity, item =>
         {
-            bulletmask.dy = bullet_dy2 + main.localPosition.y;
-            bulletmask.is_fly = 1;
-        }
-        else
-        {
-            bulletmask.dy = bullet_dy + main.localPosition.y;
-        }
+            item.moveSpeed = 3.6f;
+            item.atk = atk;
+            item.obj_self = this;
+            if (is_rise)
+            {
+                item.dy = bullet_dy2 + main.localPosition.y;
+                item.is_fly = 1;
+            }
+            else
+            {
+                item.dy = bullet_dy + main.localPosition.y;
+            }
+        }, null);
     }
 }

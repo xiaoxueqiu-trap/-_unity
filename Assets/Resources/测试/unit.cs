@@ -16,10 +16,8 @@ public class UnitAttackSystem : MonoBehaviour
     SkeletonAnimation skeletonAnimation;
 
     private string ani_idle;
-    private string ani_fight;
     private string ani_walk;
     private string ani_death;
-    private string ani_la;
     private float[] anim_speed;
 
     private int ani_action;
@@ -29,12 +27,19 @@ public class UnitAttackSystem : MonoBehaviour
     // Start is called before the first frame update
     private void Awake()
     {
-        skeletonAnimation = transform.GetChild(0).GetComponent<SkeletonAnimation>();
+        skeletonAnimation = transform.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
     }
-    public void Start()
+    private bool is_inited;
+
+    //创建者赋值完字段后立刻调用；Start 作为兜底（漏调时仍能初始化）
+    public void Event_Init_Set()
     {
+        if (is_inited)
+            return;
+        is_inited = true;
+
         if (yibian)
         {
             var characterSkin = new Skin("yibian");
@@ -58,9 +63,7 @@ public class UnitAttackSystem : MonoBehaviour
         string[] _death = { "anim_death", "anim_death2" };
         ani_idle = _idle[UnityEngine.Random.Range(0, _idle.Length)];
         ani_walk = _walk[UnityEngine.Random.Range(0, _walk.Length)];
-        ani_fight = "anim_eat";
         ani_death = _death[UnityEngine.Random.Range(0, _death.Length)];
-        ani_la = "anim_la";
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.4f, 0.6f), 1f, 0.7f, 0f };
 
@@ -80,6 +83,12 @@ public class UnitAttackSystem : MonoBehaviour
             skeleton.FindSlot("Zombie_tongue").A = 0;
 
         animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_bucket1", "Zombie_bucket2", 0f, 0f);
+    
+    }
+
+    public void Start()
+    {
+        Event_Init_Set();
     }
     void Update()
     {

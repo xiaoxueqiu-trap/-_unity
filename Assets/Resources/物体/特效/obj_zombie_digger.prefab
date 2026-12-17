@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3038233449574990394}
   - component: {fileID: 8836436252535052362}
   - component: {fileID: 1378349249660326427}
+  - component: {fileID: -3916139039947222643}
   m_Layer: 0
   m_Name: obj_zombie_digger
   m_TagString: Untagged
@@ -4842,3 +4843,15 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!210 &-3916139039947222643
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2659448986678923140}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

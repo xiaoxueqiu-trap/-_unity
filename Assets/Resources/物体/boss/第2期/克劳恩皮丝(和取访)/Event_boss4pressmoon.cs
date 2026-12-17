@@ -79,11 +79,11 @@ public class Event_boss4pressmoon : boss_bullet_paret
                             moon_height = 0;
                             if (is_shenying)
                             {
-                                GameWorld.Instance.sound_play(bui);
-                                GameWorld.Instance.sound_play(za);
+                                GameWorld.sound_play(bui, 0);
+                                GameWorld.sound_play(za, 0);
                             }
 
-                            global.instance_create(obj_boss4huomiao, goal_pos, Quaternion.identity, global.scr_layer_change_update(transform.position, "boss"), 0);
+                            global.instance_create<Event_boss4huomiao>(obj_boss4huomiao, goal_pos, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(transform.position, "boss"), 0); });
                             t = allt;
                             rank += 1;
                         }
@@ -107,7 +107,7 @@ public class Event_boss4pressmoon : boss_bullet_paret
                         {
                             if (!is_zizi && is_shenying)
                             {
-                                GameWorld.Instance.sound_play(zizi);
+                                GameWorld.sound_play(zizi, 0);
                                 is_zizi = true;
                             }
                             transform.position += new Vector3(0, moon_allheight * 4 * Time.deltaTime);

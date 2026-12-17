@@ -32,10 +32,7 @@ public class Event_boss1_fenshouji : MonoBehaviour
     private void Awake()
     {
         global.boss1_bayunlan = true;
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
+
         jianxi = transform.Find("obj_boss1_lieche");
         animator = jianxi.GetComponent<Animator>();
         animator.Play("出现");
@@ -48,9 +45,9 @@ public class Event_boss1_fenshouji : MonoBehaviour
         re = main.GetComponent<SpriteRenderer>();
 
         main.localPosition = new Vector3(0,2.4f);
-        GameWorld.Instance.sound_play(wupu);
-    }
+        GameWorld.sound_play(wupu, 0);
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -82,7 +79,7 @@ public class Event_boss1_fenshouji : MonoBehaviour
                 if (alltime <= 0)
                 {
                     rank = 3;
-                    GameWorld.Instance.sound_play(dala);
+                    GameWorld.sound_play(dala, 0);
                 }
                 break;
             case 3:
@@ -96,7 +93,7 @@ public class Event_boss1_fenshouji : MonoBehaviour
                     other_jianxi.gameObject.SetActive(true);
                     animator2.Play("出现");
                     rank = 4;
-                    GameWorld.Instance.sound_play(dala);
+                    GameWorld.sound_play(dala, 0);
                 }
                 else
                 {

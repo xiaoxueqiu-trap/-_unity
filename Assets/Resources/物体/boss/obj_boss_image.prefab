@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 855297255883243152}
   - component: {fileID: 7903067704179780787}
   - component: {fileID: 2470025484307500108}
+  - component: {fileID: 3443951923500547}
   m_Layer: 0
   m_Name: obj_boss_image
   m_TagString: Untagged
@@ -127,3 +128,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   is_left: 1
   dazhao: {fileID: 8300000, guid: 1e416c035a88b244e9ca60d140ad1875, type: 3}
+--- !u!210 &3443951923500547
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8156182610421613051}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

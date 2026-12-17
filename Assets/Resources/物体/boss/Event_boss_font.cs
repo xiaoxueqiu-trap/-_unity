@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss_font : MonoBehaviour
+public class Event_boss_font : UnitScript
 {
     public SpriteRenderer spriteRenderer;
     private int rank;

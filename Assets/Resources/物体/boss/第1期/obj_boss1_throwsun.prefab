@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7153975501497504569}
   - component: {fileID: 2574476791794084446}
   - component: {fileID: 107082717945676920}
+  - component: {fileID: 8063233501136276}
   m_Layer: 9
   m_Name: obj_boss1_throwsun
   m_TagString: Untagged
@@ -120,3 +121,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   obj_sun: {fileID: 3170554544421463988, guid: 939849ec54208e34b942f5a091867017, type: 3}
+--- !u!210 &8063233501136276
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130770435819717494}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

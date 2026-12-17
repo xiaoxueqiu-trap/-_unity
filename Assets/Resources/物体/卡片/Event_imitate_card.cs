@@ -22,7 +22,7 @@ public class Event_imitate_card : MonoBehaviour, GameWorld.IClickable, GameWorld
     private string desc;
 
     // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         sqr = transform.GetChild(0).gameObject;
         isblack = false;
@@ -54,7 +54,7 @@ public class Event_imitate_card : MonoBehaviour, GameWorld.IClickable, GameWorld
             imitate_dialog.SetActive(true);
             imitate_dialog.transform.position = global.main_camera_pos + new Vector3(-5.05f/2,5.79f/2,10);
             var _sound = click_sound;
-            GameWorld.Instance.sound_play( _sound[Random.Range(0,_sound.Length)]);
+            GameWorld.sound_play( _sound[Random.Range(0,_sound.Length)]);
         }
     }
     public void OnHoverEnter()

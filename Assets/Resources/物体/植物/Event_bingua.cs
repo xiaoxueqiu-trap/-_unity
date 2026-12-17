@@ -22,13 +22,12 @@ public class Event_bingua : plantparent
     [SpineAnimation]
     public string ani_fight;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
 
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     
     public Spine.AnimationState spineAnimationState;
-    public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -58,16 +57,9 @@ public class Event_bingua : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
-        skeleton = skeletonAnimation.Skeleton;
 
         init();
         eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
@@ -77,6 +69,23 @@ public class Event_bingua : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1f };
 
@@ -104,6 +113,7 @@ public class Event_bingua : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -144,7 +154,7 @@ public class Event_bingua : plantparent
                 }
                 else
                 {
-                    ani_time_now -= Time.deltaTime;
+                    ani_time_now -= Time.deltaTime * now_speed;
                 }
                 break;
             case 1:
@@ -177,59 +187,61 @@ public class Event_bingua : plantparent
     }
     private void Play()
     {
-        GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
-        var bullet = global.instance_create(obj_wintermelom, transform.position + new Vector3(bullet_dx, 0), Quaternion.identity, "layer_shadow", 0).GetComponent<Event_wintermelom>();
-        var bulletchild = bullet.main;
-        bullet.obj_self = this;
-        var real_phigh = main.localPosition.y + phigh;
-        var g = bullet.gravity;
-
-        bulletchild.transform.position = transform.position + new Vector3(bullet_dx, real_phigh);
-        bullet.atk = atk;
-        bullet.scope_atk = scope_atk;
-        bullet.is_plant = is_plant;
-
-        if (temp_object[0] != null)
+        GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+        bullet_pool.create<Event_wintermelom>(obj_wintermelom, transform.position + new Vector3(bullet_dx, 0), Quaternion.identity, item =>
         {
-            var temp_zombie = temp_object[0];
-            bullet.zombie_layer_num = temp_zombie.layer_num;
-            var zsetting = temp_zombie.be_throw_setting;
+            item.obj_self = this;
+            item.atk = atk;
+            item.scope_atk = scope_atk;
+            item.is_plant = is_plant;
+            var bulletchild = item.main;
+            var real_phigh = main.localPosition.y + phigh;
+            var g = item.gravity;
 
-            var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
+            bulletchild.transform.position = transform.position + new Vector3(bullet_dx, real_phigh);
 
-            bullet.y_position_offset = -(Vector3)zsetting - temp_zombie.real_throw_vec;
+            if (temp_object[0] != null)
+            {
+                var temp_zombie = temp_object[0];
+                item.zombie_layer_num = temp_zombie.layer_num;
+                var zsetting = temp_zombie.be_throw_setting;
 
-            var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
-            var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
+                var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
 
-            // 2. 计算总飞行时间
-            float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
-            var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
+                item.y_position_offset = -(Vector3)zsetting - temp_zombie.real_throw_vec;
 
-            // 3. 计算初始水平速度
-            var hsp = (temp_zombie.transform.position.x - bullet_dx - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
-            bullet.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
-            bullet.hsp = hsp;
-            bullet.vsp = vspeed;
-        }
-        else
-        {
-            var real_zhigh = 0;
+                var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
+                var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
 
-            bullet.y_position_offset = Vector3.zero;
+                // 2. 计算总飞行时间
+                float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
+                var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
 
-            var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
-            var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
+                // 3. 计算初始水平速度
+                var hsp = (temp_zombie.transform.position.x - bullet_dx - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
+                item.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
+                item.hsp = hsp;
+                item.vsp = vspeed;
+            }
+            else
+            {
+                var real_zhigh = 0;
 
-            // 2. 计算总飞行时间
-            float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
-            var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
+                item.y_position_offset = Vector3.zero;
 
-            // 3. 计算初始水平速度
-            var hsp = (global.grass_startx + global.grass_dx * 9 + bullet_dx - transform.position.x) / t_total;
+                var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
+                var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
 
-            bullet.hsp = hsp;
-            bullet.vsp = vspeed;
-        }
+                // 2. 计算总飞行时间
+                float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
+                var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
+
+                // 3. 计算初始水平速度
+                var hsp = (global.grass_startx + global.grass_dx * 9 + bullet_dx - transform.position.x) / t_total;
+
+                item.hsp = hsp;
+                item.vsp = vspeed;
+            }
+        }, null);
     }
 }

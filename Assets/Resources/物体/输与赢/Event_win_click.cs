@@ -6,7 +6,7 @@ public class Event_win_click : MonoBehaviour,GameWorld.IClickable
 {
     [Header("预制体引用")]
     [SerializeField] private AudioClip win;
-
+    
     public Event_win main;
     private BoxCollider boxcollider;
     [Header("鼠标优先级")]
@@ -24,9 +24,9 @@ public class Event_win_click : MonoBehaviour,GameWorld.IClickable
         if (main != null && boxcollider != null)
         {
             main.click = true;
-            GameWorld.Instance.sound_play(win);
+            GameWorld.sound_play(win);
             main.startPoint = main.transform.position;
-            if (main.boxcollider)
+            if (main._rigidbody2D)
                 Destroy(main._rigidbody2D);
             Destroy(boxcollider);;
         }  

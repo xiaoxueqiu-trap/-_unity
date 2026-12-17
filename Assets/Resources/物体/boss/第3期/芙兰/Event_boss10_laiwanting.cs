@@ -1,3 +1,4 @@
+using System;
 using Spine;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,21 +8,25 @@ using UnityEngine;
 public class Event_boss10_laiwanting : MonoBehaviour
 {
     [Header("Ô¤ÖÆÌåÒýÓÃ")]
-    
     public AnimationClip clip_»ð±¬Õ¨;
-
+    private Vector3 real_pos;
     private Animator animator;
     private bool is_disappear = false;
     private SpriteRenderer sr;
     public float all_time = 0.75f;
+    [SerializeField] private AudioClip bui;
+    [SerializeField] private AudioClip jian;
 
-    protected Collider[] _buffer = new Collider[1000]; // Ô¤·ÖÅä»º³åÇø
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
+        real_pos = transform.position;
+        var terrain = global.terrian_set(real_pos);
+        transform.position += terrain;
+
         animator = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
         animator.Play("µô½£");
+
     }
 
     // Update is called once per frame
@@ -56,24 +61,28 @@ public class Event_boss10_laiwanting : MonoBehaviour
 
     public void event_set()
     {
-        var grass_pos = grass_script.scr_grass_reversal(transform.position.x, transform.position.y);
+        GameWorld.sound_play(bui, 0);
+        GameWorld.sound_play(jian, 0);
+        var grass_pos = grass_script.scr_grass_reversal(real_pos.x, real_pos.y);
         Vector3 pos;
         for (int i = 0; i < 9; i++)
         {
             pos = grass_script.scr_grass(1 + i, grass_pos.y);
-            var part = global.instance_create(global.obj_partical, pos, Quaternion.identity, global.scr_layer_change_update(pos, "boss"), 0).GetComponent<Event_partical>();
-            part.anim_name = "»ð±¬Õ¨";
-            part.anim_frame = 11;
-            part.animationClip = clip_»ð±¬Õ¨;
+            global.instance_create<Event_partical>(global.obj_partical, pos + global.terrian_set(pos), Quaternion.identity, item =>
+            {
+                item.Play("»ð±¬Õ¨", 11, clip_»ð±¬Õ¨);
+                item.transform.localScale = Vector3.one * 0.5f;
+            }, o => { global.sorting_set(o, global.scr_layer_change_update(pos, "boss"), 0); });
             boss_script.plant_kill(pos, pos);
         }
         for (int j = 0; j < global.±¾¹ØÐÐÊý; j++)
         {
             pos = grass_script.scr_grass(grass_pos.x, 1 + j);
-            var part = global.instance_create(global.obj_partical, pos, Quaternion.identity, global.scr_layer_change_update(pos, "boss"), 0).GetComponent<Event_partical>();
-            part.anim_name = "»ð±¬Õ¨";
-            part.anim_frame = 11;
-            part.animationClip = clip_»ð±¬Õ¨;
+            global.instance_create<Event_partical>(global.obj_partical, pos+ global.terrian_set(pos), Quaternion.identity, item =>
+            {
+                item.Play("»ð±¬Õ¨", 11, clip_»ð±¬Õ¨);
+                item.transform.localScale = Vector3.one * 0.5f;
+            }, o => { global.sorting_set(o, global.scr_layer_change_update(pos, "boss"), 0); });
             boss_script.plant_kill(pos, pos);
         }
     }

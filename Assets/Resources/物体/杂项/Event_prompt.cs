@@ -5,16 +5,27 @@ using UnityEngine;
 
 public class Event_prompt : MonoBehaviour
 {
-    private TMP_Text text;
     public string content;
     [Header("持续时间")]
     public float duration = 3f;
     // Start is called before the first frame update
-    void Start()
+    [Header("预制体引用")]
+    [SerializeField] private TMP_Text text;
+
+
+    private void Awake()
     {
-        text = transform.GetChild(1).GetComponent<TMP_Text>();
+        if (text == null)
+            text = transform.GetChild(1).GetComponent<TMP_Text>();
+    
         text.text = content;
     }
+
+
+
+
+
+
 
     // Update is called once per frame
     void Update()

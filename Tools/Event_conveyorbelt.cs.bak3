@@ -1,0 +1,142 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Event_conveyorbelt : longcardparent
+{
+    [Header("预制体引用")]
+    public GameObject obj_cardfight_conveyor_belt;
+
+    [Header("咖啡豆")]
+    //场上有睡觉植物时，额外概率刷出的一次性咖啡豆卡
+    public Card_data kafeidou_card;
+    [Range(0f, 1f)] public float kafeidou_chance = 0.6f;
+
+    [Header("墓碑吞噬者")]
+    //场上有墓碑时，额外概率刷出的一次性墓碑吞噬者卡
+    public Card_data mubei_card;
+    [Range(0f, 1f)] public float mubei_chance = 0.6f;
+
+    public List<Event_cardfight_conveyor_belt> Cardfight_Conveyor_Belts = new List<Event_cardfight_conveyor_belt>();
+
+    private SpriteMask mask;
+    private float card_create_time;
+
+    private Animator animator;
+    private bool is_play = false;
+    protected override void Awake()
+    {
+        base.Awake();
+        mask = transform.GetChild(0).GetComponent<SpriteMask>();
+        card_create_time = 0;
+
+        animator = transform.GetChild(1).GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+        if(global.process == 6)
+        {
+            if (!is_play)
+            {
+                is_play = true;
+                animator.Play("ConveyorBelt");
+            }
+
+            if (card_create_time <= 0)
+            {
+                card_create_time = UnityEngine.Random.Range(4f, 5f); ;
+                if (global.choose_nownum < 10)
+                {
+                    create_card(global.fight_data.出场植物[UnityEngine.Random.Range(0, global.fight_data.出场植物.Length)], false);
+
+                    //场上还有没被唤醒的植物：按概率额外补一张一次性咖啡豆卡
+                    if (kafeidou_card != null && global.plant_sleep_num > 0 && global.choose_nownum < 10 &&
+                        UnityEngine.Random.value < kafeidou_chance)
+                    {
+                        var c = create_card(kafeidou_card, true);
+                        if (c != null && c.is_once)
+                            global.plant_sleep_num = Mathf.Max(global.plant_sleep_num - 1, 0);
+                    }
+
+                    //场上还有墓碑：按概率额外补一张一次性墓碑吞噬者卡
+                    if (mubei_card != null && global.tombstone_num > 0 && global.choose_nownum < 10 &&
+                        UnityEngine.Random.value < mubei_chance)
+                    {
+                        var m = create_card(mubei_card, true);
+                        if (m != null && m.is_once)
+                            global.tombstone_num = Mathf.Max(global.tombstone_num - 1, 0);
+                    }
+                }
+            }
+            else
+                card_create_time -= Time.deltaTime;
+        }
+    }
+
+    //生成一张传送带卡片（is_once: 一次性卡，用掉就没了）
+    private Event_cardfight_conveyor_belt create_card(Card_data data, bool is_once)
+    {
+        if (data == null || global.choose_nownum >= 10)
+            return null;
+
+        var a = global.instance_create(obj_cardfight_conveyor_belt,
+            transform.position + new Vector3(0.075f + 0.5f * 10f, -0.09f),
+            Quaternion.identity, "Default", 2, transform).GetComponent<Event_cardfight_conveyor_belt>();
+        SetupChildrenRenderers(a.transform);
+        Cardfight_Conveyor_Belts.Add(a);
+        a.main = this;
+        a.serial_choose_num = global.choose_nownum;
+        global.choose_nownum += 1;
+        a.card_data = data;
+        a.is_once = is_once;
+        return a;
+    }
+
+    void SetupChildrenRenderers(Transform tra)
+    {
+        SpriteRenderer spriteRenderer = tra.GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+        }
+        // 获取所有子物体的 Renderer 组件
+        Renderer[] childRenderers = tra.GetComponentsInChildren<Renderer>(true);
+
+        foreach (Renderer renderer in childRenderers)
+        {
+            // 跳过遮罩物体本身
+            if (renderer.gameObject == mask) continue;
+
+            // 为 SpriteRenderer 设置
+            spriteRenderer = renderer as SpriteRenderer;
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                continue;
+            }
+
+            // 为 TextMeshPro 设置（2D模式）
+            TMPro.TextMeshPro tmp = renderer.GetComponent<TMPro.TextMeshPro>();
+            if (tmp != null)
+            {
+                // 为 TextMeshPro 创建支持遮罩的材质
+                SetupTMPForMask(tmp);
+            }
+        }
+    }
+
+    void SetupTMPForMask(TMPro.TextMeshPro tmp)
+    {
+        // 获取现有材质
+        Material mat = tmp.fontMaterial;
+
+        // 设置模板参数
+        mat.SetInt("_Stencil", 1);
+        mat.SetInt("_StencilComp", 3); // Equal
+        mat.SetInt("_StencilOp", 0);   // Keep
+    }
+}

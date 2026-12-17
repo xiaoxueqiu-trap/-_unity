@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7793326864673710616}
   - component: {fileID: 1946031761668904541}
   - component: {fileID: 1098334851997535452}
+  - component: {fileID: 2666243205197666}
   m_Layer: 0
   m_Name: obj_boss1_cardchange
   m_TagString: Untagged
@@ -97,3 +98,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9de486dbf97854d4b9e6c3fddfcfbf32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!210 &2666243205197666
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6996521090665712431}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

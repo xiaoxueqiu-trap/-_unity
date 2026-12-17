@@ -11,6 +11,19 @@ using UnityEngine;
 using UnityEngine.UI;
 public class plantparent : gongyuan_parent
 {
+    [Header("预制体引用")]
+    public SkeletonRenderTexture skeletonRenderTexture;
+    public SkeletonPartRenderTexture[] partRenderTextures;
+    //spine动画位置
+    [SerializeField] protected Transform main_child;
+    public Transform ladder;
+    [SerializeField] private Event_ladder ladder_event;
+    public Transform butter_hat;
+    public Transform ice_shadow;
+    public Transform sleeping;
+    public Transform shadow;
+    public SpriteRenderer shadow_sprrenderer;
+
     [SerializeField] protected plant_prefab_use plant_prefab;
     
     [Header("黄油，冰块，睡觉偏移")]
@@ -24,9 +37,6 @@ public class plantparent : gongyuan_parent
 
     [Header("跳跳位点")]
     public float poge_jump_width = 0.1f;
-
-    [Header("半边绘制时main埋下的深度")]
-    public float main_dirt_depth = 1f;
 
     [Header("不被打等级，0能打能吃，1不能打，2不能打不能吃")]
     public int unhit_rank;
@@ -58,7 +68,6 @@ public class plantparent : gongyuan_parent
     [HideInInspector] public bool is_ladder = false;
 
     protected Color tempcolor;
-    [HideInInspector] public bool cafeidou_buff = false;
     private Vector3 cafeidou_scale = Vector3.one;
     private float cafeidou_buff_time = 0;
 
@@ -70,21 +79,7 @@ public class plantparent : gongyuan_parent
 
     [HideInInspector] public Sprite plant_self_card;
     [HideInInspector] public GameObject plant_self_obj;
-
-    [Header("发光/透明用的 SkeletonRenderTexture（Spine 物体上），Awake 里自动查找并默认关闭")]
-    public SkeletonRenderTexture skeletonRenderTexture;
-
-    [Header("骨架被 SkeletonRenderSeparator 拆成多个 part 时，每个 part 各一个 RenderTexture，Awake 里自动查找并默认关闭")]
-    public SkeletonPartRenderTexture[] partRenderTextures;
-
-    protected Transform butter_hat;
-    protected Transform ice_shadow;
-    [HideInInspector] public Transform ladder;
-    protected Transform sleeping;
-    protected Transform shadow;
-    protected SpriteRenderer shadow_sprrenderer;
-
-    protected float boss_icespeed;
+    
     [HideInInspector] public float boss_zhenxie_time;
     private bool is_zhenxie = false;
 
@@ -96,8 +91,6 @@ public class plantparent : gongyuan_parent
     [HideInInspector] public float change_pos_speed = 2;
     [HideInInspector] public Vector3 end_pos;
     [HideInInspector] public bool no_move = false;
-    //spine动画位置
-    protected Transform main_child;
     //main位置，总大小，main大小,mainchild下移距离,main_child大小
     //main下移距离:0初始，1？，2其他有mask,3其他无mask
     //main大小:0初始，1魅惑
@@ -115,11 +108,21 @@ public class plantparent : gongyuan_parent
     protected bool is_mask;
     protected int main_calculate = 0;
     [HideInInspector] public Vector3Int temp_grasspos;
-    [HideInInspector] public bool huge_no_move = false;
+    //本植物占的所有格子，[0] 固定是主格（temp_grasspos）
+    [HideInInspector] public List<Vector3Int> grasspos_list = new List<Vector3Int>();
+    //额外占格（相对主格的偏移），如加农炮占两格就填 (1,0)
+    [Header("额外占格（相对主格偏移）")]
+    public Vector2Int[] occupy_offset = new Vector2Int[0];
+    //同帧防重：上一次被移动（place_set）的帧号
+    [HideInInspector] public int place_set_frame = -1;
 
     //复活和透明
     [HideInInspector] public bool is_fuhuo = true;
     [HideInInspector] public Vector3Int fuhuo_pos;
+    //梦魂占用的所有格子（主格 + 副格，多格植物用）
+    [HideInInspector] public List<Vector3Int> fuhuo_cells = new List<Vector3Int>();
+    //同帧梦魂去重（3×3 爆炸会对同一株多格梦魂多次触发）
+    [HideInInspector] public int fuhuo_check_frame = -1;
     [HideInInspector] public bool longqiujun_skill = false;
     [HideInInspector] public bool is_toumin = false;
 
@@ -151,21 +154,21 @@ public class plantparent : gongyuan_parent
             skeletonRenderTexture.enabled = false;
 
         // SkeletonRenderSeparator 拆出来的 part 用的 RenderTexture，同样默认关闭
-        partRenderTextures = GetComponentsInChildren<SkeletonPartRenderTexture>(true);
+        if (partRenderTextures == null || partRenderTextures.Length == 0)
+            partRenderTextures = GetComponentsInChildren<SkeletonPartRenderTexture>(true);
         for (int i = 0; i < partRenderTextures.Length; i++)
             if (partRenderTextures[i] != null)
                 partRenderTextures[i].enabled = false;
 
         plant_all.Add(this);
         is_plant = true;
-        layer_mask = LayerMask.GetMask("zombie", "z_baohusan", "z_huoju");
+        layer_mask = global.zombie_layer_mask_use;
         gameObject.layer = plant_mask;
 
-        shadow = transform.Find("obj_shadow");
-        if (shadow)
+        if (shadow == null)
+            shadow = transform.Find("obj_shadow");
+        if (shadow && shadow_sprrenderer == null)
             shadow_sprrenderer = shadow.GetComponent<SpriteRenderer>();
-        
-        boss_icespeed = 1;
 
         temp_unbeatable = unbeatable;
 
@@ -173,8 +176,9 @@ public class plantparent : gongyuan_parent
         destroy_min_pos = grass_script.scr_grass(0.5f, 0.5f, false);
     }
 
-    protected virtual void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         if (carddata != null)
         {
             hp = allhp;
@@ -201,37 +205,19 @@ public class plantparent : gongyuan_parent
             }
 
             is_delete_this = false;
+            //复活/重新启用：如果之前因为禁用扣掉了睡觉计数，这里还回去
+            if (sleep_count_removed)
+            {
+                sleep_count_removed = false;
+                if (sleep)
+                    global.plant_sleep_num += 1;
+            }
             is_delete_nospeed = false;
             plant_all.Add(this);
             collision_script.collision_all[this_collider] = this;
             transform.position = end_pos;
-            temp_grasspos = grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false);
-            if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-            {
-                switch (carddata.植物名字)
-                {
-                    case "睡莲":
-                        if (this is Event_heye h)
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].heye[temp_grasspos.x - 1].Add(h);
-                        break;
-                    case "花盆":
-                        if (this is Event_huapen h2)
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].huapen[temp_grasspos.x - 1].Add(h2);
-                        break;
-                    default:
-                        if (carddata.水上植物 || carddata.瓦片上植物)
-                        {
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].teshu_plant[temp_grasspos.x - 1].Add(this);
-                            break;
-                        }
-                        else
-                        {
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].plants[temp_grasspos.x - 1].Add(this);
-                        }
-
-                        break;
-                }
-            }
+            grasspos_list_set(grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false));
+            terrain_register(true);
 
             main_locationpos_init();
             main_localposition_set();
@@ -240,37 +226,12 @@ public class plantparent : gongyuan_parent
         }
     }
 
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         end_pos = transform.position;
-        temp_grasspos = grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false);
-        if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-        {
-            switch (carddata.植物名字)
-            {
-                case "睡莲":
-                    if (this is Event_heye h)
-                        global.terrain.terrain_infos[temp_grasspos.y - 1].heye[temp_grasspos.x - 1].Add(h);
-                    break;
-                case "花盆":
-                    if (this is Event_huapen h2)
-                        global.terrain.terrain_infos[temp_grasspos.y - 1].huapen[temp_grasspos.x - 1].Add(h2);
-                    break;
-                default:
-                    if (carddata.水上植物 || carddata.瓦片上植物)
-                    {
-                        global.terrain.terrain_infos[temp_grasspos.y - 1].teshu_plant[temp_grasspos.x - 1].Add(this);
-                        break;
-                    }
-                    else
-                    {
-                        global.terrain.terrain_infos[temp_grasspos.y - 1].plants[temp_grasspos.x - 1].Add(this);
-                    }
-
-                    break;
-            }
-        }
+        grasspos_list_set(grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false));
+        terrain_register(true);
 
         main_locationpos_init();
         main_localposition_set();
@@ -359,13 +320,25 @@ public class plantparent : gongyuan_parent
             cool_speed = 0.5f;
         else
             cool_speed = 1;
-        if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-        if (ice > 0 || butter > 0 || (sleep && !no_sleep && !is_sleep_animation) || dizzy > 0 || global.terrain.terrain_infos[temp_grasspos.y - 1].boss7_fenyin[temp_grasspos.x - 1] || is_delete_nospeed)
+        //多格植物：占的任意一格被封就算减速（boss7_fenyin 逐格检查）
+        bool _fenyin = false;
+        for (int i = 0; i < grasspos_list.Count; i++)
+        {
+            var _p = grasspos_list[i];
+            if (!grasspos_valid(_p))
+                continue;
+            if (global.terrain.terrain_infos[_p.y - 1].boss7_fenyin[_p.x - 1])
+            {
+                _fenyin = true;
+                break;
+            }
+        }
+        if (ice > 0 || butter > 0 || (sleep && !no_sleep && !is_sleep_animation) || dizzy > 0 || _fenyin || is_delete_nospeed || global.is_shiting > 0)
             ice_speed = 0;
         else
             ice_speed = 1;
 
-        if (green > 0)
+        if (green > 0 && !temp_unbeatable)
             hp -= 10 * Time.deltaTime;
 
         if (rampage > 0)
@@ -403,7 +376,7 @@ public class plantparent : gongyuan_parent
         else if (is_other_stuff[1])
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(plant_prefab.obj_ice_break, main.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(plant_prefab.obj_ice_break, main.position + new Vector3(0,0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_other_stuff[1] = false;
         }
 
@@ -438,15 +411,8 @@ public class plantparent : gongyuan_parent
             is_other_stuff[3] = false;
         }
         //无敌
-        if (unbeatable_time > 0)
-            temp_unbeatable = true;
-        else
-        {
-            if (now_speed <= 0)
-                temp_unbeatable = false;
-            else
-                temp_unbeatable = unbeatable;
-        }
+        //无敌：now_speed == 0 时不生效，now_speed != 0 时恢复
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
         //位移
         var now_pos = transform.position;
         if (end_pos != now_pos && !no_move && !is_delete_this)
@@ -596,7 +562,7 @@ public class plantparent : gongyuan_parent
                     is_zhenxie = false;
                     temp_grasspos = grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false);
                     global.main_camera.shake_camera(0.1f, new Vector4(0.04f, -0.05f, 0f, 0.02f));
-                    GameWorld.Instance.sound_play(plant_prefab.squash_sound[0]);
+                    GameWorld.sound_play(plant_prefab.squash_sound[0]);
                     scr_squash(true);
                     undelete_this();
                 }
@@ -614,13 +580,87 @@ public class plantparent : gongyuan_parent
     protected override void OnDestroy()
     {
         if(!is_fuhuo)
+        {
             global.terrain.dis_fuhuo(this);
+            //正常死亡：清掉同层里残留的梦魂
+            global.terrain.clear_fuhuo_same_layer(this);
+        }
     }
 
     public void layer_set()
     {
         layer_num = grass_script.scr_grass_reversal(0, transform.position.y).y;
         layer_id = "layer_fight_line_plant_" + layer_num.ToString();
+    }
+
+    //========== 多格植物：占格列表 ==========
+    //子类可以重写（比如朝左时额外占格要镜像）
+    protected virtual Vector2Int[] OccupiedOffsets()
+    {
+        return occupy_offset;
+    }
+
+    public static bool grasspos_valid(Vector3Int p)
+    {
+        return p.x >= 1 && p.x <= 9 && p.y >= 1 && p.y <= global.本关行数;
+    }
+
+    //按主格刷新占格列表（[0] = 主格，其余 = 主格 + 偏移）
+    public void grasspos_list_set(Vector3Int main_pos)
+    {
+        temp_grasspos = main_pos;
+        grasspos_list.Clear();
+        grasspos_list.Add(main_pos);
+        var offs = OccupiedOffsets();
+        if (offs != null)
+        {
+            for (int i = 0; i < offs.Length; i++)
+                grasspos_list.Add(new Vector3Int(main_pos.x + offs[i].x, main_pos.y + offs[i].y, 0));
+        }
+    }
+
+    //遍历所有有效占格（自动过滤越界）
+    public IEnumerable<Vector3Int> grasspos_all()
+    {
+        for (int i = 0; i < grasspos_list.Count; i++)
+        {
+            if (grasspos_valid(grasspos_list[i]))
+                yield return grasspos_list[i];
+        }
+    }
+
+    //把 this 加进 / 移出它占的每个格子的 terrain 列表
+    protected void terrain_register(bool add)
+    {
+        foreach (var p in grasspos_all())
+        {
+            var info = global.terrain.terrain_infos[p.y - 1];
+            switch (carddata.植物名字)
+            {
+                case "睡莲":
+                    if (this is Event_heye h)
+                        terrain_list_set(info.heye[p.x - 1], h, add);
+                    break;
+                case "花盆":
+                    if (this is Event_huapen h2)
+                        terrain_list_set(info.huapen[p.x - 1], h2, add);
+                    break;
+                default:
+                    if (carddata.水上植物 || carddata.瓦片上植物)
+                        terrain_list_set(info.teshu_plant[p.x - 1], this, add);
+                    else
+                        terrain_list_set(info.plants[p.x - 1], this, add);
+                    break;
+            }
+        }
+    }
+
+    static void terrain_list_set<T>(List<T> list, T plant, bool add) where T : plantparent
+    {
+        if (add)
+            list.Add(plant);
+        else
+            list.Remove(plant);
     }
     protected void color_calculate()
     {
@@ -644,8 +684,19 @@ public class plantparent : gongyuan_parent
         _propBlock.SetFloat("GreenMult", tempcolor.g);
         _propBlock.SetFloat("BlueMult", tempcolor.b);
 
+        //时停：所有植物降饱和（灰度），优先级最高
+        if (global.is_shiting > 0)
+        {
+            _propBlock.SetFloat("_isGray", 1);
+            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+            _propBlock.SetFloat("_Grayscale", 1);
+            _propBlock.SetFloat("GrayIntensity", 1);
+            _propBlock.SetFloat("_RValue", 0.299f);
+            _propBlock.SetFloat("_GValue", 0.587f);
+            _propBlock.SetFloat("_BValue", 0.114f);
+        }
         //梦幻
-        if (imitate)
+        else if (imitate)
         {
             _propBlock.SetFloat("_isGray", 1);
             _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
@@ -683,14 +734,11 @@ public class plantparent : gongyuan_parent
         if (is_delete_this)
             return null;
 
-        if (!huge_no_move)
-        {
-            huge_no_move = true;
-        }
-        else
-        {
+        //同帧防重：同一帧内同一株只移动一次
+        //（避免 end_pos 落到别的格子上被再次移动，造成循环）
+        if (place_set_frame == Time.frameCount)
             return null;
-        }
+        place_set_frame = Time.frameCount;
 
         end_pos = new_pos;
         if (speed > 0)
@@ -708,46 +756,10 @@ public class plantparent : gongyuan_parent
         var grasspos = grass_script.scr_grass_reversal(end_pos.x, end_pos.y,false);
         if (grasspos != temp_grasspos)
         {
-            if (grasspos.x >= 1 && grasspos.x <= 9 && grasspos.y >= 1 && grasspos.y <= global.本关行数)
-            {
-                switch (carddata.植物名字)
-                {
-                    case "睡莲":
-                        if (this is Event_heye h)
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].heye[grasspos.x - 1].Add(h);
-                            if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-                                global.terrain.terrain_infos[temp_grasspos.y - 1].heye[temp_grasspos.x - 1].Remove(h);
-                        }
-                        break;
-                    case "花盆":
-                        if (this is Event_huapen h2)
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].huapen[grasspos.x - 1].Add(h2);
-                            if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-                                global.terrain.terrain_infos[temp_grasspos.y - 1].huapen[temp_grasspos.x - 1].Remove(h2);
-                        }
-                        break;
-                    default:
-                        if (carddata.水上植物 || carddata.瓦片上植物)
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].teshu_plant[grasspos.x - 1].Add(this);
-                            if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-                                global.terrain.terrain_infos[temp_grasspos.y - 1].teshu_plant[temp_grasspos.x - 1].Remove(this);
-                            break;
-                        }
-                        else
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].plants[grasspos.x - 1].Add(this);
-                            if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 &&
-                                temp_grasspos.y <= global.本关行数)
-                                global.terrain.terrain_infos[temp_grasspos.y - 1].plants[temp_grasspos.x - 1]
-                                    .Remove(this);
-                        }
-                        break;
-                }
-            }
-            temp_grasspos = grasspos;
+            //多格植物：先清掉旧的所有占格，再按新主格刷新占格表并重新注册
+            terrain_register(false);
+            grasspos_list_set(grasspos);
+            terrain_register(true);
         }
         return this;
     }
@@ -871,80 +883,78 @@ public class plantparent : gongyuan_parent
     public void scr_squash(bool not_me = false)
     {
         var sound = false;
-        if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
+        //多格植物：本植物占的每一格里的植物都要被压扁（同一棵只处理一次）
+        var squashed = new HashSet<plantparent>();
+        foreach (var p in grasspos_all())
         {
-            var te = global.terrain.terrain_infos[temp_grasspos.y - 1];
-            var huapen = te.huapen[temp_grasspos.x - 1];
-            var heye = te.heye[temp_grasspos.x - 1];
-            var plants = te.plants[temp_grasspos.x - 1];
-            if (huapen.Count > 0)
+            var te = global.terrain.terrain_infos[p.y - 1];
+
+            foreach (var obj in te.huapen[p.x - 1].ToArray())
             {
-                foreach (var obj in huapen.ToArray())
+                if (obj == null || !squashed.Add(obj))
+                    continue;
+                if (obj.gameObject == gameObject && not_me)
+                    continue;
+                //无敌植物不会被压扁
+                if (obj.temp_unbeatable)
+                    continue;
+
+                global.instance_create<Event_plant_squash>(plant_prefab.obj_plant_squash, view_pos - new Vector3(0, global.zombie_first_dy), Quaternion.identity, item =>
                 {
-                    if (obj == null)
-                        continue;
+                    item.sprite = obj.plant_self_card;
+                }, o => { global.sorting_set(o, layer_id, 0); });
+                obj.scr_die(obj.is_fuhuo, obj.is_toumin);
+                sound = true;
+            }
+            foreach (var obj in te.heye[p.x - 1].ToArray())
+            {
+                if (obj == null || !squashed.Add(obj))
+                    continue;
+                if (obj.gameObject == gameObject && not_me)
+                    continue;
+                //无敌植物不会被压扁
+                if (obj.temp_unbeatable)
+                    continue;
 
-                    if (obj.gameObject == gameObject && not_me)
-                        continue;
+                global.instance_create<Event_plant_squash>(plant_prefab.obj_plant_squash, view_pos - new Vector3(0, global.zombie_first_dy), Quaternion.identity, item =>
+                {
+                    item.sprite = obj.plant_self_card;
+                }, o => { global.sorting_set(o, layer_id, 0); });
+                obj.scr_die(obj.is_fuhuo, obj.is_toumin);
+                sound = true;
+            }
+            foreach (var obj in te.plants[p.x - 1].ToArray())
+            {
+                if (obj == null || !squashed.Add(obj))
+                    continue;
+                if (obj.gameObject == gameObject && not_me)
+                    continue;
+                //无敌植物不会被压扁（不能靠 scr_die 直接杀掉）
+                if (obj.temp_unbeatable)
+                    continue;
 
-                    var a = global.instance_create(plant_prefab.obj_plant_squash, view_pos - new Vector3(0,global.zombie_first_dy), Quaternion.identity, layer_id, 0).GetComponent<Event_plant_squash>();
-                    a.sprite = obj.plant_self_card;
+                if (!obj.is_no_squash)
+                {
+                    global.instance_create<Event_plant_squash>(plant_prefab.obj_plant_squash, view_pos - new Vector3(0, global.zombie_first_dy), Quaternion.identity, item =>
+                    {
+                        item.sprite = obj.plant_self_card;
+                    }, o => { global.sorting_set(o, layer_id, 0); });
                     obj.scr_die(obj.is_fuhuo, obj.is_toumin);
                     sound = true;
                 }
-            }
-            if (heye.Count > 0)
-            {
-                foreach (var obj in heye.ToArray())
+                else
                 {
-                    if (obj == null)
-                        continue;
-
-                    if (obj.gameObject == gameObject && not_me)
-                        continue;
-
-                    var a = global.instance_create(plant_prefab.obj_plant_squash, view_pos - new Vector3(0, global.zombie_first_dy), Quaternion.identity, layer_id, 0).GetComponent<Event_plant_squash>();
-                    a.sprite = obj.plant_self_card;
-                    obj.scr_die(obj.is_fuhuo, obj.is_toumin);
-                    sound = true;
-                }
-            }
-            if (plants.Count > 0)
-            {
-                foreach (var obj in plants.ToArray())
-                {
-                    if (obj == null)
-                        continue;
-
-                    if (obj.gameObject == gameObject && not_me)
-                        continue;
-
-                    if (!obj.is_no_squash)
-                    {
-                        var a = global.instance_create(plant_prefab.obj_plant_squash, view_pos - new Vector3(0, global.zombie_first_dy), Quaternion.identity, layer_id, 0).GetComponent<Event_plant_squash>();
-                        a.sprite = obj.plant_self_card;
-                        obj.scr_die(obj.is_fuhuo, obj.is_toumin);
-                        sound = true;
-                    }
-                    else
-                    {
-                        p_and_z_script.scr_hurt_calculate(500, obj,this, 0);
-                    }
+                    p_and_z_script.scr_hurt_calculate(500, obj, this, 0);
                 }
             }
         }
         if(sound)
         {
-            GameWorld.Instance.sound_play(plant_prefab.squash_sound[UnityEngine.Random.Range(1, plant_prefab.squash_sound.Length)]);
+            GameWorld.sound_play(plant_prefab.squash_sound[UnityEngine.Random.Range(1, plant_prefab.squash_sound.Length)]);
         }
     }
     protected void init(bool is_sleep_set = true)
     {
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
-        ladder = main.Find("ladder");
-        sleeping = main.Find("zzz");
-
         if (butter_hat)
         {
             butter_hat.transform.position = main.position + other_stuff_offset[1];
@@ -958,8 +968,15 @@ public class plantparent : gongyuan_parent
         if (ladder)
         {
             ladder.position = transform.position;
-            var _ladder = ladder.GetComponent<Event_ladder>();
-            _ladder.plant = this;
+            //兜底：prefab 引用若没读到（升级/丢失），退回旧逻辑从 ladder 上取组件
+            if (ladder_event == null)
+                ladder_event = ladder.GetComponent<Event_ladder>();
+            if (ladder_event != null)
+            {
+                ladder_event.plant = this;
+                //创建者赋值完字段后立刻初始化（否则梯子首次被用到时 Awake 可能还没跑，main_child 为空）
+                ladder_event.Event_Init_Set();
+            }
             ladder.gameObject.SetActive(false);
         }
         if (sleeping)
@@ -988,100 +1005,43 @@ public class plantparent : gongyuan_parent
                 anim.Play("zzz");
         }
     }
-    public void delete_this()
+    public virtual void delete_this()
     {
         if (!is_delete_this)
         {
             is_delete_this = true;
             is_ladder = false;
+            //睡着的植物被销毁/禁用：不再需要咖啡豆，计数 -1（重新启用时会在 OnEnable 里还回去）
+            if (sleep && !sleep_count_removed)
+            {
+                sleep_count_removed = true;
+                global.plant_sleep_num -= 1;
+            }
             delete_main_pos = main.localPosition - terrain;
             plant_all.Remove(this);
             collision_script.collision_all.Remove(this_collider);
-            var grasspos = grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false);
-            if (grasspos.x >= 1 && grasspos.x <= 9 && grasspos.y >= 1 && grasspos.y <= global.本关行数)
-            {
-                switch (carddata.植物名字)
-                {
-                    case "睡莲":
-                        if (this is Event_heye h)
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].heye[grasspos.x - 1].Remove(h);
-                            if (grasspos != temp_grasspos)
-                                if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-                                    global.terrain.terrain_infos[temp_grasspos.y - 1].heye[temp_grasspos.x - 1].Remove(h);
-                        }
-                        break;
-                    case "花盆":
-                        if (this is Event_huapen h2)
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].huapen[grasspos.x - 1].Remove(h2);
-                            if (grasspos != temp_grasspos)
-                                if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-                                    global.terrain.terrain_infos[temp_grasspos.y - 1].huapen[temp_grasspos.x - 1].Remove(h2);
-                        }
-                        break;
-                    default:
-                        if (carddata.水上植物 || carddata.瓦片上植物)
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].teshu_plant[grasspos.x - 1].Remove(this);
-                            if (grasspos != temp_grasspos)
-                                if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 &&
-                                    temp_grasspos.y <= global.本关行数)
-                                    global.terrain.terrain_infos[temp_grasspos.y - 1].teshu_plant[temp_grasspos.x - 1]
-                                        .Remove(this);
-                            break;
-                        }
-                        else
-                        {
-                            global.terrain.terrain_infos[grasspos.y - 1].plants[grasspos.x - 1].Remove(this);
-                            if (grasspos != temp_grasspos)
-                                if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 &&
-                                    temp_grasspos.y <= global.本关行数)
-                                    global.terrain.terrain_infos[temp_grasspos.y - 1].plants[temp_grasspos.x - 1]
-                                        .Remove(this);
-                        }
-
-                        break;
-                }
-            }
+            //多格植物：把 this 从所有占格里注销
+            terrain_register(false);
         }
     }
-    protected void undelete_this()
+    protected virtual void undelete_this()
     {
         if (is_delete_this)
         {
             is_delete_this = false;
+            //复活：把之前因为删除扣掉的睡觉计数还回去
+            if (sleep_count_removed)
+            {
+                sleep_count_removed = false;
+                if (sleep)
+                    global.plant_sleep_num += 1;
+            }
             is_delete_nospeed = false;
             plant_all.Add(this);
             collision_script.collision_all[this_collider] = this;
             transform.position = end_pos;
-            temp_grasspos = grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false);
-            if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
-            {
-                switch (carddata.植物名字)
-                {
-                    case "睡莲":
-                        if (this is Event_heye h)
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].heye[temp_grasspos.x - 1].Add(h);
-                        break;
-                    case "花盆":
-                        if (this is Event_huapen h2)
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].huapen[temp_grasspos.x - 1].Add(h2);
-                        break;
-                    default:
-                        if (carddata.水上植物 || carddata.瓦片上植物)
-                        {
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].teshu_plant[temp_grasspos.x - 1].Add(this);
-                            break;
-                        }
-                        else
-                        {
-                            global.terrain.terrain_infos[temp_grasspos.y - 1].plants[temp_grasspos.x - 1].Add(this);
-                        }
-
-                        break;
-                }
-            }
+            grasspos_list_set(grass_script.scr_grass_reversal(end_pos.x, end_pos.y, false));
+            terrain_register(true);
         }
     }
     public void boss_zhenxie(float time)

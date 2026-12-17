@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2640358463726750572}
   - component: {fileID: 1338706881576747530}
   - component: {fileID: 7053704549894703057}
+  - component: {fileID: 13400883154546086}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_digger)
   m_TagString: Untagged
@@ -124,9 +125,31 @@ MonoBehaviour:
   physicsMovementRelativeTo: {fileID: 0}
   updateTiming: 1
   unscaledTime: 0
-  _animationName: anim_idle
+  _animationName: 
   loop: 1
   timeScale: 1
+--- !u!114 &13400883154546086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5188256237207324856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 7053704549894703057}
+  parts:
+  - slotName: Zombie_digger_outerarm_upper
+    sourceSkinName: default
+    attachmentNames:
+    - Zombie_digger_outerarm_upper
+    - Zombie_digger_outerarm_upper2
+    slotIndex: -1
+    currentState: 0
+    disabled: 0
 --- !u!1 &7884037824554986303
 GameObject:
   m_ObjectHideFlags: 0
@@ -306,6 +329,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09128b5f0a4391e4ab4cdd972bcb4a53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 8198388880261276075}
+  boxcollider: {fileID: 8198388880261276075}
+  sorting_group: {fileID: 5407469496039883113}
+  main: {fileID: 7684609624791945324}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
@@ -314,9 +341,10 @@ MonoBehaviour:
   plant_damage_reduction: 0
   zombie_damage_reduction: 0
   bullet_dy: 0.45
-  bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  bullet_get_pos_offset: {x: 0, y: 0.5, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: -0.2, y: 0.7}
-  mask_depth: 0.08
+  mask_depth: 0.1
   zhanwei_select: 0
   unbeatable: 0
   temp_unbeatable: 0
@@ -330,7 +358,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -352,9 +381,7 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
   will_meihuo: 0
   zhanwei_id: 0
   no_set_zhanwei: 0
@@ -365,6 +392,9 @@ MonoBehaviour:
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
+  skinSwapper: {fileID: 13400883154546086}
   zombie_prefab_use: {fileID: 11400000, guid: f3fe0dea5255e834a8bab445910a63e1, type: 2}
   defence_onhit: []
   hat_onhit:
@@ -374,18 +404,19 @@ MonoBehaviour:
   butter_offset: {x: 0, y: 0.1, z: 0}
   ciligu_sprite:
   - {fileID: 21300000, guid: 5767a775617215c47b7f307e7980d42d, type: 3}
-  eat_data: {x: 0, y: 0.2}
+  eat_data: {x: 0.1, y: 0.2}
   die_sprite:
   - {fileID: 21300000, guid: 72071a531a836c440a28fe0bcff005dc, type: 3}
   - {fileID: 21300000, guid: 4dc0a5b54171b1e4cbd634a3684f6cf2, type: 3}
+  die_sprite_rank: 0
   die_time: 1
   gameover_dx: 2
   gameover_pos: {x: 2.31, y: -3.7}
+  is_gameover_walk: 0
   is_big_unit: 0
   ladder_height: 1
   water_depth: 0.3
   is_water_animation: 0
-  main_dirt_depth: 1
   shoot_height: 0
   is_use_ladder: 1
   fly_hp: 0
@@ -405,7 +436,10 @@ MonoBehaviour:
   change_line: 0
   zombiedata: {fileID: 0}
   is_in_waterline: 0
+  tuxi: 0
   now_speed: 0
+  butter_hat: {fileID: 8307908337723622075}
+  ice_shadow: {fileID: 190263625150062112}
   ciligu_fangju: []
   is_car_death: 0
   tempcolor: {r: 0, g: 0, b: 0, a: 0}
@@ -413,11 +447,14 @@ MonoBehaviour:
   imitate: 0
   "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
+  main_child: {fileID: 4550732233126931058}
   is_mask: 1
   is_water: 0
+  dead_in_water: 0
   hete_data: {fileID: 0}
   hete_parent: {fileID: 0}
-  skeletonAnimation: {fileID: 0}
+  hete_sanxian: 0
+  skeletonAnimation: {fileID: 7053704549894703057}
   obj_dirt: {fileID: 5279234200811665787, guid: 5b871b385b04e124dbcfb89c2788c210, type: 3}
   spr_ZombieDiggerArm: {fileID: 21300000, guid: 970c250777b44864aa8666b51498d557, type: 3}
   spr_ZombieDiggerHead: {fileID: 21300000, guid: d99333f4a6bc2ef4199f31e6357b7a6b, type: 3}
@@ -432,6 +469,7 @@ MonoBehaviour:
   chutu_sound:
   - {fileID: 8300000, guid: eb09fc9e9e9f04749ac2153f105b495a, type: 3}
   - {fileID: 8300000, guid: bb2b45c58d348e748b6758ecdfc68860, type: 3}
+  _renderer: {fileID: 1338706881576747530}
   atk: 100
   dig_speed: 1.5
   dig_high: 0.2
@@ -460,8 +498,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.64, y: 0.33, z: 0}
-  m_Center: {x: 0, y: -0.04, z: 0}
+  m_Size: {x: 0.48232108, y: 0.275628, z: 0}
+  m_Center: {x: 0.0027185977, y: -0.012814, z: 0}
 --- !u!1001 &2472371064255409029
 PrefabInstance:
   m_ObjectHideFlags: 0

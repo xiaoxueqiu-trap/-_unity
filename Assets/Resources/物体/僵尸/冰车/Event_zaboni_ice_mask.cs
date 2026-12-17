@@ -30,12 +30,11 @@ public class Event_zaboni_ice_mask : obstancleparent
     public static Dictionary<Collider, Event_zaboni_ice_mask> zaboni_ice_all = new();
     public LayerMask layer_mask;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         org_dx = right_ice.position.x - 0.1f;
         temp_time = disappear_time;
         _main.localPosition = new Vector3(0, 0.15f);
-        Debug.Log(right_ice.position);
         if (global.process != 6)
         {
             _main.GetComponent<SpriteRenderer>().sprite = spr_ice[0];
@@ -132,7 +131,7 @@ public class Event_zaboni_ice_mask : obstancleparent
     {
         
     }
-    public void ice_pos_set(float posx)
+    private void ice_pos_set(float posx)
     {
         var pos = new Vector3(posx, org_dy + 0.15f);
         ice.position = pos + global.terrian_set(new Vector3(posx + 0.25f,0),true);

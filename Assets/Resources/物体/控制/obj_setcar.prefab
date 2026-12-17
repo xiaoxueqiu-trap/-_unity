@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5586796983077803314}
   - component: {fileID: 4920600659284364009}
-  - component: {fileID: 1817274655543698602}
   m_Layer: 0
   m_Name: obj_setcar
   m_TagString: Untagged
@@ -46,15 +45,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   obj_lawncarcreate: {fileID: 2194309034318484670, guid: 78684a149b171f04883e945be9defff4, type: 3}
---- !u!210 &1817274655543698602
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1705632663415699710}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_SortAtRoot: 0

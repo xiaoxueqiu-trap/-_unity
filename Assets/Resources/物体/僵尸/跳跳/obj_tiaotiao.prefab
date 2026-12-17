@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1652206906172488852}
   - component: {fileID: 8352315210480983690}
   - component: {fileID: 923607117797682645}
+  - component: {fileID: 2905736613911969462}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_pogo)
   m_TagString: Untagged
@@ -127,6 +128,27 @@ MonoBehaviour:
   _animationName: anim_pogo
   loop: 1
   timeScale: 1
+--- !u!114 &2905736613911969462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372403897099433474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 923607117797682645}
+  parts:
+  - slotName: Zombie_pogo_outerarm_upper
+    sourceSkinName: default
+    attachmentNames:
+    - Zombie_pogo_outerarm_upper
+    - Zombie_pogo_outerarm_upper2
+    slotIndex: -1
+    currentState: 0
 --- !u!1 &7884037824554986303
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,18 +327,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35f9103f03bd51744b15be1b548cca68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 201502492251270460}
+  boxcollider: {fileID: 201502492251270460}
+  sorting_group: {fileID: 1540358488945707328}
+  main: {fileID: 7684609624791945324}
+  main_child: {fileID: 1400948490875142986}
+  _renderer: {fileID: 8352315210480983690}
+  butter_hat: {fileID: 9003027138060606974}
+  ice_shadow: {fileID: 5693138058329856070}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
   eat_change_line: 0
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: -0.2, y: 0.7}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
-  allhp: 770
-  hp: 770
+  unbeatable: 0
+  temp_unbeatable: 0
+  allhp: 1000
+  hp: 1000
   hit: 0
   white_alpha: 0
   view_pos: {x: 0, y: 0, z: 0}
@@ -325,7 +360,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -341,23 +377,26 @@ MonoBehaviour:
   no_dizzy: 0
   no_rampage: 0
   is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
   will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0
   byboom: 0
-  unbeatable: 0
-  temp_phyhp: 270
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
+  skinSwapper: {fileID: 2905736613911969462}
   zombie_prefab_use: {fileID: 11400000, guid: f3fe0dea5255e834a8bab445910a63e1, type: 2}
   defence_onhit: []
   hat_onhit:
@@ -372,9 +411,11 @@ MonoBehaviour:
   eat_data: {x: 0, y: 0.2}
   die_sprite:
   - {fileID: 21300000, guid: 51915f73542e2a944a8b750f46ad3044, type: 3}
+  die_sprite_rank: 0
   die_time: 1
   gameover_dx: 2
   gameover_pos: {x: 2.31, y: -3.7}
+  is_gameover_walk: 0
   is_big_unit: 0
   ladder_height: 1
   water_depth: 0.3
@@ -385,7 +426,7 @@ MonoBehaviour:
   fly_hp: 0
   defence_hp: 0
   hat_hp: 500
-  phy_hp: 270
+  phy_hp: 500
   fly_allhp: 0
   defence_allhp: 0
   defence_rank: 0
@@ -398,6 +439,7 @@ MonoBehaviour:
   change_line_y: 0
   change_line: 0
   zombiedata: {fileID: 0}
+  is_in_waterline: 0
   now_speed: 0
   ciligu_fangju: []
   is_car_death: 0
@@ -407,9 +449,11 @@ MonoBehaviour:
   "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
   is_mask: 1
+  is_water: 0
   hete_data: {fileID: 0}
   hete_parent: {fileID: 0}
-  skeletonAnimation: {fileID: 0}
+  hete_sanxian: 0
+  skeletonAnimation: {fileID: 923607117797682645}
   spr_ZombiePogoHead: {fileID: 21300000, guid: 3d58731293abda749b3092d8fc6b58bb, type: 3}
   spr_Zombie_paper_glasses: {fileID: 21300000, guid: 70d0c5be3f007254f9c16cf97405e861, type: 3}
   spr_Zombie_pogo_outerarm_lower: {fileID: 21300000, guid: 9dfeb9cc0640d3149a7eebb4daf6b97c, type: 3}

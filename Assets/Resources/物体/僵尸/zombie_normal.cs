@@ -12,6 +12,11 @@ using UnityEngine.Rendering;
 
 public class zombie_normal : zombieparent
 {
+    [Header("预制体引用")]
+    public Transform shadow;
+    public SpriteRenderer shadow_sprrenderer;
+    [SerializeField] protected SpineSkinSwapper skinSwapper;
+
     [SerializeField] protected zombie_normal_prefab_use zombie_prefab_use;
 
     [Header("子弹受击音效")]
@@ -36,7 +41,7 @@ public class zombie_normal : zombieparent
     public Vector2 eat_data = new Vector2(0f, 0.3f);
     [Header("死亡精灵")]
     public Sprite[] die_sprite;
-    protected int die_sprite_rank = 0;
+    [HideInInspector] public int die_sprite_rank = 0;
     [Header("死亡时间")]
     public float die_time = 1f;
     [Header("x坐标后判输")]
@@ -53,8 +58,8 @@ public class zombie_normal : zombieparent
     public float water_depth = 0.3f;
     [Header("是否有水动画")]
     public bool is_water_animation = false;
-    [Header("半边绘制时main埋下的深度")]
-    public float main_dirt_depth = 1f;
+
+    protected float main_dirt_depth;
     [Header("发射子弹高度")]
     public float shoot_height;
     [Header("是否使用梯子")]
@@ -95,14 +100,15 @@ public class zombie_normal : zombieparent
 
     [HideInInspector] public Zombie_data zombiedata;
     [HideInInspector] public bool is_in_waterline = false; //是否出在水路行
+    [HideInInspector] public bool tuxi = false; //是否水路突袭
     protected float boss_speed;
     protected float cool_speed;
     protected float ice_speed;
     [HideInInspector] public float now_speed;
     protected float speed_up;
 
-    protected Transform butter_hat;
-    protected Transform ice_shadow;
+    [SerializeField] protected Transform butter_hat;
+    [SerializeField] protected Transform ice_shadow;
     
     [HideInInspector] public ciligu_fangju_set[] ciligu_fangju;
     
@@ -129,37 +135,40 @@ public class zombie_normal : zombieparent
     //复活
     [HideInInspector] public bool is_fuhuo = false;
 
-    protected SpriteRenderer shadow_sprrenderer;
     protected string layer_set_id = "zombie";
 
     //spine动画位置
-    protected Transform main_child;
-    protected Transform shadow;
+    [SerializeField] protected Transform main_child;
     //main位置，main大小
-    //main下移距离:0初始，1水，2上梯子，3其他有mask,4其他无mask
+    //main下移距离:0初始，1水，2上梯子，3其他有mask,4其他无mask,5水中突袭
     //main大小:0初始,1魅惑,2boss7技能
-    public Vector3[][] main_org_pos = new Vector3[][] { new Vector3[] { new Vector3(0, -0.1f, 0), Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero } , Enumerable.Repeat(Vector3.one, 3).ToArray()};
-    public Vector3[][] main_end_pos = new Vector3[][] { new Vector3[] { new Vector3(0, -0.1f, 0), Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero }, Enumerable.Repeat(Vector3.one, 3).ToArray() };
-    public Vector3[][] main_pos = new Vector3[][] { new Vector3[] { new Vector3(0, -0.05f, 0), Vector3.zero, Vector3.zero , Vector3.zero, Vector3.zero },  Enumerable.Repeat(Vector3.one, 3).ToArray() };//主要，水，其他位置
-    protected int[][] main_reset_rank = new int[][] { Enumerable.Repeat(0, 5).ToArray(), new int[] { 2, 2, 0 } };//0直接动，1平滑动，2不动
-    protected Vector3[][] main_change_pos = new Vector3[][] { Enumerable.Repeat(Vector3.zero, 5).ToArray(), Enumerable.Repeat(Vector3.one, 3).ToArray() };
-    public bool[][] is_main_change_pos = new bool[][] { Enumerable.Repeat(false, 5).ToArray(), Enumerable.Repeat(false, 3).ToArray() };
-    protected float[][] main_change_pos_speed = new float[][] { Enumerable.Repeat(global.grass_dy, 5).ToArray(), Enumerable.Repeat(global.grass_dy,3).ToArray() };//>0为速度，<0为时间
-    protected float[][] main_change_pos_time = new float[][] { Enumerable.Repeat(0f, 5).ToArray(), Enumerable.Repeat(0f, 3).ToArray() };
-    protected float[][] main_change_pos_alltime = new float[][] { Enumerable.Repeat(0f, 5).ToArray(), Enumerable.Repeat(0f, 3).ToArray() };
+    public Vector3[][] main_org_pos = new Vector3[][] { new Vector3[] { new Vector3(0, -0.1f, 0), Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero } , Enumerable.Repeat(Vector3.one, 3).ToArray()};
+    public Vector3[][] main_end_pos = new Vector3[][] { new Vector3[] { new Vector3(0, -0.1f, 0), Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero }, Enumerable.Repeat(Vector3.one, 3).ToArray() };
+    public Vector3[][] main_pos = new Vector3[][] { new Vector3[] { new Vector3(0, -0.05f, 0), Vector3.zero, Vector3.zero , Vector3.zero, Vector3.zero, Vector3.zero },  Enumerable.Repeat(Vector3.one, 3).ToArray() };//主要，水，其他位置
+    protected int[][] main_reset_rank = new int[][] { Enumerable.Repeat(0, 6).ToArray(), new int[] { 2, 2, 0 } };//0直接动，1平滑动，2不动
+    protected Vector3[][] main_change_pos = new Vector3[][] { Enumerable.Repeat(Vector3.zero, 6).ToArray(), Enumerable.Repeat(Vector3.one, 3).ToArray() };
+    public bool[][] is_main_change_pos = new bool[][] { Enumerable.Repeat(false, 6).ToArray(), Enumerable.Repeat(false, 3).ToArray() };
+    protected float[][] main_change_pos_speed = new float[][] { Enumerable.Repeat(global.grass_dy, 6).ToArray(), Enumerable.Repeat(global.grass_dy,3).ToArray() };//>0为速度，<0为时间
+    protected float[][] main_change_pos_time = new float[][] { Enumerable.Repeat(0f, 6).ToArray(), Enumerable.Repeat(0f, 3).ToArray() };
+    protected float[][] main_change_pos_alltime = new float[][] { Enumerable.Repeat(0f, 6).ToArray(), Enumerable.Repeat(0f, 3).ToArray() };
     [HideInInspector] public bool is_mask;
     protected bool is_noshadow = false;//是否无影
     protected int main_calculate = 0;
     protected Vector3Int temp_grasspos;
     //是否在水里
     [HideInInspector] public bool is_water = false;
+    //死亡那一刻是否在水里（供尸体/复活粒子定位用，只记录不改本体）
+    [HideInInspector] public bool dead_in_water = false;
 
     //是否受异变影响
     [HideInInspector] public Heterotactic_data hete_data;
     [HideInInspector] public heterotacticparent hete_parent;
-    protected TrackEntry hete_Entry;
+    [HideInInspector] public bool hete_sanxian = false;
+    [SerializeField] protected TrackEntry hete_Entry;
 
-    [HideInInspector] public SkeletonAnimation skeletonAnimation;
+    [SerializeField] protected SkeletonAnimation skeletonAnimation;
+    // skeletonAnimation 改为受保护字段后，给外部脚本只读访问
+    public SkeletonAnimation SkeletonAnimation => skeletonAnimation;
 
     private void OnValidate()
     {
@@ -172,15 +181,16 @@ public class zombie_normal : zombieparent
     {
         base.Awake();
         zombie_all.Add(this);
-        shadow = transform.Find("obj_shadow");
-        if (shadow)
+        if (shadow == null)
+            shadow = transform.Find("obj_shadow");
+        if (shadow && shadow_sprrenderer == null)
             shadow_sprrenderer = shadow.GetComponent<SpriteRenderer>();
     }
 
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         view_pos -= new Vector3(0, global.zombie_first_dy);
         temp_grasspos = grass_script.scr_grass_reversal(self_transform.position.x, self_transform.position.y,false);
         if (temp_grasspos.x >= 1 && temp_grasspos.x <= 9 && temp_grasspos.y >= 1 && temp_grasspos.y <= global.本关行数)
@@ -188,7 +198,6 @@ public class zombie_normal : zombieparent
             if (global.terrain.terrain_infos[temp_grasspos.y - 1].terrain[temp_grasspos.x - 1] == Event_terrain.mood.水)
             {
                 is_water = true;
-                enter_water();
             }
             else
             {
@@ -199,13 +208,22 @@ public class zombie_normal : zombieparent
         {
             is_water = false;
         }
+
+        main_dirt_depth = zombiedata.僵尸入土深度;
         main_org_pos[0][0] = new Vector3(0,-global.zombie_first_dy, 0);
         main_locationpos_init();
         main_org_pos[0][1] = new Vector3(0, -water_depth, 0);
+        if (is_water)
+            enter_water();
         main_localposition_set();
         layer_id = "layer_fight_line_" + layer_set_id + "_" + layer_num.ToString();
         zhanwei_set();
-
+        if (tuxi)
+        {
+            main_end_pos[0][5] = new Vector3(0, 0);
+            main_pos[0][5] = new Vector3(0, -main_dirt_depth, 0);
+            main_change_pos_speed[0][5] = -0.2f;
+        }
         //死亡
         is_die_stop = false;
 
@@ -330,6 +348,10 @@ public class zombie_normal : zombieparent
 
         if (global.process == 6)
         {
+            //记录"死亡在水里"（只做记录，不影响本体表现）
+            if (is_die && is_water)
+                dead_in_water = true;
+
             terrain_justify();
 
             //计算位置和大小
@@ -408,8 +430,7 @@ public class zombie_normal : zombieparent
                                 shadow.localPosition = Vector3.zero;
                             gameover_pos = new Vector2(Mathf.Min(1.92f + normal_hsp * 4 * Time.deltaTime, gameover_pos.x), gameover_pos.y);
                             transform.position = new Vector2(-100, -100);
-                            var a = Instantiate(zombie_prefab_use.gameover_screen, new Vector3(0, 0, 0), Quaternion.identity).GetComponent<Event_gameover_screen>();
-                            a.gameover_zombie = gameObject;
+                            global.instance_create<UnitScript>(zombie_prefab_use.gameover_screen, new Vector3(0, 0, 0), Quaternion.identity);
                             global.卡牌信息 = null;
                             global.process = 7;
                             //冻结全场（单位逻辑/动画/粒子），后续只做进家演出
@@ -478,7 +499,7 @@ public class zombie_normal : zombieparent
                 else
                     ice_speed = 1;
 
-                if (green > 0)
+                if (green > 0 && !temp_unbeatable)
                     phy_hp -= 10 * Time.deltaTime;
 
                 if (rampage > 0)
@@ -572,12 +593,8 @@ public class zombie_normal : zombieparent
                 }
 
                 //无敌
-                if (global.boss_unbeatable > 0 || unbeatable)
-                {
-                    temp_unbeatable = true;
-                }
-                else
-                    temp_unbeatable = false;
+                //无敌：now_speed == 0 时不生效，now_speed != 0 时恢复
+                temp_unbeatable = now_speed != 0 && (global.boss_unbeatable > 0 || unbeatable);
             }
         }
         else
@@ -678,7 +695,7 @@ public class zombie_normal : zombieparent
             main_temp_pos = Vector3.Scale(i, main_temp_pos);
         main.localScale = main_temp_pos;
 
-        var high = main_pos[0][0] + main_pos[0][1] + main_pos[0][3];
+        var high = main_pos[0][0] + main_pos[0][1] + main_pos[0][3] + main_pos[0][5];
         real_throw_vec = high + terrain;
         is_mask = high.y < main_org_pos[0][0].y;
         if (shadow_sprrenderer != null)
@@ -790,36 +807,54 @@ public class zombie_normal : zombieparent
     }
     protected void scr_stuff_throw(zombie_normal obj, Vector3 position, Quaternion rotation, string layer, int depth, Sprite spr, Vector3 _scale, int style, bool is_color = true, float under_depth = 0)
     {
-        var a = global.instance_create(zombie_prefab_use.obj_stuff_throw, position, rotation, layer, depth).GetComponent<Event_stuff_throw>();
-        a.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = spr;
-        a.transform.localScale = _scale;
-        var pos = Vector3.zero;
-        if (is_water)
-            pos = main_org_pos[0][1];
-        a.spr_height_now = Mathf.Min(obj.main.position.y, obj.view_pos.y) + pos.y;
-        a.style = style;
-        a.main = obj;
-        a.is_color = is_color;
+        global.instance_create<Event_stuff_throw>(zombie_prefab_use.obj_stuff_throw, position, rotation, item =>
+        {
+            var pos = Vector3.zero;
+            if (is_water)
+                pos = main_org_pos[0][1];
+            item.spr_height_now = Mathf.Min(obj.main.position.y, obj.view_pos.y) + pos.y;
+            item.style = style;
+            item.main = obj;
+            item.is_color = is_color;
+        }, o =>
+        {
+            global.sorting_set(o, layer, depth);
+            o.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = spr;
+            o.transform.localScale = _scale;
+        });
     }
 
     protected virtual void enter_water()
     {
         main_end_pos[0][1] = main_org_pos[0][1];
         var str = "layer_fight_line_bullet_" + layer_num.ToString();
-        var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
-        part.anim_name = "水花";
-        part.transform.localScale = Vector3.one * 0.6f;
-        GameWorld.Instance.sound_play(zombie_prefab_use.inwater_sound);
+        global.instance_create<Event_partical>(global.obj_partical, view_pos, Quaternion.identity, item =>
+        {
+            item.Play("水花");
+            item.transform.localScale = Vector3.one * 0.6f;
+        }, o => { global.sorting_set(o, str, 0); });
+        play_inwater_sound();
+    }
+
+    //随机播放一个入水音效
+    protected void play_inwater_sound()
+    {
+        var arr = zombie_prefab_use != null ? zombie_prefab_use.inwater_sound : null;
+        if (arr == null || arr.Length == 0)
+            return;
+        GameWorld.sound_play(arr[UnityEngine.Random.Range(0, arr.Length)]);
     }
 
     protected virtual void exit_water()
     {
         main_end_pos[0][1] = Vector3.zero;
         var str = "layer_fight_line_bullet_" + layer_num.ToString();
-        var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
-        part.anim_name = "水花";
-        part.transform.localScale = Vector3.one * 0.6f;
-        GameWorld.Instance.sound_play(zombie_prefab_use.inwater_sound);
+        global.instance_create<Event_partical>(global.obj_partical, view_pos, Quaternion.identity, item =>
+        {
+            item.Play("水花");
+            item.transform.localScale = Vector3.one * 0.6f;
+        }, o => { global.sorting_set(o, str, 0); });
+        play_inwater_sound();
     }
     //声音
     public bool hit_sound_play(string hit_kind)
@@ -830,17 +865,17 @@ public class zombie_normal : zombieparent
             case "hat":
                 if(hat_onhit.Length == 0)
                     return true;
-                GameWorld.Instance.sound_play(hat_onhit[UnityEngine.Random.Range(0, hat_onhit.Length)]);
+                GameWorld.sound_play(hat_onhit[UnityEngine.Random.Range(0, hat_onhit.Length)]);
                 break;
             case "defence":
                 if (defence_onhit.Length == 0)
                     return true;
-                GameWorld.Instance.sound_play(defence_onhit[UnityEngine.Random.Range(0, defence_onhit.Length)]);
+                GameWorld.sound_play(defence_onhit[UnityEngine.Random.Range(0, defence_onhit.Length)]);
                 break;
             case "none":
                 if (none_onhit.Length == 0)
                     return true;
-                GameWorld.Instance.sound_play(none_onhit[UnityEngine.Random.Range(0, none_onhit.Length)]);
+                GameWorld.sound_play(none_onhit[UnityEngine.Random.Range(0, none_onhit.Length)]);
                 break;
             default:
                 return true;

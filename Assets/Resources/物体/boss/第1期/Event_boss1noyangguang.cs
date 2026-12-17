@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss1noyangguang : MonoBehaviour
+public class Event_boss1noyangguang : UnitScript
 {
     [Header("预制体引用")]
     public GameObject obj_boss1throwsun;
@@ -10,8 +10,7 @@ public class Event_boss1noyangguang : MonoBehaviour
 
     public int num;
     private Animator animator;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
         animator.Play("抢阳光");
@@ -22,11 +21,11 @@ public class Event_boss1noyangguang : MonoBehaviour
     {
         if (animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1)
         {
-            GameWorld.Instance.sound_play(mirror);
+            GameWorld.sound_play(mirror, 0);
             Destroy(gameObject);
             for (int i = 0; i < num; i++)
             {
-                global.instance_create(obj_boss1throwsun, global.main_camera_pos + new Vector3(Random.Range(-3f, 3f), Random.Range(-2f, 2f),10), Quaternion.identity, "layer_startcard", 0);
+                global.instance_create<UnitScript>(obj_boss1throwsun, global.main_camera_pos + new Vector3(Random.Range(-3f, 3f), Random.Range(-2f, 2f),10), Quaternion.identity, null, o => { global.sorting_set(o, "layer_startcard", 0); });
             }
         }
     }

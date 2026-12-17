@@ -18,19 +18,18 @@ public class Event_languatou : plantparent
     [SpineAnimation]
     public string ani_idle;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
-    public Spine.AnimationState spineAnimationState;
-    public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Spine.AnimationState spineAnimationState;
+    [SerializeField] private Spine.Skeleton skeleton;
+    [SerializeField] private SortingGroup sorting_group2;
+    [SerializeField] private SpriteRenderer ladder_re;
+    [SerializeField] private Renderer _renderer;
     private MaterialPropertyBlock _propBlock;
-
-    private SpriteRenderer ladder_re;
+    [SerializeField] private Event_ladder _ladder;
 
     private float anim_speed;
-    private int ani_action;
-
-    private SortingGroup sorting_group2;
+    
     private float hp_rank1;
     private float hp_rank2;
     private int rank;
@@ -44,23 +43,14 @@ public class Event_languatou : plantparent
     {
         base.Awake();
         zhanwei_tempid = global.zhanwei_add(zhanwei_tempselect);
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main_child.GetChild(1).GetComponent<SortingGroup>();
-        sorting_group2 = main_child.GetChild(0).GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
-        ladder = main.Find("ladder");
         if (ladder)
         {
             ladder.position = transform.position;
-            var _ladder = ladder.GetComponent<Event_ladder>();
             _ladder.plant = this;
-            ladder_re = _ladder.transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>();
             ladder.gameObject.SetActive(false);
         }
     }
@@ -68,13 +58,28 @@ public class Event_languatou : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         
         sorting_group2.sortingLayerName = layer_id;
         anim_speed = UnityEngine.Random.Range(0.45f, 0.55f);
-
-        //动画变量
-        ani_action = 0;
-
+        
         //血量
         hp_rank1 = allhp / 3f * 2f;
         hp_rank2 = allhp / 3f;
@@ -90,6 +95,7 @@ public class Event_languatou : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame

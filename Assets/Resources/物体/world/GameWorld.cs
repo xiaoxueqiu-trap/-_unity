@@ -13,6 +13,9 @@ public class GameWorld : MonoBehaviour
     public AudioClip globalmusic;
     public AudioSource globalmusic_audiosource;
     public AudioSource globalsound_audiosource;
+    //额外音效发声器：优先级 20 / 40（globalsound_audiosource 是优先级 60 的原发声器）
+    public AudioSource sound_20_audiosource;
+    public AudioSource sound_40_audiosource;
     private float globalmusic_jumptime = -1f;
     private float globalmusic_endtime_des = 0.06f;
     public float globalmusic_volumn = 1f;
@@ -35,7 +38,19 @@ public class GameWorld : MonoBehaviour
         {
             Instance = this;
             globalmusic_audiosource = GetComponent<AudioSource>();
-            globalsound_audiosource = transform.GetChild(0).GetComponent<AudioSource>();
+            if (globalsound_audiosource == null)
+                globalsound_audiosource = transform.GetChild(0).GetComponent<AudioSource>();
+            if (sound_20_audiosource == null)
+            {
+                var t20 = transform.Find("sound_20");
+                if (t20 != null) sound_20_audiosource = t20.GetComponent<AudioSource>();
+            }
+            if (sound_40_audiosource == null)
+            {
+                var t40 = transform.Find("sound_40");
+                if (t40 != null) sound_40_audiosource = t40.GetComponent<AudioSource>();
+            }
+            sound_volume_apply();
             LoadData();
             DontDestroyOnLoad(gameObject);
         }
@@ -71,16 +86,43 @@ public class GameWorld : MonoBehaviour
             globalmusic_audiosource.clip = null;
         }
     }
-    public void sound_play(AudioClip sound)
+    //播放音效：sound_rank 指定用哪个优先级的音效发声器 0=优先级20，1=优先级40(默认)，2=优先级60
+    public static void sound_play(AudioClip sound, int sound_rank = 1)
     {
-        if (sound != null)
-        {
-            globalsound_audiosource.PlayOneShot(sound);
-        }
-        else
+        if (sound == null)
         {
             Debug.LogWarning($"音效文件未找到");
+            return;
         }
+        if (Instance == null)
+            return;
+
+        AudioSource audiosource;
+        switch (sound_rank)
+        {
+            case 0:
+                audiosource = Instance.sound_20_audiosource;
+                break;
+            case 2:
+                audiosource = Instance.globalsound_audiosource;
+                break;
+            default:
+                audiosource = Instance.sound_40_audiosource;
+                break;
+        }
+        if (audiosource == null)
+            audiosource = Instance.globalsound_audiosource;
+        if (audiosource != null)
+            audiosource.PlayOneShot(sound);
+    }
+    //把当前音效音量同步到三个音效发声器
+    public void sound_volume_apply()
+    {
+        if (sound_20_audiosource != null) sound_20_audiosource.volume = globalsound_volumn;
+        if (sound_40_audiosource != null) sound_40_audiosource.volume = globalsound_volumn;
+        if (globalsound_audiosource != null) globalsound_audiosource.volume = globalsound_volumn;
+        if (Event_fightcontrol.instance != null)
+            Event_fightcontrol.instance.sound_volume_apply();
     }
     public bool music_volume_change(float time, int sign)
     {
@@ -232,6 +274,12 @@ public class GameWorld : MonoBehaviour
                         {
                             bestHit.clickable.OnClick();
                         }
+                    }
+
+                    // ========== 处理右键：一次性卡片双击删除 ==========
+                    if (Input.GetMouseButtonDown(1) && bestHit.clickable is cardfightparent right_card)
+                    {
+                        right_card.OnRightClick();
                     }
                 }
             }

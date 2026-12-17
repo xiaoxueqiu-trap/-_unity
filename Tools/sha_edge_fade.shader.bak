@@ -1,0 +1,84 @@
+﻿Shader "Custom/sha_edge_fade"
+{
+    Properties
+    {
+        _MainTex ("Main Texture", 2D) = "white" {}
+        _Color ("Color", Color) = (1,1,1,1)
+
+        [Header(Edge Fade UV)]
+        _LeftFade ("Left Fade", Range(0, 0.5)) = 0.15
+        _RightFade ("Right Fade", Range(0, 0.5)) = 0.15
+        _FadePower ("Fade Power", Range(0.2, 4)) = 1
+    }
+
+    SubShader
+    {
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "PreviewType"="Plane" "IgnoreProjector"="True" "CanUseSpriteAtlas"="True" }
+        Cull Off
+        Lighting Off
+        ZWrite Off
+        Blend One OneMinusSrcAlpha
+
+        Pass
+        {
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+
+            struct appdata
+            {
+                float4 vertex : POSITION;
+                float2 uv : TEXCOORD0;
+                fixed4 color : COLOR;
+            };
+
+            struct v2f
+            {
+                float4 vertex : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                fixed4 color : COLOR;
+            };
+
+            sampler2D _MainTex;
+            float4 _MainTex_ST;
+            fixed4 _Color;
+            float _LeftFade;
+            float _RightFade;
+            float _FadePower;
+
+            v2f vert(appdata v)
+            {
+                v2f o;
+                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+                o.color = v.color;
+                return o;
+            }
+
+            fixed4 frag(v2f i) : SV_Target
+            {
+                fixed4 col = tex2D(_MainTex, i.uv) * i.color * _Color;
+
+                // 直通 alpha 贴图 -> 预乘（和 sha_hunse 一致的混合约定）
+                col.rgb *= col.a;
+
+                // 左右两边按 UV 淡化，两边的距离分别由 _LeftFade / _RightFade 控制
+                float u = i.uv.x;
+                float lf = max(_LeftFade, 0.0001);
+                float rf = max(_RightFade, 0.0001);
+
+                float leftMask = smoothstep(0.0, lf, u);
+                float rightMask = 1.0 - smoothstep(1.0 - rf, 1.0, u);
+                float mask = saturate(leftMask * rightMask);
+                mask = pow(mask, _FadePower);
+
+                col.a *= mask;
+                col.rgb *= mask;
+                return col;
+            }
+            ENDCG
+        }
+    }
+    FallBack "Sprites/Default"
+}

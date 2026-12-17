@@ -4,14 +4,14 @@ using System.Collections.Generic;
 using Unity.Entities.UniversalDelegates;
 using UnityEngine;
 
-public class Event_boss1_chuansong : MonoBehaviour
+public class Event_boss1_chuansong : UnitScript
 {
     private Animator animator;
     public Vector3 des_pos;
     public Event_boss1 boss1;
     public bool is_zhenchuan = true;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         animator = GetComponent<Animator>();
         animator.Play("appear");
@@ -20,7 +20,9 @@ public class Event_boss1_chuansong : MonoBehaviour
         child.GetComponent<Animator>().Play("appear2");
         var terrain = global.terrian_set(des_pos);
         child.transform.position = des_pos + terrain;
+    
     }
+
 
     // Update is called once per frame
     void Update()

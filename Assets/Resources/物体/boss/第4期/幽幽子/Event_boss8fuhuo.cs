@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss8fuhuo : MonoBehaviour
+public class Event_boss8fuhuo : UnitScript
 {
     public Zombie_data zombie_Data;
     public Sprite fuhuo_spr;
@@ -23,7 +23,7 @@ public class Event_boss8fuhuo : MonoBehaviour
     protected bool is_big;
     protected float change_big_time;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         _propBlock = new MaterialPropertyBlock();
         _renderer = GetComponent<SpriteRenderer>();
@@ -36,7 +36,9 @@ public class Event_boss8fuhuo : MonoBehaviour
 
         change_big_time = 0;
         is_big = true;
+    
     }
+
 
     // Update is called once per frame
     void Update()

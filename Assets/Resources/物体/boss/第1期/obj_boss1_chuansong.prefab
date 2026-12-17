@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 7153975501497504569}
   - component: {fileID: 2574476791794084446}
   - component: {fileID: 645427197845057086}
+  - component: {fileID: 8792874672574380}
   m_Layer: 9
   m_Name: obj_boss1_chuansong
   m_TagString: Untagged
@@ -229,3 +230,15 @@ MonoBehaviour:
   des_pos: {x: 0, y: 0, z: 0}
   boss1: {fileID: 0}
   is_zhenchuan: 1
+--- !u!210 &8792874672574380
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130770435819717494}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

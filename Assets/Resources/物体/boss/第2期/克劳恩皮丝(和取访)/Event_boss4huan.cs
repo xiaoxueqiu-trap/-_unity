@@ -5,7 +5,7 @@ using UnityEngine;
 public class Event_boss4huan : boss_bullet_paret
 {
     public Event_boss4 main;
-    public Event_boss5 boss5;
+    public Event_boss4qufang boss5;
     public int _style;
     private bool is_ok = false;
     [SerializeField] private AudioClip yun;
@@ -33,7 +33,7 @@ public class Event_boss4huan : boss_bullet_paret
                 {
                     main.skill_rank = 2;
                     main.skill = 6;
-                    GameWorld.Instance.sound_play(yun);
+                    GameWorld.sound_play(yun, 0);
                 }
             }
             if(_style == 0)

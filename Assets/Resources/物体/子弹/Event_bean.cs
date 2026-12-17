@@ -18,35 +18,29 @@ public class Event_bean : shootbulletparent
     HashSet<Collider> lastFrame = new();
     List<Collider> currentColliders = new List<Collider>();
 
+    [Header("火子弹的anim")] public Animator animator;
     [Header("子弹颜色")]
     public Color color = Color.white;
 
     [Header("子弹等级:-1冰豆，0豌豆，1火豆，2红火豆")]
     public int bullet_rank = 0;
 
-    private GameObject[] bullet_list = new GameObject[3];
-    private Transform bullet_part;
+    [SerializeField] private GameObject[] bullet_list = new GameObject[3];
+    [SerializeField] private Transform bullet_part;
     private void Awake()
     {
-        main = transform.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
-        spriteRenderer = main.GetChild(2).GetComponent<SpriteRenderer>();
-        bullet_list[0] = main.GetChild(0).gameObject;
-        bullet_part = bullet_list[0].transform.GetChild(0);
-        bullet_list[1] = main.GetChild(1).gameObject;
-        bullet_list[2] = main.GetChild(2).gameObject;
 
-        shadow_transform = transform.Find("shadow");
+        animator.Play("火弹");
     }
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         bullet_set(bullet_rank);
         if (shadow_transform.localPosition.y >= main.localPosition.y)
         {
             bullet_hit();
-            Destroy(gameObject);
+            Despawn();
             return;
         }
         bullet_rot_set(bullet_rank);
@@ -57,10 +51,11 @@ public class Event_bean : shootbulletparent
     {
         base.Update();
 
+
         if (shadow_transform.localPosition.y >= main.localPosition.y)
         {
             bullet_hit();
-            Destroy(gameObject);
+            Despawn();
             return;
         }
 
@@ -77,7 +72,7 @@ public class Event_bean : shootbulletparent
             {
                 if (collision_script.collision_all.TryGetValue(col, out var component))
                 {
-                    if (dy - 0.25f < component.hbullet_height + component.main.localPosition.y || is_fly > 0 || is_fly_bullet || is_track)
+                    if (dy - 0.25f < component.hbullet_height + component.Main.localPosition.y || is_fly > 0 || is_fly_bullet || is_track)
                     {
                         if (component is Event_huojushuzhuang huojushuzhuang)
                         {
@@ -109,13 +104,13 @@ public class Event_bean : shootbulletparent
                                             hurt_cal(atk, component,2,c =>
                                             {
                                                 if (c.cool <= 0)
-                                                    GameWorld.Instance.sound_play(snd_frozen);
+                                                    GameWorld.sound_play(snd_frozen);
                                                 c.cool = 8;
                                             });
 
                                             if (is_no_sound)
                                             {
-                                                GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+                                                GameWorld.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
                                             }
                                             if(!is_def)
                                                 death_partical(component);
@@ -124,25 +119,25 @@ public class Event_bean : shootbulletparent
                                             hurt_cal(atk, component, 2);
                                             if (is_no_sound)
                                             {
-                                                GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+                                                GameWorld.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
                                             }
                                             if (!is_def)
                                                 death_partical(component);
                                             break;
                                         case 1:
-                                            hurt_cal(atk * 2, component,1);
+                                            hurt_cal(atk * 2 - scope_atk, component,1);
                                             if (is_no_sound)
                                             {
-                                                GameWorld.Instance.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
+                                                GameWorld.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
                                             }
                                             if (!is_def)
                                                 death_partical(component);
                                             break;
                                         case 2:
-                                            hurt_cal(atk * 4, component,1);
+                                            hurt_cal(atk * 4- scope_atk, component,1);
                                             if (is_no_sound)
                                             {
-                                                GameWorld.Instance.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
+                                                GameWorld.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
                                             }
                                             if (!is_def)
                                                 death_partical(component);
@@ -154,7 +149,7 @@ public class Event_bean : shootbulletparent
 
                             if (penetrate <= -1)
                             {
-                                Destroy(gameObject);
+                                Despawn();
                                 return;
                             }
                         }
@@ -169,6 +164,7 @@ public class Event_bean : shootbulletparent
             }
         }
 
+        if (global.is_shiting > 0) return;   //时停：只跳过旋转，碰撞/伤害前面已经处理
         bullet_rot_set(bullet_rank);
 
         for (int i = 0; i < currentColliders.Count; i++)
@@ -197,12 +193,23 @@ public class Event_bean : shootbulletparent
                 break;
             case 1:
                 bullet_list[2].gameObject.SetActive(true);
+                play_fire_anim();
                 break;
             case 2:
                 bullet_list[2].gameObject.SetActive(true);
+                play_fire_anim();
                 spriteRenderer.color = color;
                 break;
         }
+    }
+
+
+    //obj_firebean 每次重新激活时 Animator 会重置回控制器的默认状态，这里手动重播一次火弹
+    private void play_fire_anim()
+    {
+        if (animator == null)
+            return;
+        animator.Play("火弹");
     }
 
     private void bullet_rot_set(int rank)
@@ -269,22 +276,32 @@ public class Event_bean : shootbulletparent
         if (obj)
         {
             pos = obj.bullet_get_pos_offset + obj.view_pos;
+            //打中目标：特效用目标的图层/排序，显示在目标前面
+            _layer_id = obj.layer_id;
+            _layer_num = obj.zhanwei_nowid + 1;
         }
         var d = new Vector3(UnityEngine.Random.Range(-0.07f, 0.07f), UnityEngine.Random.Range(-0.07f, 0.07f));
 
         switch (bullet_rank)
         {
             case -1:
-                global.instance_create(obj_ice_bullet_effect, pos + d, Quaternion.identity, _layer_id, _layer_num);
+                global.instance_create<UnitScript>(obj_ice_bullet_effect, pos + d, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, _layer_num); });
                 break;
             case 0:
-                global.instance_create(obj_bullet_effect, pos + d, Quaternion.identity, _layer_id, _layer_num);
+                global.instance_create<UnitScript>(obj_bullet_effect, pos + d, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, _layer_num); });
                 break;
             case 1:
             case 2:
-                var a = global.instance_create(global.obj_partical, pos + d, Quaternion.identity, _layer_id, _layer_num).GetComponent<Event_partical>();
-                a.anim_name = "火弹火";
-                a.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
+                global.instance_create<Event_partical>(global.obj_partical, pos + d, Quaternion.identity, item =>
+                {
+                    item.Play("火弹火");
+                    item.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
+                }, o => { global.sorting_set(o, _layer_id, _layer_num); });
+                Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && (c.is_fly == is_fly || is_fly_bullet) && c.unhit_rank <= 0 && !c.is_delete_this && !c.tuopan_xuwu);
+                Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && (c.is_fly == is_fly || is_fly_bullet) && c.unhit_rank <= 0);
+                collision_script.scr_collision_area_justify(transform.position, new Vector3(0.5f, 0.1f), _buffer, layer_mask, funcp, funcz, "", gameObject,
+                    c => p_and_z_script.scr_hurt_calculate(scope_atk, c, obj_self, 0, 0), c =>
+                        p_and_z_script.scr_hurt_calculate(scope_atk, c, obj_self, 0, 0));
                 break;
         }
     }
@@ -298,10 +315,10 @@ public class Event_bean : shootbulletparent
                 {
                     p_and_z_script.scr_hurt_calculate(atk, component, obj_self, 0, 0);
                     if (component.cool <= 0)
-                        GameWorld.Instance.sound_play(snd_frozen);
+                        GameWorld.sound_play(snd_frozen);
                     component.cool = 8;
                 }
-                GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+                GameWorld.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
                 death_partical(component);
                 break;
             case 0:
@@ -309,23 +326,23 @@ public class Event_bean : shootbulletparent
                 {
                     p_and_z_script.scr_hurt_calculate(atk, component, obj_self, 0, 0);
                 }
-                GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+                GameWorld.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
                 death_partical(component);
                 break;
             case 1:
                 if (component)
                 {
-                    p_and_z_script.scr_hurt_calculate(atk * 2, component, obj_self, 0, 0);
+                    p_and_z_script.scr_hurt_calculate(atk * 2 - scope_atk, component, obj_self, 0, 0);
                 }
-                GameWorld.Instance.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
+                GameWorld.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
                 death_partical(component);
                 break;
             case 2:
                 if (component)
                 {
-                    p_and_z_script.scr_hurt_calculate(atk * 4, component, obj_self, 0, 0);
+                    p_and_z_script.scr_hurt_calculate(atk * 4 - scope_atk, component, obj_self, 0, 0);
                 }
-                GameWorld.Instance.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
+                GameWorld.sound_play(shoot_Bullet_Prefab_Use.snd_ignite[UnityEngine.Random.Range(0, shoot_Bullet_Prefab_Use.snd_ignite.Length)]);
                 death_partical(component);
                 break;
         }

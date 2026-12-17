@@ -18,11 +18,23 @@ public class Event_boss7blood : boss_blood_parent
     public bool is_ok = true;
     private float alpha = 0;
     private float bgm_time = 0;
+    [Header("白条追赶")]
+    public float white_speed = 0.45f;      //白条每秒减少的比例（1 = 满条）
+    public float white_delay_time = 0.35f; //掉血后白条停顿时间
+    private float white_delay = 0f;
+    private float last_progress = 1f;
+    private SpriteRenderer white_sr;
     // Start is called before the first frame update
-    void Start()
+    protected override void Awake()
     {
+        base.Awake();
         global.infinity_flag = 1;
+        var _white_t = transform.Find("main/white_xuetiao");
+        if (_white_t != null)
+            white_sr = _white_t.GetComponent<SpriteRenderer>();
         xuetiao_sr.color = new Color(1, 1, 1, alpha);
+        if (white_sr != null)
+            white_sr.color = new Color(1, 1, 1, alpha);
         xuekuang_sr.color = new Color(1, 1, 1, 0);
     }
 
@@ -65,6 +77,8 @@ public class Event_boss7blood : boss_blood_parent
                         rank++;
                     }
                     xuetiao_sr.color = new Color(1, 1, 1, alpha);
+                    if (white_sr != null)
+                        white_sr.color = new Color(1, 1, 1, alpha);
                     break;
                 case 1:
                     bianse();
@@ -110,6 +124,25 @@ public class Event_boss7blood : boss_blood_parent
             {
                 var now_progress = allhp / hp;
                 mask.localScale = new Vector3(now_progress, 2, 1);
+                //白条：掉血后停顿一下，再慢慢缩到黄条的位置；回血时直接对齐
+                if (white_mask != null)
+                {
+                    if (now_progress < last_progress)
+                        white_delay = white_delay_time;
+                    last_progress = now_progress;
+
+                    var ws = white_mask.localScale;
+                    if (ws.x > now_progress + 0.0001f)
+                    {
+                        if (white_delay > 0f)
+                            white_delay -= Time.deltaTime;
+                        else
+                            ws.x = Mathf.MoveTowards(ws.x, now_progress, white_speed * Time.deltaTime);
+                    }
+                    else if (ws.x < now_progress)
+                        ws.x = now_progress;
+                    white_mask.localScale = new Vector3(ws.x, 2, 1);
+                }
                 if(now_progress <= 0.5f && bgm_rank != 5)
                 {
                     

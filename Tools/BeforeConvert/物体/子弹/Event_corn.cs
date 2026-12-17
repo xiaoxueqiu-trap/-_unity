@@ -1,0 +1,104 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class Event_corn : throwbulletparent
+{
+    [Header("预制体引用")]
+    [SerializeField] private AudioClip[] snd_splat;
+
+    [Header("子弹旋转速度范围")]
+    [SerializeField] private Vector2 image_angle_speed = new Vector2(90f, 150f);
+    private float image_angle_real_speed;
+
+    private float new_angle;
+
+    // Start is called before the first frame update
+    protected override void Awake()
+    {
+        main = transform.GetChild(0);
+        sorting_group = main.GetComponent<SortingGroup>();
+        shadow_transform = transform.Find("obj_shadow");
+        image_angle_real_speed = UnityEngine.Random.Range(image_angle_speed.x, image_angle_speed.y);
+        base.Awake();
+    }
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
+
+        new_angle = main.rotation.z;
+    }
+
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+
+
+        //时停：只冻结旋转，碰撞/伤害照常
+        if (global.is_shiting <= 0)
+        {
+            new_angle -= image_angle_real_speed * Time.deltaTime;
+            main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+        }
+
+        if (is_tankai)
+        {
+            if (tankai_time <= 0)
+            {
+                if (global.is_shiting <= 0)   //时停：淡出动画暂停
+                    main_sprite.color -= new Color(0, 0, 0, 2f) * Time.deltaTime;
+                if (main_sprite.color.a < 0)
+                    Destroy(gameObject);
+            }
+            else if (global.is_shiting <= 0)
+                tankai_time -= Time.deltaTime;
+        }
+        else
+        { 
+            int temp_num = layer_num;
+            if(zombie_layer_num != -1)
+                temp_num = zombie_layer_num;
+            Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && !c.is_delete_this && !c.tuopan_xuwu && temp_num == c.layer_num);
+            Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 1 && temp_num == c.layer_num);
+            var obj = collision_script.scr_collision_area_justify(main.transform.position + y_position_offset, new Vector3(0.2f, 0.1f, 0), _buffer, layer_mask, funcp, funcz, "栈位", gameObject);
+            if (obj != null)
+            {
+                int count = Physics.OverlapBoxNonAlloc(obj.self_transform.position, new Vector3(global.grass_dx, global.grass_dy) * 1.5f, _buffer, Quaternion.identity, LayerMask.GetMask("baohusan", "z_baohusan"));
+                if (count > 0)
+                {
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (collision_script.collision_all.TryGetValue(_buffer[i], out var component))
+                        {
+                            if (component is Event_yezibaohusan y && is_plant != component.is_plant)
+                            {
+                                y.Play();
+                                sorting_group.sortingLayerName = "layer_partical";
+                                sorting_group.sortingOrder = 10;
+                                is_tankai = true;
+                                shadow_transform.gameObject.SetActive(false);
+                                vsp = 5f;
+                                hsp /= 2;
+                                gravity *= 1.2f;
+                                return;
+                            }
+                        }
+                    }
+
+                }
+                p_and_z_script.scr_hurt_calculate(atk, obj, obj_self, 0, 0, 1);
+                Destroy(transform.gameObject);
+            }
+        }
+    }
+    private void OnDestroy()
+    {
+        if (!gameObject.scene.isLoaded || global.process != 6 || is_tankai)
+            return;
+
+        GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+    }
+}

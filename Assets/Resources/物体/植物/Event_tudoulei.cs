@@ -28,12 +28,12 @@ public class Event_tudoulei : plantparent
     [SpineAnimation]
     public string ani_chutu;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
     
@@ -51,13 +51,8 @@ public class Event_tudoulei : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -68,6 +63,23 @@ public class Event_tudoulei : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //»æÖÆ
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         anim_speed = new float[] { 0f, 0.5f, UnityEngine.Random.Range(0.45f, 0.55f) };
 
@@ -86,6 +98,7 @@ public class Event_tudoulei : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -101,13 +114,13 @@ public class Event_tudoulei : plantparent
         switch(ani_action)
         {
             case 0:
-                temp_time -= Time.deltaTime;
+                temp_time -= Time.deltaTime * now_speed;
                 if(temp_time <= 0)
                 {
                     ani_action = 1;
                     animation_script.animation_play(spineAnimationState, 0, ani_chutu, false, anim_speed[ani_action]);
-                    global.instance_create(obj_dirt_rise, main.position, Quaternion.identity,layer_id, -1);
-                    GameWorld.Instance.sound_play(chutu_sound);
+                    global.instance_create<UnitScript>(obj_dirt_rise, main.position, Quaternion.identity, null, o => { global.sorting_set(o, layer_id, -1); });
+                    GameWorld.sound_play(chutu_sound);
                 }
                 break;
             case 1:
@@ -140,7 +153,7 @@ public class Event_tudoulei : plantparent
     }
     private void Play()
     {
-        GameWorld.Instance.sound_play(fight_sound);
+        GameWorld.sound_play(fight_sound);
         Func<plantparent, bool> funcp = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2 && !c.is_delete_this && !is_delete_this && !c.tuopan_xuwu);
         Func<zombieparent, bool> funcz = c => (c.is_plant != is_plant && c.is_fly == is_fly && c.unhit_rank <= 2);
         collision_script.scr_collision_area_justify(transform.position, new Vector3(global.grass_dx * 0.75f, global.grass_dy * 0.2f), _buffer, layer_mask, funcp, funcz, "",gameObject,
@@ -148,7 +161,7 @@ public class Event_tudoulei : plantparent
 
         global.main_camera.shake_camera(0.1f, new Vector4(0.04f, 0.07f, 0f, 0.02f));
         var _layer_id = "layer_fight_line_bullet_" + layer_num.ToString();
-        global.instance_create(obj_potato_boom, main.position, Quaternion.identity, _layer_id, -1);
+        global.instance_create<UnitScript>(obj_potato_boom, main.position, Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, -1); });
         scr_die(is_fuhuo,is_toumin);
     }
 }

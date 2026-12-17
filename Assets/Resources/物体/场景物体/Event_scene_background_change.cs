@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Event_scene_background_change : MonoBehaviour
+public class Event_scene_background_change : UnitScript
 {
     [Header("预制体引用")]
     public GameObject obj_boss_font;
@@ -34,8 +34,10 @@ public class Event_scene_background_change : MonoBehaviour
     private bool is_black = false;
     private bool is_unblack = false;
     private bool is_font = false;
+
+    private bool is_active = false;
     // Start is called before the first frame update
-    private void Start()
+    protected override void On_Start_Init()
     {
         change_pos_time = change_pos_alltime;
         change_pos_time2 = 0;
@@ -54,7 +56,7 @@ public class Event_scene_background_change : MonoBehaviour
                 if (disaappear_time <= 0)
                 {
 
-                    if (change_pos_time > 0)
+                    if (change_pos_time > 0 && change_pos_alltime > 0)
                     {
                         float t = Mathf.Clamp01(change_pos_time / change_pos_alltime);
                         change_pos_time -= Time.deltaTime;
@@ -88,19 +90,28 @@ public class Event_scene_background_change : MonoBehaviour
                         if (!is_font)
                         {
                             is_font = true;
-                            var spr = global.instance_create(obj_boss_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, "layer_ui", 0).GetComponent<Event_boss_font>();
-                            spr.spriteRenderer.sprite = Font_sprite;
-                            spr._time = Font_time;
-                            spr.transform.localScale = Font_size;
+                            global.instance_create<Event_boss_font>(obj_boss_font, global.main_camera_pos + new Vector3(0, 0, 10), Quaternion.identity, item =>
+                            {
+                                item.spriteRenderer.sprite = Font_sprite;
+                                item._time = Font_time;
+                                item.transform.localScale = Font_size;
+                            }, o => { global.sorting_set(o, "layer_ui", 0); });
                         }
                     }
-                    if (change_pos_time2 < change_pos_alltime)
+
+                    if (!is_active)
+                    {
+                        is_active = true;
+                        for (var i = 0; i < appear_spr.Length; i++)
+                            appear_spr[i].gameObject.SetActive(true);
+                    }
+                    
+                    if (change_pos_time2 < change_pos_alltime && change_pos_alltime > 0)
                     {
                         float t = Mathf.Clamp01(change_pos_time2 / change_pos_alltime);
                         change_pos_time2 += Time.deltaTime;
                         for (var i = 0; i < appear_spr.Length; i++)
                         {
-                            appear_spr[i].gameObject.SetActive(true);
                             appear_spr[i].color = new Color(1, 1, 1, t);
                         }
                     }

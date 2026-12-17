@@ -199,6 +199,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70fd5c8dde7ff2e4e9e0db9eef3df0cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 652949841528658663}
+  boxcollider: {fileID: 652949841528658663}
+  sorting_group: {fileID: 8335242413881852181}
+  main: {fileID: 7684609624791945324}
+  main_child: {fileID: 1663188467195794332}
+  _renderer: {fileID: 5244985935331943389}
+  butter_hat: {fileID: 7657224328349542343}
+  ice_shadow: {fileID: 690089042400714110}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
@@ -208,8 +216,9 @@ MonoBehaviour:
   zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: -0.2, y: 0.7}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
   unbeatable: 0
   temp_unbeatable: 0
@@ -223,7 +232,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -245,9 +255,7 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
   will_meihuo: 0
   zhanwei_id: 0
   no_set_zhanwei: 0
@@ -258,6 +266,9 @@ MonoBehaviour:
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
+  skinSwapper: {fileID: 815734306908740948}
   zombie_prefab_use: {fileID: 11400000, guid: f3fe0dea5255e834a8bab445910a63e1, type: 2}
   defence_onhit: []
   hat_onhit: []
@@ -268,14 +279,15 @@ MonoBehaviour:
   die_sprite:
   - {fileID: 21300000, guid: 9c9e64bafe5dc0649bac22c655b4f8b7, type: 3}
   - {fileID: 21300000, guid: 60371d66c46106643bd7e7a53d4d1bb9, type: 3}
+  die_sprite_rank: 0
   die_time: 1
   gameover_dx: 2
   gameover_pos: {x: 2.31, y: -3.7}
+  is_gameover_walk: 0
   is_big_unit: 0
   ladder_height: 1
   water_depth: 0.3
   is_water_animation: 0
-  main_dirt_depth: 1
   shoot_height: 0.8
   is_use_ladder: 1
   fly_hp: 0
@@ -295,6 +307,7 @@ MonoBehaviour:
   change_line: 0
   zombiedata: {fileID: 0}
   is_in_waterline: 0
+  tuxi: 0
   now_speed: 0
   ciligu_fangju: []
   is_car_death: 0
@@ -307,7 +320,8 @@ MonoBehaviour:
   is_water: 0
   hete_data: {fileID: 0}
   hete_parent: {fileID: 0}
-  skeletonAnimation: {fileID: 0}
+  hete_sanxian: 0
+  skeletonAnimation: {fileID: 5180108596032721793}
   spr_ZombieArm: {fileID: 21300000, guid: 44cc4ee501d0365499e1f864f5c8319c, type: 3}
   spr_ZombieHead: {fileID: 21300000, guid: 2e2feae038d671249b9d97c484b34af6, type: 3}
   phy_throw_sound:
@@ -333,6 +347,7 @@ GameObject:
   - component: {fileID: 1009299428064116951}
   - component: {fileID: 5244985935331943389}
   - component: {fileID: 5180108596032721793}
+  - component: {fileID: 815734306908740948}
   m_Layer: 0
   m_Name: Spine GameObject (zombie)
   m_TagString: Untagged
@@ -448,6 +463,54 @@ MonoBehaviour:
   _animationName: anim_idle
   loop: 1
   timeScale: 1
+--- !u!114 &815734306908740948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9125621779101703119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 5180108596032721793}
+  parts:
+  - slotName: Zombie_outerarm_upper
+    sourceSkinName: default
+    attachmentNames:
+    - Zombie_outerarm_upper
+    - Zombie_outerarm_upper2
+    slotIndex: -1
+    currentState: 0
+  - slotName: shuicao0
+    sourceSkinName: shuicao
+    attachmentNames:
+    - shuicao0
+    - shuicao2
+    - shuicao3
+    - shuicao4
+    slotIndex: -1
+    currentState: 0
+  - slotName: shuicao1
+    sourceSkinName: shuicao
+    attachmentNames:
+    - shuicao0
+    - shuicao2
+    - shuicao3
+    - shuicao4
+    slotIndex: -1
+    currentState: 0
+  - slotName: shuicao2
+    sourceSkinName: shuicao
+    attachmentNames:
+    - shuicao0
+    - shuicao2
+    - shuicao3
+    - shuicao4
+    slotIndex: -1
+    currentState: 0
 --- !u!1001 &4271613718244151033
 PrefabInstance:
   m_ObjectHideFlags: 0

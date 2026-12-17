@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4737951138926396858}
   - component: {fileID: 6390342288643481566}
   - component: {fileID: 8187448070293858457}
+  - component: {fileID: 5417214588989162}
   m_Layer: 0
   m_Name: zombie_death
   m_TagString: Untagged
@@ -100,3 +101,15 @@ MonoBehaviour:
   is_fuhuo: 0
   zhanwei_select: 0
   zhanwei_id: 0
+--- !u!210 &5417214588989162
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8531824179207274218}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

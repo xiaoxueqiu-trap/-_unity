@@ -6,7 +6,6 @@ public class Event_boss4chahuo : boss_bullet_paret
 {
     [Header("Ô¤ÖÆÌåÒýÓÃ")]
     public GameObject obj_boss4huomiao;
-    private float new_angle = 0;
     [SerializeField] private AudioClip bui;
     [SerializeField] private AudioClip shao;
     // Update is called once per frame
@@ -24,14 +23,16 @@ public class Event_boss4chahuo : boss_bullet_paret
             for (int i = 0; i < vector3s.Length; i++)
             {
                 boss_script.plant_kill(vector3s[i], vector3s[i]);
-                global.instance_create(obj_boss4huomiao, vector3s[i], Quaternion.identity, global.scr_layer_change_update(vector3s[i], "boss"), 0);
+                global.instance_create<Event_boss4huomiao>(obj_boss4huomiao, vector3s[i], Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(vector3s[i], "boss"), 0); });
             }
 
-            var a = global.instance_create(global.obj_partical, goal_pos, Quaternion.identity, "layer_partical", 0).GetComponent<Event_partical>();
-            a.anim_name = "²æ×Ö»ð";
-            a.transform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
-            GameWorld.Instance.sound_play(shao);
-            GameWorld.Instance.sound_play(bui);
+            global.instance_create<Event_partical>(global.obj_partical, goal_pos, Quaternion.identity, item =>
+            {
+                item.Play("²æ×Ö»ð");
+                item.transform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+            }, o => { global.sorting_set(o, "layer_partical", 0); });
+            GameWorld.sound_play(shao, 0);
+            GameWorld.sound_play(bui, 0);
             Destroy(gameObject);
         }
     }

@@ -15,7 +15,7 @@ public class Event_bengji : zombie_normal
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     private MaterialPropertyBlock _propBlock;
     private SkeletonAnimation skeletonAnimation2;
     private SortingGroup sorting_group2;
@@ -25,7 +25,6 @@ public class Event_bengji : zombie_normal
     private string anim_grab;
     private string anim_hold;
     private string anim_idle;
-    private string anim_raise;
     private float[] anim_speed;
 
     private int ani_action;
@@ -48,37 +47,26 @@ public class Event_bengji : zombie_normal
     {
         base.Awake();
         zhanwei_tempid = global.zhanwei_add(zhanwei_tempselect);
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main_child.GetChild(1).GetComponent<SortingGroup>();
         sorting_group2 = main_child.GetChild(0).GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
         layer_set_id = "plant";
 
-        var main_child2 = main_child.GetChild(1);
-        butter_hat = main_child2.Find("Cornpult_butter_splat");
-        ice_shadow = main_child2.Find("icetrap");
         mubiao = transform.Find("mubiao");
         mubiao_spr = mubiao.GetComponent<SpriteRenderer>();
 
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
         
         anim_drop = "anim_drop";
         anim_grab = "anim_grab";
         anim_hold = "anim_hold";
         anim_idle = "anim_idle";
-        anim_raise = "anim_raise";
         //                                    下，抱，抱走，idle,降人
         anim_speed = new float[] { 0.5f, 0.8f, 0.8f,UnityEngine.Random.Range(0.5f, 0.7f), 0.7f };
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         mubiao_spr.sortingLayerName = "layer_fight_line_bullet_" + layer_num.ToString();
 
         //动画变量
@@ -127,7 +115,7 @@ public class Event_bengji : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 

@@ -13,7 +13,6 @@ public class Event_boss4throwmoon : boss_bullet_paret
     private float new_angle = 0;
     public float image_angle_speed = -180;
     public int jump = 0;
-    private bool is_move = false;
     private Vector3 temp_pos;
     private Transform main;
     public int zhuan_fangxiang = 1;
@@ -45,7 +44,7 @@ public class Event_boss4throwmoon : boss_bullet_paret
             if (temp_pos != pos)
             {
                 temp_pos = pos;
-                global.instance_create(obj_boss4huomiao, pos, Quaternion.identity, global.scr_layer_change_update(goal_pos, "boss"), 0);
+                global.instance_create<Event_boss4huomiao>(obj_boss4huomiao, pos, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(goal_pos, "boss"), 0); });
             }
         }
         else if (jump > 4)
@@ -64,7 +63,7 @@ public class Event_boss4throwmoon : boss_bullet_paret
                     {
                         if (component is zombie_normal z)
                         {
-                            GameWorld.Instance.sound_play(zhuang);
+                            GameWorld.sound_play(zhuang, 0);
                             z.kill = 1;
                         }
                     }
@@ -86,12 +85,12 @@ public class Event_boss4throwmoon : boss_bullet_paret
             {
                 case 0:
                     is_throw = false;
-                    global.instance_create(obj_boss4huomiao, goal_pos, Quaternion.identity, global.scr_layer_change_update(goal_pos, "boss"), 0);
+                    global.instance_create<Event_boss4huomiao>(obj_boss4huomiao, goal_pos, Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(goal_pos, "boss"), 0); });
                     goal_pos += new Vector3(-global.grass_dx * 2, 0);
                     change_pos_speed = 10f;
                     top = 1f;
                     jump += 1;
-                    GameWorld.Instance.sound_play(suilie);
+                    GameWorld.sound_play(suilie, 0);
                     phy_calculate();
                     break;
                 case 1:
@@ -100,7 +99,7 @@ public class Event_boss4throwmoon : boss_bullet_paret
                     change_pos_speed = 10f;
                     top = 0.5f;
                     jump += 1;
-                    GameWorld.Instance.sound_play(suilie);
+                    GameWorld.sound_play(suilie, 0);
                     phy_calculate();
                     break;
                 case 2:
@@ -109,7 +108,7 @@ public class Event_boss4throwmoon : boss_bullet_paret
                     change_pos_speed = 10f;
                     top = 0.25f;
                     jump += 1;
-                    GameWorld.Instance.sound_play(suilie);
+                    GameWorld.sound_play(suilie, 0);
                     phy_calculate();
                     break;
                 case 3:
@@ -118,7 +117,7 @@ public class Event_boss4throwmoon : boss_bullet_paret
                     change_pos_speed = 10f;
                     top = 0.25f;
                     jump += 1;
-                    GameWorld.Instance.sound_play(suilie);
+                    GameWorld.sound_play(suilie, 0);
                     phy_calculate();
                     break;
                 case 4:
@@ -132,11 +131,11 @@ public class Event_boss4throwmoon : boss_bullet_paret
                     goal_pos = new Vector3(12, goal_pos.y);
                     change_pos_speed = 4f;
                     jump++;
-                    GameWorld.Instance.sound_play(suilie);
+                    GameWorld.sound_play(suilie, 0);
                     break;
                 case 6:
                     Destroy(gameObject);
-                    GameWorld.Instance.sound_play(gun);
+                    GameWorld.sound_play(gun, 0);
                     break;
             }
         }

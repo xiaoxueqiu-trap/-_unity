@@ -19,8 +19,15 @@ public class LensEffectManager : MonoBehaviour
     private Material lensEffectMaterialInstance;
     private static readonly int s_RenderTexID = Shader.PropertyToID("_LensSceneTex");
 
-    void Start()
+    private bool is_inited;
+
+    //创建者赋值完字段后立刻调用；Start 作为兜底（漏调时仍能初始化）
+    public void Event_Init_Set()
     {
+        if (is_inited)
+            return;
+        is_inited = true;
+
         // 1. 查找或创建镜头相机
         lensCamera = GetComponentInChildren<Camera>();
         if (lensCamera == null)
@@ -50,6 +57,12 @@ public class LensEffectManager : MonoBehaviour
                 lensEffectMaterialInstance.SetFloat("_Radius", lensRadius);
             }
         }
+    
+    }
+
+    void Start()
+    {
+        Event_Init_Set();
     }
 
     void SetupLensCamera()

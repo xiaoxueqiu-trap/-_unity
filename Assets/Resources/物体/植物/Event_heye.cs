@@ -13,7 +13,7 @@ using UnityEngine.UIElements;
 public class Event_heye : plantparent
 {
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
-    private SpriteRenderer _renderer;
+    [SerializeField] private SpriteRenderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -24,12 +24,8 @@ public class Event_heye : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<SpriteRenderer>();
 
         init();
     }
@@ -37,6 +33,33 @@ public class Event_heye : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                if (longqiujun_skill)
+                {
+                    _propBlock.SetFloat("_EnableEffect", 1f);
+                }
+                else
+                {
+                    _propBlock.SetFloat("_EnableEffect", 0f);
+                }
+                //透明度改由 SpriteRenderer.color 控制（shader 已不再使用 _Fade）
+                _renderer.color = new Color(_renderer.color.r, _renderer.color.g, _renderer.color.b, longqiujun_skill ? 0.5f : 1f);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         //绘制
         color_calculate();
@@ -47,15 +70,16 @@ public class Event_heye : plantparent
             if (longqiujun_skill)
             {
                 _propBlock.SetFloat("_EnableEffect", 1f);
-                _propBlock.SetFloat("_Fade", 0.5f);
             }
             else
             {
-                _propBlock.SetFloat("_Fade", 1f);
                 _propBlock.SetFloat("_EnableEffect", 0f);
             }
+            //透明度改由 SpriteRenderer.color 控制（shader 已不再使用 _Fade）
+            _renderer.color = new Color(_renderer.color.r, _renderer.color.g, _renderer.color.b, longqiujun_skill ? 0.5f : 1f);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -72,13 +96,13 @@ public class Event_heye : plantparent
             if (longqiujun_skill)
             {
                 _propBlock.SetFloat("_EnableEffect", 1f);
-                _propBlock.SetFloat("_Fade", 0.5f);
             }
             else
             {
-                _propBlock.SetFloat("_Fade", 1f);
                 _propBlock.SetFloat("_EnableEffect", 0f);
             }
+            //透明度改由 SpriteRenderer.color 控制（shader 已不再使用 _Fade）
+            _renderer.color = new Color(_renderer.color.r, _renderer.color.g, _renderer.color.b, longqiujun_skill ? 0.5f : 1f);
             _renderer.SetPropertyBlock(_propBlock);
         }
     }

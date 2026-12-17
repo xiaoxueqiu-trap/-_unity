@@ -21,12 +21,12 @@ public class Event_yezibaohusan : plantparent
     [SpineAnimation]
     public string ani_fight;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -37,13 +37,8 @@ public class Event_yezibaohusan : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -54,6 +49,23 @@ public class Event_yezibaohusan : plantparent
     protected override void OnEnable()
     {
         base.OnEnable();
+
+        if (carddata != null)
+        {
+            //»æÖÆ
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 0.75f };
 
@@ -67,6 +79,7 @@ public class Event_yezibaohusan : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -99,7 +112,7 @@ public class Event_yezibaohusan : plantparent
     }
     public void Play()
     {
-        GameWorld.Instance.sound_play(fight_sound);
+        //GameWorld.sound_play(fight_sound);
         ani_action = 1;
         animation_script.animation_play(spineAnimationState, 0, ani_fight, false, anim_speed[ani_action]);
     }

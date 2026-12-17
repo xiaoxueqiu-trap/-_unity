@@ -11,6 +11,11 @@ public class Fight_data : ScriptableObject
     [Header("0到100之间")]
     public float 异变出现概率;
     public int 初始出怪点数;
+    [Header("每隔3波，出怪点数增加这个值")]
+    public int 出怪点数增长值;
+    public int 出怪点数上限 = 50;
+    [Header("勾选后出怪不受波数限制（任意波都满足出现旗帜条件）")]
+    public bool 出怪是否无限制;
     [Header("0为无尽波，-1无尽波并正常有大波提示")]
     public int 总波数;
     [Header("-1为无限阳光")]
@@ -27,8 +32,19 @@ public class Fight_data : ScriptableObject
     public float 雾气x位置;
     public bool 是否为夜晚;
     public bool 是否有水地形;
+    [Header("水路突袭僵尸数量（0不突袭，1以上为数量）")]
+    public int 突袭僵尸数量 = 0;
+    [Header("水路突袭时机（-1不突袭，0最后一波突袭，1及以上每隔多少波突袭一次）")]
+    public int 突袭时机 = -1;
+    [Header("水路突袭僵尸种类（从随机水格刷新，随机取其中一个）")]
+    public List<Zombie_data> 突袭僵尸种类 = new List<Zombie_data>();
+
+    [Header("每行的特殊类型（0无特殊 / 1水路 / 2岩浆），数组大小 = 本关行数")]
+    //下标 0 对应第 1 行；后面新增特殊类型继续往后加数字就行
     public bool 是否有瓦片地形;
     public bool 所有卡牌是否可用;
+    [Header("是否显示最后一波字体")]
+    public bool last_wave_active = true;
     [Header("选卡音乐")]
     public AudioClip choose_card_music;
     [Header("选卡音乐音量")]
@@ -39,6 +55,8 @@ public class Fight_data : ScriptableObject
     public float fight_music_volumn = 0.3f;
     [Header("结束后音量是否消失")]
     public bool is_end_no_music = false;
+    [Header("结束后下一个房间")]
+    public int next_room = 4;
     //草地
     //2.2;0.5;0.8;1
     //屋顶
@@ -51,6 +69,8 @@ public class Fight_data : ScriptableObject
     public string 本关标题;
     public int 难度系数;
     public Card_data[] 出场植物;
+    [Header("出场植物权重（下标与出场植物一一对应，不填默认 1）")]
+    public int[] 出场植物权重;
     public int 可选择卡片的最大数;
 
     [Header("地形曲线")]

@@ -28,7 +28,6 @@ public class Event_zombie_card : MonoBehaviour,GameWorld.IClickable, GameWorld.I
     private SpriteRenderer card_spr;
     private TMP_Text t;
     private Transform tra;
-    public Transform seed_bank;
     public Event_seedchooser_Background seed_bac;
     private Fight_data fight_data;
 
@@ -67,43 +66,43 @@ public class Event_zombie_card : MonoBehaviour,GameWorld.IClickable, GameWorld.I
 
     public void OnClick()
     {
-        if (!global.ischoose && global.process == 1 && !isblack[now_page] && global.choose_nownum < global.fight_data.可选择卡片的最大数 && is_click && can_use)
+        if (!global.ischoose && global.longcard && global.process == 1 && !isblack[now_page] && global.choose_nownum < global.fight_data.可选择卡片的最大数 && is_click && can_use)
         { 
-            var c = global.instance_create(obj_cardchoose, transform.position, Quaternion.identity, "layer_startcard", 0).GetComponent<Event_cardchoose>();
-            
-            c.endpos = seed_bank.position + new Vector3( 0.8f + global.choose_space * global.choose_nownum, -0.075f,0);
-            c.zombie_data = zombie_data[now_page];
-            c.seed_bank = seed_bank;
-            c.is_imitate = is_imitate;
-            c.seed_bac = seed_bac;
-            c.now_page = now_page;
-
-            global.卡牌信息.Hide();
-
-            global.ischoose = true;
-            c.serial_choose_num = global.choose_nownum;
-            global.choose_nownum += 1;
-            if(imitate_dialog != null)
+            global.instance_create<Event_cardchoose>(obj_cardchoose, transform.position, Quaternion.identity, item =>
             {
-                imitate_dialog.SetActive(false);
-                global.imitate_choose = false;
-                if(imitate_card != null)
+                item.endpos = global.longcard.transform.position + new Vector3( 0.8f + global.choose_space * global.choose_nownum, -0.075f,0);
+                item.zombie_data = zombie_data[now_page];
+                item.is_imitate = is_imitate;
+                item.seed_bac = seed_bac;
+                item.now_page = now_page;
+
+                global.卡牌信息.Hide();
+
+                global.ischoose = true;
+                item.serial_choose_num = global.choose_nownum;
+                global.choose_nownum += 1;
+                if(imitate_dialog != null)
                 {
-                    imitate_card.isblack = true;
-                    imitate_card.sqr.SetActive(true);
-                    c.main3 = imitate_card;
-                    c.startpos = imitate_card.transform.position;
+                    imitate_dialog.SetActive(false);
+                    global.imitate_choose = false;
+                    if(imitate_card != null)
+                    {
+                        imitate_card.isblack = true;
+                        imitate_card.sqr.SetActive(true);
+                        item.main3 = imitate_card;
+                        item.startpos = imitate_card.transform.position;
+                    }
                 }
-            }
-            else
-            {
-                isblack[now_page] = true;
-                sqr.SetActive(true);
-                sqr2.SetActive(true);
-                c.main = transform.GetComponent<Event_card>();
-                c.startpos = transform.position;
-            }
-            GameWorld.Instance.sound_play(snd_tap[UnityEngine.Random.Range(0, snd_tap.Length)]);
+                else
+                {
+                    isblack[now_page] = true;
+                    sqr.SetActive(true);
+                    sqr2.SetActive(true);
+                    item.main = transform.GetComponent<Event_card>();
+                    item.startpos = transform.position;
+                }
+            }, o => { global.sorting_set(o, "layer_startcard", 0); });
+            GameWorld.sound_play(snd_tap[UnityEngine.Random.Range(0, snd_tap.Length)]);
         }
     }
     public void OnHoverEnter()

@@ -9,7 +9,7 @@ public class Event_hete_wandou : heterotacticparent
 
     public float atk = 20;
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
         
     }
@@ -20,15 +20,16 @@ public class Event_hete_wandou : heterotacticparent
         if(is_fight)
         {
             is_fight = false;
-            var bullet = global.instance_create(obj_bean, transform.position - new Vector3(0.4f, 0, 0), Quaternion.identity, "layer_shadow", 0);
-            var bulletmask = bullet.transform.GetComponent<Event_bean>();
-            var rigid2d = bullet.GetComponent<Rigidbody2D>();
-            //rigid2d.velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 3.6f;
-            rigid2d.velocity = new Vector2(-1, 0) * 3.6f;
-            bulletmask.atk = atk;
-            //bullet.obj_self = this;
-            bulletmask.is_plant = false;
-            bulletmask.dy = main.shoot_height;
+            bullet_pool.create<Event_bean>(obj_bean, transform.position - new Vector3(0.4f, 0, 0), Quaternion.identity, item =>
+            {
+                var rigid2d = item.GetComponent<Rigidbody2D>();
+                //rigid2d.velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 3.6f;
+                rigid2d.velocity = new Vector2(-1, 0) * 3.6f;
+                item.atk = atk;
+                //item.obj_self = this;
+                item.is_plant = false;
+                item.dy = main.shoot_height;
+            }, null);
         }
     }
 }

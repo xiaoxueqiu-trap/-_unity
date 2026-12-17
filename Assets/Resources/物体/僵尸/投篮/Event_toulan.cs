@@ -22,7 +22,7 @@ public class Event_toulan : zombie_normal
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -73,21 +73,12 @@ public class Event_toulan : zombie_normal
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
         smoke = main.Find("obj_zaboni_smoke").gameObject;
 
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
         smoke.SetActive(false);
         
         ani_walk = "anim_walk";
@@ -98,42 +89,53 @@ public class Event_toulan : zombie_normal
         //                            walk,shoot,death,idle
         anim_speed = new float[] { UnityEngine.Random.Range(0.2f, 0.3f), 0.5f, 0.5f };
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         shoot_x = global.main_camera_pos.x + 4 - 1;
+        var characterSkin = new Skin("yibian");
+        var skeletonData = skeleton.Data;
+        if (hete_sanxian)
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("sanxian"));
+            animation_script.animation_play(spineAnimationState, 2, "异变/sanxian_shooting", true, 0.8f);
+        }
+        
         if (hete_data != null)
         {
-            if (hete_data.皮肤 != "")
+            if(hete_data.皮肤 != "")
             {
-                Skin baseSkin = skeleton.Data.FindSkin(hete_data.皮肤); // 例如 "hero_base"
-                if (baseSkin != null)
-                {
-                    skeleton.SetSkin(baseSkin);
-                }
-                skeleton.SetSlotsToSetupPose();
-                skeletonAnimation.AnimationState.Apply(skeleton);
-
+                characterSkin.AddSkin(skeletonData.FindSkin(hete_data.皮肤));
                 if (hete_data.动画 != "")
                 {
-                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.动画, true, hete_data.动画速度);
+                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.插槽图, true, hete_data.动画速度);
                     hete_Entry = spineAnimationState.GetCurrent(1);
                 }
             }
             else
             {
-                if (hete_data.插槽图 != null)
+                characterSkin.AddSkin(skeletonData.FindSkin("main"));
+                if(hete_data.插槽图 != null)
                 {
                     animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_head", hete_data.插槽图, hete_data.位置.x, hete_data.位置.y);
-                    skeleton.FindSlot("Zombie_hair").Attachment = null;
-                    skeleton.FindSlot("Zombie_tongue").Attachment = null;
-                    skeleton.FindSlot("Zombie_jaw").Attachment = null;
+                    skeleton.FindSlot("Zombie_head").A = 0;
+                    skeleton.FindSlot("Zombie_hair").A = 0;
+                    skeleton.FindSlot("Zombie_tongue").A = 0;
+                    skeleton.FindSlot("Zombie_jaw").A = 0;
+                }
+                else
+                {
+                    Debug.LogWarning("皮肤和插槽图都不存在");
                 }
             }
         }
-
+        else
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("main"));
+        }
+        skeleton.SetSkin(characterSkin);
+        skinSwapper.Init();
         
-
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState,1, ani_walk, true, anim_speed[0]);
 
@@ -164,10 +166,6 @@ public class Event_toulan : zombie_normal
         base.Update();
 
         TrackEntry currentEntry = spineAnimationState.GetCurrent(1);
-        float animationTime = currentEntry.AnimationTime;
-
-        // 计算当前帧（假设动画是30fps）
-        var currentFrame = animationTime * global.FPS;
 
         //被灰烬炸死
         if(byboom)
@@ -177,12 +175,14 @@ public class Event_toulan : zombie_normal
                 var pos = Vector3.zero;
                 if (is_water)
                     pos = main_org_pos[0][1];
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "投篮";
-                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                global.instance_create<Event_zombieboom>(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, item =>
+                {
+                    item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                    item.zhanwei_select = zhanwei_select;
+                    item.zhanwei_id = zhanwei_id;
+                    item.anim_name = "投篮";
+                    item.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -202,7 +202,7 @@ public class Event_toulan : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 
@@ -253,7 +253,7 @@ public class Event_toulan : zombie_normal
                 {
                     if (p.is_zache)
                     {
-                        GameWorld.Instance.sound_play(zha_sound);
+                        GameWorld.sound_play(zha_sound);
                         p_and_z_script.scr_hurt_calculate(300, eat_plant,this, 0);
                         if (boxcollider != null)
                         {
@@ -363,35 +363,35 @@ public class Event_toulan : zombie_normal
             if (phy_hp > phy_hp1 && phy_rank != 0)
             {
                 phy_rank = 0;
-                skeleton.SetAttachment("Zombie_catapult_siding", "Zombie_catapult_siding");
+                skinSwapper.SetPartState("Zombie_catapult_siding", 0);
                 if (buscket_num <= 0)
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole2");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 1);
                 else
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_withball");
-                skeleton.SetAttachment("Zombie_catapult_pole2", "Zombie_catapult_pole");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 0);
+                skinSwapper.SetPartState("Zombie_catapult_pole2", 0);
             }
 
             if (phy_hp <= phy_hp1 && phy_hp > phy_hp2 && phy_rank != 1)
             {
                 phy_rank = 1;
-                skeleton.SetAttachment("Zombie_catapult_siding", "Zombie_catapult_siding_damage");
+                skinSwapper.SetPartState("Zombie_catapult_siding", 1);
                 if (buscket_num <= 0)
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole2");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 1);
                 else
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_withball");
-                skeleton.SetAttachment("Zombie_catapult_pole2", "Zombie_catapult_pole");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 0);
+                skinSwapper.SetPartState("Zombie_catapult_pole2", 0);
             }
 
             if (phy_hp <= phy_hp2 && phy_rank != 2)
             {
                 phy_rank = 2;
                 smoke.SetActive(true);
-                skeleton.SetAttachment("Zombie_catapult_siding", "Zombie_catapult_siding_damage");
+                skinSwapper.SetPartState("Zombie_catapult_siding", 1);
                 if (buscket_num <= 0)
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage2");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 2);
                 else
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage_withball");
-                skeleton.SetAttachment("Zombie_catapult_pole2", "Zombie_catapult_pole_damage");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 3);
+                skinSwapper.SetPartState("Zombie_catapult_pole2", 1);
             }
             if (phy_hp <= 80)
             {
@@ -461,7 +461,7 @@ public class Event_toulan : zombie_normal
 
     private void Play()
     {
-        GameWorld.Instance.sound_play(basketball_sound);
+        GameWorld.sound_play(basketball_sound);
         buscket_num -= 1;
         switch(buscket_num)
         {
@@ -480,78 +480,83 @@ public class Event_toulan : zombie_normal
             case 0:
                 if (phy_rank == 2)
                 {
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole_damage2");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 2);
                 }
                 else
                 {
-                    skeleton.SetAttachment("Zombie_catapult_pole", "Zombie_catapult_pole2");
+                    skinSwapper.SetPartState("Zombie_catapult_pole", 1);
                 }
                 break;
         }
-        var bullet = global.instance_create(obj_basketball, transform.position + new Vector3(bas_offset.y * Mathf.Sign(main.localScale.x), 0), Quaternion.identity, "layer_shadow", 0).GetComponent<Event_basketball>();
-        var bulletchild = bullet.main;
-
-        var real_phigh = main.localPosition.y + bas_offset.x;
-        var g = bullet.gravity;
-
-        bulletchild.transform.position = transform.position + new Vector3(bas_offset.y * Mathf.Sign(main.localScale.x), real_phigh);
-        
-        bullet.atk = !is_plant ? atk : atk * 3;
-        bullet.obj_self = this;
-        bullet.is_plant = is_plant;
-
-        if (temp_object[0] != null)
+        bullet_pool.create<Event_basketball>(obj_basketball, transform.position + new Vector3(bas_offset.y * Mathf.Sign(main.localScale.x), 0), Quaternion.identity, item =>
         {
-            var temp_zombie = temp_object[0];
-            bullet.zombie_layer_num = temp_zombie.layer_num;
-            var zsetting = temp_zombie.be_throw_setting;
+            item.atk = !is_plant ? atk : atk * 3;
+            item.obj_self = this;
+            item.is_plant = is_plant;
+                var bulletchild = item.main;
 
-            var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
+                var real_phigh = main.localPosition.y + bas_offset.x;
+                var g = item.gravity;
 
-            bullet.y_position_offset = -(Vector3)zsetting - temp_zombie.real_throw_vec;
+                bulletchild.transform.position = transform.position + new Vector3(bas_offset.y * Mathf.Sign(main.localScale.x), real_phigh);
 
-            var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
-            var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
 
-            // 2. 计算总飞行时间
-            float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
-            var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
+                if (temp_object[0] != null)
+                {
+                    var temp_zombie = temp_object[0];
+                    item.zombie_layer_num = temp_zombie.layer_num;
+                    var zsetting = temp_zombie.be_throw_setting;
 
-            // 3. 计算初始水平速度
-            var hsp = (temp_zombie.transform.position.x - bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
-            bullet.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
-            bullet.hsp = hsp;
-            bullet.vsp = vspeed;
-        }
-        else
-        {
-            var real_zhigh = 0;
+                    var real_zhigh = temp_zombie.real_throw_vec.y + zsetting.y;
 
-            bullet.y_position_offset = Vector3.zero;
+                    item.y_position_offset = -(Vector3)zsetting - temp_zombie.real_throw_vec;
 
-            var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
-            var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
+                    var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
+                    var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
 
-            // 2. 计算总飞行时间
-            float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
-            var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
+                    // 2. 计算总飞行时间
+                    float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
+                    var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
 
-            var mubiao = is_plant ? 12 : 0;
-            // 3. 计算初始水平速度
-            var hsp = (mubiao + bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x) / t_total;
+                    // 3. 计算初始水平速度
+                    var hsp = (temp_zombie.transform.position.x - bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x + zsetting.x) / t_total - temp_zombie.normal_hsp;
+                    item.vsp_shuiping = (temp_zombie.transform.position.y - transform.position.y) / t_total;
+                    item.hsp = hsp;
+                    item.vsp = vspeed;
+                }
+                else
+                {
+                    var real_zhigh = 0;
 
-            bullet.hsp = hsp;
-            bullet.vsp = vspeed;
-        }
+                    item.y_position_offset = Vector3.zero;
+
+                    var maxhigh = Mathf.Max(real_phigh + 1.6f, real_zhigh + 1.6f);
+                    var vspeed = Mathf.Sqrt(Mathf.Abs(2 * g * (maxhigh - real_phigh)));
+
+                    // 2. 计算总飞行时间
+                    float discriminant = Mathf.Pow(vspeed, 2) - 2 * g * (real_zhigh - real_phigh);
+                    var t_total = (vspeed + Mathf.Sqrt(Mathf.Abs(discriminant))) / g;
+
+                    var mubiao = is_plant ? 12 : 0;
+                    // 3. 计算初始水平速度
+                    var hsp = (mubiao + bas_offset.y * Mathf.Sign(main.localScale.x) - transform.position.x) / t_total;
+
+                    item.hsp = hsp;
+                    item.vsp = vspeed;
+                }
+        }, null);
+
     }
 
     private void boom()
     {
-        GameWorld.Instance.sound_play(die_sound);
-        var a = global.instance_create(global.obj_partical, main.position + new Vector3(0, 0.5f), Quaternion.identity, "layer_partical", 2).GetComponent<Event_partical>();
-        a.anim_name = "投篮爆炸";
-        a.transform.localScale = new Vector3(0.7f, 0.7f);
-        global.instance_create(obj_catapult_boom, main.position + new Vector3(0, 1f), Quaternion.identity, "layer_partical", 1);
+        GameWorld.sound_play(die_sound);
+        global.instance_create<Event_partical>(global.obj_partical, main.position + new Vector3(0, 0.5f), Quaternion.identity, item =>
+        {
+            item.Play("投篮爆炸");
+            item.transform.localScale = new Vector3(0.7f, 0.7f);
+        }, o => { global.sorting_set(o, "layer_partical", 2); });
+        global.instance_create<UnitScript>(obj_catapult_boom, main.position + new Vector3(0, 1f), Quaternion.identity, null, o => { global.sorting_set(o, "layer_partical", 1); });
         Destroy(gameObject);
     }
 }

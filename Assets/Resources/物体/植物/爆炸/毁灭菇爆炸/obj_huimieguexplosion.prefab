@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6262710066825295695}
   - component: {fileID: 5584911250759618162}
   - component: {fileID: 5586109154074672418}
+  - component: {fileID: 1998727951402526}
   - component: {fileID: -2802154078640414412}
   m_Layer: 0
   m_Name: obj_huimieguexplosion
@@ -119,3 +120,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc4fefcf497e97e4f8822fab8c72e63c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!210 &1998727951402526
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7972591022001311506}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

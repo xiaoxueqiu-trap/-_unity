@@ -44,8 +44,8 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3170554544421463988}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2055009523
+  m_SortingLayer: 39
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!114 &7382473866792175222
@@ -61,6 +61,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sun_sound: {fileID: 8300000, guid: 2478fec5c5ae5f344b7aa82403518ddb, type: 3}
+  animator: {fileID: 4402911477723260603}
+  spriteRenderer: {fileID: 6077969563031619063}
+  boxcollider: {fileID: 5622058600887193061}
+  sortingGroup: {fileID: 1019214245411935540}
   self_transform: {fileID: 0}
   sun_count: 50
   sun_is_click: 0

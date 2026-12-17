@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4499592380784870520}
   - component: {fileID: 322498521691073010}
   - component: {fileID: 1088316488595691476}
+  - component: {fileID: 3046254338028998}
   - component: {fileID: -2220356759415187687}
   m_Layer: 0
   m_Name: obj_boss7_2_changdi
@@ -122,3 +123,15 @@ MonoBehaviour:
   style: 0
   make_speedup_alltime: 3
   make_healthup_alltime: 3
+--- !u!210 &3046254338028998
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216358830939473983}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

@@ -1,0 +1,2805 @@
+{
+"skeleton": {
+	"hash": "WdKlq+ojrGw",
+	"spine": "4.2.43",
+	"x": -43.68,
+	"y": -24.34,
+	"width": 69,
+	"height": 100.46,
+	"images": "./image/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root", "x": -48.48, "y": 54.82 },
+	{ "name": "PoolCleaner_body1", "parent": "root", "x": 11.1, "y": -14.1, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "PoolCleaner_body2", "parent": "root", "x": 12.7, "y": -56.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{
+		"name": "PoolCleaner_bubble",
+		"parent": "root",
+		"x": 61.1,
+		"y": -39.9,
+		"scaleX": 0.5,
+		"scaleY": 0.56,
+		"shearX": -84.8,
+		"shearY": -84.8
+	},
+	{ "name": "PoolCleaner_funnel", "parent": "root", "x": 41.4, "y": 21.3, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "PoolCleaner_funnel_overlay", "parent": "root", "x": 41.6, "y": 21.3, "scaleX": 0.9, "scaleY": 0.9 },
+	{ "name": "PoolCleaner_tube", "parent": "root", "x": 35.5, "y": 4.3, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "PoolCleaner_tubeend", "parent": "root", "x": 30.8, "y": -15.2, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "PoolCleaner_wheel", "parent": "root", "x": 33, "y": -49.9, "scaleX": 0.72, "scaleY": 0.72 },
+	{ "name": "PoolCleaner_whitewater1", "parent": "root", "x": 10.6, "y": -64.5, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "PoolCleaner_whitewater2", "parent": "root", "x": 7.5, "y": -64.1, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "PoolCleaner_whitewater3", "parent": "root", "x": 7.9, "y": -64, "scaleX": 0.8, "scaleY": 0.8 },
+	{ "name": "PoolCleaner_wheel2", "parent": "root", "x": 4.8, "y": -51.8, "scaleX": 0.72, "scaleY": 0.72 },
+	{ "name": "PoolCleaner_wheel3", "parent": "root", "x": 9.1, "y": -30.4, "scaleX": 0.72, "scaleY": 0.72 },
+	{ "name": "PoolCleaner_wheel4", "parent": "root", "x": 37.5, "y": -32.8, "scaleX": 0.72, "scaleY": 0.72 }
+],
+"slots": [
+	{ "name": "PoolCleaner_wheel4", "bone": "PoolCleaner_wheel4", "attachment": "PoolCleaner_wheel" },
+	{ "name": "PoolCleaner_wheel3", "bone": "PoolCleaner_wheel3", "attachment": "PoolCleaner_wheel" },
+	{ "name": "PoolCleaner_body1", "bone": "PoolCleaner_body1", "attachment": "PoolCleaner_body1" },
+	{ "name": "PoolCleaner_body2", "bone": "PoolCleaner_body2" },
+	{ "name": "PoolCleaner_tubeend", "bone": "PoolCleaner_tubeend", "attachment": "PoolCleaner_tubeend" },
+	{ "name": "PoolCleaner_whitewater1", "bone": "PoolCleaner_whitewater1" },
+	{ "name": "PoolCleaner_whitewater2", "bone": "PoolCleaner_whitewater2" },
+	{ "name": "PoolCleaner_whitewater3", "bone": "PoolCleaner_whitewater3" },
+	{ "name": "PoolCleaner_tube", "bone": "PoolCleaner_tube", "attachment": "PoolCleaner_tube" },
+	{ "name": "PoolCleaner_bubble", "bone": "PoolCleaner_bubble" },
+	{ "name": "PoolCleaner_funnel", "bone": "PoolCleaner_funnel", "attachment": "PoolCleaner_funnel" },
+	{ "name": "PoolCleaner_funnel_overlay", "bone": "PoolCleaner_funnel_overlay", "attachment": "PoolCleaner_funnel_overlay" },
+	{ "name": "PoolCleaner_wheel2", "bone": "PoolCleaner_wheel2", "attachment": "PoolCleaner_wheel" },
+	{ "name": "PoolCleaner_wheel", "bone": "PoolCleaner_wheel", "attachment": "PoolCleaner_wheel" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"PoolCleaner_body1": {
+				"PoolCleaner_body1": { "x": 31, "y": -33.5, "width": 62, "height": 67 }
+			},
+			"PoolCleaner_body2": {
+				"PoolCleaner_body2": { "x": 21, "y": -13, "width": 42, "height": 26 }
+			},
+			"PoolCleaner_bubble": {
+				"PoolCleaner_bubble": { "x": 11.4, "y": -14.5, "width": 23, "height": 29 }
+			},
+			"PoolCleaner_funnel": {
+				"PoolCleaner_funnel": { "x": 18, "y": -21.5, "width": 36, "height": 43 }
+			},
+			"PoolCleaner_funnel_overlay": {
+				"PoolCleaner_funnel_overlay": { "x": 15.5, "y": -21, "width": 31, "height": 42 }
+			},
+			"PoolCleaner_tube": {
+				"PoolCleaner_tube": { "x": 7.5, "y": -17, "width": 15, "height": 34 }
+			},
+			"PoolCleaner_tubeend": {
+				"PoolCleaner_tubeend": { "x": 9.5, "y": -10, "width": 19, "height": 20 }
+			},
+			"PoolCleaner_wheel": {
+				"PoolCleaner_wheel": { "x": 19, "y": -19, "width": 38, "height": 38 }
+			},
+			"PoolCleaner_wheel2": {
+				"PoolCleaner_wheel": { "x": 19, "y": -19, "width": 38, "height": 38 }
+			},
+			"PoolCleaner_wheel3": {
+				"PoolCleaner_wheel": { "x": 19, "y": -19, "width": 38, "height": 38 }
+			},
+			"PoolCleaner_wheel4": {
+				"PoolCleaner_wheel": { "x": 19, "y": -19, "width": 38, "height": 38 }
+			},
+			"PoolCleaner_whitewater1": {
+				"PoolCleaner_whitewater1": { "x": 23.5, "y": -5.5, "width": 47, "height": 11 }
+			},
+			"PoolCleaner_whitewater2": {
+				"PoolCleaner_whitewater2": { "x": 26, "y": -7, "width": 52, "height": 14 }
+			},
+			"PoolCleaner_whitewater3": {
+				"PoolCleaner_whitewater3": { "x": 25, "y": -7, "width": 50, "height": 14 }
+			}
+		}
+	}
+],
+"events": {
+	"xi": {}
+},
+"animations": {
+	"anim_land": {
+		"bones": {
+			"root": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_wheel3": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": -2.5 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_wheel2": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": 0.7 },
+					{ "time": 0.1667, "y": 2.3 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_whitewater3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_whitewater2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_whitewater1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_wheel": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.8 },
+					{ "time": 0.1667, "y": -2 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_tubeend": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.2, "y": -0.3 },
+					{ "time": 0.1667, "x": 0.3, "y": -0.2 },
+					{ "time": 0.2333, "x": 0.1 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -0.8, "y": -0.8 },
+					{ "time": 0.1667, "x": -2.4, "y": -2.4 },
+					{ "time": 0.2333, "x": -1.3, "y": -1.3 },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_tube": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": 0.6, "y": -1.4 },
+					{ "time": 0.1667, "x": 2.6, "y": -3.5 },
+					{ "time": 0.2333, "x": 2.5, "y": -2.1 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.0667, "y": 0.962 },
+					{ "time": 0.1667, "y": 0.9 },
+					{ "time": 0.2333, "y": 0.938 },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": -0.2, "y": -0.8 },
+					{ "time": 0.1667, "x": -4.5, "y": -6.2 },
+					{ "time": 0.2333, "x": -4.6, "y": -5.6 },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_funnel_overlay": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -1.4, "y": -0.4 },
+					{ "time": 0.1667, "x": 9, "y": -2.9 },
+					{ "time": 0.2333, "x": 10.3, "y": -2.8 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 4.7, "y": 4.7 },
+					{ "time": 0.1667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.2333, "x": -18.1, "y": -18.1 },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_funnel": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "x": -1.4, "y": -0.5 },
+					{ "time": 0.1667, "x": 9, "y": -2.9 },
+					{ "time": 0.2333, "x": 10.2, "y": -3 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.0667, "x": 4.7, "y": 4.7 },
+					{ "time": 0.1667, "x": -15.3, "y": -15.3 },
+					{ "time": 0.2333, "x": -18.1, "y": -18.1 },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_bubble": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_body2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_body1": {
+				"translate": [
+					{},
+					{ "time": 0.0667, "y": -0.9 },
+					{ "time": 0.1333, "y": -1 },
+					{ "time": 0.2, "y": -0.1 },
+					{ "time": 0.2667, "y": -1 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			},
+			"PoolCleaner_wheel4": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": 2 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			}
+		}
+	},
+	"anim_landsuck": {
+		"slots": {
+			"PoolCleaner_bubble": {
+				"attachment": [
+					{ "time": 0.2, "name": "PoolCleaner_bubble" },
+					{ "time": 0.6333 }
+				]
+			}
+		},
+		"bones": {
+			"PoolCleaner_wheel4": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": 2 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": 2 },
+					{ "time": 0.6667 },
+					{ "time": 0.8, "y": 2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_wheel3": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": -2.5 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": -2.5 },
+					{ "time": 0.6667 },
+					{ "time": 0.8, "y": -2.5 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_wheel2": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": 2.3 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": 2.3 },
+					{ "time": 0.6667 },
+					{ "time": 0.8, "y": 2.3 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_tube": {
+				"translate": [
+					{
+						"time": 0.0333,
+						"x": 0.1,
+						"y": 0.4,
+						"curve": [ 0.044, 0, 0.056, 0, 0.044, 0.4, 0.056, 0.4 ]
+					},
+					{
+						"time": 0.0667,
+						"y": 0.4,
+						"curve": [ 0.078, 0, 0.089, 19.5, 0.078, 0.4, 0.089, -4.4 ]
+					},
+					{
+						"time": 0.1,
+						"x": 19.5,
+						"y": -4.4,
+						"curve": [ 0.111, 19.5, 0.122, 18.52, 0.111, -4.4, 0.122, -4.4 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 17.9,
+						"y": -4.4,
+						"curve": [ 0.156, 16.66, 0.178, 15.05, 0.156, -4.4, 0.178, -2.33 ]
+					},
+					{
+						"time": 0.2,
+						"x": 13.9,
+						"y": -1.3,
+						"curve": [ 0.222, 12.75, 0.244, 11, 0.222, -0.27, 0.244, 0.93 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 11,
+						"y": 1.8,
+						"curve": [ 0.289, 11, 0.311, 15.8, 0.289, 2.67, 0.311, 3.2 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 15.8,
+						"y": 3.9,
+						"curve": [ 0.356, 15.8, 0.378, 11.4, 0.356, 4.6, 0.378, 6 ]
+					},
+					{
+						"time": 0.4,
+						"x": 10.1,
+						"y": 6,
+						"curve": [ 0.422, 8.8, 0.444, 8.53, 0.422, 6, 0.444, 5.9 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 8,
+						"y": 5.9,
+						"curve": [ 0.489, 7.47, 0.511, 6.9, 0.489, 5.9, 0.511, 10 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 6.9,
+						"y": 10,
+						"curve": [ 0.556, 6.9, 0.578, 6.9, 0.556, 10, 0.578, 7.45 ]
+					},
+					{
+						"time": 0.6,
+						"x": 8,
+						"y": 5.5,
+						"curve": [ 0.633, 9.65, 0.667, 18.3, 0.633, 2.58, 0.667, -3.7 ]
+					},
+					{
+						"time": 0.7,
+						"x": 19.5,
+						"y": -4.6,
+						"curve": [ 0.711, 19.9, 0.722, 19.9, 0.711, -4.9, 0.722, -4.9 ]
+					},
+					{
+						"time": 0.7333,
+						"x": 19.9,
+						"y": -4.9,
+						"curve": [ 0.744, 19.9, 0.756, 13.92, 0.744, -4.9, 0.756, -1.4 ]
+					},
+					{
+						"time": 0.7667,
+						"x": 10.6,
+						"y": -0.7,
+						"curve": [ 0.778, 7.28, 0.789, 0, 0.778, 0, 0.789, 0 ]
+					},
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "time": 0.0333, "y": 0.95, "curve": "stepped" },
+					{
+						"time": 0.0667,
+						"y": 0.95,
+						"curve": [ 0.078, 1, 0.089, 1, 0.078, 0.95, 0.089, 1 ]
+					},
+					{
+						"time": 0.1,
+						"curve": [ 0.111, 1, 0.122, 1, 0.111, 1, 0.122, 0.963 ]
+					},
+					{ "time": 0.1333, "y": 0.962, "curve": "stepped" },
+					{
+						"time": 0.2,
+						"y": 0.962,
+						"curve": [ 0.222, 1, 0.244, 1, 0.222, 0.962, 0.244, 0.967 ]
+					},
+					{
+						"time": 0.2667,
+						"curve": [ 0.289, 1, 0.311, 1, 0.289, 1.033, 0.311, 1.137 ]
+					},
+					{
+						"time": 0.3333,
+						"y": 1.163,
+						"curve": [ 0.356, 1, 0.378, 1.112, 0.356, 1.188, 0.378, 1.188 ]
+					},
+					{ "time": 0.4, "x": 1.112, "y": 1.188, "curve": "stepped" },
+					{
+						"time": 0.4667,
+						"x": 1.112,
+						"y": 1.188,
+						"curve": [ 0.489, 1.112, 0.511, 1.112, 0.489, 1.188, 0.511, 1.287 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 1.112,
+						"y": 1.287,
+						"curve": [ 0.556, 1.112, 0.578, 0.975, 0.556, 1.287, 0.578, 1.188 ]
+					},
+					{
+						"time": 0.6,
+						"x": 0.975,
+						"y": 1.15,
+						"curve": [ 0.633, 0.975, 0.667, 1, 0.633, 1.092, 0.667, 1 ]
+					},
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{
+						"time": 0.0667,
+						"curve": [ 0.078, 0, 0.089, -44.9, 0.078, 0, 0.089, -49.3 ]
+					},
+					{
+						"time": 0.1,
+						"x": -44.9,
+						"y": -49.3,
+						"curve": [ 0.111, -44.9, 0.122, -42.1, 0.111, -49.3, 0.122, -48.19 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -42.1,
+						"y": -46.5,
+						"curve": [ 0.156, -42.1, 0.178, -42.1, 0.156, -43.12, 0.178, -37.78 ]
+					},
+					{
+						"time": 0.2,
+						"x": -42.1,
+						"y": -34.1,
+						"curve": [ 0.222, -42.1, 0.244, -42.1, 0.222, -30.42, 0.244, -24.4 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -42.1,
+						"y": -24.4,
+						"curve": [ 0.289, -42.1, 0.311, -42.1, 0.289, -24.4, 0.311, -31.4 ]
+					},
+					{
+						"time": 0.3333,
+						"x": -42.1,
+						"y": -31.4,
+						"curve": [ 0.356, -42.1, 0.378, -29.35, 0.356, -31.4, 0.378, -23.4 ]
+					},
+					{
+						"time": 0.4,
+						"x": -25.7,
+						"y": -21,
+						"curve": [ 0.422, -22.05, 0.444, -20.2, 0.422, -18.6, 0.444, -17 ]
+					},
+					{ "time": 0.4667, "x": -20.2, "y": -17, "curve": "stepped" },
+					{ "time": 0.5333, "x": -20.2, "y": -17, "curve": "stepped" },
+					{
+						"time": 0.6,
+						"x": -20.2,
+						"y": -17,
+						"curve": [ 0.633, -20.2, 0.667, -44.9, 0.633, -17, 0.667, -49.3 ]
+					},
+					{ "time": 0.7, "x": -44.9, "y": -49.3, "curve": "stepped" },
+					{
+						"time": 0.7333,
+						"x": -44.9,
+						"y": -49.3,
+						"curve": [ 0.744, -44.9, 0.756, -29.78, 0.744, -49.3, 0.756, -32.82 ]
+					},
+					{
+						"time": 0.7667,
+						"x": -22.3,
+						"y": -24.6,
+						"curve": [ 0.778, -14.82, 0.789, 0, 0.778, -16.38, 0.789, 0 ]
+					},
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_funnel_overlay": {
+				"translate": [
+					{
+						"time": 0.0333,
+						"y": 0.5,
+						"curve": [ 0.044, 0, 0.056, 0, 0.044, 0.5, 0.056, 0.5 ]
+					},
+					{
+						"time": 0.0667,
+						"y": 0.4,
+						"curve": [ 0.078, 0, 0.089, 20, 0.078, 0.3, 0.089, -7.8 ]
+					},
+					{
+						"time": 0.1,
+						"x": 20,
+						"y": -7.8,
+						"curve": [ 0.111, 20, 0.122, 19.37, 0.111, -7.8, 0.122, 1.7 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 18.9,
+						"y": 1.7,
+						"curve": [ 0.156, 17.97, 0.178, 15.8, 0.156, 1.7, 0.178, -1.1 ]
+					},
+					{
+						"time": 0.2,
+						"x": 15.8,
+						"y": -1.1,
+						"curve": [ 0.222, 15.8, 0.244, 15.8, 0.222, -1.1, 0.244, 1.4 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 15.8,
+						"y": 1.4,
+						"curve": [ 0.289, 15.8, 0.311, 12.53, 0.289, 1.4, 0.311, 0.1 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 11.1,
+						"y": 0.1,
+						"curve": [ 0.356, 9.67, 0.378, 8.77, 0.356, 0.1, 0.378, 2.7 ]
+					},
+					{
+						"time": 0.4,
+						"x": 7.2,
+						"y": 2.7,
+						"curve": [ 0.422, 5.63, 0.444, 4.3, 0.422, 2.7, 0.444, 2.02 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 1.7,
+						"y": 1.8,
+						"curve": [ 0.489, -0.9, 0.511, -8.4, 0.489, 1.58, 0.511, 1.4 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -8.4,
+						"y": 1.4,
+						"curve": [ 0.556, -8.4, 0.578, -4.59, 0.556, 1.4, 0.578, 1.6 ]
+					},
+					{
+						"time": 0.6,
+						"x": -0.8,
+						"y": 1.6,
+						"curve": [ 0.633, 4.88, 0.667, 18.8, 0.633, 1.6, 0.667, -7.2 ]
+					},
+					{
+						"time": 0.7,
+						"x": 20,
+						"y": -8.1,
+						"curve": [ 0.711, 20.4, 0.722, 20.4, 0.711, -8.4, 0.722, -8.4 ]
+					},
+					{
+						"time": 0.7333,
+						"x": 20.4,
+						"y": -8.4,
+						"curve": [ 0.744, 20.4, 0.756, 14.1, 0.744, -8.4, 0.756, -4.9 ]
+					},
+					{
+						"time": 0.7667,
+						"x": 10.7,
+						"y": -3.5,
+						"curve": [ 0.778, 7.3, 0.789, 0, 0.778, -2.1, 0.789, 0 ]
+					},
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{
+						"time": 0.1,
+						"curve": [ 0.111, 1, 0.122, 1.056, 0.111, 1, 0.122, 1.411 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 1.056,
+						"y": 1.411,
+						"curve": [ 0.156, 1.056, 0.178, 1.044, 0.156, 1.411, 0.178, 1.167 ]
+					},
+					{ "time": 0.2, "x": 1.044, "y": 1.167, "curve": "stepped" },
+					{
+						"time": 0.2667,
+						"x": 1.044,
+						"y": 1.167,
+						"curve": [ 0.289, 1.044, 0.311, 1, 0.289, 1.167, 0.311, 1 ]
+					},
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{
+						"time": 0.5333,
+						"curve": [ 0.556, 1, 0.578, 0.989, 0.556, 1, 0.578, 0.989 ]
+					},
+					{
+						"time": 0.6,
+						"x": 0.989,
+						"y": 0.989,
+						"curve": [ 0.633, 0.989, 0.667, 1, 0.633, 0.989, 0.667, 1 ]
+					},
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{
+						"time": 0.0667,
+						"curve": [ 0.078, 0, 0.089, -10.03, 0.078, 0, 0.089, -13 ]
+					},
+					{
+						"time": 0.1,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.111, -15.97, 0.122, -17.8, 0.111, -13, 0.122, -9.5 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -17.8,
+						"y": -9.5,
+						"curve": [ 0.156, -17.8, 0.178, -14.8, 0.156, -9.5, 0.178, -11.2 ]
+					},
+					{
+						"time": 0.2,
+						"x": -14.8,
+						"y": -11.5,
+						"curve": [ 0.222, -14.8, 0.244, -15.1, 0.222, -11.8, 0.244, -11.8 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -15.1,
+						"y": -11.8,
+						"curve": [ 0.289, -15.1, 0.311, -3.92, 0.289, -11.8, 0.311, -3.37 ]
+					},
+					{
+						"time": 0.3333,
+						"x": -0.5,
+						"y": -0.5,
+						"curve": [ 0.356, 2.92, 0.378, 2.65, 0.356, 2.37, 0.378, 2.65 ]
+					},
+					{
+						"time": 0.4,
+						"x": 5.4,
+						"y": 5.4,
+						"curve": [ 0.422, 8.15, 0.444, 11.27, 0.422, 8.15, 0.444, 11.27 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 16,
+						"y": 16,
+						"curve": [ 0.489, 20.73, 0.511, 33.8, 0.489, 20.73, 0.511, 33.8 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 33.8,
+						"y": 33.8,
+						"curve": [ 0.556, 33.8, 0.578, 25.74, 0.556, 33.8, 0.578, 25.74 ]
+					},
+					{
+						"time": 0.6,
+						"x": 19.5,
+						"y": 19.5,
+						"curve": [ 0.633, 10.14, 0.667, -13, 0.633, 10.14, 0.667, -13 ]
+					},
+					{ "time": 0.7, "x": -13, "y": -13, "curve": "stepped" },
+					{
+						"time": 0.7333,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.744, -13, 0.756, -8.67, 0.744, -13, 0.756, -8.67 ]
+					},
+					{
+						"time": 0.7667,
+						"x": -6.5,
+						"y": -6.5,
+						"curve": [ 0.778, -4.33, 0.789, 0, 0.778, -4.33, 0.789, 0 ]
+					},
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_funnel": {
+				"translate": [
+					{ "time": 0.0333, "y": 0.4, "curve": "stepped" },
+					{
+						"time": 0.0667,
+						"y": 0.4,
+						"curve": [ 0.078, 0, 0.089, 20, 0.078, 0.4, 0.089, -7.8 ]
+					},
+					{
+						"time": 0.1,
+						"x": 20,
+						"y": -7.8,
+						"curve": [ 0.111, 20, 0.122, 19.19, 0.111, -7.8, 0.122, 1.7 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 18.7,
+						"y": 1.7,
+						"curve": [ 0.156, 17.72, 0.178, 15.6, 0.156, 1.7, 0.178, -1.1 ]
+					},
+					{
+						"time": 0.2,
+						"x": 15.6,
+						"y": -1.1,
+						"curve": [ 0.222, 15.6, 0.244, 15.6, 0.222, -1.1, 0.244, 1.4 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 15.6,
+						"y": 1.4,
+						"curve": [ 0.289, 15.6, 0.311, 12.42, 0.289, 1.4, 0.311, 0 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 11,
+						"curve": [ 0.356, 9.58, 0.378, 8.67, 0.356, 0, 0.378, 2.5 ]
+					},
+					{
+						"time": 0.4,
+						"x": 7.1,
+						"y": 2.5,
+						"curve": [ 0.422, 5.53, 0.444, 4.18, 0.422, 2.5, 0.444, 1.83 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 1.6,
+						"y": 1.6,
+						"curve": [ 0.489, -0.98, 0.511, -8.4, 0.489, 1.37, 0.511, 1.1 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -8.4,
+						"y": 1.1,
+						"curve": [ 0.556, -8.4, 0.578, -4.67, 0.556, 1.1, 0.578, 1.4 ]
+					},
+					{
+						"time": 0.6,
+						"x": -0.9,
+						"y": 1.4,
+						"curve": [ 0.633, 4.76, 0.667, 19, 0.633, 1.4, 0.667, -7.2 ]
+					},
+					{
+						"time": 0.7,
+						"x": 19.9,
+						"y": -8.1,
+						"curve": [ 0.711, 20.2, 0.722, 20.2, 0.711, -8.4, 0.722, -8.4 ]
+					},
+					{
+						"time": 0.7333,
+						"x": 20.2,
+						"y": -8.4,
+						"curve": [ 0.744, 20.2, 0.756, 13.97, 0.744, -8.4, 0.756, -4.9 ]
+					},
+					{
+						"time": 0.7667,
+						"x": 10.6,
+						"y": -3.5,
+						"curve": [ 0.778, 7.23, 0.789, 0, 0.778, -2.1, 0.789, 0 ]
+					},
+					{ "time": 0.8 }
+				],
+				"scale": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{
+						"time": 0.1,
+						"curve": [ 0.111, 1, 0.122, 1.056, 0.111, 1, 0.122, 1.411 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 1.056,
+						"y": 1.411,
+						"curve": [ 0.156, 1.056, 0.178, 1.044, 0.156, 1.411, 0.178, 1.167 ]
+					},
+					{ "time": 0.2, "x": 1.044, "y": 1.167, "curve": "stepped" },
+					{
+						"time": 0.2667,
+						"x": 1.044,
+						"y": 1.167,
+						"curve": [ 0.289, 1.044, 0.311, 1, 0.289, 1.167, 0.311, 1 ]
+					},
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{
+						"time": 0.5333,
+						"curve": [ 0.556, 1, 0.578, 0.989, 0.556, 1, 0.578, 0.989 ]
+					},
+					{
+						"time": 0.6,
+						"x": 0.989,
+						"y": 0.989,
+						"curve": [ 0.633, 0.989, 0.667, 1, 0.633, 0.989, 0.667, 1 ]
+					},
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.7667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "time": 0.0333, "curve": "stepped" },
+					{
+						"time": 0.0667,
+						"curve": [ 0.078, 0, 0.089, -10.03, 0.078, 0, 0.089, -13 ]
+					},
+					{
+						"time": 0.1,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.111, -15.97, 0.122, -17.8, 0.111, -13, 0.122, -9.5 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -17.8,
+						"y": -9.5,
+						"curve": [ 0.156, -17.8, 0.178, -14.8, 0.156, -9.5, 0.178, -11.2 ]
+					},
+					{
+						"time": 0.2,
+						"x": -14.8,
+						"y": -11.5,
+						"curve": [ 0.222, -14.8, 0.244, -15.1, 0.222, -11.8, 0.244, -11.8 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -15.1,
+						"y": -11.8,
+						"curve": [ 0.289, -15.1, 0.311, -3.92, 0.289, -11.8, 0.311, -3.37 ]
+					},
+					{
+						"time": 0.3333,
+						"x": -0.5,
+						"y": -0.5,
+						"curve": [ 0.356, 2.92, 0.378, 2.65, 0.356, 2.37, 0.378, 2.65 ]
+					},
+					{
+						"time": 0.4,
+						"x": 5.4,
+						"y": 5.4,
+						"curve": [ 0.422, 8.15, 0.444, 11.27, 0.422, 8.15, 0.444, 11.27 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 16,
+						"y": 16,
+						"curve": [ 0.489, 20.73, 0.511, 33.8, 0.489, 20.73, 0.511, 33.8 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 33.8,
+						"y": 33.8,
+						"curve": [ 0.556, 33.8, 0.578, 25.74, 0.556, 33.8, 0.578, 25.74 ]
+					},
+					{
+						"time": 0.6,
+						"x": 19.5,
+						"y": 19.5,
+						"curve": [ 0.633, 10.14, 0.667, -13, 0.633, 10.14, 0.667, -13 ]
+					},
+					{ "time": 0.7, "x": -13, "y": -13, "curve": "stepped" },
+					{
+						"time": 0.7333,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.744, -13, 0.756, -8.67, 0.744, -13, 0.756, -8.67 ]
+					},
+					{
+						"time": 0.7667,
+						"x": -6.5,
+						"y": -6.5,
+						"curve": [ 0.778, -4.33, 0.789, 0, 0.778, -4.33, 0.789, 0 ]
+					},
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_bubble": {
+				"translate": [
+					{
+						"time": 0.2,
+						"x": 0.3,
+						"y": 40.5,
+						"curve": [ 0.222, -1, 0.244, -0.67, 0.222, 44.53, 0.244, 52.6 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -3.6,
+						"y": 52.6,
+						"curve": [ 0.289, -6.53, 0.311, -13.83, 0.289, 52.6, 0.311, 49.75 ]
+					},
+					{
+						"time": 0.3333,
+						"x": -17.3,
+						"y": 48.2,
+						"curve": [ 0.356, -20.77, 0.378, -21.97, 0.356, 46.65, 0.378, 45.1 ]
+					},
+					{
+						"time": 0.4,
+						"x": -24.4,
+						"y": 43.3,
+						"curve": [ 0.422, -26.83, 0.444, -31.9, 0.422, 41.5, 0.444, 38.85 ]
+					},
+					{
+						"time": 0.4667,
+						"x": -31.9,
+						"y": 37.4,
+						"curve": [ 0.489, -31.9, 0.511, -28.55, 0.489, 35.95, 0.511, 35.93 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -27.1,
+						"y": 34.6,
+						"curve": [ 0.556, -25.65, 0.578, -23.2, 0.556, 33.27, 0.578, 29.4 ]
+					},
+					{ "time": 0.6, "x": -23.2, "y": 29.4, "curve": "stepped" },
+					{ "time": 0.7, "x": -23.2, "y": 29.4, "curve": "stepped" },
+					{ "time": 0.7333, "x": -23.2, "y": 29.4, "curve": "stepped" },
+					{ "time": 0.7667, "x": -23.2, "y": 29.4 }
+				],
+				"scale": [
+					{
+						"time": 0.2,
+						"curve": [ 0.222, 1.633, 0.244, 2.9, 0.222, 1.089, 0.244, 1.152 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 2.9,
+						"y": 1.268,
+						"curve": [ 0.289, 2.9, 0.311, 2.647, 0.289, 1.384, 0.311, 1.696 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 2.48,
+						"y": 1.696,
+						"curve": [ 0.356, 2.313, 0.378, 1.9, 0.356, 1.696, 0.378, 1.682 ]
+					},
+					{
+						"time": 0.4,
+						"x": 1.9,
+						"y": 1.589,
+						"curve": [ 0.422, 1.9, 0.444, 2.72, 0.422, 1.497, 0.444, 1.232 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 2.72,
+						"y": 1.143,
+						"curve": [ 0.489, 2.72, 0.511, 1.867, 0.489, 1.054, 0.511, 1.131 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 1.56,
+						"y": 1.054,
+						"curve": [ 0.556, 1.253, 0.578, 0.88, 0.556, 0.976, 0.578, 0.679 ]
+					},
+					{ "time": 0.6, "x": 0.88, "y": 0.679, "curve": "stepped" },
+					{ "time": 0.7, "x": 0.88, "y": 0.679, "curve": "stepped" },
+					{ "time": 0.7333, "x": 0.88, "y": 0.679, "curve": "stepped" },
+					{ "time": 0.7667, "x": 0.88, "y": 0.679 }
+				],
+				"shear": [
+					{
+						"time": 0.2,
+						"curve": [ 0.222, 0.93, 0.244, 0, 0.222, 0.93, 0.244, 0 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 2.8,
+						"y": 2.8,
+						"curve": [ 0.289, 5.6, 0.311, 30.65, 0.289, 5.6, 0.311, 35.48 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 39.5,
+						"y": 45.7,
+						"curve": [ 0.356, 48.35, 0.378, 52.13, 0.356, 55.92, 0.378, 60 ]
+					},
+					{
+						"time": 0.4,
+						"x": 55.9,
+						"y": 64.1,
+						"curve": [ 0.422, 59.67, 0.444, 62.1, 0.422, 68.2, 0.444, 70.3 ]
+					},
+					{ "time": 0.4667, "x": 62.1, "y": 70.3, "curve": "stepped" },
+					{
+						"time": 0.5333,
+						"x": 62.1,
+						"y": 70.3,
+						"curve": [ 0.556, 62.1, 0.578, 51.1, 0.556, 70.3, 0.578, 59.3 ]
+					},
+					{ "time": 0.6, "x": 51.1, "y": 59.3, "curve": "stepped" },
+					{ "time": 0.7, "x": 51.1, "y": 59.3, "curve": "stepped" },
+					{ "time": 0.7333, "x": 51.1, "y": 59.3, "curve": "stepped" },
+					{ "time": 0.7667, "x": 51.1, "y": 59.3 }
+				]
+			},
+			"PoolCleaner_body1": {
+				"translate": [
+					{
+						"y": -0.9,
+						"curve": [ 0.022, 0, 0.044, 0, 0.022, -0.9, 0.044, -0.1 ]
+					},
+					{
+						"time": 0.0667,
+						"y": -0.1,
+						"curve": [ 0.089, 0, 0.111, 0, 0.089, -0.1, 0.111, -1 ]
+					},
+					{
+						"time": 0.1333,
+						"y": -1,
+						"curve": [ 0.156, 0, 0.178, 0, 0.156, -1, 0.178, 0 ]
+					},
+					{
+						"time": 0.2,
+						"curve": [ 0.222, 0, 0.244, 0, 0.222, 0, 0.244, -0.9 ]
+					},
+					{
+						"time": 0.2667,
+						"y": -0.9,
+						"curve": [ 0.289, 0, 0.311, 0, 0.289, -0.9, 0.311, -0.1 ]
+					},
+					{
+						"time": 0.3333,
+						"y": -0.1,
+						"curve": [ 0.356, 0, 0.378, 0, 0.356, -0.1, 0.378, -1 ]
+					},
+					{
+						"time": 0.4,
+						"y": -1,
+						"curve": [ 0.422, 0, 0.444, 0, 0.422, -1, 0.444, 0 ]
+					},
+					{
+						"time": 0.4667,
+						"curve": [ 0.489, 0, 0.511, 0, 0.489, 0, 0.511, -0.9 ]
+					},
+					{
+						"time": 0.5333,
+						"y": -0.9,
+						"curve": [ 0.556, 0, 0.578, 0, 0.556, -0.9, 0.578, -0.1 ]
+					},
+					{
+						"time": 0.6,
+						"y": -0.1,
+						"curve": [ 0.622, 0, 0.644, 0, 0.622, -0.1, 0.644, -1 ]
+					},
+					{
+						"time": 0.6667,
+						"y": -1,
+						"curve": [ 0.689, 0, 0.711, 0, 0.689, -1, 0.711, 0 ]
+					},
+					{
+						"time": 0.7333,
+						"curve": [ 0.756, 0, 0.778, 0, 0.756, 0, 0.778, -0.6 ]
+					},
+					{ "time": 0.8, "y": -0.9 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1333, "curve": "stepped" },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7333, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			},
+			"PoolCleaner_wheel": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "y": -2 },
+					{ "time": 0.3333 },
+					{ "time": 0.5, "y": -2 },
+					{ "time": 0.6667 },
+					{ "time": 0.8, "y": -2 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.5, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.8 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.5667, "name": "xi" }
+		]
+	},
+	"anim_suck": {
+		"slots": {
+			"PoolCleaner_body1": {
+				"attachment": [
+					{},
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_body2": {
+				"attachment": [
+					{ "name": "PoolCleaner_body2" },
+					{ "time": 0.7667, "name": "PoolCleaner_body2" }
+				]
+			},
+			"PoolCleaner_bubble": {
+				"attachment": [
+					{},
+					{ "time": 0.1333, "name": "PoolCleaner_bubble" },
+					{ "time": 0.5667 }
+				]
+			},
+			"PoolCleaner_wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_wheel4": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_whitewater1": {
+				"attachment": [
+					{ "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.3333 },
+					{ "time": 0.4, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.4333 },
+					{ "time": 0.5, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.5333 },
+					{ "time": 0.6, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.6333 },
+					{ "time": 0.7, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.7333 }
+				]
+			},
+			"PoolCleaner_whitewater2": {
+				"attachment": [
+					{ "time": 0.0333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.0667 },
+					{ "time": 0.1333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.1667 },
+					{ "time": 0.2333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.3667 },
+					{ "time": 0.4333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.4667 },
+					{ "time": 0.5333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.5667 },
+					{ "time": 0.6333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.6667 },
+					{ "time": 0.7333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_whitewater3": {
+				"attachment": [
+					{},
+					{ "time": 0.0667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.1 },
+					{ "time": 0.1667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.3 },
+					{ "time": 0.3667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.4 },
+					{ "time": 0.4667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.5 },
+					{ "time": 0.5667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.7 },
+					{ "time": 0.7667, "name": "PoolCleaner_whitewater3" }
+				]
+			}
+		},
+		"bones": {
+			"PoolCleaner_whitewater1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_whitewater2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_whitewater3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_body2": {
+				"translate": [
+					{
+						"curve": [ 0.033, 0, 0.067, 0, 0.033, 0, 0.067, -1 ]
+					},
+					{
+						"time": 0.1,
+						"y": -1,
+						"curve": [ 0.167, 0, 0.233, 0, 0.167, -1, 0.233, 0 ]
+					},
+					{
+						"time": 0.3,
+						"curve": [ 0.356, 0, 0.411, 0, 0.356, 0, 0.411, -1 ]
+					},
+					{
+						"time": 0.4667,
+						"y": -1,
+						"curve": [ 0.5, 0, 0.533, -3.8, 0.5, -1, 0.533, 1.4 ]
+					},
+					{
+						"time": 0.5667,
+						"x": -3.8,
+						"y": 1.4,
+						"curve": [ 0.6, -3.8, 0.633, 0, 0.6, 1.4, 0.633, 0 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{
+						"time": 0.4667,
+						"curve": [ 0.5, 1, 0.533, 1.225, 0.5, 1, 0.533, 1.225 ]
+					},
+					{
+						"time": 0.5667,
+						"x": 1.225,
+						"y": 1.225,
+						"curve": [ 0.6, 1.225, 0.633, 1, 0.6, 1.225, 0.633, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5667, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_body1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_bubble": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{
+						"time": 0.1333,
+						"curve": [ 0.156, 0, 0.178, -1.65, 0.156, 0, 0.178, 11.9 ]
+					},
+					{
+						"time": 0.2,
+						"x": -4.5,
+						"y": 11.9,
+						"curve": [ 0.222, -7.35, 0.244, -13.83, 0.222, 11.9, 0.244, 9.6 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -17.1,
+						"y": 7.9,
+						"curve": [ 0.289, -20.37, 0.311, -21.53, 0.289, 6.2, 0.311, 3.62 ]
+					},
+					{
+						"time": 0.3333,
+						"x": -24.1,
+						"y": 1.7,
+						"curve": [ 0.356, -26.67, 0.378, -32.5, 0.356, -0.22, 0.378, -2.05 ]
+					},
+					{
+						"time": 0.4,
+						"x": -32.5,
+						"y": -3.6,
+						"curve": [ 0.422, -32.5, 0.444, -28.05, 0.422, -5.15, 0.444, -6.05 ]
+					},
+					{
+						"time": 0.4667,
+						"x": -26.5,
+						"y": -7.6,
+						"curve": [ 0.489, -24.95, 0.511, -25.04, 0.489, -9.15, 0.511, -12.9 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -23.2,
+						"y": -12.9,
+						"curve": [ 0.578, -19.52, 0.622, -14.36, 0.578, -12.9, 0.622, -7.99 ]
+					},
+					{
+						"time": 0.6667,
+						"x": -9.94,
+						"y": -5.53,
+						"curve": [ 0.678, -8.84, 0.689, -7.73, 0.678, -4.91, 0.689, -4.3 ]
+					},
+					{
+						"time": 0.7,
+						"x": -6.63,
+						"y": -3.69,
+						"curve": [ 0.722, -4.42, 0.744, 0, 0.722, -2.46, 0.744, 0 ]
+					},
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{
+						"time": 0.1333,
+						"curve": [ 0.156, 1, 0.178, 2.9, 0.156, 1, 0.178, 1.152 ]
+					},
+					{
+						"time": 0.2,
+						"x": 2.9,
+						"y": 1.268,
+						"curve": [ 0.222, 2.9, 0.244, 2.647, 0.222, 1.384, 0.244, 1.696 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 2.48,
+						"y": 1.696,
+						"curve": [ 0.289, 2.313, 0.311, 1.9, 0.289, 1.696, 0.311, 1.682 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 1.9,
+						"y": 1.589,
+						"curve": [ 0.356, 1.9, 0.378, 2.72, 0.356, 1.497, 0.378, 1.232 ]
+					},
+					{
+						"time": 0.4,
+						"x": 2.72,
+						"y": 1.143,
+						"curve": [ 0.422, 2.72, 0.444, 1.867, 0.422, 1.054, 0.444, 1.131 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 1.56,
+						"y": 1.054,
+						"curve": [ 0.489, 1.253, 0.511, 0.88, 0.489, 0.976, 0.511, 0.679 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 0.88,
+						"y": 0.679,
+						"curve": [ 0.578, 0.88, 0.622, 0.926, 0.578, 0.679, 0.622, 0.801 ]
+					},
+					{
+						"time": 0.6667,
+						"x": 0.949,
+						"y": 0.862,
+						"curve": [ 0.678, 0.954, 0.689, 0.96, 0.678, 0.878, 0.689, 0.893 ]
+					},
+					{
+						"time": 0.7,
+						"x": 0.966,
+						"y": 0.908,
+						"curve": [ 0.722, 0.977, 0.744, 1, 0.722, 0.939, 0.744, 1 ]
+					},
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.0333, "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{
+						"time": 0.1333,
+						"curve": [ 0.156, 0, 0.178, 0, 0.156, 0, 0.178, 0 ]
+					},
+					{
+						"time": 0.2,
+						"x": 2.8,
+						"y": 2.8,
+						"curve": [ 0.222, 5.6, 0.244, 30.65, 0.222, 5.6, 0.244, 35.48 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 39.5,
+						"y": 45.7,
+						"curve": [ 0.289, 48.35, 0.311, 52.13, 0.289, 55.92, 0.311, 60 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 55.9,
+						"y": 64.1,
+						"curve": [ 0.356, 59.67, 0.378, 62.1, 0.356, 68.2, 0.378, 70.3 ]
+					},
+					{ "time": 0.4, "x": 62.1, "y": 70.3, "curve": "stepped" },
+					{
+						"time": 0.4667,
+						"x": 62.1,
+						"y": 70.3,
+						"curve": [ 0.489, 62.1, 0.511, 55.57, 0.489, 70.3, 0.511, 64.29 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 51.1,
+						"y": 59.3,
+						"curve": [ 0.578, 42.17, 0.622, 31.63, 0.578, 49.33, 0.622, 36.71 ]
+					},
+					{
+						"time": 0.6667,
+						"x": 21.9,
+						"y": 25.41,
+						"curve": [ 0.678, 19.47, 0.689, 17.03, 0.678, 22.59, 0.689, 19.77 ]
+					},
+					{
+						"time": 0.7,
+						"x": 14.6,
+						"y": 16.94,
+						"curve": [ 0.722, 9.73, 0.744, 0, 0.722, 11.3, 0.744, 0 ]
+					},
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_funnel_overlay": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.011, 0, 0.022, 20.4, 0.011, -39.7, 0.022, -48.5 ]
+					},
+					{
+						"time": 0.0333,
+						"x": 20.4,
+						"y": -48.5,
+						"curve": [ 0.044, 20.4, 0.056, 19.84, 0.044, -48.5, 0.056, -38.7 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 19.3,
+						"y": -38.7,
+						"curve": [ 0.089, 18.21, 0.111, 16.1, 0.089, -38.7, 0.111, -41.6 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 15.5,
+						"y": -41.6,
+						"curve": [ 0.156, 14.9, 0.178, 15.5, 0.156, -41.6, 0.178, -39.4 ]
+					},
+					{
+						"time": 0.2,
+						"x": 14.9,
+						"y": -39.4,
+						"curve": [ 0.222, 14.3, 0.244, 12.53, 0.222, -39.4, 0.244, -40.2 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 11.3,
+						"y": -40.2,
+						"curve": [ 0.289, 10.07, 0.311, 9.18, 0.289, -40.2, 0.311, -39 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 7.5,
+						"y": -39,
+						"curve": [ 0.356, 5.82, 0.378, 3.73, 0.356, -39, 0.378, -39 ]
+					},
+					{
+						"time": 0.4,
+						"x": 1.2,
+						"y": -39.2,
+						"curve": [ 0.422, -1.33, 0.444, -7.7, 0.422, -39.4, 0.444, -40.7 ]
+					},
+					{
+						"time": 0.4667,
+						"x": -7.7,
+						"y": -40.7,
+						"curve": [ 0.489, -7.7, 0.511, -3.82, 0.489, -40.7, 0.511, -40.6 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -0.7,
+						"y": -40.6,
+						"curve": [ 0.578, 5.54, 0.622, 20.4, 0.578, -40.6, 0.622, -48.5 ]
+					},
+					{ "time": 0.6667, "x": 20.4, "y": -48.5, "curve": "stepped" },
+					{
+						"time": 0.7,
+						"x": 20.4,
+						"y": -48.5,
+						"curve": [ 0.722, 20.4, 0.744, 0, 0.722, -48.5, 0.744, -39.7 ]
+					},
+					{ "time": 0.7667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{
+						"time": 0.0333,
+						"curve": [ 0.044, 1, 0.056, 1.056, 0.044, 1, 0.056, 1.411 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 1.056,
+						"y": 1.411,
+						"curve": [ 0.089, 1.056, 0.111, 1.044, 0.089, 1.411, 0.111, 1.167 ]
+					},
+					{ "time": 0.1333, "x": 1.044, "y": 1.167, "curve": "stepped" },
+					{
+						"time": 0.2,
+						"x": 1.044,
+						"y": 1.167,
+						"curve": [ 0.222, 1.044, 0.244, 1, 0.222, 1.167, 0.244, 1 ]
+					},
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{
+						"time": 0.4667,
+						"curve": [ 0.489, 1, 0.511, 0.989, 0.489, 1, 0.511, 0.989 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 0.989,
+						"y": 0.989,
+						"curve": [ 0.578, 0.989, 0.622, 1, 0.578, 0.989, 0.622, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.011, 0, 0.022, -10.03, 0.011, 0, 0.022, -13 ]
+					},
+					{
+						"time": 0.0333,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.044, -15.97, 0.056, -17.8, 0.044, -13, 0.056, -9.5 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -17.8,
+						"y": -9.5,
+						"curve": [ 0.089, -17.8, 0.111, -14.8, 0.089, -9.5, 0.111, -11.2 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -14.8,
+						"y": -11.5,
+						"curve": [ 0.156, -14.8, 0.178, -15.1, 0.156, -11.8, 0.178, -11.8 ]
+					},
+					{
+						"time": 0.2,
+						"x": -15.1,
+						"y": -11.8,
+						"curve": [ 0.222, -15.1, 0.244, -3.92, 0.222, -11.8, 0.244, -3.37 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -0.5,
+						"y": -0.5,
+						"curve": [ 0.289, 2.92, 0.311, 2.65, 0.289, 2.37, 0.311, 2.65 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 5.4,
+						"y": 5.4,
+						"curve": [ 0.356, 8.15, 0.378, 11.27, 0.356, 8.15, 0.378, 11.27 ]
+					},
+					{
+						"time": 0.4,
+						"x": 16,
+						"y": 16,
+						"curve": [ 0.422, 20.73, 0.444, 33.8, 0.422, 20.73, 0.444, 33.8 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 33.8,
+						"y": 33.8,
+						"curve": [ 0.489, 33.8, 0.511, 24.7, 0.489, 33.8, 0.511, 24.7 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 19.5,
+						"y": 19.5,
+						"curve": [ 0.578, 9.1, 0.622, -13, 0.578, 9.1, 0.622, -13 ]
+					},
+					{ "time": 0.6667, "x": -13, "y": -13, "curve": "stepped" },
+					{
+						"time": 0.7,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.722, -13, 0.744, 0, 0.722, -13, 0.744, 0 ]
+					},
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_wheel": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_wheel4": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_wheel2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_tubeend": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.033, 0, 0.067, 0, 0.033, -39.7, 0.067, -40.4 ]
+					},
+					{
+						"time": 0.1,
+						"y": -40.4,
+						"curve": [ 0.167, 0, 0.233, 0, 0.167, -40.4, 0.233, -39.7 ]
+					},
+					{
+						"time": 0.3,
+						"y": -39.7,
+						"curve": [ 0.356, 0, 0.411, 0, 0.356, -39.7, 0.411, -40.4 ]
+					},
+					{
+						"time": 0.4667,
+						"y": -40.4,
+						"curve": [ 0.489, 0, 0.511, -3.3, 0.489, -40.4, 0.511, -39.5 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -3.3,
+						"y": -39.5,
+						"curve": [ 0.578, -3.3, 0.622, 0, 0.578, -39.5, 0.622, -39.7 ]
+					},
+					{ "time": 0.6667, "y": -39.7, "curve": "stepped" },
+					{ "time": 0.7, "y": -39.7, "curve": "stepped" },
+					{ "time": 0.7667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{
+						"time": 0.4667,
+						"curve": [ 0.489, 1, 0.511, 1.438, 0.489, 1, 0.511, 1.025 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 1.438,
+						"y": 1.025,
+						"curve": [ 0.578, 1.438, 0.622, 1, 0.578, 1.025, 0.622, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1, "curve": "stepped" },
+					{ "time": 0.3, "curve": "stepped" },
+					{ "time": 0.4667, "curve": "stepped" },
+					{ "time": 0.5333, "curve": "stepped" },
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_tube": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.011, 0, 0.022, 19.9, 0.011, -39.7, 0.022, -45.1 ]
+					},
+					{
+						"time": 0.0333,
+						"x": 19.9,
+						"y": -45.1,
+						"curve": [ 0.044, 19.9, 0.056, 18.91, 0.044, -45.1, 0.056, -45.1 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 18.2,
+						"y": -44.9,
+						"curve": [ 0.089, 16.78, 0.111, 14.85, 0.089, -44.5, 0.111, -42.78 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 13.5,
+						"y": -41.8,
+						"curve": [ 0.156, 12.15, 0.178, 10.1, 0.156, -40.82, 0.178, -39.9 ]
+					},
+					{
+						"time": 0.2,
+						"x": 10.1,
+						"y": -39,
+						"curve": [ 0.222, 10.1, 0.244, 16, 0.222, -38.1, 0.244, -36.97 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 16,
+						"y": -36.4,
+						"curve": [ 0.289, 16, 0.311, 12.08, 0.289, -35.83, 0.311, -35.82 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 10.5,
+						"y": -35.6,
+						"curve": [ 0.356, 8.92, 0.378, 6.5, 0.356, -35.38, 0.378, -35.6 ]
+					},
+					{
+						"time": 0.4,
+						"x": 6.5,
+						"y": -35.1,
+						"curve": [ 0.422, 6.5, 0.444, 7.25, 0.422, -34.6, 0.444, -32.1 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 7.5,
+						"y": -32.1,
+						"curve": [ 0.489, 7.75, 0.511, 7.5, 0.489, -32.1, 0.511, -35.16 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 8,
+						"y": -36.6,
+						"curve": [ 0.578, 9, 0.622, 19.9, 0.578, -39.49, 0.622, -45.1 ]
+					},
+					{ "time": 0.6667, "x": 19.9, "y": -45.1, "curve": "stepped" },
+					{
+						"time": 0.7,
+						"x": 19.9,
+						"y": -45.1,
+						"curve": [ 0.722, 19.9, 0.744, 0, 0.722, -45.1, 0.744, -39.7 ]
+					},
+					{ "time": 0.7667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{
+						"time": 0.0333,
+						"curve": [ 0.044, 1, 0.056, 1, 0.044, 1, 0.056, 0.962 ]
+					},
+					{ "time": 0.0667, "y": 0.962, "curve": "stepped" },
+					{
+						"time": 0.1333,
+						"y": 0.962,
+						"curve": [ 0.156, 1, 0.178, 1, 0.156, 0.962, 0.178, 0.967 ]
+					},
+					{
+						"time": 0.2,
+						"curve": [ 0.222, 1, 0.244, 1, 0.222, 1.033, 0.244, 1.138 ]
+					},
+					{
+						"time": 0.2667,
+						"y": 1.163,
+						"curve": [ 0.289, 1, 0.311, 1.113, 0.289, 1.187, 0.311, 1.188 ]
+					},
+					{ "time": 0.3333, "x": 1.112, "y": 1.188, "curve": "stepped" },
+					{
+						"time": 0.4,
+						"x": 1.112,
+						"y": 1.188,
+						"curve": [ 0.422, 1.112, 0.444, 1.112, 0.422, 1.188, 0.444, 1.287 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 1.112,
+						"y": 1.287,
+						"curve": [ 0.489, 1.113, 0.511, 0.975, 0.489, 1.287, 0.511, 1.182 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 0.975,
+						"y": 1.15,
+						"curve": [ 0.578, 0.975, 0.622, 1, 0.578, 1.086, 0.622, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.011, 0, 0.022, -44.9, 0.011, 0, 0.022, -49.3 ]
+					},
+					{
+						"time": 0.0333,
+						"x": -44.9,
+						"y": -49.3,
+						"curve": [ 0.044, -44.9, 0.056, -42.1, 0.044, -49.3, 0.056, -48.19 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -42.1,
+						"y": -46.5,
+						"curve": [ 0.089, -42.1, 0.111, -42.1, 0.089, -43.12, 0.111, -37.78 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -42.1,
+						"y": -34.1,
+						"curve": [ 0.156, -42.1, 0.178, -42.1, 0.156, -30.42, 0.178, -24.4 ]
+					},
+					{
+						"time": 0.2,
+						"x": -42.1,
+						"y": -24.4,
+						"curve": [ 0.222, -42.1, 0.244, -42.1, 0.222, -24.4, 0.244, -31.4 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -42.1,
+						"y": -31.4,
+						"curve": [ 0.289, -42.1, 0.311, -29.35, 0.289, -31.4, 0.311, -23.4 ]
+					},
+					{
+						"time": 0.3333,
+						"x": -25.7,
+						"y": -21,
+						"curve": [ 0.356, -22.05, 0.378, -20.2, 0.356, -18.6, 0.378, -17 ]
+					},
+					{ "time": 0.4, "x": -20.2, "y": -17, "curve": "stepped" },
+					{ "time": 0.4667, "x": -20.2, "y": -17, "curve": "stepped" },
+					{
+						"time": 0.5333,
+						"x": -20.2,
+						"y": -17,
+						"curve": [ 0.578, -20.2, 0.622, -44.9, 0.578, -17, 0.622, -49.3 ]
+					},
+					{ "time": 0.6667, "x": -44.9, "y": -49.3, "curve": "stepped" },
+					{
+						"time": 0.7,
+						"x": -44.9,
+						"y": -49.3,
+						"curve": [ 0.722, -44.9, 0.744, 0, 0.722, -49.3, 0.744, 0 ]
+					},
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_funnel": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.011, 0, 0.022, 20.3, 0.011, -39.7, 0.022, -48.5 ]
+					},
+					{
+						"time": 0.0333,
+						"x": 20.3,
+						"y": -48.5,
+						"curve": [ 0.044, 20.3, 0.056, 19.64, 0.044, -48.5, 0.056, -38.7 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 19.1,
+						"y": -38.7,
+						"curve": [ 0.089, 18.01, 0.111, 16, 0.089, -38.7, 0.111, -41.6 ]
+					},
+					{
+						"time": 0.1333,
+						"x": 15.4,
+						"y": -41.6,
+						"curve": [ 0.156, 14.8, 0.178, 15.4, 0.156, -41.6, 0.178, -39.4 ]
+					},
+					{
+						"time": 0.2,
+						"x": 14.8,
+						"y": -39.4,
+						"curve": [ 0.222, 14.2, 0.244, 12.42, 0.222, -39.4, 0.244, -40.3 ]
+					},
+					{
+						"time": 0.2667,
+						"x": 11.2,
+						"y": -40.3,
+						"curve": [ 0.289, 9.98, 0.311, 9.18, 0.289, -40.3, 0.311, -39.1 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 7.5,
+						"y": -39.1,
+						"curve": [ 0.356, 5.82, 0.378, 3.65, 0.356, -39.1, 0.378, -39.1 ]
+					},
+					{
+						"time": 0.4,
+						"x": 1.1,
+						"y": -39.4,
+						"curve": [ 0.422, -1.45, 0.444, -7.8, 0.422, -39.7, 0.444, -41 ]
+					},
+					{
+						"time": 0.4667,
+						"x": -7.8,
+						"y": -41,
+						"curve": [ 0.489, -7.8, 0.511, -3.92, 0.489, -41, 0.511, -40.8 ]
+					},
+					{
+						"time": 0.5333,
+						"x": -0.8,
+						"y": -40.8,
+						"curve": [ 0.578, 5.44, 0.622, 20.3, 0.578, -40.8, 0.622, -48.5 ]
+					},
+					{ "time": 0.6667, "x": 20.3, "y": -48.5, "curve": "stepped" },
+					{
+						"time": 0.7,
+						"x": 20.3,
+						"y": -48.5,
+						"curve": [ 0.722, 20.3, 0.744, 0, 0.722, -48.5, 0.744, -39.7 ]
+					},
+					{ "time": 0.7667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{
+						"time": 0.0333,
+						"curve": [ 0.044, 1, 0.056, 1.056, 0.044, 1, 0.056, 1.411 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 1.056,
+						"y": 1.411,
+						"curve": [ 0.089, 1.056, 0.111, 1.044, 0.089, 1.411, 0.111, 1.167 ]
+					},
+					{ "time": 0.1333, "x": 1.044, "y": 1.167, "curve": "stepped" },
+					{
+						"time": 0.2,
+						"x": 1.044,
+						"y": 1.167,
+						"curve": [ 0.222, 1.044, 0.244, 1, 0.222, 1.167, 0.244, 1 ]
+					},
+					{ "time": 0.2667, "curve": "stepped" },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.4, "curve": "stepped" },
+					{
+						"time": 0.4667,
+						"curve": [ 0.489, 1, 0.511, 0.989, 0.489, 1, 0.511, 0.989 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 0.989,
+						"y": 0.989,
+						"curve": [ 0.578, 0.989, 0.622, 1, 0.578, 0.989, 0.622, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{ "time": 0.7, "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.011, 0, 0.022, -10.03, 0.011, 0, 0.022, -13 ]
+					},
+					{
+						"time": 0.0333,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.044, -15.97, 0.056, -17.8, 0.044, -13, 0.056, -9.95 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -17.8,
+						"y": -9.5,
+						"curve": [ 0.089, -17.8, 0.111, -16.55, 0.089, -8.6, 0.111, -8.6 ]
+					},
+					{
+						"time": 0.1333,
+						"x": -16.1,
+						"y": -8.6,
+						"curve": [ 0.156, -15.65, 0.178, -16.1, 0.156, -8.6, 0.178, -11.8 ]
+					},
+					{
+						"time": 0.2,
+						"x": -15.1,
+						"y": -11.8,
+						"curve": [ 0.222, -14.1, 0.244, -3.92, 0.222, -11.8, 0.244, -3.37 ]
+					},
+					{
+						"time": 0.2667,
+						"x": -0.5,
+						"y": -0.5,
+						"curve": [ 0.289, 2.92, 0.311, 2.65, 0.289, 2.37, 0.311, 2.65 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 5.4,
+						"y": 5.4,
+						"curve": [ 0.356, 8.15, 0.378, 11.27, 0.356, 8.15, 0.378, 11.27 ]
+					},
+					{
+						"time": 0.4,
+						"x": 16,
+						"y": 16,
+						"curve": [ 0.422, 20.73, 0.444, 33.8, 0.422, 20.73, 0.444, 33.8 ]
+					},
+					{
+						"time": 0.4667,
+						"x": 33.8,
+						"y": 33.8,
+						"curve": [ 0.489, 33.8, 0.511, 24.7, 0.489, 33.8, 0.511, 24.7 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 19.5,
+						"y": 19.5,
+						"curve": [ 0.578, 9.1, 0.622, -13, 0.578, 9.1, 0.622, -13 ]
+					},
+					{ "time": 0.6667, "x": -13, "y": -13, "curve": "stepped" },
+					{
+						"time": 0.7,
+						"x": -13,
+						"y": -13,
+						"curve": [ 0.722, -13, 0.744, 0, 0.722, -13, 0.744, 0 ]
+					},
+					{ "time": 0.7667 }
+				]
+			},
+			"PoolCleaner_wheel3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.7667 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.5, "name": "xi" }
+		]
+	},
+	"anim_water": {
+		"slots": {
+			"PoolCleaner_body1": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_body2": {
+				"attachment": [
+					{ "name": "PoolCleaner_body2" }
+				]
+			},
+			"PoolCleaner_wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_wheel4": {
+				"attachment": [
+					{}
+				]
+			},
+			"PoolCleaner_whitewater1": {
+				"attachment": [
+					{ "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.0333 },
+					{ "time": 0.1, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.1333 },
+					{ "time": 0.2, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "name": "PoolCleaner_whitewater1" },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "name": "PoolCleaner_whitewater1" }
+				]
+			},
+			"PoolCleaner_whitewater2": {
+				"attachment": [
+					{ "time": 0.0333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.0667 },
+					{ "time": 0.1333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.1667 },
+					{ "time": 0.2333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.2667 },
+					{ "time": 0.3333, "name": "PoolCleaner_whitewater2" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_whitewater3": {
+				"attachment": [
+					{},
+					{ "time": 0.0667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.1 },
+					{ "time": 0.1667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.2 },
+					{ "time": 0.2667, "name": "PoolCleaner_whitewater3" },
+					{ "time": 0.3 },
+					{ "time": 0.3667 }
+				]
+			}
+		},
+		"bones": {
+			"PoolCleaner_wheel": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_wheel2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_wheel3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_wheel4": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_funnel_overlay": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.022, -1.67, 0.044, -3.1, 0.022, -39.7, 0.044, -40.97 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -3.1,
+						"y": -41.1,
+						"curve": [ 0.1, -3.1, 0.133, 6, 0.1, -41.3, 0.133, -41.3 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 9,
+						"y": -41.3,
+						"curve": [ 0.189, 11, 0.211, 11.9, 0.189, -41.3, 0.211, -41.3 ]
+					},
+					{
+						"time": 0.2333,
+						"x": 11.9,
+						"y": -41.3,
+						"curve": [ 0.278, 11.9, 0.322, 3.33, 0.278, -41.3, 0.322, -39.7 ]
+					},
+					{ "time": 0.3667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.022, 3.2, 0.044, 7.2, 0.022, 3.2, 0.044, 7.2 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 7.2,
+						"y": 7.2,
+						"curve": [ 0.1, 7.2, 0.133, -9.54, 0.1, 7.2, 0.133, -9.54 ]
+					},
+					{
+						"time": 0.1667,
+						"x": -15.3,
+						"y": -15.3,
+						"curve": [ 0.189, -19.14, 0.211, -21.6, 0.189, -19.14, 0.211, -21.6 ]
+					},
+					{
+						"time": 0.2333,
+						"x": -21.6,
+						"y": -21.6,
+						"curve": [ 0.278, -21.6, 0.322, -6.4, 0.278, -21.6, 0.322, -6.4 ]
+					},
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_funnel": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.022, -1.7, 0.044, -3.3, 0.022, -39.7, 0.044, -41.23 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -3.3,
+						"y": -41.3,
+						"curve": [ 0.1, -3.3, 0.133, 5.94, 0.1, -41.4, 0.133, -41.4 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 9,
+						"y": -41.4,
+						"curve": [ 0.189, 11.04, 0.211, 12, 0.189, -41.4, 0.211, -41.4 ]
+					},
+					{
+						"time": 0.2333,
+						"x": 12,
+						"y": -41.4,
+						"curve": [ 0.278, 12, 0.322, 3.4, 0.278, -41.4, 0.322, -39.7 ]
+					},
+					{ "time": 0.3667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.2333, "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.022, 3.2, 0.044, 7.2, 0.022, 3.2, 0.044, 7.2 ]
+					},
+					{
+						"time": 0.0667,
+						"x": 7.2,
+						"y": 7.2,
+						"curve": [ 0.1, 7.2, 0.133, -9.54, 0.1, 7.2, 0.133, -9.54 ]
+					},
+					{
+						"time": 0.1667,
+						"x": -15.3,
+						"y": -15.3,
+						"curve": [ 0.189, -19.14, 0.211, -21.6, 0.189, -19.14, 0.211, -21.6 ]
+					},
+					{
+						"time": 0.2333,
+						"x": -21.6,
+						"y": -21.6,
+						"curve": [ 0.278, -21.6, 0.322, -6.4, 0.278, -21.6, 0.322, -6.4 ]
+					},
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_bubble": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_tube": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.022, -0.1, 0.044, -0.1, 0.022, -39.7, 0.044, -40.7 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -0.1,
+						"y": -41.1,
+						"curve": [ 0.1, -0.1, 0.133, 1.84, 0.1, -41.7, 0.133, -42.7 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 2.6,
+						"y": -42.7,
+						"curve": [ 0.189, 3.11, 0.211, 3.7, 0.189, -42.7, 0.211, -41.13 ]
+					},
+					{
+						"time": 0.2333,
+						"x": 3.7,
+						"y": -40.8,
+						"curve": [ 0.278, 3.7, 0.322, 0.2, 0.278, -40.13, 0.322, -39.7 ]
+					},
+					{ "time": 0.3667, "y": -39.7 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.022, 1, 0.044, 1, 0.022, 1, 0.044, 0.963 ]
+					},
+					{
+						"time": 0.0667,
+						"y": 0.95,
+						"curve": [ 0.1, 1, 0.133, 1, 0.1, 0.93, 0.133, 0.9 ]
+					},
+					{
+						"time": 0.1667,
+						"y": 0.9,
+						"curve": [ 0.189, 1, 0.211, 1, 0.189, 0.9, 0.211, 0.939 ]
+					},
+					{
+						"time": 0.2333,
+						"y": 0.95,
+						"curve": [ 0.278, 1, 0.322, 1, 0.278, 0.972, 0.322, 1 ]
+					},
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.022, 0, 0.044, 0, 0.022, 0.1, 0.044, 0.1 ]
+					},
+					{
+						"time": 0.0667,
+						"x": -0.2,
+						"y": 0.1,
+						"curve": [ 0.1, -0.5, 0.133, -3.48, 0.1, 0.1, 0.133, -4.46 ]
+					},
+					{
+						"time": 0.1667,
+						"x": -4.5,
+						"y": -6.2,
+						"curve": [ 0.189, -5.18, 0.211, -5.3, 0.189, -7.36, 0.211, -8.6 ]
+					},
+					{
+						"time": 0.2333,
+						"x": -5.3,
+						"y": -8.6,
+						"curve": [ 0.278, -5.3, 0.322, 0, 0.278, -8.6, 0.322, -0.2 ]
+					},
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_whitewater3": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_whitewater2": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_whitewater1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_tubeend": {
+				"translate": [
+					{
+						"y": -39.7,
+						"curve": [ 0.056, 0, 0.111, 0, 0.056, -39.7, 0.111, -40.4 ]
+					},
+					{
+						"time": 0.1667,
+						"y": -40.4,
+						"curve": [ 0.233, 0, 0.3, 0, 0.233, -40.4, 0.3, -39.7 ]
+					},
+					{ "time": 0.3667, "y": -39.7 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_body2": {
+				"translate": [
+					{
+						"curve": [ 0.056, 0, 0.111, 0, 0.056, 0, 0.111, -1 ]
+					},
+					{
+						"time": 0.1667,
+						"y": -1,
+						"curve": [ 0.233, 0, 0.3, 0, 0.233, -1, 0.3, 0 ]
+					},
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.1667, "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			},
+			"PoolCleaner_body1": {
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				],
+				"shear": [
+					{ "curve": "stepped" },
+					{ "time": 0.3667 }
+				]
+			}
+		}
+	}
+}
+}

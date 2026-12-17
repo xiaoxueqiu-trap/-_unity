@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 public class MaskAllChildren : MonoBehaviour
 {
     private SpriteMask mask;
-    void Start()
+    void Awake()
     {
         mask = transform.GetChild(0).GetComponent<SpriteMask>();
 

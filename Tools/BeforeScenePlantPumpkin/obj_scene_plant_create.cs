@@ -1,0 +1,111 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class obj_scene_plant_create : UnitScript
+{
+    [Header("卡片")]
+    public Card_data card_data;
+    [Header("草地位置")]
+    public Vector2Int grass_pos;
+    [Header("图层深度")]
+    public int depth = 1;
+    
+    [Header("影子")]
+    public Sprite shadow;
+    [Header("影子大小")]
+    public Vector3 shadow_scale = Vector3.one;
+    public SpriteRenderer spr;
+    public SpriteRenderer heye_spr;
+    public SpriteRenderer huapen_spr;
+    private MaterialPropertyBlock _propBlock;
+    public Transform main;
+    public Transform main_child;
+    public GameObject huapen_main;
+    public GameObject heye_main;
+    public Transform shadow_child;
+    public SpriteRenderer shadow_spr;
+
+    public Card_data heye;
+    public Card_data huapen;
+    
+    private string layer_id;
+    [Header("该处是否有花盆或荷叶,0无1荷叶2花盆")]
+    public int is_huapen = 0;
+    [Header("是否用模仿植物")]
+    public bool is_imitate = false;
+    // Start is called before the first frame update
+    protected override void On_Start_Init()
+    {
+        transform.position = grass_script.scr_grass(grass_pos.x, grass_pos.y);
+        shadow_spr.sprite = shadow;
+        //spr（main_child）是 0.5 缩放，影子在它下面要 ×2 才能保持原大小
+        //（否则影子只有一半大，被植物本体挡住，看起来就像没显示）
+        shadow_child.localScale = shadow_scale * 2f;
+        var layer_num2 = grass_script.scr_grass_reversal(0, transform.position.y).y;
+        layer_id = "layer_fight_line_plant_" + layer_num2.ToString();
+        spr.sortingLayerName = layer_id;
+        spr.sortingOrder = depth;
+        spr.sprite = card_data.图案;
+        shadow_spr.sortingLayerName = layer_id;
+        shadow_spr.sortingOrder = 0;
+
+        switch (is_huapen)
+        {
+            case 1:
+                huapen_main.SetActive(false);
+                heye_spr.sortingLayerName = layer_id;
+                heye_spr.sortingOrder = -2;
+                heye_spr.sprite = heye.图案;
+                break;
+            case 2:
+                heye_main.SetActive(false);
+                huapen_spr.sortingLayerName = layer_id;
+                huapen_spr.sortingOrder = -1;
+                huapen_spr.sprite = huapen.图案;
+
+                main_child.localPosition = new Vector3(0, 0.25f) + card_data.放置显示偏移;
+                break;
+        }
+        main.localPosition = global.terrian_set(transform.position);  
+        _propBlock = new MaterialPropertyBlock();
+        
+        // 获取当前属性块
+        spr.GetPropertyBlock(_propBlock);
+        if (is_imitate)
+        {
+            _propBlock.SetFloat("_isGray", 1);
+            _propBlock.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+            _propBlock.SetFloat("_Grayscale", card_data.模仿灰色倍率.x);
+            _propBlock.SetFloat("GrayIntensity", card_data.模仿灰色倍率.y);
+            _propBlock.SetFloat("_RValue", 0.7f);
+            _propBlock.SetFloat("_GValue", 0.7f);
+            _propBlock.SetFloat("_BValue", 0.2f);
+        }
+        else
+            _propBlock.SetFloat("_isGray", 0);
+        // 应用修改
+        spr.SetPropertyBlock(_propBlock);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (global.process != 6)
+            return;
+
+        switch (is_huapen)
+        {
+            case 1:
+                p_and_z_script.scr_plant_create(heye, transform.position, false);
+                break;
+            case 2:
+                p_and_z_script.scr_plant_create(huapen, transform.position, false);
+                break;
+        }
+        p_and_z_script.scr_plant_create(card_data, transform.position, is_imitate);
+        
+        Destroy(gameObject);
+    }
+}

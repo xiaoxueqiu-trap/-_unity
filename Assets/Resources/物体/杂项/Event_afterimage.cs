@@ -6,8 +6,7 @@ public class Event_afterimage : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;
     public float dis_speed = 2;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
     }

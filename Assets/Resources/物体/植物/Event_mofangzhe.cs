@@ -22,12 +22,12 @@ public class Event_mofangzhe : plantparent
     [SpineAnimation]
     public string ani_zhuan;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
 
@@ -47,13 +47,8 @@ public class Event_mofangzhe : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -65,6 +60,22 @@ public class Event_mofangzhe : plantparent
     {
         base.OnEnable();
 
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         anim_speed = new float[] { 0.5f, 1f };
 
         //动画变量
@@ -80,13 +91,10 @@ public class Event_mofangzhe : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
-    }
-
-    protected override void Start()
-    {
-        base.Start();
+    
         plant_self_card = carddata.图案;
         plant_self_obj = carddata.对应实例;
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -122,16 +130,18 @@ public class Event_mofangzhe : plantparent
                 }
                 if (temp_time <= 0)
                 {
-                    GameWorld.Instance.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
+                    GameWorld.sound_play(fight_sound[UnityEngine.Random.Range(0, fight_sound.Length)]);
                     var str = "layer_fight_line_bullet_" + layer_num.ToString();
-                    global.instance_create(obj_imitate_part, main.position + new Vector3(0, 0.2f, 0), Quaternion.identity, str, 1);
-                    var a = Instantiate(plant_self_obj, transform.position, Quaternion.identity).GetComponent<plantparent>();
-                    a.plant_self_card = carddata.图案;
-                    a.plant_self_obj = carddata.对应实例;
-                    a.carddata = carddata;
-                    a.imitate = true;
-                    if (use_sleep)
-                        a.set_sleep(is_sleep);
+                    global.instance_create<UnitScript>(obj_imitate_part, main.position + new Vector3(0, 0.2f, 0), Quaternion.identity, null, o => { global.sorting_set(o, str, 1); });
+                    var a = global.instance_create<plantparent>(plant_self_obj, transform.position, Quaternion.identity, item =>
+                    {
+                        item.plant_self_card = carddata.图案;
+                        item.plant_self_obj = carddata.对应实例;
+                        item.carddata = carddata;
+                        item.imitate = true;
+                        if (use_sleep)
+                            item.set_sleep(is_sleep);
+                    }).return_t;
                     Destroy(gameObject);
                 }
                 break ;

@@ -1,0 +1,2474 @@
+[
+ {
+  "file": "Assets\\Resources\\测试\\CameraPostEffect.cs",
+  "cls": "LensEffectManager",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Create",
+   "GameObject",
+   "Material",
+   "RenderTexture",
+   "SetParent",
+   "SetTexture"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 1207
+ },
+ {
+  "file": "Assets\\Resources\\测试\\card.cs",
+  "cls": "MaskAllChildren",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 138
+ },
+ {
+  "file": "Assets\\Resources\\测试\\chongci.cs",
+  "cls": "PlayerDash",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 265
+ },
+ {
+  "file": "Assets\\Resources\\测试\\daoying.cs",
+  "cls": "daoying",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "SetParent"
+  ],
+  "pub": [
+   "skeletonRenderTexture"
+  ],
+  "has_awake": false,
+  "body_len": 244
+ },
+ {
+  "file": "Assets\\Resources\\测试\\gaosi_set.cs",
+  "cls": "RadialBlurDemo",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 160
+ },
+ {
+  "file": "Assets\\Resources\\测试\\picture_set.cs",
+  "cls": "PSBLayerController",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 76
+ },
+ {
+  "file": "Assets\\Resources\\测试\\unit.cs",
+  "cls": "UnitAttackSystem",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "AddSkin",
+   "Init",
+   "Range",
+   "Skin",
+   "animation_play",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2555
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\bossparent.cs",
+  "cls": "bossparent",
+  "base": "zombieparent",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "ToString"
+  ],
+  "pub": [
+   "boss_now_rank",
+   "temp_sortingOrder"
+  ],
+  "has_awake": true,
+  "body_len": 1010
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\boss_bullet_paret.cs",
+  "cls": "boss_bullet_paret",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 82
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\Event_boss_image.cs",
+  "cls": "Event_boss_image",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Scale"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 295
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1.cs",
+  "cls": "Event_boss1",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [
+   "now_rank",
+   "onplace_temp_time"
+  ],
+  "has_awake": false,
+  "body_len": 435
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1noyangguang.cs",
+  "cls": "Event_boss1noyangguang",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 83
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_bayunchen.cs",
+  "cls": "Event_boss1_bayunchen",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 245
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_bayunlan.cs",
+  "cls": "Event_boss1_bayunlan",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "sound_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 583
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_chuansong.cs",
+  "cls": "Event_boss1_chuansong",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 296
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_fenshouji.cs",
+  "cls": "Event_boss1_fenshouji",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "sound_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 597
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_huanwei.cs",
+  "cls": "Event_boss1_huanwei",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "scr_grass_reversal",
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 725
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_jinzhitongxing.cs",
+  "cls": "Event_boss1_jinzhitongxing",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 223
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_lieche.cs",
+  "cls": "Event_boss1_lieche",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "AngleAxis",
+   "terrian_rot_get",
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 1117
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_throwsun.cs",
+  "cls": "Event_boss1_throwsun",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 86
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_yaomen.cs",
+  "cls": "Event_boss1_yaomen",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "global"
+  ],
+  "unresolved": [
+   "sound_play",
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 766
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_youyouzi.cs",
+  "cls": "Event_boss1_youyouzi",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "sound_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 583
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_boss1_zhenxie.cs",
+  "cls": "Event_boss1_zhenxie",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "global"
+  ],
+  "unresolved": [
+   "sound_play",
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 655
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第1期\\Event_lianzou.cs",
+  "cls": "Event_lianzou",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 391
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4.cs",
+  "cls": "Event_boss4",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 96
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第2期\\克劳恩皮丝(和取访)\\Event_boss4movemoon.cs",
+  "cls": "Event_boss4movemoon",
+  "base": "boss_bullet_paret",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "scr_grass"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 227
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第2期\\雾雨魔理沙\\Event_boss3.cs",
+  "cls": "Event_boss3",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 121
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\咲夜\\Event_boss9feidao.cs",
+  "cls": "Event_boss9feidao",
+  "base": "boss_bullet_paret",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "instance_create"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 270
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\咲夜\\Event_boss9shiting.cs",
+  "cls": "Event_boss9shiting",
+  "base": "MonoBehaviour",
+  "cat": "P",
+  "ext": [],
+  "unresolved": [],
+  "pub": [
+   "shiting_time"
+  ],
+  "has_awake": true,
+  "body_len": 186
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10.cs",
+  "cls": "Event_boss10",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 173
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10hongmeiling.cs",
+  "cls": "Event_boss10hongmeiling",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 262
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10huomiao.cs",
+  "cls": "Event_boss10huomiao",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "scr_frame_to_time"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 171
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10paqiuli.cs",
+  "cls": "Event_boss10paqiuli",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "sound_play"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 131
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_laiwanting.cs",
+  "cls": "Event_boss10_laiwanting",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 128
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_leimi_qiang.cs",
+  "cls": "boss10_leimi_qiang",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 175
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_qiang.cs",
+  "cls": "Event_boss10_qiang",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 83
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第3期\\芙兰\\Event_boss10_relang.cs",
+  "cls": "Event_boss10_relang",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 83
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8.cs",
+  "cls": "Event_boss8",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 27
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8butterfly.cs",
+  "cls": "Event_boss8butterfly",
+  "base": "boss_bullet_paret",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Range"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 80
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8dangkacao.cs",
+  "cls": "Event_boss8dangkacao",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 68
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8fuhuo.cs",
+  "cls": "Event_boss8fuhuo",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "MaterialPropertyBlock"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 358
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8qiehoupai.cs",
+  "cls": "Event_boss8qiehoupai",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Cos",
+   "Sin"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 261
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_boss8yixing.cs",
+  "cls": "Event_boss8yixing",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 93
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\幽幽子\\Event_fuhuopartical.cs",
+  "cls": "Event_boss8fuhuopartical",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 41
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\莉莉白\\Event_boss6.cs",
+  "cls": "Event_boss6",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 162
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_1.cs",
+  "cls": "Event_boss7_1",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 153
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_1fashe.cs",
+  "cls": "Event_boss7_1fashe",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "scr_layer_change_update"
+  ],
+  "pub": [
+   "layer_id"
+  ],
+  "has_awake": true,
+  "body_len": 144
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_1wave.cs",
+  "cls": "Event_boss7_1wave",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Range"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 929
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_2.cs",
+  "cls": "Event_boss7_2",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 116
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_2changdi.cs",
+  "cls": "Event_boss7_2changdi",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 307
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_3.cs",
+  "cls": "Event_boss7_3",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 116
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_3bullet.cs",
+  "cls": "boss7_3bullet",
+  "base": "boss_bullet_paret",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 29
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_3fenyin_card.cs",
+  "cls": "Event_boss7_3fenyin_card",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 45
+ },
+ {
+  "file": "Assets\\Resources\\物体\\boss\\第4期\\骚灵三姐妹\\Event_boss7_4.cs",
+  "cls": "Event_boss7_4",
+  "base": "bossparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 97
+ },
+ {
+  "file": "Assets\\Resources\\物体\\world\\Event_terrain.cs",
+  "cls": "Event_terrain",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "GameObject",
+   "Range",
+   "scr_grass"
+  ],
+  "pub": [
+   "_time",
+   "picture_obj",
+   "picture_spr"
+  ],
+  "has_awake": true,
+  "body_len": 1082
+ },
+ {
+  "file": "Assets\\Resources\\物体\\world\\GameWorld.cs",
+  "cls": "GameWorld",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "Camera.main"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 34
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\gongyuan_parent.cs",
+  "cls": "gongyuan_parent",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "scr_grass_reversal",
+   "terrian_set",
+   "zhanwei_add"
+  ],
+  "pub": [
+   "layer_num",
+   "terrain",
+   "view_pos",
+   "zhanwei_id"
+  ],
+  "has_awake": true,
+  "body_len": 292
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\zombie_normal.cs",
+  "cls": "zombie_normal",
+  "base": "zombieparent",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "meihuo_set",
+   "scr_grass_reversal",
+   "zhanwei_set"
+  ],
+  "pub": [
+   "change_line",
+   "change_line_y",
+   "defence_allhp",
+   "defence_hit",
+   "defence_rank",
+   "hat_allhp",
+   "hat_rank",
+   "head_is_throw",
+   "is_water",
+   "now_speed",
+   "phy_allhp"
+  ],
+  "has_awake": true,
+  "body_len": 2239
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\伴舞\\Event_banwu.cs",
+  "cls": "Event_banwu",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [
+   "ani_action",
+   "wuwang_temp_time"
+  ],
+  "has_awake": true,
+  "body_len": 1831
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\其他\\Event_stuff_throw.cs",
+  "cls": "Event_stuff_throw",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 1794
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\其他\\Event_zombie_death.cs",
+  "cls": "Event_zombie_death",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 45
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\其他\\灰烬\\Event_zombieboom.cs",
+  "cls": "Event_zombieboom",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 41
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\冰车\\Event_binche.cs",
+  "cls": "Event_binche",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Remove",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2197
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\冰车\\Event_zaboni_ice_mask.cs",
+  "cls": "Event_zaboni_ice_mask",
+  "base": "obstancleparent",
+  "cat": "X",
+  "ext": [
+   "fight_data",
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [
+   "temp_time"
+  ],
+  "has_awake": true,
+  "body_len": 402
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\小丑\\Event_xiaochou.cs",
+  "cls": "Event_xiaochou",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2200
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\小鬼\\Event_xiaogui.cs",
+  "cls": "Event_xiaogui",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic",
+   "sound_play"
+  ],
+  "pub": [
+   "throw_speed"
+  ],
+  "has_awake": true,
+  "body_len": 2527
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\巨人\\Event_juren.cs",
+  "cls": "Event_juren",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2354
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\扶梯\\Event_futi.cs",
+  "cls": "Event_futi",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2301
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\投篮\\Event_toulan.cs",
+  "cls": "Event_toulan",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2226
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\撑杆\\Event_chengan.cs",
+  "cls": "Event_chengan",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2043
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_luzhang.cs",
+  "cls": "Event_luzhang",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2772
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_pujiang.cs",
+  "cls": "Event_pujiang",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2789
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_qizhi.cs",
+  "cls": "Event_qizhi",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2838
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tiemen.cs",
+  "cls": "Event_tiemen",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 3152
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tiemenluzhang.cs",
+  "cls": "Event_tiemenluzhang",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 3090
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tietong.cs",
+  "cls": "Event_tietong",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2985
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\普僵\\Event_tietongtiemen.cs",
+  "cls": "Event_tietongtiemen",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "Range",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 3250
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\橄榄球\\Event_ganlanqiu.cs",
+  "cls": "Event_ganlanqiu",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2243
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\气球\\Event_qiqiu.cs",
+  "cls": "Event_qiqiu",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 1977
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\海豚\\Event_haitun.cs",
+  "cls": "Event_haitun",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2123
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\潜水\\Event_qianshui.cs",
+  "cls": "qianshui",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 1933
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\矿工\\Event_kuanggong.cs",
+  "cls": "Event_kuanggong",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [
+   "grass_script"
+  ],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic",
+   "scr_grass"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2246
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\矿工\\Event_kuanggong_dirt.cs",
+  "cls": "Event_kuanggong_dirt",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 194
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_dirt_zombiemake.cs",
+  "cls": "Event_dirt_zombiemake",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "instance_create",
+   "scr_layer_change_update"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 429
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_wuwang.cs",
+  "cls": "Event_wuwang",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 1966
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\舞王\\Event_wuwanglight.cs",
+  "cls": "Event_wuwang_light",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Add",
+   "Range"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 731
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\读报\\Event_dubao.cs",
+  "cls": "Event_dubao",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 2272
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\跳跳\\Event_tiaotiao.cs",
+  "cls": "Event_tiaotiao",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "FindEvent",
+   "GetCurrent",
+   "SetSlotsToSetupPose",
+   "animation_play",
+   "draw_event",
+   "scr_change_ani_pic"
+  ],
+  "pub": [
+   "ani_action"
+  ],
+  "has_awake": true,
+  "body_len": 2423
+ },
+ {
+  "file": "Assets\\Resources\\物体\\僵尸\\蹦极\\Event_bengji.cs",
+  "cls": "Event_bengji",
+  "base": "zombie_normal",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "ToString",
+   "animation_play",
+   "draw_event"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 710
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\cardfightparent.cs",
+  "cls": "cardfightparent",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "Clamp01",
+   "Lerp",
+   "unplant"
+  ],
+  "pub": [
+   "firstcd"
+  ],
+  "has_awake": true,
+  "body_len": 2497
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\Event_cardchoose.cs",
+  "cls": "Event_cardchoose",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "GetDescription",
+   "MaterialPropertyBlock",
+   "ToString"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 2573
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\Event_imitate_card.cs",
+  "cls": "Event_imitate_card",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "GetDescription"
+  ],
+  "pub": [
+   "isblack",
+   "sqr"
+  ],
+  "has_awake": false,
+  "body_len": 179
+ },
+ {
+  "file": "Assets\\Resources\\物体\\卡片\\Event_imitate_zombie_card.cs",
+  "cls": "Event_imitate_zombie_card",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "GetDescription",
+   "MaterialPropertyBlock"
+  ],
+  "pub": [
+   "isblack",
+   "sqr"
+  ],
+  "has_awake": false,
+  "body_len": 982
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\Event_scene_background_change.cs",
+  "cls": "Event_scene_background_change",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 84
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\Event_scene_boss_create.cs",
+  "cls": "Event_scene_boss_create",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 62
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\Event_scene_windowsblack_change.cs",
+  "cls": "Event_scene_windowsblack_change",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 84
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\obj_scene_plant_create.cs",
+  "cls": "obj_scene_plant_create",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "scr_grass",
+   "scr_grass_reversal",
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 1715
+ },
+ {
+  "file": "Assets\\Resources\\物体\\场景物体\\obj_scene_zombie_create.cs",
+  "cls": "obj_scene_zombie_create",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "scr_grass",
+   "scr_grass_reversal",
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 749
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_baozi.cs",
+  "cls": "Event_baozi",
+  "base": "shootbulletparent",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "p_and_z_script",
+   "shoot_Bullet_Prefab_Use"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 276
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_basketball.cs",
+  "cls": "Event_basketball",
+  "base": "throwbulletparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 67
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_bean.cs",
+  "cls": "Event_bean",
+  "base": "shootbulletparent",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "p_and_z_script",
+   "shoot_Bullet_Prefab_Use"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 266
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_boss_bean.cs",
+  "cls": "Event_boss_bean",
+  "base": "shootbulletparent",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "p_and_z_script",
+   "shoot_Bullet_Prefab_Use"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 276
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_butter.cs",
+  "cls": "Event_butter",
+  "base": "throwbulletparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 64
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_corn.cs",
+  "cls": "Event_corn",
+  "base": "throwbulletparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 69
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_jianci_bullet.cs",
+  "cls": "Event_jianci_bullet",
+  "base": "shootbulletparent",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "p_and_z_script",
+   "shoot_Bullet_Prefab_Use"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 276
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_juanxincai.cs",
+  "cls": "Event_juanxincai",
+  "base": "throwbulletparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 55
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_melom.cs",
+  "cls": "Event_melom",
+  "base": "throwbulletparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 67
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_star.cs",
+  "cls": "Event_star",
+  "base": "shootbulletparent",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "p_and_z_script",
+   "shoot_Bullet_Prefab_Use"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 276
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\Event_wintermelom.cs",
+  "cls": "Event_wintermelom",
+  "base": "throwbulletparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 67
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\shootbulletparent.cs",
+  "cls": "shootbulletparent",
+  "base": "bulletparent",
+  "cat": "X",
+  "ext": [
+   "collision_script",
+   "global"
+  ],
+  "unresolved": [
+   "Lerp",
+   "Sign",
+   "layer_mask_set",
+   "scr_collision_all_justify",
+   "scr_layer_change_update",
+   "terrian_set"
+  ],
+  "pub": [
+   "target"
+  ],
+  "has_awake": false,
+  "body_len": 1913
+ },
+ {
+  "file": "Assets\\Resources\\物体\\子弹\\throwbulletparent.cs",
+  "cls": "throwbulletparent",
+  "base": "bulletparent",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "layer_mask_set",
+   "scr_grass_reversal",
+   "terrian_set"
+  ],
+  "pub": [
+   "layer_num"
+  ],
+  "has_awake": true,
+  "body_len": 500
+ },
+ {
+  "file": "Assets\\Resources\\物体\\异变\\Event_hete_jianguo.cs",
+  "cls": "Event_hete_jianguo",
+  "base": "heterotacticparent",
+  "cat": "X2",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 84
+ },
+ {
+  "file": "Assets\\Resources\\物体\\战场物体\\Event_fog.cs",
+  "cls": "Event_fog",
+  "base": "MonoBehaviour",
+  "cat": "P",
+  "ext": [],
+  "unresolved": [],
+  "pub": [
+   "end_pos"
+  ],
+  "has_awake": true,
+  "body_len": 45
+ },
+ {
+  "file": "Assets\\Resources\\物体\\战场物体\\Event_fog_tilemap.cs",
+  "cls": "Event_fog_tilemap",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 30
+ },
+ {
+  "file": "Assets\\Resources\\物体\\战场物体\\Event_portal.cs",
+  "cls": "Event_portal",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "scr_layer_change_update"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 370
+ },
+ {
+  "file": "Assets\\Resources\\物体\\控制\\Event_background_controller.cs",
+  "cls": "Event_background_controller",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 108
+ },
+ {
+  "file": "Assets\\Resources\\物体\\控制\\Event_controller.cs",
+  "cls": "Event_controller",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 92
+ },
+ {
+  "file": "Assets\\Resources\\物体\\控制\\Event_fightcontrol.cs",
+  "cls": "Event_fightcontrol",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "fight_data",
+   "global"
+  ],
+  "unresolved": [
+   "Add",
+   "Min",
+   "Range",
+   "instance_create",
+   "music_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 1736
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_afterimage.cs",
+  "cls": "Event_afterimage",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 64
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_bigwave.cs",
+  "cls": "Event_bigwave",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "scr_sound_play"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 58
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_fight_start.cs",
+  "cls": "Event_fight_start",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld"
+  ],
+  "unresolved": [
+   "animation_play",
+   "sound_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 156
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_lastwave.cs",
+  "cls": "Event_lastwave",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "scr_sound_play"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 58
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_lawncar.cs",
+  "cls": "Event_lawncar",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "global"
+  ],
+  "unresolved": [
+   "animation_play",
+   "sound_play",
+   "terrian_set"
+  ],
+  "pub": [
+   "spineAnimationState"
+  ],
+  "has_awake": false,
+  "body_len": 487
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_lawncarcreate.cs",
+  "cls": "Event_lawncarcreate",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "terrian_set"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 226
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_prompt.cs",
+  "cls": "Event_prompt",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 100
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_seedbank.cs",
+  "cls": "Event_seedbank",
+  "base": "longcardparent",
+  "cat": "X",
+  "ext": [
+   "fight_data",
+   "global"
+  ],
+  "unresolved": [
+   "instance_create"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 634
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_seedchooser_button.cs",
+  "cls": "Event_seedchooser_button",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 389
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_shovel.cs",
+  "cls": "Event_shovel",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 43
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_sun.cs",
+  "cls": "Event_sun",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "Range"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 202
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_tombstone.cs",
+  "cls": "Event_tombstone",
+  "base": "obstancleparent",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "Range",
+   "Repeat",
+   "ToArray",
+   "ToString",
+   "instance_create",
+   "scr_grass_reversal"
+  ],
+  "pub": [
+   "dirt_time"
+  ],
+  "has_awake": false,
+  "body_len": 1148
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_wenhao.cs",
+  "cls": "Event_wenhao",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "animation_play"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 179
+ },
+ {
+  "file": "Assets\\Resources\\物体\\杂项\\Event_zombiestart_idle.cs",
+  "cls": "Event_zombiestart_idle",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Apply",
+   "NewSkeletonAnimationGameObject",
+   "Range",
+   "SetParent",
+   "SetSlotsToSetupPose",
+   "animation_play"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 8310
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu.cs",
+  "cls": "Event_main_menu",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "Camera.main",
+   "GameWorld"
+  ],
+  "unresolved": [
+   "Range",
+   "Repeat",
+   "ToArray",
+   "animation_play",
+   "music_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 1058
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_choose1.cs",
+  "cls": "Event_main_menu_choose1",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "SaveLoad"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 553
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_choose2.cs",
+  "cls": "Event_main_menu_choose2",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "SaveLoad"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 134
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_choose3.cs",
+  "cls": "Event_main_menu_choose3",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 46
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_main_menu_ui.cs",
+  "cls": "Event_main_menu_ui",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 190
+ },
+ {
+  "file": "Assets\\Resources\\物体\\标题\\Event_title.cs",
+  "cls": "Event_title",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "Camera.main",
+   "GameWorld"
+  ],
+  "unresolved": [
+   "music_play"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 585
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_dapengu.cs",
+  "cls": "Event_dapengu",
+  "base": "plantparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "FindEvent"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 192
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_hulu.cs",
+  "cls": "Event_hulu",
+  "base": "plantparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 118
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_mofangzhe.cs",
+  "cls": "Event_mofangzhe",
+  "base": "plantparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 110
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_mubeitunshizhe.cs",
+  "cls": "Event_mubeitunshizhe",
+  "base": "plantparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 135
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\Event_shuangfasheshou.cs",
+  "cls": "Event_shuangfasheshou",
+  "base": "plantparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "FindEvent",
+   "Range",
+   "animation_play",
+   "color_calculate",
+   "draw_event"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 889
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\plantparent.cs",
+  "cls": "plantparent",
+  "base": "gongyuan_parent",
+  "cat": "X",
+  "ext": [
+   "global",
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "scr_grass_reversal",
+   "zhanwei_set"
+  ],
+  "pub": [
+   "end_pos"
+  ],
+  "has_awake": true,
+  "body_len": 356
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_ciligu_fangju.cs",
+  "cls": "Event_ciligu_fangju",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Range"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 122
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_danken.cs",
+  "cls": "Event_danken",
+  "base": "obstancleparent",
+  "cat": "X2",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 155
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_ladder.cs",
+  "cls": "Event_ladder",
+  "base": "MonoBehaviour",
+  "cat": "P",
+  "ext": [],
+  "unresolved": [],
+  "pub": [
+   "main_child"
+  ],
+  "has_awake": true,
+  "body_len": 161
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\其他\\Event_plant_squash.cs",
+  "cls": "Event_plant_squash",
+  "base": "MonoBehaviour",
+  "cat": "P",
+  "ext": [],
+  "unresolved": [],
+  "pub": [
+   "sprite"
+  ],
+  "has_awake": false,
+  "body_len": 105
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\加农炮\\Event_jianengpao_bullet.cs",
+  "cls": "Event_jianengpao_bullet",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Euler"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 77
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\加农炮\\Event_jianongpao.cs",
+  "cls": "Event_jianongpao",
+  "base": "plantparent",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [
+   "FindEvent",
+   "Range",
+   "animation_play",
+   "color_calculate",
+   "draw_event"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 855
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\加农炮\\Event_jianongpao_mubiao.cs",
+  "cls": "Event_jianongpao_mubiao",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "Camera.main"
+  ],
+  "unresolved": [
+   "ScreenToWorldPoint"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 141
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\加农炮爆炸\\Event_jianongpao_boom.cs",
+  "cls": "jianongpao_boom",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 74
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\土豆爆炸\\Event_potato_boom.cs",
+  "cls": "Event_potato_boom",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 250
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\毁灭菇爆炸\\Event_huimieguexplosion.cs",
+  "cls": "Event_huimieguexplosion",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 110
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\火爆辣椒爆炸\\Event_jala_fire.cs",
+  "cls": "Event_jala_fire",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 41
+ },
+ {
+  "file": "Assets\\Resources\\物体\\植物\\爆炸\\火爆辣椒爆炸\\Event_jala_fire_over.cs",
+  "cls": "Event_jala_fire_over",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 41
+ },
+ {
+  "file": "Assets\\Resources\\物体\\特效\\Event_bullet_effect.cs",
+  "cls": "Event_bullet_effect",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "Range"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 150
+ },
+ {
+  "file": "Assets\\Resources\\物体\\特效\\Event_partical_dirt.cs",
+  "cls": "ParticlePlaneEmitter",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 353
+ },
+ {
+  "file": "Assets\\Resources\\物体\\特效\\Event_shuicaochanrao.cs",
+  "cls": "Event_shuicaochanrao",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 69
+ },
+ {
+  "file": "Assets\\Resources\\物体\\菜单\\AudioSpectrumSidebars.cs",
+  "cls": "AudioSpectrumSidebars",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "GameWorld",
+   "global"
+  ],
+  "unresolved": [
+   "LogError"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 727
+ },
+ {
+  "file": "Assets\\Resources\\物体\\菜单\\pause_menu.cs",
+  "cls": "pause_menu",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [
+   "instance_create"
+  ],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 291
+ },
+ {
+  "file": "Assets\\Resources\\物体\\菜单\\TooltipBox.cs",
+  "cls": "TooltipBox",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "Camera.main",
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 110
+ },
+ {
+  "file": "Assets\\Resources\\物体\\输与赢\\Event_win.cs",
+  "cls": "Event_win",
+  "base": "MonoBehaviour",
+  "cat": "X",
+  "ext": [
+   "global"
+  ],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": true,
+  "body_len": 74
+ },
+ {
+  "file": "Assets\\Resources\\物体\\输与赢\\Event_winarrow.cs",
+  "cls": "Event_winarrow",
+  "base": "MonoBehaviour",
+  "cat": "S",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 104
+ },
+ {
+  "file": "Assets\\Resources\\物体\\障碍\\Event_boss8genman.cs",
+  "cls": "Event_boss8genman",
+  "base": "zombie_obstancle",
+  "cat": "X",
+  "ext": [],
+  "unresolved": [],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 106
+ },
+ {
+  "file": "Assets\\Resources\\物体\\障碍\\zombie_obstancle.cs",
+  "cls": "zombie_obstancle",
+  "base": "zombieparent",
+  "cat": "X",
+  "ext": [
+   "grass_script"
+  ],
+  "unresolved": [
+   "ToString",
+   "scr_grass_reversal"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 181
+ },
+ {
+  "file": "Assets\\Resources\\着色器\\NewBehaviourScript.cs",
+  "cls": "SimpleMotionBlurController",
+  "base": "MonoBehaviour",
+  "cat": "U",
+  "ext": [],
+  "unresolved": [
+   "LogError",
+   "Material"
+  ],
+  "pub": [],
+  "has_awake": false,
+  "body_len": 609
+ }
+]

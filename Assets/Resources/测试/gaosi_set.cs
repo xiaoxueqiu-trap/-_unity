@@ -15,13 +15,26 @@ public class RadialBlurDemo : MonoBehaviour
     private bool isActive = true;
     private float originalStrength;
 
-    void Start()
+    private bool is_inited;
+
+    //创建者赋值完字段后立刻调用；Start 作为兜底（漏调时仍能初始化）
+    public void Event_Init_Set()
     {
+        if (is_inited)
+            return;
+        is_inited = true;
+
         // 保存原始强度
         if (radialBlurFeature != null)
         {
             originalStrength = radialBlurFeature.settings.blurStrength;
         }
+    
+    }
+
+    void Start()
+    {
+        Event_Init_Set();
     }
 
     void Update()

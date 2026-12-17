@@ -13,7 +13,7 @@ public class Event_binche : zombie_normal
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
 
     private MaterialPropertyBlock _propBlock;
 
@@ -44,21 +44,12 @@ public class Event_binche : zombie_normal
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
         smoke = main.Find("obj_zaboni_smoke").gameObject;
 
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
         smoke.SetActive(false);
         
         ani_idle = "anim_drive";
@@ -70,9 +61,9 @@ public class Event_binche : zombie_normal
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[0]);
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         no_butter = true;
         no_cool = true;
         no_ice = true;
@@ -89,35 +80,48 @@ public class Event_binche : zombie_normal
             zaboni_ice_create();
         }
 
+        var characterSkin = new Skin("yibian");
+        var skeletonData = skeleton.Data;
+        if (hete_sanxian)
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("sanxian"));
+            animation_script.animation_play(spineAnimationState, 2, "异变/sanxian_shooting", true, 0.8f);
+        }
+        
         if (hete_data != null)
         {
-            if (hete_data.皮肤 != "")
+            if(hete_data.皮肤 != "")
             {
-                Skin baseSkin = skeleton.Data.FindSkin(hete_data.皮肤); // 例如 "hero_base"
-                if (baseSkin != null)
-                {
-                    skeleton.SetSkin(baseSkin);
-                }
-                skeleton.SetSlotsToSetupPose();
-                skeletonAnimation.AnimationState.Apply(skeleton);
-
+                characterSkin.AddSkin(skeletonData.FindSkin(hete_data.皮肤));
                 if (hete_data.动画 != "")
                 {
-                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.动画, true, hete_data.动画速度);
+                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.插槽图, true, hete_data.动画速度);
                     hete_Entry = spineAnimationState.GetCurrent(1);
                 }
             }
             else
             {
-                if (hete_data.插槽图 != null)
+                characterSkin.AddSkin(skeletonData.FindSkin("main"));
+                if(hete_data.插槽图 != null)
                 {
                     animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_head", hete_data.插槽图, hete_data.位置.x, hete_data.位置.y);
-                    skeleton.FindSlot("Zombie_hair").Attachment = null;
-                    skeleton.FindSlot("Zombie_tongue").Attachment = null;
-                    skeleton.FindSlot("Zombie_jaw").Attachment = null;
+                    skeleton.FindSlot("Zombie_head").A = 0;
+                    skeleton.FindSlot("Zombie_hair").A = 0;
+                    skeleton.FindSlot("Zombie_tongue").A = 0;
+                    skeleton.FindSlot("Zombie_jaw").A = 0;
+                }
+                else
+                {
+                    Debug.LogWarning("皮肤和插槽图都不存在");
                 }
             }
         }
+        else
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("main"));
+        }
+        skeleton.SetSkin(characterSkin);
+        skinSwapper.Init();
 
         //动画变量
         ani_action = 0;
@@ -143,7 +147,16 @@ public class Event_binche : zombie_normal
     {
         base.Update();
 
-        if (zaboni_ice != null)
+        //被魅惑时不产生冰道，并把自己从已有冰道里摘掉；魅惑解除后会重新生成
+        if (is_plant)
+        {
+            if (zaboni_ice != null)
+            {
+                zaboni_ice.binche.Remove(this);
+                zaboni_ice = null;
+            }
+        }
+        else if (zaboni_ice != null)
         {
             if (zaboni_ice.layer_num != layer_num)
             {
@@ -170,12 +183,14 @@ public class Event_binche : zombie_normal
                 var pos = Vector3.zero;
                 if (is_water)
                     pos = main_org_pos[0][1];
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "冰车";
-                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                global.instance_create<Event_zombieboom>(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, item =>
+                {
+                    item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                    item.zhanwei_select = zhanwei_select;
+                    item.zhanwei_id = zhanwei_id;
+                    item.anim_name = "冰车";
+                    item.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -195,7 +210,7 @@ public class Event_binche : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0, 0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0, 0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 
@@ -239,7 +254,7 @@ public class Event_binche : zombie_normal
                     {
                         if (p.is_zache)
                         {
-                            GameWorld.Instance.sound_play(zha_sound);
+                            GameWorld.sound_play(zha_sound);
                             p_and_z_script.scr_hurt_calculate(300, eat_plant,this,0);
                             if (boxcollider != null)
                             { 
@@ -286,23 +301,23 @@ public class Event_binche : zombie_normal
             if (phy_hp > phy_hp1 && phy_rank != 0)
             {
                 phy_rank = 0;
-                skeleton.SetAttachment("Zombie_zamboni_1", "Zombie_zamboni_1");
-                skeleton.SetAttachment("Zombie_zamboni_2", "Zombie_zamboni_2");
+                skinSwapper.SetPartState("Zombie_zamboni_1", 0);
+                skinSwapper.SetPartState("Zombie_zamboni_2", 0);
             }
 
             if (phy_hp <= phy_hp1 && phy_hp > phy_hp2 && phy_rank != 1)
             {
                 phy_rank = 1;
-                skeleton.SetAttachment("Zombie_zamboni_1", "Zombie_zamboni_1_damage1");
-                skeleton.SetAttachment("Zombie_zamboni_2", "Zombie_zamboni_2_damage1");
+                skinSwapper.SetPartState("Zombie_zamboni_1", 1);
+                skinSwapper.SetPartState("Zombie_zamboni_2", 1);
             }
 
             if (phy_hp <= phy_hp2 && phy_rank != 2)
             {
                 phy_rank = 2;
                 smoke.SetActive(true);
-                skeleton.SetAttachment("Zombie_zamboni_1", "Zombie_zamboni_1_damage2");
-                skeleton.SetAttachment("Zombie_zamboni_2", "Zombie_zamboni_2_damage2");
+                skinSwapper.SetPartState("Zombie_zamboni_1", 2);
+                skinSwapper.SetPartState("Zombie_zamboni_2", 2);
             }
             if (phy_hp <= 80)
             {
@@ -368,6 +383,17 @@ public class Event_binche : zombie_normal
     }
     private void zaboni_ice_create()
     {
+        //被魅惑的冰车不产生冰道
+        if (is_plant)
+        {
+            if (zaboni_ice != null)
+            {
+                zaboni_ice.binche.Remove(this);
+                zaboni_ice = null;
+            }
+            return;
+        }
+
         var dy = 0f;
         if (global.process <= 6)
         {
@@ -396,15 +422,18 @@ public class Event_binche : zombie_normal
                 }
             }
         }
-        var a = global.instance_create(obj_zaboni_ice, new Vector3(0, dy), Quaternion.identity, "layer_shadow", -1);
-        var component2 = a.transform.Find("collider").GetComponent<Event_zaboni_ice_mask>();
-        component2.binche.Add(this);
-        component2.layer_num = layer_num;
-        zaboni_ice = component2;
-        component2.org_dy = dy;
-        component2.ice.transform.position = new Vector3(x1, dy) + global.terrian_set(new Vector3(x1,0),true);
-        component2.right_ice.transform.position = new Vector3(x2, dy) + global.terrian_set(new Vector3(x2, 0),true);
-        component2.self_transform.position = new Vector3(xcenter, dy);
+        global.instance_create<UnitScript>(obj_zaboni_ice, new Vector3(0, dy), Quaternion.identity, null, o => { var component2 = o.transform.Find("collider").GetComponent<Event_zaboni_ice_mask>();
+            component2.binche.Add(this);
+            component2.layer_num = layer_num;
+            zaboni_ice = component2;
+            component2.org_dy = dy;
+            component2.ice.transform.position = new Vector3(x1, dy) + global.terrian_set(new Vector3(x1, 0), true);
+            component2.right_ice.transform.position = new Vector3(x2, dy) + global.terrian_set(new Vector3(x2, 0), true);
+            component2.self_transform.position = new Vector3(xcenter, dy);; global.sorting_set(o, "layer_shadow", -1);
+            //Event_zaboni_ice_mask 挂在子物体 collider 上，instance_create<UnitScript> 找不到根上的组件，
+            //这里手动初始化（原来靠 Unity 的 Start()，改成 On_Start_Init 后没人调用会少时间/宽高/图片）
+            component2.Start_Init();
+        });
     }
 
     public override void change_pos(float posy)
@@ -419,7 +448,7 @@ public class Event_binche : zombie_normal
 
     private void boom(bool is_zha = false)
     {
-        GameWorld.Instance.sound_play(die_sound);
+        GameWorld.sound_play(die_sound);
         Vector3 pos = Vector3.zero;
         if (is_zha)
         { 
@@ -429,10 +458,12 @@ public class Event_binche : zombie_normal
         {
             pos = main.position + new Vector3(0, 0.5f);
         }
-        var a = global.instance_create(global.obj_partical,pos , Quaternion.identity, "layer_partical", 2).GetComponent<Event_partical>();
-        a.anim_name = "冰车爆炸";
-        a.transform.localScale = new Vector3(0.7f, 0.7f);
-        global.instance_create(obj_zaboni_boom, pos + new Vector3(0, 0.5f), Quaternion.identity, "layer_partical", 1);
+        global.instance_create<Event_partical>(global.obj_partical, pos, Quaternion.identity, item =>
+        {
+            item.Play("冰车爆炸");
+            item.transform.localScale = new Vector3(0.7f, 0.7f);
+        }, o => { global.sorting_set(o, "layer_partical", 2); });
+        global.instance_create<UnitScript>(obj_zaboni_boom, pos + new Vector3(0, 0.5f), Quaternion.identity, null, o => { global.sorting_set(o, "layer_partical", 1); });
         Destroy(gameObject);
     }
 }

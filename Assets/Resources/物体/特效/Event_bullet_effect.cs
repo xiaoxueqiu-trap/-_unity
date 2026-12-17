@@ -9,19 +9,32 @@ public class Event_bullet_effect : MonoBehaviour
     public float d_time = 0.25f;
     public Sprite[] the_d;
     // Start is called before the first frame update
-    void Start()
+    [Header("预制体引用")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+
+    private void Awake()
     {
-        transform.GetComponent<SpriteRenderer>().sprite = the_d[UnityEngine.Random.Range(0,the_d.Length)];
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
+    
+        spriteRenderer.sprite = the_d[UnityEngine.Random.Range(0,the_d.Length)];
         Destroy(gameObject, time);
     }
+
+
+
+
+
+
 
     // Update is called once per frame
     void Update()
     {
         d_time -= Time.deltaTime;
-        if (d_time <= 0 && transform.GetComponent<SpriteRenderer>().enabled)
+        if (d_time <= 0 && spriteRenderer.enabled)
         {
-            transform.GetComponent<SpriteRenderer>().enabled = false;
+            spriteRenderer.enabled = false;
         }
     }
 }

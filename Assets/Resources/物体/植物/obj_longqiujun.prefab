@@ -286,6 +286,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78ffb52a8a802ee409aa924c7bce928f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 3895291570575665527}
+  boxcollider: {fileID: 3895291570575665527}
+  sorting_group: {fileID: 6123278422445112614}
+  main: {fileID: 7684609624791945324}
+  main_child: {fileID: 4899896528116749255}
+  _renderer: {fileID: 3010118525151566375}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
@@ -297,7 +303,7 @@ MonoBehaviour:
   bullet_get_pos_offset: {x: 0, y: 0, z: 0}
   hbullet_height: 0.7
   be_throw_setting: {x: 0, y: 0.5}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
   unbeatable: 0
   temp_unbeatable: 0
@@ -311,7 +317,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -333,13 +340,20 @@ MonoBehaviour:
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
   will_meihuo: 0
   zhanwei_id: 0
   no_set_zhanwei: 0
   zhanwei_nowid: 0
+  skeletonRenderTexture: {fileID: 0}
+  partRenderTextures: []
+  ladder_event: {fileID: 1028485960251095786}
+  ladder: {fileID: 6334968240745665856}
+  butter_hat: {fileID: 2760067358665527454}
+  ice_shadow: {fileID: 8768189152328444649}
+  sleeping: {fileID: 5590501573363499934}
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
   plant_prefab: {fileID: 11400000, guid: 9acc9ce689f534d46bfe2521071fc19c, type: 2}
   other_stuff_offset:
   - {x: 0.17, y: 0.26, z: 0}
@@ -349,7 +363,6 @@ MonoBehaviour:
   is_sleep_animation: 0
   ladder_set: 0
   poge_jump_width: 0.1
-  main_dirt_depth: 1
   unhit_rank: 0
   is_high: 0
   is_zache: 0
@@ -361,20 +374,22 @@ MonoBehaviour:
   cafeidou_rank: 0
   is_other_stuff: 00000000
   is_ladder: 0
-  cafeidou_buff: 0
-  now_speed: 0
+  now_speed: 1
   plant_self_card: {fileID: 0}
   plant_self_obj: {fileID: 0}
-  ladder: {fileID: 0}
   boss_zhenxie_time: 0
   is_change_pos: 0
   change_pos_speed: 2
   end_pos: {x: 0, y: 0, z: 0}
   no_move: 0
   temp_grasspos: {x: 0, y: 0, z: 0}
-  huge_no_move: 0
+  grasspos_list: []
+  occupy_offset: []
+  place_set_frame: -1
   is_fuhuo: 1
   fuhuo_pos: {x: 0, y: 0, z: 0}
+  fuhuo_cells: []
+  fuhuo_check_frame: -1
   longqiujun_skill: 0
   is_toumin: 0
   is_noyinxing: 1
@@ -480,6 +495,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ebf9f98e357f04438f16bc9851ae5ac, type: 3}
+--- !u!114 &1028485960251095786 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1774158027105469349, guid: 5ebf9f98e357f04438f16bc9851ae5ac, type: 3}
+  m_PrefabInstance: {fileID: 499454198587784318}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6334968240745665856 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5837860284288477502, guid: 5ebf9f98e357f04438f16bc9851ae5ac, type: 3}

@@ -30,13 +30,10 @@ public class Event_boss1_youyouzi : MonoBehaviour
     [Header("结束时间")]
     public float endtime = 0.5f;
     private float temp_time;
-    // Start is called before the first frame update
     private void Awake()
     {
         global.boss1_bayunlan = true;
-    }
-    void Start()
-    {
+
         parent = transform.parent;
         jianxi = parent.Find("obj_boss1_lieche");
         animator = jianxi.GetComponent<Animator>();
@@ -49,9 +46,9 @@ public class Event_boss1_youyouzi : MonoBehaviour
         re = GetComponent<SpriteRenderer>();
 
         transform.localPosition = new Vector3(0,2.4f);
-        GameWorld.Instance.sound_play(wupu);
-    }
+        GameWorld.sound_play(wupu, 0);
 
+    }
     // Update is called once per frame
     void Update()
     {
@@ -140,22 +137,21 @@ public class Event_boss1_youyouzi : MonoBehaviour
     }
     public void anim_event()
     {
-        GameWorld.Instance.sound_play(ren);
+        GameWorld.sound_play(ren, 0);
         for (var i = 1; i <= global.本关行数; i++)
         {
             var pos_list = boss_script.boss_grass_get(new Vector2Int(1, i), new Vector2Int(3, i), 1);
             var terrain = global.terrian_set(pos_list[0]);
             var posy = grass_script.scr_grass(0,i).y;
             var pos = new Vector3(global.main_camera_pos.x- 5, posy) + terrain;
-            var a = global.instance_create(hudie,pos , Quaternion.identity, "layer_boss", -1).GetComponent<Event_boss1hudie>();
-            a.real_pos = pos_list[0];
-            a.goal_pos = pos_list[0] + terrain;
-            a.change_pos_time_ = 0.5f;
-            if (i == 1)
-                a.is_sound = true;
-            else
-                a.is_sound=false;
-            a.style = 0;
+            global.instance_create<Event_boss1hudie>(hudie, pos, Quaternion.identity, item =>
+            {
+                item.real_pos = pos_list[0];
+                item.goal_pos = pos_list[0] + terrain;
+                item.change_pos_time_ = 0.5f;
+                item.is_sound = i == 1;
+                item.style = 0;
+            }, o => { global.sorting_set(o, "layer_boss", -1); });
         }
     }
     private void OnDestroy()

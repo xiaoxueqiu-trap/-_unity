@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Event_boss7_2changdi : MonoBehaviour
+public class Event_boss7_2changdi : UnitScript
 {
     private bool is_ok = false;
     public int style = 0;
@@ -21,8 +21,9 @@ public class Event_boss7_2changdi : MonoBehaviour
         re = GetComponent<SpriteRenderer>();
     }
 
-    private void Start()
+    protected override void On_Start_Init()
     {
+
         if (style == 0)
         {
             change_line();
@@ -34,7 +35,9 @@ public class Event_boss7_2changdi : MonoBehaviour
             make_speedup_time = make_healthup_alltime;
             global.boss_healthup += 1;
         }
+    
     }
+
 
     private void Update()
     {

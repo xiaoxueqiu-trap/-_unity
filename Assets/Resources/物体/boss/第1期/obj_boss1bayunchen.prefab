@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: -4404273164076935800}
   - component: {fileID: -5105027613459878901}
   - component: {fileID: 5481705284873319931}
+  - component: {fileID: 2359072539663071}
   m_Layer: 0
   m_Name: obj_boss1bayunchen
   m_TagString: Untagged
@@ -124,3 +125,15 @@ MonoBehaviour:
   tick_time: 0
   all_rank: 3
   main: {fileID: 0}
+--- !u!210 &2359072539663071
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7931161849424807703}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

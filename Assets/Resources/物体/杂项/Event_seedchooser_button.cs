@@ -11,15 +11,13 @@ public class Event_seedchooser_button : MonoBehaviour, GameWorld.IClickable, Gam
 
     private Transform _light;
     private SpriteRenderer sr;
-    public GameObject seedbank;
 
     [Header("鼠标优先级")]
     [SerializeField] private int _priority = 1;
     private bool is_click = true;
     public int priority => _priority;
     public bool isClickable => is_click;
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         var ims = GetComponent<SpriteRenderer>();
         var ims2 = transform.GetChild(0).GetComponent<SpriteRenderer>();
@@ -49,12 +47,12 @@ public class Event_seedchooser_button : MonoBehaviour, GameWorld.IClickable, Gam
 
     public void OnClick()
     {
-        if (global.process == 1 && !global.ischoose)
+        if (global.process == 1 && !global.ischoose && global.longcard)
         {
             global.process = 2;
             global.卡牌信息.Hide();
-            GameWorld.Instance.sound_play(snd_tap[UnityEngine.Random.Range(0, snd_tap.Length)]);
-            seedbank.GetComponent<SortingGroup>().sortingLayerName = "layer_longcard2";
+            GameWorld.sound_play(snd_tap[UnityEngine.Random.Range(0, snd_tap.Length)]);
+            global.longcard.sortingGroup.sortingLayerName = "layer_longcard2";
         }
     }
 

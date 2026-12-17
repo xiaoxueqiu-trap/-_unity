@@ -19,16 +19,15 @@ public class Event_sanyecao : plantparent
     [SpineAnimation]
     public string ani_loop;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
     
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     
     private MaterialPropertyBlock _propBlock;
     
-
     private float[] anim_speed;
     private int ani_action;
 
@@ -43,13 +42,8 @@ public class Event_sanyecao : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -57,17 +51,36 @@ public class Event_sanyecao : plantparent
         eventData = skeletonAnimation.Skeleton.Data.FindEvent(eventName);
         skeletonAnimation.AnimationState.Event += HandleAnimationStateEvent;
         init();
+        unbeatable = true;
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
+        if (carddata != null)
+        {
+            ani_action = 0;
+            animation_script.animation_play(spineAnimationState, 0, ani_idle, false, anim_speed[ani_action]);
+
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
 
         anim_speed = new float[] { 0.75f, 0.75f };
 
         //动画变量
         ani_action = 0;
-
         animation_script.animation_play(spineAnimationState, 0, ani_idle, false, anim_speed[ani_action]);
 
         //绘制
@@ -78,6 +91,7 @@ public class Event_sanyecao : plantparent
             draw_event(_propBlock);
             _renderer.SetPropertyBlock(_propBlock);
         }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -101,7 +115,7 @@ public class Event_sanyecao : plantparent
                 }
                 break;
             case 1:
-                temp_time -= Time.deltaTime;
+                temp_time -= Time.deltaTime * now_speed;
                 if (temp_time <= 0)
                 {
                     scr_die(is_fuhuo, is_toumin);
@@ -126,7 +140,7 @@ public class Event_sanyecao : plantparent
         bool eventMatch = (eventData == e.Data); // Performance recommendation: Match cached reference instead of string.
         if (eventMatch)
         {
-            GameWorld.Instance.sound_play(fight_sound);
+            GameWorld.sound_play(fight_sound);
             if (global.fog)
             {
                 global.fog.is_blow = true;

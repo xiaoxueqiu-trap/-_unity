@@ -7,14 +7,12 @@ public class Event_gameover_screen : MonoBehaviour
     [Header("预制体引用")]
     [SerializeField] private AudioClip death_sound;
 
-    public GameObject gameover_zombie;
-
     private int rank = 0;
 
     private void Awake()
     {
         global.ui.nomusic();
-        GameWorld.Instance.sound_play(death_sound);
+        GameWorld.sound_play(death_sound);
     }
 
     void Update()

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5364838847540548121}
   - component: {fileID: -4785666020925170505}
   - component: {fileID: 2773153073952816978}
+  - component: {fileID: 6007940208784709}
   m_Layer: 0
   m_Name: obj_boss8fuhuopartical
   m_TagString: Untagged
@@ -124,3 +125,15 @@ MonoBehaviour:
   layer_num: 1
   zombie_Data: {fileID: 0}
   hete_data: {fileID: 0}
+--- !u!210 &6007940208784709
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817227431178067539}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

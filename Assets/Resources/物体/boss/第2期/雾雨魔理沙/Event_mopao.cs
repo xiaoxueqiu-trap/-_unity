@@ -28,6 +28,6 @@ public class Event_boss3_mopao : MonoBehaviour
     public void kill_plant()
     {
         is_kill = true;
-        GameWorld.Instance.sound_play(pao);
+        GameWorld.sound_play(pao, 0);
     }
 }

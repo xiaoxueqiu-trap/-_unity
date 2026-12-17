@@ -16,9 +16,9 @@ public class Event_boss7_1 : bossparent
         base.Awake();
 		main = transform.GetChild(0);
 	}
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         animator.Play("登场");
         boxcollider.enabled = true;
         main_skill_pool = new List<int> { 0, 1 };//默认顺序
@@ -98,21 +98,21 @@ public class Event_boss7_1 : bossparent
             case 0:
                 var list = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), 1, 2)[0];
                 boss_script.plant_kill(list, list);
-                Instantiate(obj_boss7ball, list, Quaternion.identity);
+                global.instance_create<UnitScript>(obj_boss7ball, list, Quaternion.identity);
                 break;
             case 1:
-                var _temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 }, new Vector2Int(1, 9), 1)[0], 0);
+                var _temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(), new Vector2Int(1, 9), 1)[0], 0);
 
                 Func<plantparent, bool> funcp = c => (c.is_plant && !c.is_delete_this && !c.tuopan_xuwu);
                 Func<zombieparent, bool> funcz = _ => false;
                 var temp_object = collision_script.scr_collision_line_justify(_temp_pos, new Vector3(0, _temp_pos.y), false, _buffer, global.plant_layer_mask_use, funcp, funcz, 1, gameObject);
                 if (temp_object[0] != null)
                 {
-                    Instantiate(obj_boss7bullet, temp_object[0].transform.position, Quaternion.identity);
+                    global.instance_create<Event_boss7_1zidan>(obj_boss7bullet, temp_object[0].transform.position, Quaternion.identity);
                 }
                 else
                 {
-					Instantiate(obj_boss7bullet,new Vector3(grass_script.scr_grass(UnityEngine.Random.Range(5,10),0).x, _temp_pos.y), Quaternion.identity);
+					global.instance_create<Event_boss7_1zidan>(obj_boss7bullet,new Vector3(grass_script.scr_grass(UnityEngine.Random.Range(5,10),0).x, _temp_pos.y), Quaternion.identity);
 				}
                 break;
 
@@ -126,7 +126,7 @@ public class Event_boss7_1 : bossparent
 
 		//技能选取
 		is_make_skill = true;
-		if (skill_pool_num == 0)
+		if (skill_pool_num <= 0)
 		{
 			skill_pool_num = 1;
 			var _skill_pool = new List<int> { 0, 1 };//初始顺序

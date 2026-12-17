@@ -19,16 +19,13 @@ public class Event_basketball : throwbulletparent
     // Start is called before the first frame update
     protected override void Awake()
     {
-        main = transform.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
-        main_sprite = main.GetComponent<SpriteRenderer>();
-        shadow_transform = transform.Find("obj_shadow");
-        image_angle_real_speed = UnityEngine.Random.Range(image_angle_speed.x, image_angle_speed.y);
+
         base.Awake();
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
+        image_angle_real_speed = UnityEngine.Random.Range(image_angle_speed.x, image_angle_speed.y);
         new_angle = main.rotation.z;
     }
 
@@ -37,18 +34,23 @@ public class Event_basketball : throwbulletparent
     {
         base.Update();
 
-        new_angle -= image_angle_real_speed * Time.deltaTime;
-        main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+        //时停：只冻结旋转，碰撞/伤害照常
+        if (global.is_shiting <= 0)
+        {
+            new_angle -= image_angle_real_speed * Time.deltaTime;
+            main.rotation = Quaternion.Euler(new Vector3(0, 0, new_angle));
+        }
 
         if (is_tankai)
         {
             if (tankai_time <= 0)
             {
-                main_sprite.color -= new Color(0, 0, 0, 2f) * Time.deltaTime;
+                if (global.is_shiting <= 0)   //时停：淡出动画暂停
+                    main_sprite.color -= new Color(0, 0, 0, 2f) * Time.deltaTime;
                 if (main_sprite.color.a < 0)
-                    Destroy(gameObject);
+                    Despawn();
             }
-            else
+            else if (global.is_shiting <= 0)
                 tankai_time -= Time.deltaTime;
         }
         else
@@ -85,15 +87,23 @@ public class Event_basketball : throwbulletparent
 
                 }
                 (is_def, is_no_sound) = p_and_z_script.scr_hurt_calculate(atk, obj, obj_self, 0, 0, 1);
-                Destroy(transform.gameObject);
+                Despawn();
             }
         }
     }
-    private void OnDestroy()
+    protected override void On_Despawn()
     {
         if (!gameObject.scene.isLoaded || global.process != 6 || is_tankai)
             return;
 
-        GameWorld.Instance.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+        GameWorld.sound_play(snd_splat[UnityEngine.Random.Range(0, snd_splat.Length)]);
+    }
+
+    private void OnDestroy()
+    {
+        // 对象池：归还时已由 Despawn 触发过表现，这里只在被真正销毁（清场）时兜底
+        if (in_pool)
+            return;
+        On_Despawn();
     }
 }

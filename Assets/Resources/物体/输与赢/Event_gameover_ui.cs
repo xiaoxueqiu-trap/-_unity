@@ -19,7 +19,7 @@ public class Event_gameover_ui : MonoBehaviour
         overscreen.GetComponent<SpriteRenderer>().color = new Color(0,0,0,0);
         overdie.localScale = new Vector3(0,0,1) ;
         ori_pos = overdie.position;
-        GameWorld.Instance.sound_play(death_sound);
+        GameWorld.sound_play(death_sound);
     }
 
     // Update is called once per frame

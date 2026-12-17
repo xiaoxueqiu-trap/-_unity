@@ -18,7 +18,7 @@ public class Event_juren : zombie_normal
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     private MaterialPropertyBlock _propBlock;
 
     SkeletonAnimation skeletonAnimation2;
@@ -66,20 +66,11 @@ public class Event_juren : zombie_normal
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
 
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
         
         walk_time_slot = new float[] { 0f, 5f, 10f, 14f, 19f, 24f, 29f, 34f, 38f, 43f, 48f };
         walk_dis_slot = new float[] { 79.9f, 57.5f, 42.7f, 25.1f, 22.9f, 14.3f, 2.4f, -24.5f, -42.5f, -42.5f, -44.2f };
@@ -96,41 +87,54 @@ public class Event_juren : zombie_normal
         anim_speed = new float[] { UnityEngine.Random.Range(0.2f, 0.3f), 0.5f, 0.5f ,0.5f};
         
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         
-
+/*
+        var characterSkin = new Skin("yibian");
+        var skeletonData = skeleton.Data;
+        if (hete_sanxian)
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("sanxian"));
+            animation_script.animation_play(spineAnimationState, 2, "异变/sanxian_shooting", true, 0.8f);
+        }
+        
         if (hete_data != null)
         {
-            if (hete_data.皮肤 != "")
+            if(hete_data.皮肤 != "")
             {
-                Skin baseSkin = skeleton.Data.FindSkin(hete_data.皮肤); // 例如 "hero_base"
-                if (baseSkin != null)
-                {
-                    skeleton.SetSkin(baseSkin);
-                }
-                skeleton.SetSlotsToSetupPose();
-                skeletonAnimation.AnimationState.Apply(skeleton);
-
+                characterSkin.AddSkin(skeletonData.FindSkin(hete_data.皮肤));
                 if (hete_data.动画 != "")
                 {
-                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.动画, true, hete_data.动画速度);
+                    animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.插槽图, true, hete_data.动画速度);
                     hete_Entry = spineAnimationState.GetCurrent(1);
                 }
             }
             else
             {
-                if (hete_data.插槽图 != null)
+                characterSkin.AddSkin(skeletonData.FindSkin("main"));
+                if(hete_data.插槽图 != null)
                 {
                     animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_head", hete_data.插槽图, hete_data.位置.x, hete_data.位置.y);
-                    skeleton.FindSlot("Zombie_hair").Attachment = null;
-                    skeleton.FindSlot("Zombie_tongue").Attachment = null;
-                    skeleton.FindSlot("Zombie_jaw").Attachment = null;
+                    skeleton.FindSlot("Zombie_head").A = 0;
+                    skeleton.FindSlot("Zombie_hair").A = 0;
+                    skeleton.FindSlot("Zombie_tongue").A = 0;
+                    skeleton.FindSlot("Zombie_jaw").A = 0;
+                }
+                else
+                {
+                    Debug.LogWarning("皮肤和插槽图都不存在");
                 }
             }
         }
-
+        else
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("main"));
+        }
+        skeleton.SetSkin(characterSkin);
+        skinSwapper.Init();
+*/
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
         animation_script.animation_play(spineAnimationState,0, ani_idle, true, anim_speed[0]);
 
@@ -176,12 +180,14 @@ public class Event_juren : zombie_normal
                 var pos = Vector3.zero;
                 if (is_water)
                     pos = main_org_pos[0][1];
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "巨人";
-                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                global.instance_create<Event_zombieboom>(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, item =>
+                {
+                    item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                    item.zhanwei_select = zhanwei_select;
+                    item.zhanwei_id = zhanwei_id;
+                    item.anim_name = "巨人";
+                    item.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -201,7 +207,7 @@ public class Event_juren : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 
@@ -316,22 +322,22 @@ public class Event_juren : zombie_normal
             if (phy_hp > phy_hp1 && phy_rank != 0)
             {
                 phy_rank = 0;
-                skeleton.SetAttachment("Zombie_gargantuar_outerarm_lower", "Zombie_gargantuar_outerarm_lower");
-                skeleton.SetAttachment("anim_head1", "Zombie_gargantuar_head");
+                skinSwapper.SetPartState("Zombie_gargantuar_outerarm_lower", 0);
+                skinSwapper.SetPartState("anim_head1", 0);
             }
 
             if (phy_hp <= phy_hp1 && phy_hp > phy_hp2 && phy_rank != 1)
             {
                 phy_rank = 1;
-                skeleton.SetAttachment("Zombie_gargantuar_outerarm_lower", "Zombie_gargantuar_outerarm_lower2");
-                skeleton.SetAttachment("anim_head1", "Zombie_gargantuar_head");
+                skinSwapper.SetPartState("Zombie_gargantuar_outerarm_lower", 1);
+                skinSwapper.SetPartState("anim_head1", 0);
             }
 
             if (phy_hp <= phy_hp2 && phy_rank != 2)
             {
                 phy_rank = 2;
-                skeleton.SetAttachment("Zombie_gargantuar_outerarm_lower", "Zombie_gargantuar_outerarm_lower2");
-                skeleton.SetAttachment("anim_head1", "Zombie_gargantuar_head2");
+                skinSwapper.SetPartState("Zombie_gargantuar_outerarm_lower", 1);
+                skinSwapper.SetPartState("anim_head1", 1);
             }
 
             if (phy_hp <= 0)
@@ -339,8 +345,8 @@ public class Event_juren : zombie_normal
                 if(boxcollider != null)
                 {
                     Destroy(boxcollider);;
-                    skeleton.SetAttachment("Zombie_gargantuar_outerarm_lower", "Zombie_gargantuar_outerarm_lower2");
-                    skeleton.SetAttachment("anim_head1", "Zombie_gargantuar_head2");
+                    skinSwapper.SetPartState("Zombie_gargantuar_outerarm_lower", 1);
+                    skinSwapper.SetPartState("anim_head1", 1);
                     hat_hp = 0;
                     defence_hp = 0;
                     phy_hp = 0;
@@ -352,7 +358,7 @@ public class Event_juren : zombie_normal
                     ani_action = 3;
                     currentEntry.TimeScale = anim_speed[ani_action] * now_speed;
                     animation_script.animation_play(spineAnimationState, 0, ani_death, false, anim_speed[ani_action]);
-                    GameWorld.Instance.sound_play(die_sound);
+                    GameWorld.sound_play(die_sound);
                     is_die = true;
                 }
             }
@@ -378,20 +384,32 @@ public class Event_juren : zombie_normal
                 {
                     if (is_fuhuo)
                     {
-                        var a = global.instance_create(zombie_prefab_use.obj_boss8fuhuopartical, transform.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_boss8fuhuopartical>();
-                        a.zombie_Data = zombiedata;
-                        a.hete_data = hete_data;
-                        a.layer_num = layer_num;
+                        //水中死亡：复活粒子也要下沉 water_depth
+                        var fuhuo_pos = transform.position;
+                        if (is_water || dead_in_water)
+                            fuhuo_pos.y = grass_script.scr_grass(0, layer_num).y - water_depth;
+                        global.instance_create<Event_boss8fuhuopartical>(zombie_prefab_use.obj_boss8fuhuopartical, fuhuo_pos, Quaternion.identity, item =>
+                        {
+                            item.zombie_Data = zombiedata;
+                            item.hete_data = hete_data;
+                            item.layer_num = layer_num;
+                        }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                     }
                     if (is_noyinxing == 1)
                     {
-                        var b = global.instance_create(zombie_prefab_use.zombie_death, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombie_death>();
-                        b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                        b.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
-                        b.is_fuhuo = is_fuhuo;
-                        b.zhanwei_select = zhanwei_select;
-                        b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
+                        //水中死亡：尸体也要下沉 water_depth
+                        var corpse_pos = main_child.position;
+                        if (is_water || dead_in_water)
+                            corpse_pos.y = grass_script.scr_grass(0, layer_num).y - water_depth;
+                        global.instance_create<Event_zombie_death>(zombie_prefab_use.zombie_death, corpse_pos, Quaternion.identity, item =>
+                        {
+                            item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                            item.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
+                            item.is_fuhuo = is_fuhuo;
+                            item.zhanwei_select = zhanwei_select;
+                            item.zhanwei_id = zhanwei_id;
+                            item.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask || is_water || dead_in_water, view_pos.y - mask_depth, is_fuhuo, imitate, 模仿灰色倍率);
+                        }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -412,7 +430,7 @@ public class Event_juren : zombie_normal
         if (eventMatch)
         {
             global.main_camera.shake_camera(0.1f, new Vector4(0.04f, -0.05f, 0f, 0.02f));
-            GameWorld.Instance.sound_play(squash_sound);
+            GameWorld.sound_play(squash_sound);
             
             if (eat_plant != null)
             {
@@ -439,11 +457,8 @@ public class Event_juren : zombie_normal
         {
             Spine.Bone bone = skeleton.FindSlot("Zombie_imp_body1").Bone;
             Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
-            var a = p_and_z_script.scr_zombie_create(throw_zombie, null, wpos.x,layer_num,is_plant,imitate,模仿灰色倍率).GetComponent<Event_xiaogui>();
-            if(a != null)
-            {
-                a.is_throw = true;
-            }
+            p_and_z_script.scr_zombie_create(throw_zombie, null, wpos.x, layer_num, is_plant, imitate, 模仿灰色倍率,
+                action: a => { a.GetComponent<Event_xiaogui>().is_throw = true; });
             skeleton.FindSlot("Zombie_gargantuar_whiterope").A = 0;
             skeleton.FindSlot("Zombie_imp_body1").A = 0;
             skeleton.FindSlot("Zombie_imp_body2").A = 0;
@@ -464,7 +479,7 @@ public class Event_juren : zombie_normal
         eventMatch = (eventdeathData == e.Data);
         if (eventMatch)
         {
-            GameWorld.Instance.sound_play(squash_sound);
+            GameWorld.sound_play(squash_sound);
             global.main_camera.shake_camera(0.1f, new Vector4(0.04f, -0.05f, 0f, 0.02f));
         }
 

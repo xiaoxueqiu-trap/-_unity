@@ -7,13 +7,16 @@ using UnityEngine.Rendering;
 
 public class bossparent : zombieparent
 {
+    [Header("预制体引用")]
+    public Animator animator;
+    public SpriteRenderer spriteRenderer;
+
     [SerializeField] protected boss_prefab_use boss_prefab;
 
     public static HashSet<bossparent> boss_all = new HashSet<bossparent>();
-    protected Animator animator;
-    [HideInInspector] public SpriteRenderer spriteRenderer;
-    [HideInInspector] public GameObject obj_scene_bac;
-    [HideInInspector] public GameObject obj_scene_windowbla;
+    [HideInInspector] public GameObject[] obj_scene_bac;
+    [HideInInspector] public GameObject[] obj_scene_windowbla;
+    [HideInInspector] public GameObject[] obj_scene_mus;
     [HideInInspector] public GameObject obj_blood;
     protected MaterialPropertyBlock _propBlock;
     [Header("第一次释放技能cd")]
@@ -22,8 +25,7 @@ public class bossparent : zombieparent
     public int is_set_skill = 0;
     [HideInInspector] public bool is_make_skill = false;
     [HideInInspector] public int skill_rank = 0;
-    protected float start_time = 0;
-    protected float end_time = 0;
+
     protected Vector3 temp_pos;
     protected Color tempcolor;
     [HideInInspector] public int event_num = 0;
@@ -43,7 +45,7 @@ public class bossparent : zombieparent
 
     [Header("总阶段")]
     public int allstage = 1;
-    protected int now_stage = 0;
+    [HideInInspector] public int now_stage = 0;
     protected int temp_stage = 0;
     protected float[] boss_stagehp;
 
@@ -69,8 +71,6 @@ public class bossparent : zombieparent
 
     [Header("立绘放出")]
     public Sprite[] boss_picture_spr;
-    [Header("符卡放出")]
-    public Sprite[] boss_spark_spr;
     [Header("最后一波是否等钱袋才消失")]
     public bool is_win_to_disappear = true;
     protected GameObject boss_picture_obj;
@@ -93,17 +93,21 @@ public class bossparent : zombieparent
         boss_all.Add(this);
         _propBlock = new MaterialPropertyBlock();
         main_pos = transform.position;
-        sorting_group = transform.GetComponent<SortingGroup>();
-        main = transform.GetChild(0);
+        if (sorting_group == null)
+            sorting_group = GetComponent<SortingGroup>();
+        if (main == null)
+            main = transform.GetChild(0);
         main.localPosition = terrain;
-        animator = main.GetComponent<Animator>();
-        spriteRenderer = main.GetComponent<SpriteRenderer>();
+        if (animator == null)
+            animator = main.GetComponent<Animator>();
+        if (spriteRenderer == null)
+            spriteRenderer = main.GetComponent<SpriteRenderer>();
         skill_pool_num = 0;
     }
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         if (flag_persistent == -1)
             infinity_flag = true;
         if (time_persistent == -1)
@@ -289,7 +293,7 @@ public class bossparent : zombieparent
             else
                 ice_speed = 1;
 
-            if (green > 0)
+            if (green > 0 && !temp_unbeatable)
                 hp -= 10 * Time.deltaTime;
 
             if (rampage > 0)
@@ -309,12 +313,8 @@ public class bossparent : zombieparent
             is_noyinxing = 1;
         }
         //无敌
-        if (unbeatable)
-        {
-            temp_unbeatable = true;
-        }
-        else
-            temp_unbeatable = false;
+        //无敌：now_speed == 0 时不生效，now_speed != 0 时恢复
+        temp_unbeatable = now_speed != 0 && unbeatable;
 
         draw_event();
     }
@@ -394,7 +394,8 @@ public class bossparent : zombieparent
         _propBlock.SetFloat("BlueMult", tempcolor.b);
 
         _propBlock.SetFloat("_IsEnable", is_noyinxing);
-        _propBlock.SetColor("_Color", spriteRenderer.color);
+        // 颜色（含 alpha）改由 shader 的顶点色负责，这里置白避免二次相乘
+        _propBlock.SetColor("_Color", Color.white);
         // 应用修改
         spriteRenderer.SetPropertyBlock(_propBlock);
     }
@@ -427,25 +428,25 @@ public class bossparent : zombieparent
             return true;
         }
     }
-    protected virtual bool scr_boss_picture_create(int pic_num, float scale = 1,bool is_left = true)
+        protected virtual bool scr_boss_picture_create(int pic_num, float scale = 1,bool is_right = true,bool is_sound = true)
     {
         if (!is_picture_create)
         {
             is_picture_create = true;
+            if(is_sound)
+                GameWorld.sound_play(boss_prefab.dazhao, 0);
             if (boss_picture_obj == null)
             {
-                if (is_left)
+                if (is_right)
                 {
-                    boss_picture_obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x + 5, global.main_camera_pos.y), Quaternion.identity, "layer_boss", 0);
-                    boss_picture_obj.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num];
-                    boss_picture_obj.transform.localScale = new Vector3(scale, scale, scale);
+                    boss_picture_obj = global.instance_create<Event_boss_image>(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x + 5, global.main_camera_pos.y), Quaternion.identity,null,
+                        o => { global.sorting_set(o, "layer_boss", 0); o.transform.localScale = new Vector3(scale, scale, scale); o.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num]; }).return_obj;
                 }
                 else
                 {
-                    boss_picture_obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x - 5, global.main_camera_pos.y), Quaternion.identity, "layer_boss", 0);
-                    boss_picture_obj.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num];
-                    boss_picture_obj.GetComponent<Event_boss_image>().is_left = false;
-                    boss_picture_obj.transform.localScale = new Vector3(scale, scale, scale);
+                    boss_picture_obj = global.instance_create<Event_boss_image>(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x - 5, global.main_camera_pos.y), Quaternion.identity,
+                        item => { item.is_right = false; },
+                        o => { global.sorting_set(o, "layer_boss", 0); o.transform.localScale = new Vector3(scale, scale, scale); o.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num]; }).return_obj;
                 }
             }
         }
@@ -457,38 +458,44 @@ public class bossparent : zombieparent
         return false;
     }
 
-    protected void spark_create(int spa_num,int shang, int you)
+    protected void spark_create(string spark_str,int shang, int you)
     {
-       var a=  Instantiate(boss_prefab.obj_spark_obj,transform.position,Quaternion.identity).GetComponent<Event_boss_spark>();
-       a.spriteRenderer.sprite = boss_spark_spr[spa_num];
-       a.set_pos(shang,you);
+       global.instance_create<UnitScript>(boss_prefab.obj_spark_obj, transform.position, Quaternion.identity, null, o =>
+       {
+           var a = o.GetComponent<Event_boss_spark>();
+           a.tmp.text = spark_str;
+           a.set_pos(shang, you);
+       });
     }
     protected virtual void scr_afterimage_create(float _time)
     {
         if (afterimage_time <= 0)
         {
-            var a = global.instance_create(boss_prefab.obj_afterimage, main.position, Quaternion.identity,
-                "layer_boss", -1);
-            a.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
-            a.transform.localScale = main.localScale;
+            global.instance_create<UnitScript>(boss_prefab.obj_afterimage, main.position, Quaternion.identity, null, o =>
+            {
+                global.sorting_set(o, "layer_boss", -1);
+                o.GetComponent<SpriteRenderer>().sprite = spriteRenderer.sprite;
+                o.transform.localScale = main.localScale;
+            });
             afterimage_time = _time;
         }
         else
             afterimage_time -= Time.deltaTime;
     }
-    protected virtual void scr_boss_picture_create_no_bool(int pic_num, bool is_left = true)
+        protected virtual void scr_boss_picture_create_no_bool(int pic_num, bool is_right = true,bool is_sound = true)
     {
-        GameObject obj;
-        if (is_left)
+        if(is_sound)
+            GameWorld.sound_play(boss_prefab.dazhao, 0);
+        if (is_right)
         {
-            obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x + 5, transform.position.y), Quaternion.identity, "layer_boss", 0);
-            obj.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num];
+            global.instance_create<Event_boss_image>(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x + 5, global.main_camera_pos.y), Quaternion.identity,null,
+                o => { global.sorting_set(o, "layer_boss", 0); o.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num]; });
         }
         else
         {
-            obj = global.instance_create(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x - 5, transform.position.y), Quaternion.identity, "layer_boss", 0);
-            obj.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num];
-            obj.GetComponent<Event_boss_image>().is_left = false;
+            global.instance_create<Event_boss_image>(boss_prefab.obj_boss_image, new Vector2(global.main_camera_pos.x - 5, global.main_camera_pos.y), Quaternion.identity,
+                item => { item.is_right = false; },
+                o => { global.sorting_set(o, "layer_boss", 0); o.GetComponent<SpriteRenderer>().sprite = boss_picture_spr[pic_num]; });
         }
     }
     protected virtual int skill_set()

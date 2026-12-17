@@ -94,9 +94,9 @@ public class RadialBlurURP : ScriptableRendererFeature
 
             try
             {
-                source = renderingData.cameraData.renderer.cameraColorTarget;
-                Blit(cmd, source, tempTextureID, settings.radialBlurMaterial);
-                Blit(cmd, tempTextureID, source);
+                source = renderingData.cameraData.renderer.cameraColorTargetHandle;
+                cmd.Blit(source, tempTextureID, settings.radialBlurMaterial);
+                cmd.Blit(tempTextureID, source);
             }
             finally
             {

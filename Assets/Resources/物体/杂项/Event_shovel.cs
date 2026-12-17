@@ -19,12 +19,9 @@ public class Event_shovel : MonoBehaviour, GameWorld.IClickable
     private void Awake()
     {
         shovel = transform.GetChild(0).gameObject;
-        shovel_spr = shovel.GetComponent<SpriteRenderer>().sprite;
-    }
-    private void Start()
-    {
         shovel.SetActive(is_click);
     }
+    
     // Update is called once per frame
     void Update()
     {
@@ -42,7 +39,7 @@ public class Event_shovel : MonoBehaviour, GameWorld.IClickable
             global.is_click = 1;
             global.plantwillset.main2 = this;
             global.plantwillset.gameObject.SetActive(true);
-            GameWorld.Instance.sound_play(snd_seedlift);
+            GameWorld.sound_play(snd_seedlift);
         }
     }
 }

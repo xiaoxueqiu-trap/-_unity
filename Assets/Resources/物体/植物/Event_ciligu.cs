@@ -31,16 +31,15 @@ public class Event_ciligu : plantparent
     [SpineAnimation]
     public string ani_sleep;
 
-    SkeletonAnimation skeletonAnimation;
+    [SerializeField] SkeletonAnimation skeletonAnimation;
 
     // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
     public Spine.AnimationState spineAnimationState;
     public Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
 
     private MaterialPropertyBlock _propBlock;
-
-
+    
     private float[] anim_speed;
     private int ani_action;
 
@@ -55,13 +54,8 @@ public class Event_ciligu : plantparent
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
 
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
 
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
@@ -75,9 +69,34 @@ public class Event_ciligu : plantparent
     {
         base.OnEnable();
 
+        if (carddata != null)
+        {
+            //绘制
+            color_calculate();
+            if (_renderer != null)
+            {
+                _renderer.GetPropertyBlock(_propBlock);
+                draw_event(_propBlock);
+                _renderer.SetPropertyBlock(_propBlock);
+            }
+        }
+    }
+
+    protected override void On_Start_Init()
+    {
+        base.On_Start_Init();
         //                        idle,xi,xi_idle,sleep
         anim_speed = new float[] { UnityEngine.Random.Range(0.45f, 0.55f), 1, 0.2f, 0.5f };
 
+        //绘制
+        color_calculate();
+        if (_renderer != null)
+        {
+            _renderer.GetPropertyBlock(_propBlock);
+            draw_event(_propBlock);
+            _renderer.SetPropertyBlock(_propBlock);
+        }
+    
         //动画变量
         if (sleep && !no_sleep)
         {
@@ -91,15 +110,7 @@ public class Event_ciligu : plantparent
             ani_action = 0;
             animation_script.animation_play(spineAnimationState, 0, ani_idle, true, anim_speed[ani_action]);
         }
-
-        //绘制
-        color_calculate();
-        if (_renderer != null)
-        {
-            _renderer.GetPropertyBlock(_propBlock);
-            draw_event(_propBlock);
-            _renderer.SetPropertyBlock(_propBlock);
-        }
+        temp_unbeatable = now_speed != 0 && (unbeatable || unbeatable_time > 0);
     }
 
     // Update is called once per frame
@@ -150,11 +161,11 @@ public class Event_ciligu : plantparent
 
                                 if (component.ciligu_fangju[i].is_null == 0)
                                 {
-                                    var skeleton = component.skeletonAnimation.skeleton;
+                                    var skeleton = component.SkeletonAnimation.skeleton;
                                     var data = component.ciligu_fangju[i];
                                     Spine.Bone bone = skeleton.FindSlot(data.bone_name).Bone;
-                                    Vector3 wpos = component.skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
-                                    fangju = global.instance_create(obj_ciligu_fangju, wpos + data.fangju_offset, Quaternion.identity, "layer_ui",100, main);
+                                    Vector3 wpos = component.SkeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
+                                    fangju = global.instance_create<UnitScript>(obj_ciligu_fangju, wpos + data.fangju_offset, Quaternion.identity, null, o => { o.transform.SetParent(main); global.sorting_set(o, "layer_ui", 100); }).return_obj;
                                     var fangju_e = fangju.GetComponent<Event_ciligu_fangju>();
                                     fangju_e.main = this;
                                     fangju_e.zhanwei_nowid = component.zhanwei_nowid;
@@ -164,7 +175,7 @@ public class Event_ciligu : plantparent
                                     ani_action = 1;
                                     animation_script.animation_play(spineAnimationState, 0, ani_xi, true, anim_speed[ani_action]);
                                     temp_time = xi_time;
-                                    GameWorld.Instance.sound_play(fight_sound);
+                                    GameWorld.sound_play(fight_sound);
                                     break;
                                 }
                             }
@@ -176,8 +187,11 @@ public class Event_ciligu : plantparent
                                 var obj = component2.ladder;
                                 if (obj != null)
                                 {
-                                    var ladder = obj.GetComponent<Event_ladder>().main_child;
-                                    fangju = global.instance_create(obj_ciligu_fangju, ladder.transform.position, Quaternion.identity, "layer_ui",100, main);
+                                    var ladder_e = obj.GetComponent<Event_ladder>();
+                                    //梯子对象平时是禁用的（首次激活才跑 Awake），这里先保证初始化
+                                    ladder_e.Event_Init_Set();
+                                    var ladder = ladder_e.main_child;
+                                    fangju = global.instance_create<UnitScript>(obj_ciligu_fangju, ladder.transform.position, Quaternion.identity, null, o => { o.transform.SetParent(main); global.sorting_set(o, "layer_ui", 100); }).return_obj;
                                     var fangju_e = fangju.GetComponent<Event_ciligu_fangju>();
                                     fangju_e.main = this;
                                     fangju_e.zhanwei_nowid = component2.zhanwei_nowid;
@@ -187,7 +201,7 @@ public class Event_ciligu : plantparent
                                     ani_action = 1;
                                     animation_script.animation_play(spineAnimationState, 0, ani_xi, true, anim_speed[ani_action]);
                                     temp_time = xi_time;
-                                    GameWorld.Instance.sound_play(fight_sound);
+                                    GameWorld.sound_play(fight_sound);
                                     break;
                                 }
                             }
@@ -195,7 +209,7 @@ public class Event_ciligu : plantparent
                     }
                     break;
                 case 1:
-                temp_time -= Time.deltaTime;
+                temp_time -= Time.deltaTime * now_speed;
                 if (temp_time < 0)
                 {
                     ani_action = 2;
@@ -204,7 +218,7 @@ public class Event_ciligu : plantparent
                 }
                 break;
             case 2:
-                temp_time -= Time.deltaTime;
+                temp_time -= Time.deltaTime * now_speed;
                 if (temp_time < 0)
                 {
                     ani_action = 0;

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_fog : MonoBehaviour
+public class Event_fog : UnitScript
 {
     //ÒÆ¶¯
     public Vector3 main_pos;
@@ -24,10 +24,13 @@ public class Event_fog : MonoBehaviour
         tilemap = GetComponentInChildren<Event_fog_tilemap>();
     }
     // Start is called before the first frame update
-    void Start()
+    protected override void On_Start_Init()
     {
+
         end_pos = transform.position;
+    
     }
+
 
     // Update is called once per frame
     void Update()

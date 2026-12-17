@@ -39,10 +39,6 @@ public class Event_boss2 : bossparent
         dir[3] = -90;
         dir[4] = -30;
         spriteRenderer.color = new Color(1, 1, 1, 0);
-        //立刻把初始透明写进属性块，避免第一帧用材质默认的 _Color（不透明）渲染
-        spriteRenderer.GetPropertyBlock(_propBlock);
-        _propBlock.SetColor("_Color", spriteRenderer.color);
-        spriteRenderer.SetPropertyBlock(_propBlock);
     }
 
     // Update is called once per frame
@@ -73,7 +69,7 @@ public class Event_boss2 : bossparent
                     {
                         case 0:
                             skill_rank = 1;
-                            temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(new int[] { 1, 2, 3, 4, 5 }, new Vector2Int(1,9),1)[0],0);
+                            temp_pos = new Vector3(transform.position.x, boss_script.boss_grassrow_get(System.Linq.Enumerable.Range(1, global.本关行数).ToArray(), new Vector2Int(1,9),1)[0],0);
                             break;
                         case 1:
                             if(base.scr_change_pos(1.2f,temp_pos))
@@ -103,7 +99,7 @@ public class Event_boss2 : bossparent
                             if (scr_boss_picture_create(0))
                             {
                                 skill_rank = 1;
-                                spark_create(0, 1, 1);
+                                spark_create("神德「五谷登壤米之浴」", 1, 1);
                             }
                             break;
                         case 1:
@@ -138,16 +134,17 @@ public class Event_boss2 : bossparent
                                     dir_zhuan += dir_zhuan_liang * Time.deltaTime;
 
                                     var angle = (dir[dir_num % 5] + dir_zhuan) * Mathf.Deg2Rad;
-                                    var bullet = global.instance_create(obj_bean, transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle))*0.08f, Quaternion.identity, "layer_shadow", 0);
-                                    var bulletmask = bullet.transform.GetComponent<Event_boss_bean>();
-                                    bulletmask.dy = bullet_dy + main.localPosition.y;
-                                    bulletmask.moveSpeed = UnityEngine.Random.Range(3f, 8f);
-                                    bulletmask.moveRotation = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle));
-                                    bulletmask.atk = 50;
-                                    bulletmask.obj_self = this;
-                                    bulletmask.bean_sprre.sprite = spr_米弹;
-                                    bulletmask.obj_bean_part = obj_bean_part;
-                                    bulletmask.is_plant = false;
+                                    bullet_pool.create<Event_boss_bean>(obj_bean, transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle))*0.08f, Quaternion.identity, item =>
+                                    {
+                                        item.dy = bullet_dy + main.localPosition.y;
+                                        item.moveSpeed = UnityEngine.Random.Range(3f, 8f);
+                                        item.moveRotation = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle));
+                                        item.atk = 50;
+                                        item.obj_self = this;
+                                        item.bean_sprre.sprite = spr_米弹;
+                                        item.obj_bean_part = obj_bean_part;
+                                        item.is_plant = false;
+                                    }, null);
                                     dir_num++;
                                 }
                                 else
@@ -176,7 +173,7 @@ public class Event_boss2 : bossparent
                         case 0:
                             if (scr_boss_picture_create(0))
                             {
-                                spark_create(1, 1, 1);
+                                spark_create("秘法「九字切」", 1, 1);
                                 skill_rank = 1;
                             }
                             break;
@@ -201,32 +198,28 @@ public class Event_boss2 : bossparent
         switch (event_num)
         {
             case 0:
-                Instantiate(obj_boss2star, transform.position - new Vector3(0.35f,0), Quaternion.identity);
-                GameWorld.Instance.sound_play(fashe);
+                global.instance_create<UnitScript>(obj_boss2star, transform.position - new Vector3(0.35f,0), Quaternion.identity);
+                GameWorld.sound_play(fashe, 0);
                 break;
             case 1:
                 animator.Play("发弹幕");
                 skill2time = skill2alltime;
                 skill_rank = 3;
-                GameWorld.Instance.sound_play(bui);
+                GameWorld.sound_play(bui, 0);
                 break;
             case 2:
                 var camera_min_pos = global.main_camera_pos + new Vector3(-4,3);
                 var camera_max_pos = global.main_camera_pos + new Vector3(4, -3);
                 var pos = grass_script.scr_grass(0, 2);
-                var a = global.instance_create(obj_boss2jiuziqie, new Vector3(camera_min_pos.x,pos.y), Quaternion.identity, "layer_boss", 0);
-                a.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(20, 0);
+                global.instance_create<UnitScript>(obj_boss2jiuziqie, new Vector3(camera_min_pos.x, pos.y), Quaternion.identity, null, o => { global.sorting_set(o, "layer_boss", 0); });
                 pos = grass_script.scr_grass(0, global.本关行数 - 1);
-                a = global.instance_create(obj_boss2jiuziqie, new Vector3(camera_max_pos.x, pos.y), Quaternion.identity, "layer_boss", 0);
-                a.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(-20, 0);
+                global.instance_create<UnitScript>(obj_boss2jiuziqie, new Vector3(camera_max_pos.x, pos.y), Quaternion.identity, null, o => { o.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(-20, 0);; global.sorting_set(o, "layer_boss", 0); });
                 pos = grass_script.scr_grass(3, 0);
-                a = global.instance_create(obj_boss2jiuziqie, new Vector3(pos.x, camera_min_pos.y), Quaternion.identity, "layer_boss", 0);
-                a.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(0, -20);
+                global.instance_create<UnitScript>(obj_boss2jiuziqie, new Vector3(pos.x, camera_min_pos.y), Quaternion.identity, null, o => { o.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(0, -20);; global.sorting_set(o, "layer_boss", 0); });
                 pos = grass_script.scr_grass(7, 0);
-                a = global.instance_create(obj_boss2jiuziqie, new Vector3(pos.x, camera_max_pos.y), Quaternion.identity, "layer_boss", 0);
-                a.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(0, 20);
-                GameWorld.Instance.sound_play(qie);
-                GameWorld.Instance.sound_play(bui);
+                global.instance_create<UnitScript>(obj_boss2jiuziqie, new Vector3(pos.x, camera_max_pos.y), Quaternion.identity, null, o => { o.GetComponent<Event_boss2_shizizhan>().speed = new Vector3(0, 20);; global.sorting_set(o, "layer_boss", 0); });
+                GameWorld.sound_play(qie, 0);
+                GameWorld.sound_play(bui, 0);
                 break;
         }
     }
@@ -237,7 +230,7 @@ public class Event_boss2 : bossparent
 
         //技能选取
         is_make_skill = true;
-        if (skill_pool_num == 0)
+        if (skill_pool_num <= 0)
         {
             skill_pool_num = 1;
             currentIndex = 0;

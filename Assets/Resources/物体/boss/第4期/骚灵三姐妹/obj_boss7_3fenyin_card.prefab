@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1856733192960422595}
   - component: {fileID: 39458563243135063}
   - component: {fileID: 3295800184924540195}
+  - component: {fileID: 1707988506261040}
   m_Layer: 0
   m_Name: obj_boss7_3fenyin_card
   m_TagString: Untagged
@@ -120,3 +121,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fenying_time: 5
+--- !u!210 &1707988506261040
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2103214080235314608}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

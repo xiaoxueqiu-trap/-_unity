@@ -17,9 +17,9 @@ public class boss7_3bullet : boss_bullet_paret
     public GameObject obj_texiao;       
 
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
     }
 
     // Update is called once per frame
@@ -32,10 +32,9 @@ public class boss7_3bullet : boss_bullet_paret
 
         if (is_throw)
         {
-            var go = global.instance_create(obj_texiao, real_pos, Quaternion.identity, "layer_partical", 0);
-            var part = go.GetComponent<Event_partical>();
-            if (part != null)
-                part.anim_name = "击中扩散";
+            global.instance_create<Event_partical>(obj_texiao, real_pos, Quaternion.identity,
+                item => { item.Play("击中扩散"); },
+                o => { global.sorting_set(o, "layer_partical", 0); });
             Vector3Int grass_pos = grass_script.scr_grass_reversal(real_pos.x, real_pos.y);
             for (int x = -1; x <= 1; x++)
             {
@@ -43,7 +42,7 @@ public class boss7_3bullet : boss_bullet_paret
                 {
                     var pos = grass_pos + new Vector3Int(x, y, 0);
                     if (pos.x >= 1 && pos.x <= 9 && pos.y >= 1 && pos.y <= global.本关行数)
-                        Instantiate(obj_fenyin, real_pos + new Vector3(global.grass_dx * x, -global.grass_dy * y), Quaternion.identity);
+                        global.instance_create<UnitScript>(obj_fenyin, real_pos + new Vector3(global.grass_dx * x, -global.grass_dy * y), Quaternion.identity);
                 }
             }
             Destroy(gameObject);

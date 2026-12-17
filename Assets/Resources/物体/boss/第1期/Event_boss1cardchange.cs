@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Event_boss1cardchange : MonoBehaviour
+public class Event_boss1cardchange : UnitScript
 {
     public cardfightparent card;
     private SpriteRenderer re;

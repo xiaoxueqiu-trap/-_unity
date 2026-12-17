@@ -77,10 +77,9 @@ public class Event_boss7_1zidan : boss_bullet_paret
     {
         is_throw = false;
         boss_script.plant_kill(goal_pos, goal_pos);
-        var go = global.instance_create(obj_texiao, goal_pos + global.terrian_set(goal_pos), Quaternion.identity, "layer_partical", 0);
-        var part = go.GetComponent<Event_partical>();
-        if (part != null)
-            part.anim_name = "击中";
+        global.instance_create<Event_partical>(obj_texiao, goal_pos + global.terrian_set(goal_pos), Quaternion.identity,
+            item => { item.Play("击中"); },
+            o => { global.sorting_set(o, "layer_partical", 0); });
         spr_num = spr_num == 1 ? 0 : 1;
         re.sprite = sprites[spr_num];
 

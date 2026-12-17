@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2586727409552718767}
   - component: {fileID: 4768523603437836162}
   - component: {fileID: 2588167011373224154}
+  - component: {fileID: 5516495861707249}
   m_Layer: 0
   m_Name: obj_ciligu_fangju
   m_TagString: Untagged
@@ -98,3 +99,15 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!210 &5516495861707249
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5165671962849359307}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

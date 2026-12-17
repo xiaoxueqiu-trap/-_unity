@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AudioSpectrumSidebars : MonoBehaviour
+public class AudioSpectrumSidebars : UnitScript
 {
     private AudioSource audioSource;
 
@@ -44,7 +44,7 @@ public class AudioSpectrumSidebars : MonoBehaviour
     private int binCount;
     private float actualBarHeight;
 
-    void Start()
+    protected override void On_Start_Init()
     {
         if (GameWorld.Instance != null)
             audioSource = GameWorld.Instance.globalmusic_audiosource;

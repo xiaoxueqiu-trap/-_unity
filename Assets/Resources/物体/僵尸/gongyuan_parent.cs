@@ -6,8 +6,16 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class gongyuan_parent : MonoBehaviour
+public class gongyuan_parent : UnitScript
 {
+    [Header("预制体引用")]
+    public Collider this_collider;
+    public BoxCollider boxcollider;
+    [SerializeField] protected SortingGroup sorting_group;
+    [SerializeField] protected Transform main;
+    // main / sorting_group 改为受保护字段后，给外部脚本只读访问（原来 public 的用法）
+    public Transform Main => main;
+
     [SerializeField] protected gongyuan_prefab_use prefab_use;
     [Header("僵尸啃食音效,没有为默认")]
     public AudioClip[] eat_sound;
@@ -42,14 +50,14 @@ public class gongyuan_parent : MonoBehaviour
     public Vector2 be_throw_setting = new Vector2(-0.2f, 0.7f);
 
     [Header("半边绘制时mask离原点下的距离")]
-    public float mask_depth = 0;
+    public float mask_depth = 0.1f;
 
     [Header("栈位调用序号,0为默认，正数越大越在上面6，负数越小越在下面-6")]
     public int zhanwei_select = 0;
 
     protected bool is_recycle_zhanwei = true;
 
-    [HideInInspector] public bool unbeatable = false;//是否无敌
+    [HideInInspector] public bool unbeatable = false;//是否永久无敌
     [HideInInspector] public bool temp_unbeatable;
     [HideInInspector] public float allhp;
     [Header("血量(除normal_zombie设置)")]
@@ -68,7 +76,39 @@ public class gongyuan_parent : MonoBehaviour
     [HideInInspector] public float cool;
     [HideInInspector] public float green;
     [HideInInspector] public float butter;
-    [HideInInspector] public bool sleep;
+    //睡觉状态：只有植物会累计 global.plant_sleep_num，醒来时减回去
+    [SerializeField] [HideInInspector] private bool _sleep;
+    //这株植物因为被禁用/销毁，睡觉计数已经被扣掉（重新启用时要还回去，避免重复计数）
+    [HideInInspector] public bool sleep_count_removed = false;
+    public bool sleep
+    {
+        get { return _sleep; }
+        set
+        {
+            //免疫睡眠的植物（荷叶/花盆/咖啡豆/南瓜头等）不会进入睡眠状态，
+            //也不算进咖啡豆需求（否则被 boss 催眠后会留下植物数量的 1 不减少）
+            if (no_sleep)
+                value = false;
+            if (_sleep == value)
+                return;
+            _sleep = value;
+            if (this is plantparent)
+            {
+                if (value)
+                {
+                    if (!sleep_count_removed)
+                        global.plant_sleep_num += 1;
+                }
+                else if (sleep_count_removed)
+                {
+                    //之前已经因为禁用扣过了，这里不重复扣
+                    sleep_count_removed = false;
+                }
+                else
+                    global.plant_sleep_num -= 1;
+            }
+        }
+    }
     [HideInInspector] public float ice;
     [HideInInspector] public float dizzy;
     [HideInInspector] public float rampage;
@@ -101,13 +141,9 @@ public class gongyuan_parent : MonoBehaviour
     [HideInInspector] public int layer_num;
     [HideInInspector] public string layer_id;
     [HideInInspector] public Transform self_transform;
-    protected Collider this_collider;
-    [HideInInspector] public BoxCollider boxcollider;
-    protected SortingGroup sorting_group;
     protected LayerMask layer_mask;
     protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
     [HideInInspector] public Vector3 terrain = Vector3.zero;
-    [HideInInspector] public Transform main;
     [HideInInspector] public bool will_meihuo = false;
     //栈位
     [HideInInspector] public int zhanwei_id;
@@ -116,8 +152,10 @@ public class gongyuan_parent : MonoBehaviour
     protected virtual void Awake()
     {
         layer_mask_set();
-        this_collider = GetComponent<Collider>();
-        boxcollider = GetComponent<BoxCollider>();
+        if (this_collider == null)
+            this_collider = GetComponent<Collider>();
+        if (boxcollider == null)
+            boxcollider = GetComponent<BoxCollider>();
         collision_script.collision_all[this_collider] = this;
         self_transform = transform;
         
@@ -127,7 +165,7 @@ public class gongyuan_parent : MonoBehaviour
         }
     }
 
-    protected virtual void Start()
+    protected override void On_Start_Init()
     {
         if(!no_set_zhanwei)
             zhanwei_id = global.zhanwei_add(zhanwei_select);
@@ -135,6 +173,7 @@ public class gongyuan_parent : MonoBehaviour
         terrain = global.terrian_set(self_transform.position);
         view_pos = transform.position + terrain;
     }
+
 
     protected virtual void OnDestroy()
     {
@@ -166,9 +205,9 @@ public class gongyuan_parent : MonoBehaviour
     {
         if (!no_part)
         {
-            GameWorld.Instance.sound_play(prefab_use.meihuo_sound[0]);
-            GameWorld.Instance.sound_play(prefab_use.meihuo_sound[1]);
-            global.instance_create(prefab_use.meihuopart, view_pos + new Vector3(0, 0.75f), Quaternion.identity, "layer_partical", 0);
+            GameWorld.sound_play(prefab_use.meihuo_sound[0]);
+            GameWorld.sound_play(prefab_use.meihuo_sound[1]);
+            global.instance_create<UnitScript>(prefab_use.meihuopart, view_pos + new Vector3(0, 0.75f), Quaternion.identity, null, o => { global.sorting_set(o, "layer_partical", 0); });
         }
 
         if (this is plantparent p)
@@ -242,12 +281,12 @@ public class gongyuan_parent : MonoBehaviour
                 return;
 
             is_eat_over = true;
-            GameWorld.Instance.sound_play(prefab_use.eat_over_sound);
+            GameWorld.sound_play(prefab_use.eat_over_sound);
         }
         else
         {
             var _sound = eat_sound;
-            GameWorld.Instance.sound_play(_sound[UnityEngine.Random.Range(0, _sound.Length)]);
+            GameWorld.sound_play(_sound[UnityEngine.Random.Range(0, _sound.Length)],2);
         }
     }
 }

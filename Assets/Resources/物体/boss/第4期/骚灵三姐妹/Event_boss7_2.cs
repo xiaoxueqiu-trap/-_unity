@@ -16,9 +16,9 @@ public class Event_boss7_2 : bossparent
 		main = transform.GetChild(0);
 	}
 	// Start is called before the first frame update
-	protected override void Start()
+	protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         animator.Play("登场");
         main_skill_pool = new List<int> { 0, 1 };//默认顺序
     }
@@ -81,15 +81,19 @@ public class Event_boss7_2 : bossparent
             case 0:
                 if (global.background)
                 {
-                    var a = global.instance_create(obj_boss7changdi, global.background.transform.position + new Vector3(6.21f, -3.17f), Quaternion.identity, "layer_background", 2, global.background);
-                    var co = a.GetComponent<Event_boss7_2changdi>();
-                    var ani = a.GetComponent<Animator>();
-                    var style = UnityEngine.Random.Range(0, 2); ;
-                    co.style = style;
-                    if(style == 0)
-                        ani.Play("特效1");
-                    else
-                        ani.Play("特效2");
+                    var style = UnityEngine.Random.Range(0, 2);
+                    global.instance_create<Event_boss7_2changdi>(obj_boss7changdi, global.background.transform.position + new Vector3(6.21f, -3.17f), Quaternion.identity,
+                        item => { item.style = style; },
+                        o =>
+                        {
+                            o.transform.SetParent(global.background);
+                            global.sorting_set(o, "layer_background", 2);
+                            var ani = o.GetComponent<Animator>();
+                            if (style == 0)
+                                ani.Play("特效1");
+                            else
+                                ani.Play("特效2");
+                        });
                 }
                 break;
         }

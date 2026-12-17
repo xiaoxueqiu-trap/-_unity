@@ -19,18 +19,15 @@ public class Event_ciligu_fangju : MonoBehaviour
     void Awake()
     {
         SpriteRenderer = GetComponent<SpriteRenderer>();
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
+
         start_pos = transform.position;
         offset = new Vector3(UnityEngine.Random.Range(0.2f, 0.3f), 0.4f);
-    }
 
+    }
     // Update is called once per frame
     void Update()
     {
-        var end_pos = main.main.position + offset;
+        var end_pos = main.Main.position + offset;
         var now_pos = transform.position;
         if (end_pos != now_pos)
         {

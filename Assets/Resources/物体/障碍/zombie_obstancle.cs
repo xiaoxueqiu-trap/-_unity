@@ -13,9 +13,9 @@ public class zombie_obstancle : zombieparent
         allhp = hp;
     }
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         layer_num = grass_script.scr_grass_reversal(0, transform.position.y).y;
         layer_id = "layer_fight_line_zombie_" + layer_num.ToString();
     }

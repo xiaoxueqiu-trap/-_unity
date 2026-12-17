@@ -9,7 +9,6 @@ public class Event_boss1nosun : boss_bullet_paret
     public GameObject obj_boss1noyangguang;
     private SpriteRenderer re;
     private bool is_ok = false;
-    bool is_change = false;
     private void Awake()
     {
         re = transform.GetChild(0).GetComponent<SpriteRenderer>();
@@ -34,8 +33,10 @@ public class Event_boss1nosun : boss_bullet_paret
                     num = global.总阳光 / 75;
                     global.总阳光 -= num * 75;
                 }
-                var a = global.instance_create(obj_boss1noyangguang, transform.position, Quaternion.identity, "layer_longcard2", 2).GetComponent<Event_boss1noyangguang>();
-                a.num = num;
+                global.instance_create<Event_boss1noyangguang>(obj_boss1noyangguang, transform.position, Quaternion.identity, item =>
+                {
+                    item.num = num;
+                }, o => { global.sorting_set(o, "layer_longcard2", 2); });
             }
             if (re.color.a > 0)
             {

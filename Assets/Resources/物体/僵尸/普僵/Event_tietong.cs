@@ -21,7 +21,7 @@ public class Event_tietong : zombie_normal
 
     private Spine.AnimationState spineAnimationState;
     private Spine.Skeleton skeleton;
-    private Renderer _renderer;
+    [SerializeField] private Renderer _renderer;
     private MaterialPropertyBlock _propBlock;
 
     SkeletonAnimation skeletonAnimation2;
@@ -33,6 +33,8 @@ public class Event_tietong : zombie_normal
     private string[] ani_la;
     private float[] anim_speed;
     private int anim_is_swim = 0;
+    //死亡那一刻是否在水里（死亡动画期间地形状态可能变化，用这个记住）
+    private bool die_in_water = false;
 
     private int ani_action;
 
@@ -61,21 +63,12 @@ public class Event_tietong : zombie_normal
     protected override void Awake()
     {
         base.Awake();
-        main = transform.GetChild(0);
-        main_child = main.GetChild(0);
-        sorting_group = main.GetComponent<SortingGroup>();
         _propBlock = new MaterialPropertyBlock();
         
-        _renderer = main_child.GetComponent<MeshRenderer>();
-        skeletonAnimation = main_child.GetComponent<SkeletonAnimation>();
         spineAnimationState = skeletonAnimation.AnimationState;
         skeleton = skeletonAnimation.Skeleton;
 
-        butter_hat = main.Find("Cornpult_butter_splat");
-        ice_shadow = main.Find("icetrap");
 
-        butter_hat.gameObject.SetActive(false);
-        ice_shadow.gameObject.SetActive(false);
         
         walk_time_slot = new float[3][];
         walk_time_slot[0] = new float[] { 0f, 12f ,16f,20f,24f,32f,40f,46f};//走1
@@ -104,22 +97,23 @@ public class Event_tietong : zombie_normal
         
         anim_speed = new float[] { UnityEngine.Random.Range(0.4f,0.6f), 1f, 0.7f ,0f};
     }
-    protected override void Start()
+    protected override void On_Start_Init()
     {
-        base.Start();
+        base.On_Start_Init();
         now_bullet_get_pos_offset = be_throw_setting;
+        var characterSkin = new Skin("yibian");
+        var skeletonData = skeleton.Data;
+        if (hete_sanxian)
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("sanxian"));
+            animation_script.animation_play(spineAnimationState, 2, "异变/sanxian_shooting", true, 0.8f);
+        }
+
         if (hete_data != null)
         {
             if(hete_data.皮肤 != "")
             {
-                Skin baseSkin = skeleton.Data.FindSkin(hete_data.皮肤 ); // 插槽图 "hero_base"
-                if (baseSkin != null)
-                {
-                    skeleton.SetSkin(baseSkin);
-                }
-                skeleton.SetSlotsToSetupPose();
-                skeletonAnimation.AnimationState.Apply(skeleton);
-
+                characterSkin.AddSkin(skeletonData.FindSkin(hete_data.皮肤));
                 if (hete_data.动画 != "")
                 {
                     animation_script.animation_play(spineAnimationState, 1, "异变/" + hete_data.插槽图, true, hete_data.动画速度);
@@ -128,6 +122,7 @@ public class Event_tietong : zombie_normal
             }
             else
             {
+                characterSkin.AddSkin(skeletonData.FindSkin("main"));
                 if(hete_data.插槽图 != null)
                 {
                     animation_script.scr_change_ani_pic(skeletonAnimation, 1, "Zombie_head", hete_data.插槽图, hete_data.位置.x, hete_data.位置.y);
@@ -136,7 +131,27 @@ public class Event_tietong : zombie_normal
                     skeleton.FindSlot("Zombie_tongue").A = 0;
                     skeleton.FindSlot("Zombie_jaw").A = 0;
                 }
+                else
+                {
+                    Debug.LogWarning("皮肤和插槽图都不存在");
+                }
             }
+        }
+        else
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("main"));
+        }
+        if (tuxi)
+        {
+            characterSkin.AddSkin(skeletonData.FindSkin("shuicao"));
+        }
+        skeleton.SetSkin(characterSkin);
+        skinSwapper.Init();
+        if (tuxi)
+        {
+            skinSwapper.SetPartState("shuicao0", UnityEngine.Random.Range(0, 4));
+            skinSwapper.SetPartState("shuicao1", UnityEngine.Random.Range(0, 4));
+            skinSwapper.SetPartState("shuicao2", UnityEngine.Random.Range(0, 4));
         }
 
         // Spine.AnimationState and Spine.Skeleton are not Unity-serialized objects. You will not see them as fields in the inspector.
@@ -194,12 +209,14 @@ public class Event_tietong : zombie_normal
                 var pos = Vector3.zero;
                 if (is_water)
                     pos = main_org_pos[0][1];
-                var b = global.instance_create(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombieboom>();
-                b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                b.zhanwei_select = zhanwei_select;
-                b.zhanwei_id = zhanwei_id;
-                b.anim_name = "普僵";
-                b.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                global.instance_create<Event_zombieboom>(zombie_prefab_use.obj_zombieboom, view_pos + pos, Quaternion.identity, item =>
+                {
+                    item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                    item.zhanwei_select = zhanwei_select;
+                    item.zhanwei_id = zhanwei_id;
+                    item.anim_name = "普僵";
+                    item.draw_event(is_mask || is_water, view_pos.y - mask_depth);
+                }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                 is_recycle_zhanwei = false;
             }
             Destroy(gameObject);
@@ -221,7 +238,7 @@ public class Event_tietong : zombie_normal
         else if (is_ice)
         {
             ice_shadow.gameObject.SetActive(false);
-            global.instance_create(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, layer_id, zhanwei_nowid);
+            global.instance_create<UnitScript>(zombie_prefab_use.obj_ice_break, shadow.position + new Vector3(0,0.5f), Quaternion.identity, null, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
             is_ice = false;
         }
 
@@ -270,7 +287,7 @@ public class Event_tietong : zombie_normal
                             ani_action = 3;
                             animation_script.animation_play(spineAnimationState, 0, ani_la[anim_is_swim], false, anim_speed[ani_action]);
                             temp_time = la2;
-                            GameWorld.Instance.sound_play(zombie_prefab_use.la_sound[UnityEngine.Random.Range(0, zombie_prefab_use.la_sound.Length)]);
+                            GameWorld.sound_play(zombie_prefab_use.la_sound[UnityEngine.Random.Range(0, zombie_prefab_use.la_sound.Length)]);
                         }
                     }
                     else
@@ -398,7 +415,7 @@ public class Event_tietong : zombie_normal
                     {
                         Spine.Bone bone = skeleton.FindSlot("Zombie_bucket1").Bone;
                         Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
-                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid, spr_Zombie_bucket3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 2,false);
+                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid + 1, spr_Zombie_bucket3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 2,false);
                         ciligu_fangju[0].is_null = 1;
                     }
                     hat_hp = 0;
@@ -434,7 +451,7 @@ public class Event_tietong : zombie_normal
                         hat_rank = 3;
                         Spine.Bone bone = skeleton.FindSlot("Zombie_bucket1").Bone;
                         Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
-                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid, spr_Zombie_bucket3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 2,false);
+                        scr_stuff_throw(this, wpos, Quaternion.identity, layer_id, zhanwei_nowid + 1, spr_Zombie_bucket3, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 2,false);
                         skeleton.FindSlot("Zombie_bucket1").Attachment = null;
                     }
 
@@ -450,6 +467,11 @@ public class Event_tietong : zombie_normal
                     now_speed = cool_speed * global.zombierampage;
                     currentEntry.TimeScale = anim_speed[2] * now_speed;
                     ani_action = 2;
+                    //记录死亡时的水域状态：死亡动画播放期间地形/水域状态可能变化
+                    die_in_water = is_water || anim_is_swim == 1;
+                    //入水死亡时确保走水中死亡表现
+                    if (die_in_water)
+                        anim_is_swim = 1;
                     animation_script.animation_play(spineAnimationState,0,ani_death[anim_is_swim], false, anim_speed[ani_action]);
 
                     is_die = true;
@@ -464,11 +486,18 @@ public class Event_tietong : zombie_normal
 
             if (currentEntry.IsComplete)
             {
+                //水中死亡：播完死亡动画直接销毁，不生成尸体
+                if (die_in_water || anim_is_swim == 1 || is_water)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+
                 if (!is_die_stop)
                 {
                     currentEntry.TimeScale = 0;
                     is_die_stop = true;
-                    GameWorld.Instance.sound_play(phy_down_sound[UnityEngine.Random.Range(0, phy_down_sound.Length)]);
+                    GameWorld.sound_play(phy_down_sound[UnityEngine.Random.Range(0, phy_down_sound.Length)]);
                 }
             }
             if (is_die_stop)
@@ -478,20 +507,32 @@ public class Event_tietong : zombie_normal
                 {
                     if (is_fuhuo)
                     {
-                        var a = global.instance_create(zombie_prefab_use.obj_boss8fuhuopartical, view_pos, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_boss8fuhuopartical>();
-                        a.zombie_Data = zombiedata;
-                        a.hete_data = hete_data;
-                        a.layer_num = layer_num;
+                        //水中死亡：复活粒子也要下沉 water_depth
+                        var fuhuo_pos = view_pos;
+                        if (is_water || dead_in_water)
+                            fuhuo_pos.y = grass_script.scr_grass(0, layer_num).y - water_depth;
+                        global.instance_create<Event_boss8fuhuopartical>(zombie_prefab_use.obj_boss8fuhuopartical, fuhuo_pos, Quaternion.identity, item =>
+                        {
+                            item.zombie_Data = zombiedata;
+                            item.hete_data = hete_data;
+                            item.layer_num = layer_num;
+                        }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                     }
                     if (is_noyinxing == 1)
                     {
-                        var b = global.instance_create(zombie_prefab_use.zombie_death, main_child.position, Quaternion.identity, layer_id, zhanwei_nowid).GetComponent<Event_zombie_death>();
-                        b.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
-                        b.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
-                        b.is_fuhuo = is_fuhuo;
-                        b.zhanwei_select = zhanwei_select;
-                        b.zhanwei_id = zhanwei_id;
-                        b.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask, view_pos.y - mask_depth, is_fuhuo,imitate,模仿灰色倍率);
+                        //水中死亡：尸体也要下沉 water_depth
+                        var corpse_pos = main_child.position;
+                        if (is_water || dead_in_water)
+                            corpse_pos.y = grass_script.scr_grass(0, layer_num).y - water_depth;
+                        global.instance_create<Event_zombie_death>(zombie_prefab_use.zombie_death, corpse_pos, Quaternion.identity, item =>
+                        {
+                            item.gameObject.transform.localScale = main_child.lossyScale * 0.5f;
+                            item.GetComponent<SpriteRenderer>().sprite = die_sprite[die_sprite_rank];
+                            item.is_fuhuo = is_fuhuo;
+                            item.zhanwei_select = zhanwei_select;
+                            item.zhanwei_id = zhanwei_id;
+                            item.draw_event(tempcolor.r, tempcolor.g, tempcolor.b, is_mask || is_water || dead_in_water, view_pos.y - mask_depth, is_fuhuo, imitate, 模仿灰色倍率);
+                        }, o => { global.sorting_set(o, layer_id, zhanwei_nowid + 1); });
                         is_recycle_zhanwei = false;
                     }
                     Destroy(gameObject);
@@ -509,7 +550,7 @@ public class Event_tietong : zombie_normal
 
     private void throw_hand()
     {
-        skeleton.SetAttachment("Zombie_outerarm_upper", "Zombie_outerarm_upper2");
+        skinSwapper.SetPartState("Zombie_outerarm_upper", 1);
 
         skeleton.FindSlot("Zombie_outerarm_lower").Attachment = null;
 
@@ -517,11 +558,11 @@ public class Event_tietong : zombie_normal
 
         if (!hand_is_throw)
         {
-            GameWorld.Instance.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
+            GameWorld.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
             Spine.Bone bone = skeleton.FindBone("Zombie_outerarm_lowerthrow");
             Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
             var bone_ag = bone.WorldRotationY - 90;
-            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_ZombieArm, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 1);
+            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid + 1, spr_ZombieArm, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 1);
             hand_is_throw = true;
         }
     }
@@ -530,7 +571,7 @@ public class Event_tietong : zombie_normal
     {
         if (!head_is_throw)
         {
-            GameWorld.Instance.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
+            GameWorld.sound_play(phy_throw_sound[UnityEngine.Random.Range(0, phy_throw_sound.Length)]);
             if (hete_data != null)
             {
                 Spine.Bone rootBone = skeleton.FindBone("Zombie_allhead");
@@ -555,12 +596,14 @@ public class Event_tietong : zombie_normal
             skeleton.FindSlot("Zombie_hair").Attachment = null;
             skeleton.FindSlot("Zombie_tongue").Attachment = null;
             skeleton.FindSlot("Zombie_head").A = 0;
+            if(tuxi)
+                skeleton.FindSlot("shuicao2").A = 0;
             skeleton.FindSlot("Zombie_jaw").Attachment = null;
 
             Spine.Bone bone = skeleton.FindSlot("Zombie_head").Bone;
             Vector3 wpos = skeletonAnimation.transform.TransformPoint(new Vector3(bone.WorldX, bone.WorldY));
             var bone_ag = bone.WorldRotationY - 90f;
-            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid, spr_ZombieHead, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 0);
+            scr_stuff_throw(this, wpos, Quaternion.Euler(new Vector3(0, 0, bone_ag)), layer_id, zhanwei_nowid + 1, spr_ZombieHead, Vector3.Scale(new Vector3(0.8f, 0.8f, 1f), transform.localScale), 0);
             head_is_throw = true;
         }
     }
@@ -573,10 +616,12 @@ public class Event_tietong : zombie_normal
         change_water_idle();
         is_noshadow = true;
         var str = "layer_fight_line_bullet_" + layer_num.ToString();
-        var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
-        part.anim_name = "水花";
-        part.transform.localScale = Vector3.one * 0.6f;
-        GameWorld.Instance.sound_play(zombie_prefab_use.inwater_sound);
+        global.instance_create<Event_partical>(global.obj_partical, view_pos, Quaternion.identity, item =>
+        {
+            item.Play("水花");
+            item.transform.localScale = Vector3.one * 0.6f;
+        }, o => { global.sorting_set(o, str, 0); });
+        play_inwater_sound();
     }
 
     protected override void exit_water()
@@ -588,10 +633,12 @@ public class Event_tietong : zombie_normal
         is_noshadow = false;
         change_water_idle();
         var str = "layer_fight_line_bullet_" + layer_num.ToString();
-        var part = global.instance_create(global.obj_partical, view_pos, Quaternion.identity, str, 0).GetComponent<Event_partical>();
-        part.anim_name = "水花";
-        part.transform.localScale = Vector3.one * 0.6f;
-        GameWorld.Instance.sound_play(zombie_prefab_use.inwater_sound);
+        global.instance_create<Event_partical>(global.obj_partical, view_pos, Quaternion.identity, item =>
+        {
+            item.Play("水花");
+            item.transform.localScale = Vector3.one * 0.6f;
+        }, o => { global.sorting_set(o, str, 0); });
+        play_inwater_sound();
     }
 
     void change_water_idle()

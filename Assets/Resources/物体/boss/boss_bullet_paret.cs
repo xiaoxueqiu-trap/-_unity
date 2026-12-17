@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class boss_bullet_paret : MonoBehaviour
+public class boss_bullet_paret : UnitScript
 {
     public Vector3 goal_pos;
     public Vector3 real_pos;
@@ -24,12 +24,14 @@ public class boss_bullet_paret : MonoBehaviour
     public bool is_throw = false;
     public Vector3 velocity;
     // Start is called before the first frame update
-    protected virtual void Start()
+    protected override void On_Start_Init()
     {
+
         if(style == 1)
         {
             phy_calculate();
         }
+    
     }
 
     // Update is called once per frame

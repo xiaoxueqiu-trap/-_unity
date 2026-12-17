@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1376515088797933534}
   - component: {fileID: 7153975501497504569}
   - component: {fileID: 2574476791794084446}
+  - component: {fileID: 8917132727418890}
   - component: {fileID: -6618435912792752949}
   m_Layer: 0
   m_Name: obj_bos10paqiuli
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_LocalScale: {x: -0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -72,8 +73,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 965116925
+  m_SortingLayer: 37
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 27807875ea9350d46be461182c5c2bbd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -119,3 +120,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 859bc1aea58926a46bafd0ef56ed2a6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  obj_boss10_xianzhezhishi: {fileID: 4412164363415289662, guid: 4384f51796bcd9142af6292f9d092a83, type: 3}
+  obj_boss10bianfu: {fileID: 4130770435819717494, guid: b09bd5f090217c64c8d1ba58ef59adad, type: 3}
+  bui: {fileID: 8300000, guid: 312bd46085ae7734095e98d0e205820b, type: 3}
+  chuxian: {fileID: 8300000, guid: 3ba44a0aba8a6a9479e9a6f47f23367c, type: 3}
+  bianfu: {fileID: 8300000, guid: f9a0d85eb31a1b64ca7ef6866a9c8c51, type: 3}
+--- !u!210 &8917132727418890
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4130770435819717494}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0

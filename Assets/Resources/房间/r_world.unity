@@ -277,7 +277,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: dbc448d7cf814d940986a381c5af160d, type: 3}
     - target: {fileID: 5981320399863023332, guid: 1780534a5c2b3a343be91ee3e6701807, type: 3}
       propertyPath: Priority
-      value: 256
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6159143988729400037, guid: 1780534a5c2b3a343be91ee3e6701807, type: 3}
       propertyPath: m_Name
@@ -344,6 +344,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 158237322712486295, guid: f16e844a954b64b42949fd9043a7b550, type: 3}
+      propertyPath: scene
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3234923303440495404, guid: f16e844a954b64b42949fd9043a7b550, type: 3}
       propertyPath: m_Name
       value: obj_world

@@ -11,8 +11,8 @@ public class shootbulletparent : bulletparent
 {
     [SerializeField] protected shoot_bullet_prefab_use shoot_Bullet_Prefab_Use;
     
-    protected Transform main;
-    protected Transform shadow_transform;
+    [SerializeField] protected Transform main;
+    [SerializeField] protected Transform shadow_transform;
     [HideInInspector] public gongyuan_parent obj_self;
     [HideInInspector] public float terrian;
     [HideInInspector] public bool is_plant = true;
@@ -31,6 +31,7 @@ public class shootbulletparent : bulletparent
     [HideInInspector] public int move_dir = 1;
     [Header("默认伤害")]
     public float atk = 20;
+    public float scope_atk = 10;
 
     [Header("穿透数")]
     public int penetrate = 0;
@@ -50,13 +51,13 @@ public class shootbulletparent : bulletparent
     [Header("追踪子弹设置")]
     public float rotateSpeed = 5f;  // 追踪灵敏度
 
-    protected SpriteRenderer spriteRenderer;
+    [SerializeField] protected SpriteRenderer spriteRenderer;
     protected float new_angle;
 
     [HideInInspector] public gongyuan_parent target;
     private Vector3 currentVelocity;  // 当前移动方向
 
-    protected virtual void Start()
+    protected override void On_Start_Init()
     {
         layer_id = global.scr_layer_change_update(transform.position, "bullet");
         sorting_group.sortingLayerName = layer_id;
@@ -66,7 +67,7 @@ public class shootbulletparent : bulletparent
         main.localPosition = move_offset + new Vector3(0, dy);
         if (shadow_transform.localPosition.y >= main.localPosition.y)
         {
-            Destroy(gameObject);
+            Despawn();
             return;
         }
 
@@ -107,8 +108,85 @@ public class shootbulletparent : bulletparent
 
         is_left_move = currentVelocity.x < 0;
     }
+
+    //时停：植物子弹降饱和（配合 mat_hunse 的 _isGray）
+    private MaterialPropertyBlock _shiting_block;
+    [SerializeField] private SpriteRenderer[] _shiting_srs;
+    [SerializeField] private Animator[] _shiting_animators;
+    [SerializeField] private ParticleSystem[] _shiting_ps;
+    //时停：冻结瞬间的位置快照，防止任何东西在时停中把子弹挪走
+    private bool _shiting_pos_cached = false;
+    private Vector3 _shiting_main_pos;
+    private Vector3 _shiting_root_pos;
+    protected void shiting_gray_update()
+    {
+        //时停：粒子动画一并暂停（列表在 prefab 里拖好，不再 GetComponentsInChildren）
+        if (_shiting_ps != null)
+        {
+            for (int i = 0; i < _shiting_ps.Length; i++)
+            {
+                if (_shiting_ps[i] == null)
+                    continue;
+                if (global.is_shiting > 0)
+                {
+                    if (_shiting_ps[i].isPlaying)
+                        _shiting_ps[i].Pause();
+                }
+                else if (_shiting_ps[i].isPaused)
+                    _shiting_ps[i].Play();
+            }
+        }
+        //时停：有 Animator 的子弹暂停动画
+        if (_shiting_animators != null)
+        {
+            for (int i = 0; i < _shiting_animators.Length; i++)
+            {
+                if (_shiting_animators[i] != null)
+                    _shiting_animators[i].speed = global.is_shiting > 0 ? 0f : 1f;
+            }
+        }
+        if (_shiting_block == null)
+            _shiting_block = new MaterialPropertyBlock();
+        if (_shiting_srs != null)
+        {
+            bool gray = global.is_shiting > 0 && is_plant;
+            for (int i = 0; i < _shiting_srs.Length; i++)
+            {
+                var sr = _shiting_srs[i];
+                if (sr == null)
+                    continue;
+                sr.GetPropertyBlock(_shiting_block);
+                _shiting_block.SetFloat("_isGray", gray ? 1f : 0f);
+                if (gray)
+                {
+                    _shiting_block.SetVector("_GrayColor", new Vector4(1f, 1f, 1f, 1));
+                    _shiting_block.SetFloat("_Grayscale", 1f);
+                    _shiting_block.SetFloat("GrayIntensity", 1f);
+                    _shiting_block.SetFloat("_RValue", 0.299f);
+                    _shiting_block.SetFloat("_GValue", 0.587f);
+                    _shiting_block.SetFloat("_BValue", 0.114f);
+                }
+                sr.SetPropertyBlock(_shiting_block);
+            }
+        }
+    }
+
     protected virtual void Update()
     {
+        shiting_gray_update();
+        if (global.is_shiting > 0)
+        {
+            if (!_shiting_pos_cached)
+            {
+                _shiting_pos_cached = true;
+                _shiting_main_pos = main.localPosition;
+                _shiting_root_pos = transform.position;
+            }
+            main.localPosition = _shiting_main_pos;
+            transform.position = _shiting_root_pos;
+            return;   //时停：位置/旋转/动画冻结，碰撞在子类里照常
+        }
+        _shiting_pos_cached = false;
         var terrain = global.terrian_set(transform.position);
         //三线子弹
         if (move_accelerate != 0)
@@ -129,7 +207,7 @@ public class shootbulletparent : bulletparent
         layer_id = global.scr_layer_change_update(transform.position, "bullet");
         sorting_group.sortingLayerName = layer_id;
 
-        global.out_view_to_destroy(gameObject, view_disappear_w);
+        global.out_view_to_pool(this, view_disappear_w);
 
         if (is_track)
         {
@@ -163,6 +241,7 @@ public class shootbulletparent : bulletparent
     
     protected float rotation_set(int rotation_rank)
     {
+        if (global.is_shiting > 0) return transform.eulerAngles.z;   //时停不旋转
         //0不转，1移动方向=旋转方向，2一定速度旋转
         switch (rotation_rank)
         {

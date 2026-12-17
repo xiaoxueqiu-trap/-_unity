@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 8103919308637445675}
   - component: {fileID: -1616127435195228440}
   - component: {fileID: 4783132007783318638}
+  - component: {fileID: 8755666750085892714}
   m_Layer: 6
   m_Name: obj_boss1
   m_TagString: Untagged
@@ -194,6 +195,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.64, y: 0.33, z: 0}
   m_Center: {x: 0, y: -0.04, z: 0}
+--- !u!114 &8755666750085892714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4296238105011733408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfbc649c62134d14f91721bf1e222f5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skinSwapper: {fileID: 6953140641048962760}
 --- !u!1 &5108223050145500563
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,6 +220,7 @@ GameObject:
   - component: {fileID: 5531035364168908101}
   - component: {fileID: 1809142156544456861}
   - component: {fileID: 1792836796183407325}
+  - component: {fileID: 6953140641048962760}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_boss)
   m_TagString: Untagged
@@ -321,3 +336,25 @@ MonoBehaviour:
   _animationName: 
   loop: 1
   timeScale: 1
+--- !u!114 &6953140641048962760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5108223050145500563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 1792836796183407325}
+  parts:
+  - slotName: Zombie_boss_head
+    sourceSkinName: default
+    attachmentNames:
+    - Zombie_boss_head
+    - Zombie_boss_head_damage1
+    - Zombie_boss_head_damage2
+    slotIndex: 0
+    currentState: 0

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8425419230469197504}
   - component: {fileID: 854065475644353498}
   - component: {fileID: 8508690030320011788}
+  - component: {fileID: 2905439912987447427}
   m_Layer: 0
   m_Name: Spine GameObject (Zombie_football)
   m_TagString: Untagged
@@ -127,6 +128,27 @@ MonoBehaviour:
   _animationName: 
   loop: 1
   timeScale: 1
+--- !u!114 &2905439912987447427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076596458676571215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7868652be0a8e2e47b20e51faf20502e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonAnimation: {fileID: 8508690030320011788}
+  parts:
+  - slotName: zombie_football_leftarm_upper
+    sourceSkinName: default
+    attachmentNames:
+    - Zombie_football_leftarm_upper
+    - zombie_football_leftarm_upper2
+    slotIndex: -1
+    currentState: 0
 --- !u!1 &7884037824554986303
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,16 +327,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56c99e533f6083f41a8311431beb405b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  this_collider: {fileID: 8343039013975158421}
+  boxcollider: {fileID: 8343039013975158421}
+  sorting_group: {fileID: 6712125611288451809}
+  main: {fileID: 7684609624791945324}
+  main_child: {fileID: 2578987583264761234}
+  _renderer: {fileID: 854065475644353498}
+  butter_hat: {fileID: 9003027138060606974}
+  ice_shadow: {fileID: 5693138058329856070}
   prefab_use: {fileID: 11400000, guid: 7b34098f6cf054946b2511d50e6356a6, type: 2}
   eat_sound: []
   is_fly: 0
   eat_change_line: 0
   can_meihuo: 1
+  plant_damage_reduction: 0
+  zombie_damage_reduction: 0
   bullet_dy: 0.45
   bullet_get_pos_offset: {x: -0.2, y: 0.5, z: 0}
+  hbullet_height: 0.7
   be_throw_setting: {x: -0.1, y: 0.7}
-  mask_depth: 0
+  mask_depth: 0.1
   zhanwei_select: 0
+  unbeatable: 0
+  temp_unbeatable: 0
   allhp: 1670
   hp: 1670
   hit: 0
@@ -325,7 +360,8 @@ MonoBehaviour:
   cool: 0
   green: 0
   butter: 0
-  sleep: 0
+  _sleep: 0
+  sleep_count_removed: 0
   ice: 0
   dizzy: 0
   rampage: 0
@@ -341,22 +377,26 @@ MonoBehaviour:
   no_dizzy: 0
   no_rampage: 0
   is_delete_this: 0
+  is_delete_nospeed: 0
+  other_gongyuan: {fileID: 0}
   normal_hsp: 0.25
   layer_num: 0
   layer_id: 
   self_transform: {fileID: 0}
-  boxcollider: {fileID: 0}
   terrain: {x: 0, y: 0, z: 0}
-  main: {fileID: 0}
+  will_meihuo: 0
+  zhanwei_id: 0
+  no_set_zhanwei: 0
   zhanwei_nowid: 0
   flag: 0
   kill: 0
   byboom: 0
-  unbeatable: 0
-  temp_phyhp: 270
   unhit_rank: 0
   is_leimogu_buff: 0
   is_dazui_buff: 1
+  shadow: {fileID: 460607102513265923}
+  shadow_sprrenderer: {fileID: 3723692302592482497}
+  skinSwapper: {fileID: 2905439912987447427}
   zombie_prefab_use: {fileID: 11400000, guid: f3fe0dea5255e834a8bab445910a63e1, type: 2}
   defence_onhit: []
   hat_onhit:
@@ -371,9 +411,11 @@ MonoBehaviour:
   eat_data: {x: 0, y: 0.3}
   die_sprite:
   - {fileID: 21300000, guid: 1f72d258f787d7a4c85e53d5e7befd96, type: 3}
+  die_sprite_rank: 0
   die_time: 1
   gameover_dx: 1.6
   gameover_pos: {x: 2.31, y: -3.7}
+  is_gameover_walk: 0
   is_big_unit: 0
   ladder_height: 1
   water_depth: 0.3
@@ -397,16 +439,21 @@ MonoBehaviour:
   change_line_y: 0
   change_line: 0
   zombiedata: {fileID: 0}
+  is_in_waterline: 0
   now_speed: 0
   ciligu_fangju: []
   is_car_death: 0
   tempcolor: {r: 0, g: 0, b: 0, a: 0}
   eat_plant_all: []
+  imitate: 0
+  "\u6A21\u4EFF\u7070\u8272\u500D\u7387": {x: 0, y: 0}
   is_fuhuo: 0
   is_mask: 0
+  is_water: 0
   hete_data: {fileID: 0}
   hete_parent: {fileID: 0}
-  skeletonAnimation: {fileID: 0}
+  hete_sanxian: 0
+  skeletonAnimation: {fileID: 8508690030320011788}
   spr_ZombieFootballHead: {fileID: 21300000, guid: eb23fd1bfd30b694da7455a67ab3a2e9, type: 3}
   spr_Zombie_football_helmet3: {fileID: 21300000, guid: 552a1b710fc5b8942aadb906bb163a3a, type: 3}
   "spr_\u5927\u7237\u624B": {fileID: 21300000, guid: de0ea7389586cf54ab9cb29bad197b21, type: 3}

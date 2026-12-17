@@ -6,15 +6,18 @@ public class Event_boss10paqiuli : MonoBehaviour
 {
     [Header("预制体引用")]
     public GameObject obj_boss10_xianzhezhishi;
-
+    [SerializeField] private GameObject obj_boss10bianfu;
+    [SerializeField] private AudioClip bui;
+    [SerializeField] private AudioClip chuxian;
+    [SerializeField] private AudioClip bianfu;
     private Animator animator;
     private int skill_rank = 0;
-    // Start is called before the first frame update
-    protected Collider[] _buffer = new Collider[1000]; // 预分配缓冲区
-    void Start()
+
+    void Awake()
     {
         animator = GetComponent<Animator>();
         animator.Play("出场");
+        GameWorld.sound_play(chuxian, 0);
     }
 
     // Update is called once per frame
@@ -47,7 +50,13 @@ public class Event_boss10paqiuli : MonoBehaviour
     {
         List<Vector3> pos = boss_script.boss_grass_get(new Vector2Int(1, 1), new Vector2Int(9, global.本关行数), 1);
 
-        global.instance_create(obj_boss10_xianzhezhishi, pos[0], Quaternion.identity, global.scr_layer_change_update(pos[0], "boss"), 0);
-        boss_script.plant_kill(pos[0], pos[0]);
+        global.instance_create<Event_boss10_xianzhezhishi>(obj_boss10_xianzhezhishi, pos[0], Quaternion.identity, null, o => { global.sorting_set(o, global.scr_layer_change_update(pos[0], "mubei"), 0); });
+        if(boss_script.plant_kill(pos[0], pos[0]))
+        {
+            GameWorld.sound_play(bui, 0);
+            GameWorld.sound_play(bianfu, 0);
+            var _layer_id = global.scr_layer_change_update(pos[0], "bullet");
+            global.instance_create<UnitScript>(obj_boss10bianfu, pos[0], Quaternion.identity, null, o => { global.sorting_set(o, _layer_id, 0); });
+        }
     }
 }
